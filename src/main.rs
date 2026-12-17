@@ -22,6 +22,10 @@ struct Cli {
     #[arg(long, global = true)]
     embeddings: bool,
 
+    /// Override embedding model (paraphrase-ml-minilm-q, multilingual-e5-small, multilingual-e5-base, bge-m3)
+    #[arg(long, global = true)]
+    model: Option<String>,
+
     #[command(subcommand)]
     command: Commands,
 }
@@ -105,6 +109,9 @@ fn main() -> Result<()> {
     if cli.embeddings {
         cfg.embeddings = true;
         cfg.strategy = "hybrid".to_string();
+    }
+    if let Some(m) = cli.model {
+        cfg.embedding_model = m;
     }
 
     match cli.command {

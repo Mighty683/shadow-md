@@ -1,4 +1,5 @@
 use crate::config::Config;
+use crate::embeddings::{cosine_sim, ensure_section_embeddings, EmbeddingCache, ModelSpec};
 use crate::parser::{ParsedFile, ParsedSection};
 use crate::storage::{
     load_folder_shadow, save_folder_shadow, split_folder_and_name, sync_vault_cache, FileShadow,
@@ -8,7 +9,7 @@ use anyhow::{bail, Result};
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::path::Path;
 
-/// Pluggable linking strategy interface (Strategy A: Lexical, Strategy C: Hybrid Embeddings)
+/// Pluggable linking strategy interface
 pub trait Linker {
     fn name(&self) -> &'static str;
     fn compute_file_shadow(
@@ -19,7 +20,7 @@ pub trait Linker {
     ) -> FileShadow;
 }
 
-/// Lightweight in-memory BM25 / TF-IDF corpus index built from parsed vault sections.
+/// Field-weighted BM25F + Bigram Keyphrase corpus index built from parsed vault sections.
 pub struct CorpusIndex {
     pub docs: Vec<IndexedSection>,
     pub idf: HashMap<String, f64>,
@@ -30,10 +31,18 @@ pub struct IndexedSection {
     pub rel_path: String,
     pub folder: String,
     pub node_id: String,
+    pub hash: String,
     pub file_title: String,
     pub section_title: String,
     pub anchor: String,
-    pub tf: HashMap<String, usize>,
+    /// Stemmed token sequence for word-boundary phrase matching
+    pub body_tokens: Vec<String>,
+    /// Stemmed section title tokens
+    pub title_tokens: Vec<String>,
+    /// Stemmed file title tokens
+    pub file_title_tokens: Vec<String>,
+    /// Field-weighted term frequency (title/heading tokens weighted 2.5x, body 1.0x, bigrams 1.4x)
+    pub tf: HashMap<String, f64>,
     pub len: usize,
     pub tags: HashSet<String>,
 }
@@ -46,15 +55,38 @@ impl CorpusIndex {
 
         for file in files.values() {
             let (folder, _) = split_folder_and_name(&file.rel_path);
+            let file_title_tokens = tokenize_stemmed(&file.title);
+
             for sec in &file.sections {
-                let tokens = tokenize(&sec.text);
-                let len = tokens.len();
+                let title_tokens = tokenize_stemmed(&sec.title);
+                let body_tokens = tokenize_stemmed(&sec.text);
+                let len = body_tokens.len();
                 total_len += len;
 
-                let mut tf: HashMap<String, usize> = HashMap::new();
-                for tok in tokens {
-                    *tf.entry(tok).or_insert(0) += 1;
+                let mut tf: HashMap<String, f64> = HashMap::new();
+
+                // Body unigrams (weight 1.0)
+                for tok in &body_tokens {
+                    *tf.entry(tok.clone()).or_insert(0.0) += 1.0;
                 }
+                // Section heading tokens (BM25F field boost: +2.0)
+                for tok in &title_tokens {
+                    *tf.entry(tok.clone()).or_insert(0.0) += 2.0;
+                }
+                // File title tokens (BM25F field boost: +1.0)
+                for tok in &file_title_tokens {
+                    *tf.entry(tok.clone()).or_insert(0.0) += 1.0;
+                }
+                // Bigram keyphrases from body & heading (captures multi-word entities like "design system", "elk stack")
+                for pair in body_tokens.windows(2) {
+                    let bg = format!("{}_{}", pair[0], pair[1]);
+                    *tf.entry(bg).or_insert(0.0) += 1.2;
+                }
+                for pair in title_tokens.windows(2) {
+                    let bg = format!("{}_{}", pair[0], pair[1]);
+                    *tf.entry(bg).or_insert(0.0) += 2.0;
+                }
+
                 for term in tf.keys() {
                     *df.entry(term.clone()).or_insert(0) += 1;
                 }
@@ -63,9 +95,13 @@ impl CorpusIndex {
                     rel_path: file.rel_path.clone(),
                     folder: folder.to_string(),
                     node_id: ParsedFile::node_id(&file.rel_path, &sec.anchor),
+                    hash: sec.hash.clone(),
                     file_title: file.title.clone(),
                     section_title: sec.title.clone(),
                     anchor: sec.anchor.clone(),
+                    body_tokens,
+                    title_tokens,
+                    file_title_tokens: file_title_tokens.clone(),
                     tf,
                     len,
                     tags: sec.tags.iter().cloned().collect(),
@@ -89,13 +125,17 @@ impl CorpusIndex {
         }
     }
 
-    /// Score a free-text query against every indexed section using BM25 + title/heading boost.
+    /// Score a free-text query against every indexed section using BM25F + word-boundary title matching.
     pub fn score_query(&self, query: &str) -> Vec<(String, f64, Vec<String>)> {
-        let q_tokens = tokenize(query);
+        let q_tokens = tokenize_stemmed(query);
         if q_tokens.is_empty() {
             return Vec::new();
         }
-        let q_set: HashSet<&str> = q_tokens.iter().map(|s| s.as_str()).collect();
+        let mut q_terms: HashSet<String> = q_tokens.iter().cloned().collect();
+        for pair in q_tokens.windows(2) {
+            q_terms.insert(format!("{}_{}", pair[0], pair[1]));
+        }
+
         let k1 = 1.5;
         let b = 0.75;
 
@@ -103,20 +143,24 @@ impl CorpusIndex {
         for doc in &self.docs {
             let mut score = 0.0;
             let mut matched = Vec::new();
-            let title_lower = doc.section_title.to_lowercase();
-            let file_title_lower = doc.file_title.to_lowercase();
+            let title_set: HashSet<&str> = doc.title_tokens.iter().map(|s| s.as_str()).collect();
+            let file_title_tokens = tokenize_stemmed(&doc.file_title);
+            let file_title_set: HashSet<&str> =
+                file_title_tokens.iter().map(|s| s.as_str()).collect();
 
-            for &term in &q_set {
+            for term in &q_terms {
                 let idf = self.idf.get(term).copied().unwrap_or(0.5);
                 if let Some(&freq) = doc.tf.get(term) {
-                    let f = freq as f64;
-                    let denom = f + k1 * (1.0 - b + b * (doc.len as f64 / self.avg_doc_len));
-                    score += idf * (f * (k1 + 1.0)) / denom;
-                    matched.push(term.to_string());
+                    let denom = freq + k1 * (1.0 - b + b * (doc.len as f64 / self.avg_doc_len));
+                    score += idf * (freq * (k1 + 1.0)) / denom;
+                    if !term.contains('_') {
+                        matched.push(term.clone());
+                    }
                 }
-                if title_lower.contains(term) {
+                // Strict word-boundary token match (never matches "ast" inside "elastyczność"!)
+                if title_set.contains(term.as_str()) {
                     score += idf * 1.4;
-                } else if file_title_lower.contains(term) {
+                } else if file_title_set.contains(term.as_str()) {
                     score += idf * 0.7;
                 }
             }
@@ -133,12 +177,12 @@ impl CorpusIndex {
     }
 }
 
-/// Strategy A: Zero-ML Lexical + Structural Linker
+/// Option 1: Zero-ML Graph-Native Linker (BM25F + Stemming + Bigram Keyphrases + Adamic-Adar 2-Hop)
 pub struct LexicalLinker;
 
 impl Linker for LexicalLinker {
     fn name(&self) -> &'static str {
-        "lexical"
+        "graph-native"
     }
 
     fn compute_file_shadow(
@@ -147,172 +191,412 @@ impl Linker for LexicalLinker {
         corpus: &CorpusIndex,
         cfg: &Config,
     ) -> FileShadow {
-        let (src_folder, _) = split_folder_and_name(&source.rel_path);
-        let mut sections_map = BTreeMap::new();
-
-        for sec in &source.sections {
-            let links = self.score_section(source, src_folder, sec, corpus, cfg);
-            sections_map.insert(
-                sec.anchor.clone(),
-                SectionShadow {
-                    hash: sec.hash.clone(),
-                    links,
-                },
-            );
-        }
-
-        FileShadow {
-            hash: source.hash.clone(),
-            sections: sections_map,
-        }
+        compute_file_shadow_impl(source, corpus, cfg, None, self.name())
     }
 }
 
-impl LexicalLinker {
-    fn score_section(
+/// Strategy C: Hybrid Linker (Graph-Native + Optional Local Multilingual Embeddings)
+pub struct HybridLinker<'a> {
+    pub embeddings: &'a EmbeddingCache,
+    pub spec: ModelSpec,
+}
+
+impl<'a> Linker for HybridLinker<'a> {
+    fn name(&self) -> &'static str {
+        "hybrid"
+    }
+
+    fn compute_file_shadow(
         &self,
         source: &ParsedFile,
-        src_folder: &str,
-        sec: &ParsedSection,
         corpus: &CorpusIndex,
         cfg: &Config,
-    ) -> Vec<ShadowLink> {
-        let src_tokens = tokenize(&sec.text);
-        if src_tokens.is_empty() && sec.tags.is_empty() {
-            return Vec::new();
+    ) -> FileShadow {
+        compute_file_shadow_impl(
+            source,
+            corpus,
+            cfg,
+            Some((self.embeddings, self.spec)),
+            self.name(),
+        )
+    }
+}
+
+fn compute_file_shadow_impl(
+    source: &ParsedFile,
+    corpus: &CorpusIndex,
+    cfg: &Config,
+    emb_ctx: Option<(&EmbeddingCache, ModelSpec)>,
+    strategy_name: &str,
+) -> FileShadow {
+    let (src_folder, _) = split_folder_and_name(&source.rel_path);
+    let mut sections_map = BTreeMap::new();
+
+    for sec in &source.sections {
+        let links = score_section_impl(
+            source,
+            src_folder,
+            sec,
+            corpus,
+            cfg,
+            emb_ctx,
+            strategy_name,
+        );
+        sections_map.insert(
+            sec.anchor.clone(),
+            SectionShadow {
+                hash: sec.hash.clone(),
+                links,
+            },
+        );
+    }
+
+    FileShadow {
+        hash: source.hash.clone(),
+        sections: sections_map,
+    }
+}
+
+fn contains_token_phrase(haystack: &[String], needle: &[String]) -> bool {
+    if needle.is_empty() || needle.len() > haystack.len() {
+        return false;
+    }
+    haystack.windows(needle.len()).any(|w| w == needle)
+}
+
+fn score_section_impl(
+    source: &ParsedFile,
+    src_folder: &str,
+    sec: &ParsedSection,
+    corpus: &CorpusIndex,
+    cfg: &Config,
+    emb_ctx: Option<(&EmbeddingCache, ModelSpec)>,
+    strategy_name: &str,
+) -> Vec<ShadowLink> {
+    let src_body_tokens = tokenize_stemmed(&sec.text);
+    let src_title_tokens = tokenize_stemmed(&sec.title);
+    let src_emb = emb_ctx.and_then(|(c, _)| c.vectors.get(&sec.hash));
+    if src_body_tokens.is_empty() && sec.tags.is_empty() && src_emb.is_none() {
+        return Vec::new();
+    }
+
+    let mut src_tf: HashMap<String, f64> = HashMap::new();
+    let mut src_bigrams: HashSet<String> = HashSet::new();
+    for tok in &src_body_tokens {
+        *src_tf.entry(tok.clone()).or_insert(0.0) += 1.0;
+    }
+    for tok in &src_title_tokens {
+        *src_tf.entry(tok.clone()).or_insert(0.0) += 2.0;
+    }
+    for pair in src_body_tokens.windows(2) {
+        src_bigrams.insert(format!("{}_{}", pair[0], pair[1]));
+    }
+    for pair in src_title_tokens.windows(2) {
+        src_bigrams.insert(format!("{}_{}", pair[0], pair[1]));
+    }
+
+    let src_tags: HashSet<&str> = sec.tags.iter().map(|s| s.as_str()).collect();
+    let max_idf = ((corpus.docs.len().max(2) as f64) + 1.0).ln();
+
+    // Compute BM25F unigram TF-IDF norm for source (bigrams scored separately so they never dilute cosine)
+    let mut src_vec: HashMap<&str, f64> = HashMap::new();
+    let mut src_norm_sq = 0.0;
+    for (term, &freq) in &src_tf {
+        let idf = corpus.idf.get(term).copied().unwrap_or(0.0);
+        if idf <= 0.0 {
+            continue;
+        }
+        let w = (1.0 + freq.ln()) * idf;
+        src_vec.insert(term.as_str(), w);
+        src_norm_sq += w * w;
+    }
+    let src_norm = src_norm_sq.sqrt();
+
+    let mut candidates: Vec<ShadowLink> = Vec::new();
+
+    for target in &corpus.docs {
+        // Skip same-file sections (already structurally connected)
+        if target.rel_path == source.rel_path {
+            continue;
         }
 
-        let mut src_tf: HashMap<String, usize> = HashMap::new();
-        for tok in src_tokens {
-            *src_tf.entry(tok).or_insert(0) += 1;
-        }
-        let src_text_lower = sec.text.to_lowercase();
-        let src_tags: HashSet<&str> = sec.tags.iter().map(|s| s.as_str()).collect();
+        // 1. Field-weighted unigram TF-IDF cosine similarity + separate rare bigram keyphrase boost
+        let mut dot = 0.0;
+        let mut tgt_norm_sq = 0.0;
+        let mut shared_terms: Vec<(&str, f64)> = Vec::new();
+        let mut shared_unigram_count = 0usize;
+        let mut max_shared_rel_idf = 0.0f64;
+        let mut bigram_boost = 0.0;
 
-        // Compute TF-IDF norm for source
-        let mut src_vec: HashMap<&str, f64> = HashMap::new();
-        let mut src_norm_sq = 0.0;
-        for (term, &freq) in &src_tf {
+        for (term, &freq) in &target.tf {
             let idf = corpus.idf.get(term).copied().unwrap_or(0.0);
             if idf <= 0.0 {
                 continue;
             }
-            let w = (1.0 + (freq as f64).ln()) * idf;
-            src_vec.insert(term.as_str(), w);
-            src_norm_sq += w * w;
-        }
-        let src_norm = src_norm_sq.sqrt();
-
-        let mut candidates: Vec<ShadowLink> = Vec::new();
-
-        for target in &corpus.docs {
-            // Skip same-file sections (already structurally connected)
-            if target.rel_path == source.rel_path {
+            if term.contains('_') {
+                if src_bigrams.contains(term) {
+                    let rel_idf = idf / max_idf;
+                    bigram_boost += 0.14 * rel_idf;
+                    shared_terms.push((term.as_str(), idf * 2.0));
+                }
                 continue;
             }
-
-            // 1. TF-IDF cosine similarity
-            let mut dot = 0.0;
-            let mut tgt_norm_sq = 0.0;
-            let mut shared_terms: Vec<(&str, f64)> = Vec::new();
-
-            for (term, &freq) in &target.tf {
-                let idf = corpus.idf.get(term).copied().unwrap_or(0.0);
-                if idf <= 0.0 {
-                    continue;
-                }
-                let tw = (1.0 + (freq as f64).ln()) * idf;
-                tgt_norm_sq += tw * tw;
-                if let Some(&sw) = src_vec.get(term.as_str()) {
-                    let contrib = sw * tw;
-                    dot += contrib;
-                    shared_terms.push((term.as_str(), contrib));
-                }
+            let tw = (1.0 + freq.ln()) * idf;
+            tgt_norm_sq += tw * tw;
+            if let Some(&sw) = src_vec.get(term.as_str()) {
+                let contrib = sw * tw;
+                dot += contrib;
+                shared_terms.push((term.as_str(), contrib));
+                shared_unigram_count += 1;
+                max_shared_rel_idf = max_shared_rel_idf.max(idf / max_idf);
             }
+        }
+        bigram_boost = bigram_boost.min(0.28);
 
-            let cosine = if src_norm > 0.0 && tgt_norm_sq > 0.0 {
-                dot / (src_norm * tgt_norm_sq.sqrt())
+        let cosine = if src_norm > 0.0 && tgt_norm_sq > 0.0 {
+            dot / (src_norm * tgt_norm_sq.sqrt())
+        } else {
+            0.0
+        };
+
+        // 2. Word-boundary, relative-IDF-gated section/file title mention boost
+        // Works across both tiny (3-file) and large (5000-file) vaults while blocking generic words & substring bugs.
+        let mut mention_boost = 0.0;
+        let mut mentioned_label: Option<&str> = None;
+        let check_phrase = |phrase: &[String]| -> Option<f64> {
+            if phrase.is_empty() || !contains_token_phrase(&src_body_tokens, phrase) {
+                return None;
+            }
+            let avg_idf = phrase
+                .iter()
+                .map(|t| corpus.idf.get(t).copied().unwrap_or(0.0))
+                .sum::<f64>()
+                / phrase.len() as f64;
+            let rel_idf = avg_idf / max_idf;
+            if phrase.len() >= 2 && rel_idf >= 0.35 {
+                Some((0.26 + rel_idf * 0.16).min(0.42))
+            } else if phrase.len() == 1 && rel_idf >= 0.62 {
+                Some(0.28)
             } else {
-                0.0
-            };
+                None
+            }
+        };
 
-            // 2. Unlinked title/heading mention boost
-            let mut mention_boost = 0.0;
-            let mut mentioned_label: Option<&str> = None;
-            if target.section_title.len() >= 4
-                && src_text_lower.contains(&target.section_title.to_lowercase())
-            {
-                mention_boost = 0.35;
-                mentioned_label = Some(&target.section_title);
-            } else if target.file_title.len() >= 4
-                && target.anchor.is_empty()
-                && src_text_lower.contains(&target.file_title.to_lowercase())
-            {
-                mention_boost = 0.30;
+        if let Some(boost) = check_phrase(&target.title_tokens) {
+            mention_boost = boost;
+            mentioned_label = Some(&target.section_title);
+        } else if target.anchor.is_empty() {
+            if let Some(boost) = check_phrase(&target.file_title_tokens) {
+                mention_boost = boost;
                 mentioned_label = Some(&target.file_title);
             }
-
-            // 3. Shared tags boost
-            let shared_tags: Vec<&str> = target
-                .tags
-                .iter()
-                .filter(|t| src_tags.contains(t.as_str()))
-                .map(|s| s.as_str())
-                .collect();
-            let tag_boost = (shared_tags.len() as f64 * 0.12).min(0.30);
-
-            let mut raw_score = cosine + mention_boost + tag_boost;
-            if raw_score <= 0.0 {
-                continue;
-            }
-
-            // 4. Cross-folder bridge bonus
-            let cross_folder = target.folder != src_folder;
-            if cross_folder {
-                raw_score *= cfg.cross_folder_bonus;
-            }
-
-            let final_score = (raw_score.min(1.0) * 1000.0).round() / 1000.0;
-            if final_score < cfg.min_link_score {
-                continue;
-            }
-
-            // Build concise provenance reason
-            shared_terms.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap_or(std::cmp::Ordering::Equal));
-            let top_terms: Vec<&str> = shared_terms.iter().take(3).map(|(t, _)| *t).collect();
-
-            let mut reason_parts = Vec::new();
-            if let Some(lbl) = mentioned_label {
-                reason_parts.push(format!("mentions '{lbl}'"));
-            }
-            if !top_terms.is_empty() {
-                reason_parts.push(format!("terms: {}", top_terms.join(", ")));
-            }
-            if !shared_tags.is_empty() {
-                reason_parts.push(format!("tags: #{}", shared_tags.join(", #")));
-            }
-            let reason = if reason_parts.is_empty() {
-                "lexical overlap".to_string()
-            } else {
-                reason_parts.join("; ")
-            };
-
-            candidates.push(ShadowLink {
-                to: target.node_id.clone(),
-                score: final_score,
-                strategy: self.name().to_string(),
-                reason,
-            });
         }
 
-        candidates.sort_by(|a, b| {
-            b.score
-                .partial_cmp(&a.score)
-                .unwrap_or(std::cmp::Ordering::Equal)
-                .then_with(|| a.to.cmp(&b.to))
+        // 3. Shared tags boost
+        let shared_tags: Vec<&str> = target
+            .tags
+            .iter()
+            .filter(|t| src_tags.contains(t.as_str()))
+            .map(|s| s.as_str())
+            .collect();
+        let tag_boost = (shared_tags.len() as f64 * 0.12).min(0.30);
+
+        // Suppress weak 1-word accidental overlap only when that single word is generic (low rel_idf)
+        let lex_raw = if shared_unigram_count <= 1
+            && max_shared_rel_idf < 0.62
+            && mention_boost == 0.0
+            && tag_boost == 0.0
+            && bigram_boost == 0.0
+        {
+            0.0
+        } else {
+            cosine + bigram_boost + mention_boost + tag_boost
+        };
+
+        // 4. Optional local embedding semantic similarity (Strategy C)
+        let mut emb_cos = 0.0;
+        let mut emb_score = 0.0;
+        if let (Some(se), Some((c, spec))) = (src_emb, emb_ctx) {
+            if let Some(te) = c.vectors.get(&target.hash) {
+                emb_cos = cosine_sim(se, te);
+                emb_score = spec.normalize_cosine(emb_cos);
+            }
+        }
+
+        let mut raw_score = if emb_ctx.is_some() {
+            lex_raw.max(emb_score * 0.85) + 0.25 * lex_raw.min(emb_score)
+        } else {
+            lex_raw
+        };
+
+        if raw_score <= 0.0 {
+            continue;
+        }
+
+        // 5. Mild cross-folder bridge bonus (kept gentle so same-folder siblings aren't crowded out)
+        let cross_folder = target.folder != src_folder;
+        if cross_folder {
+            raw_score *= 1.0 + (cfg.cross_folder_bonus - 1.0) * 0.4;
+        }
+
+        let final_score = (raw_score.min(1.0) * 1000.0).round() / 1000.0;
+        if final_score < cfg.min_link_score {
+            continue;
+        }
+
+        // Build concise provenance reason
+        shared_terms.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap_or(std::cmp::Ordering::Equal));
+        let top_terms: Vec<String> = shared_terms
+            .iter()
+            .take(3)
+            .map(|(t, _)| t.replace('_', " "))
+            .collect();
+
+        let mut reason_parts = Vec::new();
+        if let Some(lbl) = mentioned_label {
+            reason_parts.push(format!("mentions '{lbl}'"));
+        }
+        if !top_terms.is_empty() {
+            reason_parts.push(format!("terms: {}", top_terms.join(", ")));
+        }
+        if !shared_tags.is_empty() {
+            reason_parts.push(format!("tags: #{}", shared_tags.join(", #")));
+        }
+        if emb_score > 0.0 {
+            reason_parts.push(format!("semantic(cos={emb_cos:.2})"));
+        }
+        let reason = if reason_parts.is_empty() {
+            "lexical overlap".to_string()
+        } else {
+            reason_parts.join("; ")
+        };
+
+        candidates.push(ShadowLink {
+            to: target.node_id.clone(),
+            score: final_score,
+            strategy: strategy_name.to_string(),
+            reason,
         });
-        candidates.truncate(cfg.max_links_per_section);
-        candidates
+    }
+
+    candidates.sort_by(|a, b| {
+        b.score
+            .partial_cmp(&a.score)
+            .unwrap_or(std::cmp::Ordering::Equal)
+            .then_with(|| a.to.cmp(&b.to))
+    });
+    candidates.truncate(cfg.max_links_per_section);
+    candidates
+}
+
+/// Pass 2 (Graph-Native): Adamic-Adar 2-hop link prediction over Pass 1 file-level topology.
+/// Connects files that share multiple rare (low-degree) neighbors in the Pass 1 graph.
+fn add_adamic_adar_predictions(
+    all_shadows: &mut BTreeMap<String, FileShadow>,
+    cache: &VaultCache,
+    scoped_files: &BTreeSet<String>,
+    cfg: &Config,
+) {
+    // Build undirected file-level adjacency graph from high-confidence Pass 1 shadow links
+    let mut adj: HashMap<String, HashSet<String>> = HashMap::new();
+    for (src_rel, fshadow) in all_shadows.iter() {
+        for sec in fshadow.sections.values() {
+            for link in &sec.links {
+                if link.score < 0.30 {
+                    continue;
+                }
+                let tgt_file = link.to.split('#').next().unwrap_or(&link.to).to_string();
+                if tgt_file != *src_rel && cache.files.contains_key(&tgt_file) {
+                    adj.entry(src_rel.clone())
+                        .or_default()
+                        .insert(tgt_file.clone());
+                    adj.entry(tgt_file).or_default().insert(src_rel.clone());
+                }
+            }
+        }
+    }
+
+    for src_rel in scoped_files {
+        let Some(src_neighbors) = adj.get(src_rel) else {
+            continue;
+        };
+        if src_neighbors.len() < 2 {
+            continue;
+        }
+
+        // Accumulate Adamic-Adar score for every 2-hop candidate file
+        let mut aa_scores: HashMap<String, (f64, Vec<String>)> = HashMap::new();
+        for mid in src_neighbors {
+            let Some(mid_nbrs) = adj.get(mid) else {
+                continue;
+            };
+            let deg = mid_nbrs.len();
+            if deg < 2 || deg > 25 {
+                // Skip giant generic hubs to prevent noisy 2-hop triangles
+                continue;
+            }
+            let contribution = 1.0 / ((deg as f64) + 1.0).ln();
+            for cand in mid_nbrs {
+                if cand == src_rel || src_neighbors.contains(cand) {
+                    continue;
+                }
+                let entry = aa_scores.entry(cand.clone()).or_insert_with(|| (0.0, Vec::new()));
+                entry.0 += contribution;
+                entry.1.push(mid.clone());
+            }
+        }
+
+        // Keep only strong 2-hop bridges (at least 2 shared rare neighbors, AA >= 0.90)
+        let mut predicted: Vec<(String, f64, Vec<String>)> = aa_scores
+            .into_iter()
+            .filter(|(_, (aa, vias))| vias.len() >= 2 && *aa >= 0.90)
+            .map(|(cand, (aa, vias))| (cand, (aa / 3.0).clamp(0.25, 0.85), vias))
+            .collect();
+
+        predicted.sort_by(|a, b| {
+            b.1.partial_cmp(&a.1)
+                .unwrap_or(std::cmp::Ordering::Equal)
+                .then_with(|| a.0.cmp(&b.0))
+        });
+        predicted.truncate(2);
+
+        if predicted.is_empty() {
+            continue;
+        }
+
+        if let Some(fshadow) = all_shadows.get_mut(src_rel) {
+            // Attach file-level 2-hop predictions to the primary section (first section or preamble)
+            let primary_anchor = fshadow.sections.keys().next().cloned().unwrap_or_default();
+            if let Some(sec_shadow) = fshadow.sections.get_mut(&primary_anchor) {
+                for (tgt_file, score, mut vias) in predicted {
+                    let already_linked = sec_shadow
+                        .links
+                        .iter()
+                        .any(|l| l.to.split('#').next().unwrap_or(&l.to) == tgt_file);
+                    if already_linked {
+                        continue;
+                    }
+                    vias.sort();
+                    vias.truncate(2);
+                    let via_names: Vec<&str> = vias
+                        .iter()
+                        .map(|v| v.rsplit('/').next().unwrap_or(v.as_str()))
+                        .collect();
+                    sec_shadow.links.push(ShadowLink {
+                        to: tgt_file,
+                        score: (score * 1000.0).round() / 1000.0,
+                        strategy: "graph-aa".to_string(),
+                        reason: format!("2-hop graph (via: {})", via_names.join(", ")),
+                    });
+                }
+                sec_shadow.links.sort_by(|a, b| {
+                    b.score
+                        .partial_cmp(&a.score)
+                        .unwrap_or(std::cmp::Ordering::Equal)
+                });
+                sec_shadow.links.truncate(cfg.max_links_per_section);
+            }
+        }
     }
 }
 
@@ -333,11 +617,10 @@ pub fn run_update(
     if cfg.embeddings && !cfg!(feature = "embeddings") {
         bail!(
             "embeddings = true is set, but this binary was built without `--features embeddings`. \
-             Run with Strategy A (lexical) or rebuild with `--features embeddings`."
+             Run with default graph-native strategy or rebuild with `--features embeddings`."
         );
     }
 
-    // Determine which relative paths are in scope for forced update
     let mut scope_rel_paths = BTreeSet::new();
     let mut scope_prefix: Option<String> = None;
 
@@ -360,7 +643,6 @@ pub fn run_update(
 
     let (cache, reparsed, removed) = sync_vault_cache(vault_root, cfg, &scope_rel_paths)?;
 
-    // Determine which files need their outgoing shadow links recomputed
     let files_to_link: BTreeSet<String> = if target.is_none() {
         cache.files.keys().cloned().collect()
     } else if let Some(ref prefix) = scope_prefix {
@@ -368,9 +650,7 @@ pub fn run_update(
             .files
             .keys()
             .filter(|k| {
-                prefix.is_empty()
-                    || *k == prefix
-                    || k.starts_with(&format!("{prefix}/"))
+                prefix.is_empty() || *k == prefix || k.starts_with(&format!("{prefix}/"))
             })
             .cloned()
             .collect()
@@ -379,7 +659,35 @@ pub fn run_update(
     };
 
     let corpus = CorpusIndex::build(&cache.files);
-    let linker = LexicalLinker;
+    let emb_ctx = if cfg.embeddings {
+        let spec = ModelSpec::from_name(&cfg.embedding_model)?;
+        let ec = ensure_section_embeddings(vault_root, &cache.files, spec)?;
+        Some((ec, spec))
+    } else {
+        None
+    };
+
+    // Pass 1: Compute outgoing shadow links for scoped files (and load existing for 2-hop topology)
+    let mut computed_shadows: BTreeMap<String, FileShadow> = BTreeMap::new();
+    for rel_path in &files_to_link {
+        if let Some(parsed) = cache.files.get(rel_path) {
+            let fshadow = if let Some((ref ec, spec)) = emb_ctx {
+                let hybrid = HybridLinker {
+                    embeddings: ec,
+                    spec,
+                };
+                hybrid.compute_file_shadow(parsed, &corpus, cfg)
+            } else {
+                LexicalLinker.compute_file_shadow(parsed, &corpus, cfg)
+            };
+            computed_shadows.insert(rel_path.clone(), fshadow);
+        }
+    }
+
+    // Pass 2: Adamic-Adar 2-hop graph link prediction (when running vault/folder pass)
+    if computed_shadows.len() >= 3 {
+        add_adamic_adar_predictions(&mut computed_shadows, &cache, &files_to_link, cfg);
+    }
 
     // Group affected files by their owning folder (outgoing ownership)
     let mut folders_to_touch: BTreeMap<String, Vec<String>> = BTreeMap::new();
@@ -401,7 +709,6 @@ pub fn run_update(
     for (folder, rel_paths) in folders_to_touch {
         let mut folder_shadow = load_folder_shadow(vault_root, &folder)?;
 
-        // Remove entries for deleted files in this folder
         for rem in &removed {
             let (rem_folder, rem_name) = split_folder_and_name(rem);
             if rem_folder == folder {
@@ -409,11 +716,9 @@ pub fn run_update(
             }
         }
 
-        // Update outgoing links for each scoped file in this folder
         for rel_path in rel_paths {
-            if let Some(parsed) = cache.files.get(&rel_path) {
+            if let Some(file_shadow) = computed_shadows.remove(&rel_path) {
                 let (_, file_name) = split_folder_and_name(&rel_path);
-                let file_shadow = linker.compute_file_shadow(parsed, &corpus, cfg);
                 for sec in file_shadow.sections.values() {
                     total_links_written += sec.links.len();
                 }
@@ -467,9 +772,40 @@ pub fn tokenize(text: &str) -> Vec<String> {
     tokens
 }
 
+pub fn tokenize_stemmed(text: &str) -> Vec<String> {
+    tokenize(text).into_iter().map(|t| stem_token(&t)).collect()
+}
+
+/// Lightweight rule-based stemmer for English + Polish inflections (zero dependencies).
+/// Short words/acronyms (<5 chars) are preserved verbatim.
+pub fn stem_token(word: &str) -> String {
+    let char_len = word.chars().count();
+    if char_len < 5 {
+        return word.to_string();
+    }
+
+    // Longer multi-char suffixes first (Polish & English)
+    const SUFFIXES: &[&str] = &[
+        "ościach", "ościami", "ations", "ation", "ments", "ności", "owych", "owymi", "owego",
+        "ością", "ment", "ness", "ings", "ości", "owej", "aniu", "enia", "enie", "ach", "ami",
+        "owi", "ych", "ich", "ing", "ies", "ied", "ers", "ów", "om", "em", "ie", "ej", "ym", "im",
+        "ed", "es", "ą", "ę", "y", "i", "a", "e", "u", "o", "s",
+    ];
+
+    for suf in SUFFIXES {
+        if let Some(stem) = word.strip_suffix(suf) {
+            if stem.chars().count() >= 4 {
+                return stem.to_string();
+            }
+        }
+    }
+    word.to_string()
+}
+
 fn is_stopword(w: &str) -> bool {
     matches!(
         w,
+        // English
         "the" | "and" | "for" | "that" | "this" | "with" | "from" | "are" | "was" | "were"
             | "have" | "has" | "had" | "not" | "but" | "you" | "your" | "can" | "will" | "all"
             | "one" | "our" | "out" | "use" | "using" | "into" | "when" | "where" | "what"
@@ -477,5 +813,39 @@ fn is_stopword(w: &str) -> bool {
             | "also" | "more" | "some" | "such" | "only" | "over" | "each" | "other" | "about"
             | "should" | "would" | "could" | "been" | "being" | "does" | "done" | "make"
             | "like" | "just" | "very" | "here" | "there" | "these" | "those" | "its"
+            // Polish common function words
+            | "oraz" | "jest" | "jako" | "przez" | "który" | "która" | "które" | "których"
+            | "którzy" | "będzie" | "może" | "można" | "tylko" | "także" | "bardzo" | "tego"
+            | "tej" | "tym" | "tych" | "albo" | "więc" | "jeśli" | "żeby" | "ponieważ"
+            | "przed" | "między" | "gdzie" | "kiedy" | "wszystko" | "siebie" | "sobie"
     )
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn word_boundary_query_does_not_match_substring_ast_in_elastycznosc() {
+        let mut files = BTreeMap::new();
+        files.insert(
+            "doktryna.md".to_string(),
+            crate::parser::parse_markdown_str("doktryna.md", "# Elastyczność\n\nSzybka adaptacja.", 0, 30),
+        );
+        files.insert(
+            "rag.md".to_string(),
+            crate::parser::parse_markdown_str("rag.md", "# AST Aware\n\nCodebase AST parsing.", 0, 35),
+        );
+        let corpus = CorpusIndex::build(&files);
+        let hits = corpus.score_query("AST codebase");
+        assert_eq!(hits.len(), 1);
+        assert_eq!(hits[0].0, "rag.md#ast-aware");
+    }
+
+    #[test]
+    fn polish_inflections_stem_together() {
+        assert_eq!(stem_token("władza"), stem_token("władzy"));
+        assert_eq!(stem_token("władzę"), stem_token("władzą"));
+        assert_eq!(stem_token("społecznej"), stem_token("społecznych"));
+    }
 }

@@ -12,7 +12,12 @@ path = "src/main.rs"
 anyhow = "1"
 blake3 = "1"
 clap = { version = "4", features = ["derive"] }
-fastembed = { version = "8", optional = true }
+fastembed = { version = "8", optional = true, default-features = false, features = [
+    "onnx",
+    "ort-download-binaries-native-tls",
+    "hf-hub-native-tls",
+    "fancy-regex",
+] }
 pulldown-cmark = "0.13"
 regex = "1"
 serde = { version = "1", features = ["derive"] }

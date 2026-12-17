@@ -14,6 +14,9 @@ pub struct Config {
     pub strategy: String,
     /// Opt-in flag for local embeddings (Strategy C)
     pub embeddings: bool,
+    /// Local embedding model when Strategy C is enabled:
+    /// "paraphrase-ml-minilm-q" | "multilingual-e5-small" | "multilingual-e5-base" | "bge-m3"
+    pub embedding_model: String,
     /// Maximum outgoing shadow links stored per section
     pub max_links_per_section: usize,
     /// Minimum normalized score [0.0..1.0] required to emit a shadow link
@@ -29,6 +32,7 @@ impl Default for Config {
         Self {
             strategy: "lexical".to_string(),
             embeddings: false,
+            embedding_model: "paraphrase-ml-minilm-q".to_string(),
             max_links_per_section: 5,
             min_link_score: 0.20,
             cross_folder_bonus: 1.25,
