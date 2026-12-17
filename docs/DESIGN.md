@@ -11,6 +11,7 @@
 3. **Zero-LLM Standalone Value:** Works completely offline and without an agent. A human can ask where an answer lives in their vault (`shadow-md locate`) or render a visual graph (`shadow-md viz`) directly from the terminal.
 4. **Fast & Incremental:** Designed for vaults of **hundreds to a few thousand `.md` files**. Supports scoped partial reparsing (`shadow-md update <file|folder>`) so editing one note never requires rebuilding the entire vault.
 5. **Honesty & Provenance:** Every edge in the graph preserves its origin (explicit user link, folder/heading structure, or tool-generated shadow link) and surfaces staleness transparently when source files drift.
+6. **Good-Enough Linking Over Perfection:** `shadow-md` does not need to construct a flawless or exhaustive knowledge graph. Its goal is to provide fast, *good-enough* linking and navigation signals that give an AI agent sufficient entry points and context to collaborate effectively with the user over their knowledge base.
 
 ---
 
