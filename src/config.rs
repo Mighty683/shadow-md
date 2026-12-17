@@ -1,0 +1,85 @@
+use anyhow::{Context, Result};
+use serde::{Deserialize, Serialize};
+use std::fs;
+use std::path::{Path, PathBuf};
+
+pub const SHADOW_DIR: &str = ".shadow-md";
+pub const CONFIG_FILE: &str = "config.toml";
+pub const CACHE_DIR: &str = ".cache";
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Config {
+    /// Active linking strategy: "lexical" (Strategy A) or "hybrid" (Strategy C, requires embeddings)
+    pub strategy: String,
+    /// Opt-in flag for local embeddings (Strategy C)
+    pub embeddings: bool,
+    /// Maximum outgoing shadow links stored per section
+    pub max_links_per_section: usize,
+    /// Minimum normalized score [0.0..1.0] required to emit a shadow link
+    pub min_link_score: f64,
+    /// Bonus multiplier for cross-folder links (encourages bridging different folders)
+    pub cross_folder_bonus: f64,
+    /// Directory names to skip when scanning the vault
+    pub ignore_dirs: Vec<String>,
+}
+
+impl Default for Config {
+    fn default() -> Self {
+        Self {
+            strategy: "lexical".to_string(),
+            embeddings: false,
+            max_links_per_section: 5,
+            min_link_score: 0.20,
+            cross_folder_bonus: 1.25,
+            ignore_dirs: vec![
+                ".git".to_string(),
+                SHADOW_DIR.to_string(),
+                "node_modules".to_string(),
+                "target".to_string(),
+            ],
+        }
+    }
+}
+
+impl Config {
+    pub fn shadow_root(vault_root: &Path) -> PathBuf {
+        vault_root.join(SHADOW_DIR)
+    }
+
+    pub fn config_path(vault_root: &Path) -> PathBuf {
+        Self::shadow_root(vault_root).join(CONFIG_FILE)
+    }
+
+    pub fn cache_dir(vault_root: &Path) -> PathBuf {
+        Self::shadow_root(vault_root).join(CACHE_DIR)
+    }
+
+    pub fn load_or_default(vault_root: &Path) -> Result<Self> {
+        let path = Self::config_path(vault_root);
+        if !path.exists() {
+            return Ok(Self::default());
+        }
+        let raw = fs::read_to_string(&path)
+            .with_context(|| format!("failed to read config at {}", path.display()))?;
+        let cfg: Self = toml::from_str(&raw)
+            .with_context(|| format!("failed to parse TOML config at {}", path.display()))?;
+        Ok(cfg)
+    }
+
+    pub fn save(&self, vault_root: &Path) -> Result<()> {
+        let shadow_root = Self::shadow_root(vault_root);
+        fs::create_dir_all(&shadow_root)?;
+        fs::create_dir_all(Self::cache_dir(vault_root))?;
+
+        // Ensure .shadow-md/.gitignore ignores .cache/
+        let gitignore_path = shadow_root.join(".gitignore");
+        if !gitignore_path.exists() {
+            fs::write(&gitignore_path, ".cache/\n")?;
+        }
+
+        let toml_str = toml::to_string_pretty(self)?;
+        fs::write(Self::config_path(vault_root), toml_str)?;
+        Ok(())
+    }
+}

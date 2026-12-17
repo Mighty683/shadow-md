@@ -1,0 +1,217 @@
+use anyhow::Result;
+use clap::{Parser, Subcommand, ValueEnum};
+use shadow_md::config::Config;
+use shadow_md::graph::{EdgeKind, KnowledgeGraph};
+use shadow_md::linker::run_update;
+use shadow_md::viz::{render_dot, render_html, render_mermaid};
+use std::fs;
+use std::path::PathBuf;
+
+#[derive(Parser)]
+#[command(
+    name = "shadow-md",
+    version,
+    about = "Fast, non-invasive Shadow DOM knowledge graph CLI for Markdown notes"
+)]
+struct Cli {
+    /// Path to the Markdown vault root (defaults to current working directory)
+    #[arg(long, global = true, default_value = ".")]
+    vault: PathBuf,
+
+    /// Opt-in to Strategy C (hybrid local embeddings, requires --features embeddings)
+    #[arg(long, global = true)]
+    embeddings: bool,
+
+    #[command(subcommand)]
+    command: Commands,
+}
+
+#[derive(Clone, ValueEnum)]
+enum VizFormat {
+    Mermaid,
+    Dot,
+    Html,
+}
+
+#[derive(Subcommand)]
+enum Commands {
+    /// Initialize .shadow-md/ config and run initial vault scan
+    Init,
+
+    /// Incrementally reparse a file, folder, or full vault and update mirrored shadow files
+    Update {
+        /// Optional file or folder path relative to the vault (omit to update full vault)
+        path: Option<PathBuf>,
+    },
+
+    /// Find exact file#heading locations where an answer lives (no LLM required)
+    Locate {
+        /// Natural-language question or search query
+        query: String,
+
+        /// Maximum number of locations to return
+        #[arg(short = 'k', long, default_value_t = 5)]
+        top_k: usize,
+
+        /// Output machine-readable JSON for agents
+        #[arg(long)]
+        json: bool,
+    },
+
+    /// Print a Ripwire-style compact, PageRank-ordered map of the vault or a subtree
+    Map {
+        /// Optional relative folder or file path to scope the map
+        scope: Option<String>,
+
+        /// Maximum character budget for the output
+        #[arg(long, default_value_t = 4000)]
+        budget: usize,
+    },
+
+    /// Inspect incoming and outgoing explicit, structural, and shadow links for a node
+    Neighbors {
+        /// Node ID, e.g. "projects/auth/oauth.md" or "projects/auth/oauth.md#token-flow"
+        node: String,
+
+        /// Traversal depth
+        #[arg(long, default_value_t = 1)]
+        depth: usize,
+
+        /// Output machine-readable JSON
+        #[arg(long)]
+        json: bool,
+    },
+
+    /// Render the shadow graph as Mermaid, Graphviz DOT, or standalone interactive HTML
+    Viz {
+        /// Output format
+        #[arg(long, value_enum, default_value_t = VizFormat::Mermaid)]
+        format: VizFormat,
+
+        /// Include structural folder/heading edges in visualization
+        #[arg(long)]
+        include_structural: bool,
+
+        /// Optional output file path (prints to stdout if omitted)
+        #[arg(short, long)]
+        out: Option<PathBuf>,
+    },
+}
+
+fn main() -> Result<()> {
+    let cli = Cli::parse();
+    let vault_root = cli.vault.canonicalize().unwrap_or(cli.vault);
+    let mut cfg = Config::load_or_default(&vault_root)?;
+    if cli.embeddings {
+        cfg.embeddings = true;
+        cfg.strategy = "hybrid".to_string();
+    }
+
+    match cli.command {
+        Commands::Init => {
+            cfg.save(&vault_root)?;
+            let report = run_update(&vault_root, &cfg, None)?;
+            println!(
+                "Initialized .shadow-md/ in {}\n  reparsed files: {}\n  shadow files updated: {}\n  shadow links written: {}",
+                vault_root.display(),
+                report.reparsed_files,
+                report.updated_shadow_files.len(),
+                report.total_shadow_links_written
+            );
+        }
+        Commands::Update { path } => {
+            if !Config::config_path(&vault_root).exists() {
+                cfg.save(&vault_root)?;
+            }
+            let report = run_update(&vault_root, &cfg, path.as_deref())?;
+            println!(
+                "Updated shadow graph:\n  reparsed files: {}\n  removed files: {}\n  shadow links written: {}\n  shadow files touched: {}",
+                report.reparsed_files,
+                report.removed_files,
+                report.total_shadow_links_written,
+                if report.updated_shadow_files.is_empty() {
+                    "(none)".to_string()
+                } else {
+                    report.updated_shadow_files.join(", ")
+                }
+            );
+        }
+        Commands::Locate { query, top_k, json } => {
+            let graph = KnowledgeGraph::build(&vault_root, &cfg)?;
+            let hits = graph.locate(&query, top_k);
+            if json {
+                println!("{}", serde_json::to_string_pretty(&hits)?);
+            } else if hits.is_empty() {
+                println!("No matching locations found for query: {query}");
+            } else {
+                println!("Top locations for: \"{query}\"\n");
+                for (i, hit) in hits.iter().enumerate() {
+                    println!(
+                        "{}. {}  [score: {:.4}, {}]",
+                        i + 1,
+                        hit.node_id,
+                        hit.score,
+                        hit.provenance
+                    );
+                    if !hit.matched_terms.is_empty() {
+                        println!("   matched: {}", hit.matched_terms.join(", "));
+                    }
+                    for via in &hit.connected_via {
+                        println!("   via: {via}");
+                    }
+                }
+            }
+        }
+        Commands::Map { scope, budget } => {
+            let graph = KnowledgeGraph::build(&vault_root, &cfg)?;
+            print!("{}", graph.render_map(scope.as_deref(), budget));
+        }
+        Commands::Neighbors { node, depth, json } => {
+            let graph = KnowledgeGraph::build(&vault_root, &cfg)?;
+            let view = graph.neighbors(&node, depth)?;
+            if json {
+                println!("{}", serde_json::to_string_pretty(&view)?);
+            } else {
+                println!("Node: {}\n", view.target);
+                println!("Outgoing ({}):", view.outgoing.len());
+                for e in &view.outgoing {
+                    print_edge("->", &e.to, e.kind, e.weight, e.stale, &e.reason);
+                }
+                println!("\nIncoming ({}):", view.incoming.len());
+                for e in &view.incoming {
+                    print_edge("<-", &e.from, e.kind, e.weight, e.stale, &e.reason);
+                }
+            }
+        }
+        Commands::Viz {
+            format,
+            include_structural,
+            out,
+        } => {
+            let graph = KnowledgeGraph::build(&vault_root, &cfg)?;
+            let rendered = match format {
+                VizFormat::Mermaid => render_mermaid(&graph, include_structural),
+                VizFormat::Dot => render_dot(&graph, include_structural),
+                VizFormat::Html => render_html(&graph, include_structural),
+            };
+            if let Some(out_path) = out {
+                fs::write(&out_path, rendered)?;
+                println!("Wrote graph visualization to {}", out_path.display());
+            } else {
+                print!("{rendered}");
+            }
+        }
+    }
+
+    Ok(())
+}
+
+fn print_edge(dir: &str, peer: &str, kind: EdgeKind, weight: f64, stale: bool, reason: &str) {
+    let kind_str = match kind {
+        EdgeKind::Explicit => "explicit",
+        EdgeKind::Shadow => "shadow",
+        EdgeKind::Structural => "structural",
+    };
+    let stale_tag = if stale { " [STALE]" } else { "" };
+    println!("  {dir} {peer}  [{kind_str}{stale_tag}, w={weight:.2}] ({reason})");
+}
