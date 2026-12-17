@@ -1,13 +1,15 @@
 use crate::config::Config;
-use crate::linker::{load_or_build_cache, CorpusIndex};
-use crate::parser::{slugify, ExplicitLinkKind, ParsedFile};
+use crate::linker::{load_or_build_cache, tokenize_stemmed, CorpusIndex};
+use crate::parser::{extract_line_slice, slugify, ExplicitLinkKind, ParsedFile};
 use crate::storage::{
     discover_subprojects, load_all_folder_shadows, load_cross_shadow, path_is_in_subproject,
     split_folder_and_name, FileShadow,
 };
 use anyhow::{bail, Result};
 use serde::Serialize;
-use std::collections::{BTreeMap, HashMap, HashSet, VecDeque};
+use std::cmp::Ordering;
+use std::collections::{BTreeMap, BinaryHeap, HashMap, HashSet, VecDeque};
+use std::fs;
 use std::path::Path;
 
 #[derive(Debug, Clone, Copy, Serialize, PartialEq, Eq)]
@@ -34,6 +36,8 @@ pub struct GraphNode {
     pub title: String,
     pub kind: NodeKind,
     pub level: u8,
+    pub start_line: usize,
+    pub end_line: usize,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -46,6 +50,14 @@ pub struct GraphEdge {
     pub stale: bool,
 }
 
+#[derive(Debug, Clone, Serialize)]
+pub struct UnresolvedLink {
+    pub from: String,
+    pub raw_target: String,
+    pub kind: ExplicitLinkKind,
+    pub suggestion: Option<String>,
+}
+
 pub struct KnowledgeGraph {
     pub nodes: BTreeMap<String, GraphNode>,
     pub edges: Vec<GraphEdge>,
@@ -53,16 +65,90 @@ pub struct KnowledgeGraph {
     pub incoming: HashMap<String, Vec<usize>>,
     pub files: BTreeMap<String, ParsedFile>,
     pub subprojects: Vec<String>,
+    pub unresolved_links: Vec<UnresolvedLink>,
 }
 
 #[derive(Debug, Clone, Serialize)]
 pub struct LocateHit {
     pub node_id: String,
+    pub rel_path: String,
+    pub start_line: usize,
+    pub end_line: usize,
     pub title: String,
     pub score: f64,
     pub provenance: String,
     pub matched_terms: Vec<String>,
     pub connected_via: Vec<String>,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct RelatedRef {
+    pub node_id: String,
+    pub direction: String,
+    pub kind: EdgeKind,
+    pub weight: f64,
+    pub reason: String,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct ContextItem {
+    pub node_id: String,
+    pub rel_path: String,
+    pub start_line: usize,
+    pub end_line: usize,
+    pub title: String,
+    pub score: f64,
+    pub provenance: String,
+    pub content: String,
+    pub truncated: bool,
+    pub related: Vec<RelatedRef>,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct ContextBundle {
+    pub query: String,
+    pub budget_chars: usize,
+    pub used_chars: usize,
+    pub items: Vec<ContextItem>,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct UnlinkedBridge {
+    pub from: String,
+    pub to: String,
+    pub score: f64,
+    pub reason: String,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct DoctorReport {
+    pub total_files: usize,
+    pub total_nodes: usize,
+    pub total_edges: usize,
+    pub broken_links: Vec<UnresolvedLink>,
+    pub stale_shadow_links: Vec<GraphEdge>,
+    pub orphan_files: Vec<String>,
+    pub unlinked_bridges: Vec<UnlinkedBridge>,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct PathStep {
+    pub from: String,
+    pub to: String,
+    pub direction: String,
+    pub kind: EdgeKind,
+    pub weight: f64,
+    pub reason: String,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct PathResult {
+    pub from: String,
+    pub to: String,
+    pub found: bool,
+    pub hops: usize,
+    pub total_cost: f64,
+    pub steps: Vec<PathStep>,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -86,6 +172,7 @@ impl KnowledgeGraph {
         // Lookup indices for resolving wikilinks / markdown links
         let mut stem_to_path: HashMap<String, String> = HashMap::new();
         let mut title_to_path: HashMap<String, String> = HashMap::new();
+        let mut alias_to_path: HashMap<String, String> = HashMap::new();
         let mut folder_files: HashMap<String, Vec<String>> = HashMap::new();
 
         // 1. Register file + section nodes and structural containment edges
@@ -99,11 +186,23 @@ impl KnowledgeGraph {
             title_to_path
                 .entry(file.title.to_lowercase())
                 .or_insert_with(|| rel_path.clone());
+            for alias in &file.aliases {
+                alias_to_path
+                    .entry(alias.to_lowercase())
+                    .or_insert_with(|| rel_path.clone());
+            }
             folder_files
                 .entry(folder.to_string())
                 .or_default()
                 .push(rel_path.clone());
 
+            let file_end_line = file
+                .sections
+                .iter()
+                .map(|s| s.end_line)
+                .max()
+                .unwrap_or(1)
+                .max(1);
             nodes.insert(
                 rel_path.clone(),
                 GraphNode {
@@ -114,6 +213,8 @@ impl KnowledgeGraph {
                     title: file.title.clone(),
                     kind: NodeKind::File,
                     level: 0,
+                    start_line: 1,
+                    end_line: file_end_line,
                 },
             );
 
@@ -132,6 +233,8 @@ impl KnowledgeGraph {
                         title: sec.title.clone(),
                         kind: NodeKind::Section,
                         level: sec.level,
+                        start_line: sec.start_line,
+                        end_line: sec.end_line,
                     },
                 );
 
@@ -184,7 +287,8 @@ impl KnowledgeGraph {
             }
         }
 
-        // 2. Explicit user links parsed from .md files
+        // 2. Explicit user links parsed from .md files (also record unresolved links for `doctor`)
+        let mut unresolved_links: Vec<UnresolvedLink> = Vec::new();
         for (rel_path, file) in &all_files {
             let (src_folder, _) = split_folder_and_name(rel_path);
             for sec in &file.sections {
@@ -198,6 +302,7 @@ impl KnowledgeGraph {
                         &nodes,
                         &stem_to_path,
                         &title_to_path,
+                        &alias_to_path,
                     ) {
                         if resolved != from_id {
                             edges.push(GraphEdge {
@@ -209,6 +314,19 @@ impl KnowledgeGraph {
                                 stale: false,
                             });
                         }
+                    } else {
+                        let suggestion = suggest_broken_link_target(
+                            &link.raw_target,
+                            &stem_to_path,
+                            &title_to_path,
+                            &alias_to_path,
+                        );
+                        unresolved_links.push(UnresolvedLink {
+                            from: from_id.clone(),
+                            raw_target: link.raw_target.clone(),
+                            kind: link.kind.clone(),
+                            suggestion,
+                        });
                     }
                 }
             }
@@ -258,6 +376,7 @@ impl KnowledgeGraph {
             incoming,
             files: all_files,
             subprojects: all_subprojects,
+            unresolved_links,
         })
     }
 
@@ -405,6 +524,9 @@ impl KnowledgeGraph {
 
                 Some(LocateHit {
                     node_id: node_id.clone(),
+                    rel_path: node.rel_path.clone(),
+                    start_line: node.start_line,
+                    end_line: node.end_line,
                     title: node.title.clone(),
                     score: (final_score * 10000.0).round() / 10000.0,
                     provenance,
@@ -482,7 +604,15 @@ impl KnowledgeGraph {
             for sec in &pf.sections {
                 if !sec.anchor.is_empty() {
                     let indent = "  ".repeat(sec.level.saturating_sub(1) as usize);
-                    block.push_str(&format!("{indent}- #{} ({})\n", sec.anchor, sec.title));
+                    let line_info = if sec.start_line > 0 {
+                        format!(" [L{}-L{}]", sec.start_line, sec.end_line)
+                    } else {
+                        String::new()
+                    };
+                    block.push_str(&format!(
+                        "{indent}- #{} ({}){line_info}\n",
+                        sec.anchor, sec.title
+                    ));
                 }
                 let nid = ParsedFile::node_id(fp, &sec.anchor);
                 if let Some(out_idxs) = self.outgoing.get(&nid) {
@@ -563,6 +693,507 @@ impl KnowledgeGraph {
             incoming: in_edges,
         })
     }
+
+    /// Pack the top matching sections and their 1-hop related pointers within a character budget.
+    /// Reads source `.md` files strictly read-only to return exact Markdown slices.
+    pub fn build_context(
+        &self,
+        vault_root: &Path,
+        query: &str,
+        top_k: usize,
+        budget_chars: usize,
+        max_neighbors: usize,
+    ) -> ContextBundle {
+        let hits = self.locate(query, top_k);
+        let mut items = Vec::new();
+        let mut used_chars = 0usize;
+        let mut file_cache: HashMap<String, String> = HashMap::new();
+
+        for hit in hits {
+            let raw_slice = {
+                let raw_file = file_cache
+                    .entry(hit.rel_path.clone())
+                    .or_insert_with(|| {
+                        fs::read_to_string(vault_root.join(&hit.rel_path)).unwrap_or_default()
+                    });
+                if !raw_file.is_empty() && hit.start_line > 0 {
+                    extract_line_slice(raw_file, hit.start_line, hit.end_line)
+                } else {
+                    self.files
+                        .get(&hit.rel_path)
+                        .and_then(|pf| {
+                            pf.sections
+                                .iter()
+                                .find(|s| ParsedFile::node_id(&hit.rel_path, &s.anchor) == hit.node_id)
+                                .map(|s| s.text.clone())
+                        })
+                        .unwrap_or_default()
+                }
+            };
+
+            let mut related: Vec<RelatedRef> = Vec::new();
+            if max_neighbors > 0 {
+                let mut seen_peers = HashSet::new();
+                if let Some(idxs) = self.outgoing.get(&hit.node_id) {
+                    for &idx in idxs {
+                        let e = &self.edges[idx];
+                        if e.kind == EdgeKind::Structural || e.stale {
+                            continue;
+                        }
+                        if seen_peers.insert(e.to.clone()) {
+                            related.push(RelatedRef {
+                                node_id: e.to.clone(),
+                                direction: "->".to_string(),
+                                kind: e.kind,
+                                weight: e.weight,
+                                reason: e.reason.clone(),
+                            });
+                        }
+                    }
+                }
+                if let Some(idxs) = self.incoming.get(&hit.node_id) {
+                    for &idx in idxs {
+                        let e = &self.edges[idx];
+                        if e.kind == EdgeKind::Structural || e.stale {
+                            continue;
+                        }
+                        if seen_peers.insert(e.from.clone()) {
+                            related.push(RelatedRef {
+                                node_id: e.from.clone(),
+                                direction: "<-".to_string(),
+                                kind: e.kind,
+                                weight: e.weight,
+                                reason: e.reason.clone(),
+                            });
+                        }
+                    }
+                }
+                related.sort_by(|a, b| {
+                    b.weight
+                        .partial_cmp(&a.weight)
+                        .unwrap_or(Ordering::Equal)
+                        .then_with(|| a.node_id.cmp(&b.node_id))
+                });
+                related.truncate(max_neighbors);
+            }
+
+            let header_overhead = hit.node_id.len() + 64 + related.len() * 48;
+            let remaining = budget_chars.saturating_sub(used_chars + header_overhead);
+            if !items.is_empty() && remaining < 120 {
+                break;
+            }
+
+            let (content, truncated) = if raw_slice.len() <= remaining || budget_chars == 0 {
+                (raw_slice, false)
+            } else {
+                let cut = floor_char_boundary(&raw_slice, remaining.max(80));
+                (format!("{}\n... [truncated]", &raw_slice[..cut]), true)
+            };
+
+            used_chars += header_overhead + content.len();
+            items.push(ContextItem {
+                node_id: hit.node_id,
+                rel_path: hit.rel_path,
+                start_line: hit.start_line,
+                end_line: hit.end_line,
+                title: hit.title,
+                score: hit.score,
+                provenance: hit.provenance,
+                content,
+                truncated,
+                related,
+            });
+
+            if used_chars >= budget_chars && budget_chars > 0 {
+                break;
+            }
+        }
+
+        ContextBundle {
+            query: query.to_string(),
+            budget_chars,
+            used_chars,
+            items,
+        }
+    }
+
+    /// Render a `ContextBundle` as compact, agent- and human-friendly Markdown.
+    pub fn render_context_bundle(bundle: &ContextBundle) -> String {
+        if bundle.items.is_empty() {
+            return format!("No matching context found for query: \"{}\"\n", bundle.query);
+        }
+        let mut out = format!(
+            "# shadow-md context: \"{}\" (sections: {}, budget: {}/{} chars)\n\n",
+            bundle.query,
+            bundle.items.len(),
+            bundle.used_chars,
+            bundle.budget_chars
+        );
+        for (i, item) in bundle.items.iter().enumerate() {
+            out.push_str(&format!(
+                "## {}. {} (L{}-L{}) [score: {:.4}, {}]\n\n",
+                i + 1,
+                item.node_id,
+                item.start_line,
+                item.end_line,
+                item.score,
+                item.provenance
+            ));
+            out.push_str(item.content.trim_end());
+            out.push_str("\n\n");
+            if !item.related.is_empty() {
+                out.push_str("Related:\n");
+                for rel in &item.related {
+                    let kind = match rel.kind {
+                        EdgeKind::Explicit => "explicit",
+                        EdgeKind::Shadow => "shadow",
+                        EdgeKind::Structural => "structural",
+                    };
+                    out.push_str(&format!(
+                        "- {} {} [{}, w={:.2}] ({})\n",
+                        rel.direction, rel.node_id, kind, rel.weight, rel.reason
+                    ));
+                }
+                out.push('\n');
+            }
+        }
+        out
+    }
+
+    /// Inspect vault health without editing any `.md` files: broken links, stale shadows, orphans, and unlinked bridges.
+    pub fn doctor(&self, bridge_threshold: f64) -> DoctorReport {
+        let mut stale_shadow_links: Vec<GraphEdge> = self
+            .edges
+            .iter()
+            .filter(|e| e.kind == EdgeKind::Shadow && e.stale)
+            .cloned()
+            .collect();
+        stale_shadow_links.sort_by(|a, b| a.from.cmp(&b.from).then_with(|| a.to.cmp(&b.to)));
+
+        // Track connected files (via any non-stale explicit or shadow edge) and explicit file pairs
+        let mut connected_files: HashSet<&str> = HashSet::new();
+        let mut explicit_file_pairs: HashSet<(&str, &str)> = HashSet::new();
+        for e in &self.edges {
+            if e.kind == EdgeKind::Structural || e.stale {
+                continue;
+            }
+            let f_from = e.from.split('#').next().unwrap_or(&e.from);
+            let f_to = e.to.split('#').next().unwrap_or(&e.to);
+            if f_from != f_to {
+                connected_files.insert(f_from);
+                connected_files.insert(f_to);
+                if e.kind == EdgeKind::Explicit {
+                    let pair = if f_from < f_to {
+                        (f_from, f_to)
+                    } else {
+                        (f_to, f_from)
+                    };
+                    explicit_file_pairs.insert(pair);
+                }
+            }
+        }
+
+        let mut orphan_files: Vec<String> = self
+            .files
+            .keys()
+            .filter(|fp| !connected_files.contains(fp.as_str()))
+            .cloned()
+            .collect();
+        orphan_files.sort();
+
+        // Collect highest-confidence unlinked shadow bridges per undirected file pair
+        let mut best_bridges: HashMap<(String, String), UnlinkedBridge> = HashMap::new();
+        for e in &self.edges {
+            if e.kind != EdgeKind::Shadow || e.stale {
+                continue;
+            }
+            let raw_score = ((e.weight / 0.75).min(1.0) * 1000.0).round() / 1000.0;
+            if raw_score < bridge_threshold {
+                continue;
+            }
+            let f_from = e.from.split('#').next().unwrap_or(&e.from);
+            let f_to = e.to.split('#').next().unwrap_or(&e.to);
+            if f_from == f_to {
+                continue;
+            }
+            let pair_ref = if f_from < f_to {
+                (f_from, f_to)
+            } else {
+                (f_to, f_from)
+            };
+            if explicit_file_pairs.contains(&pair_ref) {
+                continue;
+            }
+            let key = (pair_ref.0.to_string(), pair_ref.1.to_string());
+            let candidate = UnlinkedBridge {
+                from: e.from.clone(),
+                to: e.to.clone(),
+                score: raw_score,
+                reason: e.reason.clone(),
+            };
+            match best_bridges.get(&key) {
+                Some(prev) if prev.score >= candidate.score => {}
+                _ => {
+                    best_bridges.insert(key, candidate);
+                }
+            }
+        }
+
+        let mut unlinked_bridges: Vec<UnlinkedBridge> = best_bridges.into_values().collect();
+        unlinked_bridges.sort_by(|a, b| {
+            b.score
+                .partial_cmp(&a.score)
+                .unwrap_or(Ordering::Equal)
+                .then_with(|| a.from.cmp(&b.from))
+                .then_with(|| a.to.cmp(&b.to))
+        });
+
+        let mut broken_links = self.unresolved_links.clone();
+        broken_links.sort_by(|a, b| {
+            a.from
+                .cmp(&b.from)
+                .then_with(|| a.raw_target.cmp(&b.raw_target))
+        });
+
+        DoctorReport {
+            total_files: self.files.len(),
+            total_nodes: self.nodes.len(),
+            total_edges: self.edges.len(),
+            broken_links,
+            stale_shadow_links,
+            orphan_files,
+            unlinked_bridges,
+        }
+    }
+
+    /// Resolve a user-supplied node reference (exact node ID, path, filename stem, title, or alias).
+    pub fn resolve_node_ref(&self, query: &str) -> Result<String> {
+        if self.nodes.contains_key(query) {
+            return Ok(query.to_string());
+        }
+        let lower = query.trim().to_lowercase();
+        // Exact case-insensitive node ID match
+        if let Some(id) = self.nodes.keys().find(|k| k.to_lowercase() == lower) {
+            return Ok(id.clone());
+        }
+        // Match by file stem, file title, or frontmatter alias
+        let mut matches = Vec::new();
+        for (rel_path, pf) in &self.files {
+            let (_, fname) = split_folder_and_name(rel_path);
+            let stem = Path::new(fname)
+                .file_stem()
+                .map(|s| s.to_string_lossy().to_lowercase())
+                .unwrap_or_default();
+            if fname.to_lowercase() == lower
+                || stem == lower
+                || pf.title.to_lowercase() == lower
+                || pf.aliases.iter().any(|a| a.to_lowercase() == lower)
+            {
+                matches.push(rel_path.clone());
+            }
+        }
+        matches.sort();
+        matches.dedup();
+        match matches.len() {
+            1 => Ok(matches.remove(0)),
+            0 => bail!("node not found in graph: {query}"),
+            _ => bail!(
+                "ambiguous node reference '{query}'; matches: {}",
+                matches.join(", ")
+            ),
+        }
+    }
+
+    /// Find the weighted shortest path between two nodes across explicit, shadow, and heading-hierarchy edges.
+    pub fn shortest_path(
+        &self,
+        from_ref: &str,
+        to_ref: &str,
+        include_structural: bool,
+    ) -> Result<PathResult> {
+        let start = self.resolve_node_ref(from_ref)?;
+        let goal = self.resolve_node_ref(to_ref)?;
+        if start == goal {
+            return Ok(PathResult {
+                from: start,
+                to: goal,
+                found: true,
+                hops: 0,
+                total_cost: 0.0,
+                steps: Vec::new(),
+            });
+        }
+
+        // Build undirected adjacency list with cost = 1 / weight (intra-file heading hops cost 0.25)
+        let mut adj: HashMap<&str, Vec<(&str, usize, bool, f64)>> = HashMap::new();
+        for (idx, e) in self.edges.iter().enumerate() {
+            if e.stale {
+                continue;
+            }
+            if !self.nodes.contains_key(&e.from) || !self.nodes.contains_key(&e.to) {
+                continue;
+            }
+            let cost = match e.kind {
+                EdgeKind::Explicit => 1.0 / e.weight.max(0.05),
+                EdgeKind::Shadow => 1.0 / e.weight.max(0.05),
+                EdgeKind::Structural => {
+                    if e.reason == "heading hierarchy" {
+                        0.25
+                    } else if include_structural {
+                        5.0
+                    } else {
+                        continue;
+                    }
+                }
+            };
+            adj.entry(e.from.as_str())
+                .or_default()
+                .push((e.to.as_str(), idx, true, cost));
+            adj.entry(e.to.as_str())
+                .or_default()
+                .push((e.from.as_str(), idx, false, cost));
+        }
+
+        #[derive(Clone, PartialEq)]
+        struct State<'a> {
+            cost: f64,
+            node: &'a str,
+        }
+        impl Eq for State<'_> {}
+        impl Ord for State<'_> {
+            fn cmp(&self, other: &Self) -> Ordering {
+                other
+                    .cost
+                    .total_cmp(&self.cost)
+                    .then_with(|| other.node.cmp(self.node))
+            }
+        }
+        impl PartialOrd for State<'_> {
+            fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
+                Some(self.cmp(other))
+            }
+        }
+
+        let mut dist: HashMap<&str, f64> = HashMap::new();
+        let mut prev: HashMap<&str, (&str, usize, bool)> = HashMap::new();
+        let mut heap = BinaryHeap::new();
+
+        dist.insert(start.as_str(), 0.0);
+        heap.push(State {
+            cost: 0.0,
+            node: start.as_str(),
+        });
+
+        while let Some(State { cost, node }) = heap.pop() {
+            if node == goal.as_str() {
+                break;
+            }
+            if cost > dist.get(node).copied().unwrap_or(f64::INFINITY) {
+                continue;
+            }
+            if let Some(nbrs) = adj.get(node) {
+                for &(next_node, edge_idx, forward, edge_cost) in nbrs {
+                    let next_cost = cost + edge_cost;
+                    if next_cost < dist.get(next_node).copied().unwrap_or(f64::INFINITY) {
+                        dist.insert(next_node, next_cost);
+                        prev.insert(next_node, (node, edge_idx, forward));
+                        heap.push(State {
+                            cost: next_cost,
+                            node: next_node,
+                        });
+                    }
+                }
+            }
+        }
+
+        let Some(&total_cost) = dist.get(goal.as_str()) else {
+            return Ok(PathResult {
+                from: start,
+                to: goal,
+                found: false,
+                hops: 0,
+                total_cost: 0.0,
+                steps: Vec::new(),
+            });
+        };
+
+        let mut steps = Vec::new();
+        let mut curr = goal.as_str();
+        while let Some(&(parent, edge_idx, forward)) = prev.get(curr) {
+            let e = &self.edges[edge_idx];
+            steps.push(PathStep {
+                from: parent.to_string(),
+                to: curr.to_string(),
+                direction: if forward {
+                    "->".to_string()
+                } else {
+                    "<-".to_string()
+                },
+                kind: e.kind,
+                weight: e.weight,
+                reason: e.reason.clone(),
+            });
+            curr = parent;
+        }
+        steps.reverse();
+
+        Ok(PathResult {
+            from: start,
+            to: goal,
+            found: true,
+            hops: steps.len(),
+            total_cost: (total_cost * 1000.0).round() / 1000.0,
+            steps,
+        })
+    }
+}
+
+fn floor_char_boundary(s: &str, max_bytes: usize) -> usize {
+    if max_bytes >= s.len() {
+        return s.len();
+    }
+    let mut idx = max_bytes;
+    while idx > 0 && !s.is_char_boundary(idx) {
+        idx -= 1;
+    }
+    idx
+}
+
+fn suggest_broken_link_target(
+    raw_target: &str,
+    stem_to_path: &HashMap<String, String>,
+    title_to_path: &HashMap<String, String>,
+    alias_to_path: &HashMap<String, String>,
+) -> Option<String> {
+    let base = raw_target.split('#').next().unwrap_or(raw_target).trim();
+    let q_tokens: HashSet<String> = tokenize_stemmed(base).into_iter().collect();
+    if q_tokens.is_empty() {
+        return None;
+    }
+    let mut best: Option<(f64, &str)> = None;
+    let candidates = stem_to_path
+        .iter()
+        .chain(title_to_path.iter())
+        .chain(alias_to_path.iter());
+    for (label, path) in candidates {
+        let c_tokens: HashSet<String> = tokenize_stemmed(label).into_iter().collect();
+        if c_tokens.is_empty() {
+            continue;
+        }
+        let overlap = q_tokens.intersection(&c_tokens).count() as f64;
+        if overlap == 0.0 {
+            continue;
+        }
+        let jaccard = overlap / (q_tokens.len() + c_tokens.len()) as f64 * 2.0;
+        if jaccard >= 0.5 {
+            match best {
+                Some((best_s, best_p))
+                    if best_s > jaccard || (best_s == jaccard && best_p <= path.as_str()) => {}
+                _ => best = Some((jaccard, path.as_str())),
+            }
+        }
+    }
+    best.map(|(_, p)| p.to_string())
 }
 
 fn resolve_explicit_link(
@@ -573,6 +1204,7 @@ fn resolve_explicit_link(
     nodes: &BTreeMap<String, GraphNode>,
     stem_to_path: &HashMap<String, String>,
     title_to_path: &HashMap<String, String>,
+    alias_to_path: &HashMap<String, String>,
 ) -> Option<String> {
     let (raw_file, raw_anchor) = match raw_target.split_once('#') {
         Some((f, a)) => (f.trim(), Some(a.trim())),
@@ -604,6 +1236,8 @@ fn resolve_explicit_link(
                 } else if let Some(p) = stem_to_path.get(&lower) {
                     p.clone()
                 } else if let Some(p) = title_to_path.get(&lower) {
+                    p.clone()
+                } else if let Some(p) = alias_to_path.get(&lower) {
                     p.clone()
                 } else {
                     return None;

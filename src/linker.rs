@@ -50,6 +50,14 @@ pub struct IndexedSection {
     pub title_tokens: Vec<String>,
     /// Stemmed file title tokens
     pub file_title_tokens: Vec<String>,
+    /// Stemmed filename stem tokens (e.g. "king-aurelius" -> ["king", "aureliu"])
+    pub file_stem_tokens: Vec<String>,
+    /// Raw file stem display label
+    pub file_stem: String,
+    /// Frontmatter aliases as (raw_alias, stemmed_tokens)
+    pub alias_tokens: Vec<(String, Vec<String>)>,
+    /// True for the first (primary) section of a file (preamble or first heading)
+    pub is_primary_section: bool,
     /// Field-weighted term frequency (title/heading tokens weighted 2.5x, body 1.0x, bigrams 1.4x)
     pub tf: HashMap<String, f64>,
     pub len: usize,
@@ -71,10 +79,22 @@ impl CorpusIndex {
         let mut total_len: usize = 0;
 
         for file in files.values() {
-            let (folder, _) = split_folder_and_name(&file.rel_path);
+            let (folder, file_name) = split_folder_and_name(&file.rel_path);
             let file_title_tokens = tokenize_stemmed(&file.title);
+            let file_stem = Path::new(file_name)
+                .file_stem()
+                .map(|s| s.to_string_lossy().to_string())
+                .unwrap_or_else(|| file.title.clone());
+            let file_stem_tokens = tokenize_stemmed(&file_stem);
+            let alias_tokens: Vec<(String, Vec<String>)> = file
+                .aliases
+                .iter()
+                .map(|a| (a.clone(), tokenize_stemmed(a)))
+                .filter(|(_, toks)| !toks.is_empty())
+                .collect();
 
-            for sec in &file.sections {
+            for (sec_idx, sec) in file.sections.iter().enumerate() {
+                let is_primary_section = sec_idx == 0;
                 let title_tokens = tokenize_stemmed(&sec.title);
                 let body_tokens = tokenize_stemmed(&sec.text);
                 let len = body_tokens.len();
@@ -93,6 +113,17 @@ impl CorpusIndex {
                 // File title tokens (BM25F field boost: +1.0)
                 for tok in &file_title_tokens {
                     *tf.entry(tok.clone()).or_insert(0.0) += 1.0;
+                }
+                // Index filename stem & frontmatter aliases on the primary section so TargetIndex discovers them
+                if is_primary_section {
+                    for tok in &file_stem_tokens {
+                        *tf.entry(tok.clone()).or_insert(0.0) += 1.0;
+                    }
+                    for (_, atoks) in &alias_tokens {
+                        for tok in atoks {
+                            *tf.entry(tok.clone()).or_insert(0.0) += 1.5;
+                        }
+                    }
                 }
                 // Bigram keyphrases from body & heading (captures multi-word entities like "design system", "elk stack")
                 for pair in body_tokens.windows(2) {
@@ -119,6 +150,14 @@ impl CorpusIndex {
                     body_tokens,
                     title_tokens,
                     file_title_tokens: file_title_tokens.clone(),
+                    file_stem_tokens: file_stem_tokens.clone(),
+                    file_stem: file_stem.clone(),
+                    alias_tokens: if is_primary_section {
+                        alias_tokens.clone()
+                    } else {
+                        Vec::new()
+                    },
+                    is_primary_section,
                     tf,
                     len,
                     tags: sec.tags.iter().cloned().collect(),
@@ -241,9 +280,17 @@ impl CorpusIndex {
             let mut score = 0.0;
             let mut matched = Vec::new();
             let title_set: HashSet<&str> = doc.title_tokens.iter().map(|s| s.as_str()).collect();
-            let file_title_tokens = tokenize_stemmed(&doc.file_title);
-            let file_title_set: HashSet<&str> =
-                file_title_tokens.iter().map(|s| s.as_str()).collect();
+            let file_title_set: HashSet<&str> = doc
+                .file_title_tokens
+                .iter()
+                .chain(doc.file_stem_tokens.iter())
+                .map(|s| s.as_str())
+                .collect();
+            let alias_set: HashSet<&str> = doc
+                .alias_tokens
+                .iter()
+                .flat_map(|(_, toks)| toks.iter().map(|s| s.as_str()))
+                .collect();
 
             for term in &q_terms {
                 let idf = self.idf.get(term).copied().unwrap_or(0.5);
@@ -257,6 +304,8 @@ impl CorpusIndex {
                 // Strict word-boundary token match (never matches "ast" inside "elastyczność"!)
                 if title_set.contains(term.as_str()) {
                     score += idf * 1.4;
+                } else if alias_set.contains(term.as_str()) {
+                    score += idf * 1.1;
                 } else if file_title_set.contains(term.as_str()) {
                     score += idf * 0.7;
                 }
@@ -459,10 +508,21 @@ fn score_section_impl(
         if let Some(boost) = check_phrase(&target.title_tokens) {
             mention_boost = boost;
             mentioned_label = Some(&target.section_title);
-        } else if target.anchor.is_empty() {
+        } else if target.is_primary_section {
             if let Some(boost) = check_phrase(&target.file_title_tokens) {
                 mention_boost = boost;
                 mentioned_label = Some(&target.file_title);
+            } else if let Some(boost) = check_phrase(&target.file_stem_tokens) {
+                mention_boost = boost;
+                mentioned_label = Some(&target.file_stem);
+            } else {
+                for (raw_alias, atoks) in &target.alias_tokens {
+                    if let Some(boost) = check_phrase(atoks) {
+                        mention_boost = boost;
+                        mentioned_label = Some(raw_alias.as_str());
+                        break;
+                    }
+                }
             }
         }
 
@@ -560,6 +620,12 @@ fn score_section_impl(
             .unwrap_or(std::cmp::Ordering::Equal)
             .then_with(|| a.to.cmp(&b.to))
     });
+    if let Some(top_score) = candidates.first().map(|c| c.score) {
+        if cfg.min_relative_score > 0.0 {
+            let rel_floor = (top_score * cfg.min_relative_score).max(cfg.min_link_score);
+            candidates.retain(|c| c.score >= rel_floor);
+        }
+    }
     candidates.truncate(cfg.max_links_per_section);
     candidates
 }

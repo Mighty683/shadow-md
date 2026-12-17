@@ -21,6 +21,9 @@ pub struct Config {
     pub max_links_per_section: usize,
     /// Minimum normalized score [0.0..1.0] required to emit a shadow link
     pub min_link_score: f64,
+    /// Relative drop-off gate [0.0..1.0]: drop Pass 1 links scoring below (top_score * min_relative_score).
+    /// Set to 0.0 to disable relative pruning.
+    pub min_relative_score: f64,
     /// Bonus multiplier for cross-folder links (encourages bridging different folders)
     pub cross_folder_bonus: f64,
     /// Directory names to skip when scanning the vault
@@ -39,6 +42,7 @@ impl Default for Config {
             embedding_model: "paraphrase-ml-minilm-q".to_string(),
             max_links_per_section: 5,
             min_link_score: 0.20,
+            min_relative_score: 0.45,
             cross_folder_bonus: 1.25,
             ignore_dirs: vec![
                 ".git".to_string(),
@@ -146,6 +150,7 @@ impl Config {
             embedding_model: self.embedding_model.clone(),
             max_links_per_section: self.max_links_per_section,
             min_link_score: self.min_link_score,
+            min_relative_score: self.min_relative_score,
             cross_folder_bonus: self.cross_folder_bonus,
             ignore_dirs: self.ignore_dirs.clone(),
             cross_project_links: false,

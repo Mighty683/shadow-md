@@ -37,14 +37,26 @@ pub struct ParsedSection {
     pub explicit_links: Vec<ExplicitLink>,
     /// Tags found in this section (without leading '#')
     pub tags: Vec<String>,
+    /// 1-based inclusive start line in the source `.md` file
+    #[serde(default)]
+    pub start_line: usize,
+    /// 1-based inclusive end line in the source `.md` file
+    #[serde(default)]
+    pub end_line: usize,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ParsedFile {
     /// Vault-relative path with forward slashes, e.g. "projects/auth/oauth.md"
     pub rel_path: String,
-    /// Title (first H1 or filename stem)
+    /// Title (first H1, frontmatter title, or filename stem)
     pub title: String,
+    /// Aliases parsed from YAML frontmatter (plus frontmatter title if distinct from H1)
+    #[serde(default)]
+    pub aliases: Vec<String>,
+    /// Tags parsed from YAML frontmatter (lowercase, without leading '#')
+    #[serde(default)]
+    pub frontmatter_tags: Vec<String>,
     /// 12-char BLAKE3 hash of the entire file content
     pub hash: String,
     /// File modification timestamp (unix seconds) and byte length for fast stat skip
@@ -161,15 +173,20 @@ pub fn parse_markdown_str(
         .map(|s| s.to_string_lossy().to_string())
         .unwrap_or_else(|| rel_path.to_string());
 
-    // Strip YAML frontmatter if present at byte 0
-    let body = strip_frontmatter(content);
+    // Parse YAML frontmatter if present at byte 0 (read-only metadata extraction)
+    let (fm, body, body_offset) = parse_frontmatter(content);
+
+    // Precompute 1-based line start byte offsets for exact section line spans
+    let line_starts = compute_line_starts(content);
+    let total_lines = line_starts.len().max(1);
+    let preamble_start_line = byte_offset_to_line(&line_starts, body_offset);
 
     let mut options = Options::empty();
     options.insert(Options::ENABLE_STRIKETHROUGH);
     options.insert(Options::ENABLE_TABLES);
     options.insert(Options::ENABLE_TASKLISTS);
 
-    let parser = Parser::new_ext(body, options);
+    let parser = Parser::new_ext(body, options).into_offset_iter();
 
     struct ActiveSection {
         anchor: String,
@@ -179,6 +196,8 @@ pub fn parse_markdown_str(
         text: String,
         non_code_text: String,
         explicit_links: Vec<ExplicitLink>,
+        start_line: usize,
+        end_line: usize,
     }
 
     let mut sections: Vec<ActiveSection> = vec![ActiveSection {
@@ -189,6 +208,8 @@ pub fn parse_markdown_str(
         text: String::new(),
         non_code_text: String::new(),
         explicit_links: Vec::new(),
+        start_line: preamble_start_line,
+        end_line: total_lines,
     }];
 
     // Stack of (level, full_anchor)
@@ -198,15 +219,17 @@ pub fn parse_markdown_str(
 
     let mut in_heading = false;
     let mut current_heading_level: u8 = 1;
+    let mut current_heading_start_line: usize = preamble_start_line;
     let mut current_heading_text = String::new();
     let mut in_code_block = false;
     let mut first_h1: Option<String> = None;
 
-    for event in parser {
+    for (event, range) in parser {
         match event {
             Event::Start(Tag::Heading { level, .. }) => {
                 in_heading = true;
                 current_heading_level = heading_level_num(level);
+                current_heading_start_line = byte_offset_to_line(&line_starts, body_offset + range.start);
                 current_heading_text.clear();
             }
             Event::End(TagEnd::Heading(_)) => {
@@ -214,6 +237,13 @@ pub fn parse_markdown_str(
                 let title = current_heading_text.trim().to_string();
                 if current_heading_level == 1 && first_h1.is_none() && !title.is_empty() {
                     first_h1 = Some(title.clone());
+                }
+
+                // Close the previous section's line span right before this heading
+                if let Some(prev) = sections.last_mut() {
+                    prev.end_line = current_heading_start_line
+                        .saturating_sub(1)
+                        .max(prev.start_line);
                 }
 
                 // Pop headings of equal or deeper level
@@ -250,6 +280,8 @@ pub fn parse_markdown_str(
                     text: format!("{title}\n"),
                     non_code_text: String::new(),
                     explicit_links: Vec::new(),
+                    start_line: current_heading_start_line,
+                    end_line: total_lines,
                 });
             }
             Event::Start(Tag::CodeBlock(_)) => {
@@ -303,7 +335,19 @@ pub fn parse_markdown_str(
         }
     }
 
-    let file_title = first_h1.unwrap_or(fallback_title);
+    let file_title = first_h1
+        .or_else(|| fm.title.clone())
+        .unwrap_or(fallback_title);
+
+    let mut aliases = fm.aliases;
+    if let Some(ref fm_title) = fm.title {
+        if !fm_title.eq_ignore_ascii_case(&file_title)
+            && !aliases.iter().any(|a| a.eq_ignore_ascii_case(fm_title))
+        {
+            aliases.push(fm_title.clone());
+        }
+    }
+    let frontmatter_tags = fm.tags;
 
     // Extract wikilinks & tags over assembled non-code section text
     for sec in &mut sections {
@@ -319,7 +363,7 @@ pub fn parse_markdown_str(
 
     // Keep preamble only if it has meaningful text/links/tags, OR if the file has no headings at all
     let has_headings = sections.len() > 1;
-    let parsed_sections: Vec<ParsedSection> = sections
+    let mut parsed_sections: Vec<ParsedSection> = sections
         .into_iter()
         .enumerate()
         .filter(|(idx, sec)| {
@@ -352,13 +396,30 @@ pub fn parse_markdown_str(
                 hash,
                 explicit_links: sec.explicit_links,
                 tags,
+                start_line: sec.start_line,
+                end_line: sec.end_line.max(sec.start_line),
             }
         })
         .collect();
 
+    // Attach frontmatter tags to the primary section so they participate in linking
+    if !frontmatter_tags.is_empty() {
+        if let Some(primary) = parsed_sections.first_mut() {
+            let mut tag_set: HashSet<String> = primary.tags.iter().cloned().collect();
+            for t in &frontmatter_tags {
+                tag_set.insert(t.clone());
+            }
+            let mut merged: Vec<String> = tag_set.into_iter().collect();
+            merged.sort();
+            primary.tags = merged;
+        }
+    }
+
     ParsedFile {
         rel_path: rel_path.to_string(),
         title: file_title,
+        aliases,
+        frontmatter_tags,
         hash: file_hash,
         mtime_secs,
         size_bytes,
@@ -366,14 +427,177 @@ pub fn parse_markdown_str(
     }
 }
 
-fn strip_frontmatter(content: &str) -> &str {
-    if let Some(rest) = content.strip_prefix("---\n").or_else(|| content.strip_prefix("---\r\n")) {
-        if let Some(end_idx) = rest.find("\n---") {
-            let after = &rest[end_idx + 4..];
-            return after.strip_prefix('\r').unwrap_or(after).strip_prefix('\n').unwrap_or(after);
+#[derive(Debug, Default)]
+struct Frontmatter {
+    title: Option<String>,
+    aliases: Vec<String>,
+    tags: Vec<String>,
+}
+
+fn parse_frontmatter(content: &str) -> (Frontmatter, &str, usize) {
+    let mut fm = Frontmatter::default();
+    let Some(rest) = content
+        .strip_prefix("---\n")
+        .or_else(|| content.strip_prefix("---\r\n"))
+    else {
+        return (fm, content, 0);
+    };
+    let Some(end_idx) = rest.find("\n---") else {
+        return (fm, content, 0);
+    };
+
+    let yaml_block = &rest[..end_idx];
+    let after_delim = &rest[end_idx + 4..];
+    let body = after_delim
+        .strip_prefix('\r')
+        .unwrap_or(after_delim)
+        .strip_prefix('\n')
+        .unwrap_or(after_delim);
+    let body_offset = content.len() - body.len();
+
+    enum ListField {
+        None,
+        Aliases,
+        Tags,
+    }
+    let mut active_list = ListField::None;
+
+    for raw_line in yaml_block.lines() {
+        let trimmed = raw_line.trim();
+        if trimmed.is_empty() || trimmed.starts_with('#') {
+            continue;
+        }
+
+        // Handle YAML list item (`- value`)
+        if let Some(item) = trimmed.strip_prefix("- ") {
+            let cleaned = clean_yaml_scalar(item);
+            if !cleaned.is_empty() {
+                match active_list {
+                    ListField::Aliases => fm.aliases.push(cleaned),
+                    ListField::Tags => fm.tags.push(normalize_tag(&cleaned)),
+                    ListField::None => {}
+                }
+            }
+            continue;
+        }
+
+        // Top-level `key: value`
+        if let Some((key, val)) = trimmed.split_once(':') {
+            let key_lower = key.trim().to_lowercase();
+            let val_trimmed = val.trim();
+            match key_lower.as_str() {
+                "title" => {
+                    active_list = ListField::None;
+                    let cleaned = clean_yaml_scalar(val_trimmed);
+                    if !cleaned.is_empty() {
+                        fm.title = Some(cleaned);
+                    }
+                }
+                "alias" | "aliases" => {
+                    if val_trimmed.is_empty() {
+                        active_list = ListField::Aliases;
+                    } else {
+                        active_list = ListField::None;
+                        for item in parse_yaml_inline_list(val_trimmed) {
+                            if !item.is_empty() {
+                                fm.aliases.push(item);
+                            }
+                        }
+                    }
+                }
+                "tag" | "tags" => {
+                    if val_trimmed.is_empty() {
+                        active_list = ListField::Tags;
+                    } else {
+                        active_list = ListField::None;
+                        for item in parse_yaml_inline_list(val_trimmed) {
+                            let norm = normalize_tag(&item);
+                            if !norm.is_empty() {
+                                fm.tags.push(norm);
+                            }
+                        }
+                    }
+                }
+                _ => {
+                    active_list = ListField::None;
+                }
+            }
         }
     }
+
+    // Deduplicate while preserving deterministic order
+    let mut seen_aliases = HashSet::new();
+    fm.aliases
+        .retain(|a| seen_aliases.insert(a.to_lowercase()));
+    fm.tags.retain(|t| !t.is_empty());
+    fm.tags.sort();
+    fm.tags.dedup();
+
+    (fm, body, body_offset)
+}
+
+fn clean_yaml_scalar(s: &str) -> String {
+    let t = s.trim();
+    if t.len() >= 2
+        && ((t.starts_with('"') && t.ends_with('"')) || (t.starts_with('\'') && t.ends_with('\'')))
+    {
+        t[1..t.len() - 1].trim().to_string()
+    } else {
+        t.to_string()
+    }
+}
+
+fn parse_yaml_inline_list(val: &str) -> Vec<String> {
+    let inner = val
+        .trim()
+        .strip_prefix('[')
+        .and_then(|s| s.strip_suffix(']'))
+        .unwrap_or(val);
+    inner
+        .split(',')
+        .map(clean_yaml_scalar)
+        .filter(|s| !s.is_empty())
+        .collect()
+}
+
+fn normalize_tag(raw: &str) -> String {
+    raw.trim().trim_start_matches('#').to_lowercase()
+}
+
+fn compute_line_starts(content: &str) -> Vec<usize> {
+    let mut starts = vec![0usize];
+    for (idx, b) in content.bytes().enumerate() {
+        if b == b'\n' && idx + 1 < content.len() {
+            starts.push(idx + 1);
+        }
+    }
+    starts
+}
+
+fn byte_offset_to_line(line_starts: &[usize], offset: usize) -> usize {
+    match line_starts.binary_search(&offset) {
+        Ok(i) => i + 1,
+        Err(i) => i.max(1),
+    }
+}
+
+/// Extract a 1-based inclusive line slice from raw file content.
+pub fn extract_line_slice(content: &str, start_line: usize, end_line: usize) -> String {
+    let start = start_line.max(1);
+    let end = end_line.max(start);
     content
+        .lines()
+        .enumerate()
+        .filter_map(|(idx, line)| {
+            let ln = idx + 1;
+            if ln >= start && ln <= end {
+                Some(line)
+            } else {
+                None
+            }
+        })
+        .collect::<Vec<_>>()
+        .join("\n")
 }
 
 #[cfg(test)]
@@ -414,5 +638,41 @@ Duplicate sibling heading gets deduplicated.
             parsed.sections[3].anchor,
             "auth-flow/token-flow/refresh-rotation-2"
         );
+        assert_eq!(parsed.aliases, vec!["OAuth Notes"]);
+        assert_eq!(parsed.sections[0].start_line, 4);
+        assert_eq!(parsed.sections[0].end_line, 7);
+        assert_eq!(parsed.sections[1].start_line, 8);
+        assert_eq!(parsed.sections[2].start_line, 10);
+        assert_eq!(parsed.sections[3].start_line, 14);
+    }
+
+    #[test]
+    fn parses_frontmatter_aliases_tags_and_extracts_line_slices() {
+        let md = r#"---
+title: King Aurelius
+aliases:
+  - King Aurelius IV
+  - "The Sunken Monarch"
+tags: [Royalty, #History]
+---
+# Reign of King Aurelius IV
+
+First section body.
+
+## Legacy
+
+Second section body.
+"#;
+        let parsed = parse_markdown_str("history/aurelius.md", md, 0, md.len() as u64);
+        assert_eq!(parsed.title, "Reign of King Aurelius IV");
+        assert_eq!(
+            parsed.aliases,
+            vec!["King Aurelius IV", "The Sunken Monarch", "King Aurelius"]
+        );
+        assert_eq!(parsed.frontmatter_tags, vec!["history", "royalty"]);
+        assert_eq!(parsed.sections[0].tags, vec!["history", "royalty"]);
+        let slice = extract_line_slice(md, parsed.sections[1].start_line, parsed.sections[1].end_line);
+        assert!(slice.starts_with("## Legacy"));
+        assert!(slice.contains("Second section body."));
     }
 }

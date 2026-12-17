@@ -20,9 +20,12 @@ A fast, lightweight CLI for navigating and connecting plain Markdown (`.md`) not
 | :--- | :--- |
 | `shadow-md init` | Initialize `.shadow-md/` for a notes folder and build the initial graph. |
 | `shadow-md update [path]` | Incrementally update the graph for a single edited file, a folder, or the entire vault. |
-| `shadow-md locate "<query>"` | Pinpoint the exact `file.md#heading` locations where an answer lives (`--top-k`, `--json`). |
+| `shadow-md locate "<query>"` | Pinpoint the exact `file.md#heading` and `(Lstart-Lend)` locations where an answer lives (`--top-k`, `--json`). |
+| `shadow-md context "<query>"` | Pack matching `#heading` Markdown slices + 1-hop related pointers within a character budget (`--budget`, `--top-k`, `--json`). |
 | `shadow-md map [scope]` | Output a compact, ranked overview of the vault or a subfolder within a size budget (`--budget`). |
 | `shadow-md neighbors <node>` | Show incoming and outgoing connections for a file or `#heading` (`--depth`, `--json`). |
+| `shadow-md path <from> <to>` | Find the weighted shortest path connecting two notes or `#headings` (resolves paths, stems, titles, or aliases). |
+| `shadow-md doctor` | Inspect vault health without editing notes: broken explicit links (with suggestions), stale shadows, orphan files, and unlinked bridges. |
 | `shadow-md viz` | Export the graph as an interactive HTML viewer (`--format html`), Mermaid (`mermaid`), or Graphviz (`dot`). |
 | `shadow-md subproject create <paths...>` | Turn folder(s) (or `--all` top-level folders) into isolated sub-projects with their own `.shadow-md/`. |
 | `shadow-md subproject remove <paths...>` | Remove sub-project status and merge folder(s) back into the parent project. |

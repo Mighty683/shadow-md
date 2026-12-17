@@ -430,3 +430,104 @@ fn scoped_updates_preserve_two_hop_predictions() {
         assert!(result.contains("other/c.md") && result.contains("other/d.md"));
     }
 }
+
+#[test]
+fn frontmatter_aliases_context_doctor_and_path_work_end_to_end() {
+    let tmp = TempDir::new().unwrap();
+    let root = tmp.path();
+
+    let monarch_md = r#"---
+aliases:
+  - King Aurelius IV
+tags: [royalty, lore]
+---
+# Reign of King Aurelius
+
+## Coronation
+
+King Aurelius IV unified the coastal provinces under the Obsidian Crown.
+"#;
+    let shattering_md = r#"# The Shattering
+
+## Aftermath
+
+Following the fall of [[King Aurelius IV]], the Obsidian Crown vanished into the Harbor District of Duskport.
+See also [[Duskport Missing]].
+"#;
+    let duskport_md = r#"# Duskport
+
+## Harbor District
+
+Smugglers in Duskport whisper that the vanished Obsidian Crown was hidden beneath the harbor lighthouse after the shattering.
+"#;
+    let orphan_md = r#"# Grocery List
+
+Milk, bread, and apples.
+"#;
+
+    write_note(root, "history/reign-of-aurelius.md", monarch_md);
+    write_note(root, "history/shattering.md", shattering_md);
+    write_note(root, "locations/duskport.md", duskport_md);
+    write_note(root, "misc/grocery.md", orphan_md);
+
+    let cfg = Config::default();
+    cfg.save(root).unwrap();
+    run_update(root, &cfg, None).unwrap();
+
+    let graph = KnowledgeGraph::build(root, &cfg).unwrap();
+
+    // 1. Explicit wikilink to frontmatter alias [[King Aurelius IV]] resolves to history/reign-of-aurelius.md
+    let has_alias_explicit = graph.edges.iter().any(|e| {
+        e.kind == EdgeKind::Explicit
+            && e.from.starts_with("history/shattering.md")
+            && e.to == "history/reign-of-aurelius.md"
+    });
+    assert!(
+        has_alias_explicit,
+        "expected [[King Aurelius IV]] to resolve via frontmatter alias"
+    );
+
+    // 2. Context command returns exact source markdown lines within budget and never edits files
+    let bundle = graph.build_context(root, "Obsidian Crown lighthouse", 3, 2000, 2);
+    assert!(!bundle.items.is_empty());
+    let top = &bundle.items[0];
+    assert!(top.start_line >= 1 && top.end_line >= top.start_line);
+    assert!(
+        top.content.contains("Obsidian Crown"),
+        "expected raw section markdown in context item, got: {}",
+        top.content
+    );
+    let rendered = KnowledgeGraph::render_context_bundle(&bundle);
+    assert!(rendered.contains(&format!("(L{}-L{})", top.start_line, top.end_line)));
+    assert_eq!(
+        fs::read_to_string(root.join("locations/duskport.md")).unwrap(),
+        duskport_md
+    );
+
+    // 3. Doctor detects broken link with suggestion, orphan file, and unlinked bridges
+    let report = graph.doctor(0.25);
+    assert_eq!(report.broken_links.len(), 1);
+    assert_eq!(report.broken_links[0].raw_target, "Duskport Missing");
+    assert_eq!(
+        report.broken_links[0].suggestion.as_deref(),
+        Some("locations/duskport.md")
+    );
+    assert!(
+        report.orphan_files.contains(&"misc/grocery.md".to_string()),
+        "expected misc/grocery.md to be flagged as orphan, got: {:?}",
+        report.orphan_files
+    );
+
+    // 4. Shortest path resolves alias/stem inputs and finds multi-hop path from Aurelius -> Duskport
+    let path_res = graph
+        .shortest_path("King Aurelius IV", "duskport", false)
+        .unwrap();
+    assert!(
+        path_res.found,
+        "expected path between Aurelius and Duskport; edges: {:?}",
+        graph.edges
+    );
+    assert!(path_res.hops >= 1);
+    assert_eq!(path_res.from, "history/reign-of-aurelius.md");
+    assert_eq!(path_res.to, "locations/duskport.md");
+}

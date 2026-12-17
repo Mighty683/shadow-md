@@ -86,6 +86,56 @@ enum Commands {
         json: bool,
     },
 
+    /// Pack matching note sections and 1-hop related pointers within a character budget (1-call context for agents)
+    Context {
+        /// Natural-language question or search query
+        query: String,
+
+        /// Maximum number of sections to pack
+        #[arg(short = 'k', long, default_value_t = 5)]
+        top_k: usize,
+
+        /// Maximum character budget for the packed context
+        #[arg(long, default_value_t = 4000)]
+        budget: usize,
+
+        /// Maximum number of related 1-hop links listed per section
+        #[arg(long, default_value_t = 2)]
+        neighbors: usize,
+
+        /// Output machine-readable JSON for agents
+        #[arg(long)]
+        json: bool,
+    },
+
+    /// Inspect vault health (broken explicit links, stale shadows, orphan files, high-confidence unlinked bridges)
+    Doctor {
+        /// Minimum shadow link score [0.0..1.0] to report as an unlinked bridge
+        #[arg(long, default_value_t = 0.70)]
+        bridge_threshold: f64,
+
+        /// Output machine-readable JSON
+        #[arg(long)]
+        json: bool,
+    },
+
+    /// Find the weighted shortest path connecting two notes or #headings
+    Path {
+        /// Source node ID, path, filename stem, title, or alias
+        from: String,
+
+        /// Target node ID, path, filename stem, title, or alias
+        to: String,
+
+        /// Also allow traversing structural folder-sibling edges
+        #[arg(long)]
+        include_structural: bool,
+
+        /// Output machine-readable JSON
+        #[arg(long)]
+        json: bool,
+    },
+
     /// Print a Ripwire-style compact, PageRank-ordered map of the vault or a subtree
     Map {
         /// Optional relative folder or file path to scope the map
@@ -195,10 +245,16 @@ fn main() -> Result<()> {
             } else {
                 println!("Top locations for: \"{query}\"\n");
                 for (i, hit) in hits.iter().enumerate() {
+                    let span = if hit.start_line > 0 {
+                        format!(" (L{}-L{})", hit.start_line, hit.end_line)
+                    } else {
+                        String::new()
+                    };
                     println!(
-                        "{}. {}  [score: {:.4}, {}]",
+                        "{}. {}{}  [score: {:.4}, {}]",
                         i + 1,
                         hit.node_id,
+                        span,
                         hit.score,
                         hit.provenance
                     );
@@ -208,6 +264,107 @@ fn main() -> Result<()> {
                     for via in &hit.connected_via {
                         println!("   via: {via}");
                     }
+                }
+            }
+        }
+        Commands::Context {
+            query,
+            top_k,
+            budget,
+            neighbors,
+            json,
+        } => {
+            let graph = KnowledgeGraph::build(&vault_root, &cfg)?;
+            let bundle = graph.build_context(&vault_root, &query, top_k, budget, neighbors);
+            if json {
+                println!("{}", serde_json::to_string_pretty(&bundle)?);
+            } else {
+                print!("{}", KnowledgeGraph::render_context_bundle(&bundle));
+            }
+        }
+        Commands::Doctor {
+            bridge_threshold,
+            json,
+        } => {
+            let graph = KnowledgeGraph::build(&vault_root, &cfg)?;
+            let report = graph.doctor(bridge_threshold);
+            if json {
+                println!("{}", serde_json::to_string_pretty(&report)?);
+            } else {
+                println!(
+                    "shadow-md doctor (files: {}, nodes: {}, edges: {})\n",
+                    report.total_files, report.total_nodes, report.total_edges
+                );
+                println!("Broken explicit links ({}):", report.broken_links.len());
+                for b in &report.broken_links {
+                    if let Some(ref sug) = b.suggestion {
+                        println!("  - {} -> [[{}]] (did you mean: {sug}?)", b.from, b.raw_target);
+                    } else {
+                        println!("  - {} -> [[{}]]", b.from, b.raw_target);
+                    }
+                }
+                println!("\nStale shadow links ({}):", report.stale_shadow_links.len());
+                for s in report.stale_shadow_links.iter().take(20) {
+                    println!("  - {} -> {} [STALE]", s.from, s.to);
+                }
+                if report.stale_shadow_links.len() > 20 {
+                    println!("  ... and {} more", report.stale_shadow_links.len() - 20);
+                }
+                println!("\nOrphan files ({}):", report.orphan_files.len());
+                for o in &report.orphan_files {
+                    println!("  - {o}");
+                }
+                println!(
+                    "\nHigh-confidence unlinked bridges (score >= {:.2}, {} found):",
+                    bridge_threshold,
+                    report.unlinked_bridges.len()
+                );
+                for br in report.unlinked_bridges.iter().take(15) {
+                    println!(
+                        "  - {} <-> {}  [score: {:.2}] ({})",
+                        br.from, br.to, br.score, br.reason
+                    );
+                }
+                if report.unlinked_bridges.len() > 15 {
+                    println!("  ... and {} more", report.unlinked_bridges.len() - 15);
+                }
+            }
+        }
+        Commands::Path {
+            from,
+            to,
+            include_structural,
+            json,
+        } => {
+            let graph = KnowledgeGraph::build(&vault_root, &cfg)?;
+            let res = graph.shortest_path(&from, &to, include_structural)?;
+            if json {
+                println!("{}", serde_json::to_string_pretty(&res)?);
+            } else if !res.found {
+                println!("No path found between {} and {}.", res.from, res.to);
+            } else if res.steps.is_empty() {
+                println!("Start and target are the same node: {}", res.from);
+            } else {
+                println!(
+                    "Shortest path: {} -> {} ({} hop(s), cost {:.3})\n",
+                    res.from, res.to, res.hops, res.total_cost
+                );
+                for (i, step) in res.steps.iter().enumerate() {
+                    let kind_str = match step.kind {
+                        EdgeKind::Explicit => "explicit",
+                        EdgeKind::Shadow => "shadow",
+                        EdgeKind::Structural => "structural",
+                    };
+                    println!(
+                        "{}. {} {} {}  [{}, w={:.2}] ({})",
+                        i + 1,
+                        step.from,
+                        step.direction,
+                        step.to,
+                        kind_str,
+                        step.weight,
+                        step.reason
+                    );
                 }
             }
         }

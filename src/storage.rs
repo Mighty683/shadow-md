@@ -395,7 +395,11 @@ pub fn sync_vault_cache(
 
         let needs_reparse = force_paths.contains(&rel_path)
             || match cache.files.get(&rel_path) {
-                Some(cached) => cached.mtime_secs != mtime || cached.size_bytes != size,
+                Some(cached) => {
+                    cached.mtime_secs != mtime
+                        || cached.size_bytes != size
+                        || cached.sections.iter().any(|s| s.start_line == 0)
+                }
                 None => true,
             };
 
