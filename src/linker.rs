@@ -9,6 +9,7 @@ use crate::storage::{
 use anyhow::{bail, Result};
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::path::{Path, PathBuf};
+use std::sync::OnceLock;
 
 /// Pluggable linking strategy interface
 pub trait Linker {
@@ -26,6 +27,13 @@ pub struct CorpusIndex {
     pub docs: Vec<IndexedSection>,
     pub idf: HashMap<String, f64>,
     pub avg_doc_len: f64,
+    target_index: OnceLock<TargetIndex>,
+}
+
+struct TargetIndex {
+    postings: HashMap<String, Vec<(usize, f64)>>,
+    tag_docs: HashMap<String, Vec<usize>>,
+    norms: Vec<f64>,
 }
 
 pub struct IndexedSection {
@@ -46,6 +54,14 @@ pub struct IndexedSection {
     pub tf: HashMap<String, f64>,
     pub len: usize,
     pub tags: HashSet<String>,
+}
+
+#[derive(Default)]
+struct Overlap<'a> {
+    dot: f64,
+    max_idf: f64,
+    bigram_idf: f64,
+    terms: Vec<(&'a str, f64)>,
 }
 
 impl CorpusIndex {
@@ -123,7 +139,87 @@ impl CorpusIndex {
             docs,
             idf,
             avg_doc_len,
+            target_index: OnceLock::new(),
         }
+    }
+
+    fn target_index(&self) -> &TargetIndex {
+        self.target_index.get_or_init(|| {
+            let mut postings: HashMap<String, Vec<(usize, f64)>> =
+                HashMap::with_capacity(self.idf.len());
+            let mut tag_docs: HashMap<String, Vec<usize>> = HashMap::new();
+            let mut norms = Vec::with_capacity(self.docs.len());
+
+            for (id, doc) in self.docs.iter().enumerate() {
+                let mut norm_sq = 0.0;
+                for (term, freq) in &doc.tf {
+                    let weight = (1.0 + freq.ln()) * self.idf[term];
+                    if !term.contains('_') {
+                        norm_sq += weight * weight;
+                    }
+                    if let Some(list) = postings.get_mut(term) {
+                        list.push((id, weight));
+                    } else {
+                        postings.insert(term.clone(), vec![(id, weight)]);
+                    }
+                }
+                norms.push(norm_sq.sqrt());
+                for tag in &doc.tags {
+                    if let Some(list) = tag_docs.get_mut(tag) {
+                        list.push(id);
+                    } else {
+                        tag_docs.insert(tag.clone(), vec![id]);
+                    }
+                }
+            }
+
+            TargetIndex {
+                postings,
+                tag_docs,
+                norms,
+            }
+        })
+    }
+
+    // Title mentions also share a token because target TF includes both titles.
+    fn candidates<'a>(
+        &'a self,
+        terms: &'a HashMap<&str, f64>,
+        bigrams: &'a HashSet<String>,
+        tags: &HashSet<&str>,
+        semantic: bool,
+    ) -> HashMap<usize, Overlap<'a>> {
+        let index = self.target_index();
+        let mut matches = if semantic {
+            // Embedding-only matches have no lexical prerequisites.
+            let mut m = HashMap::with_capacity(self.docs.len());
+            m.extend((0..self.docs.len()).map(|id| (id, Overlap::default())));
+            m
+        } else {
+            HashMap::new()
+        };
+        for tag in tags {
+            for &id in index.tag_docs.get(*tag).into_iter().flatten() {
+                matches.entry(id).or_default();
+            }
+        }
+        for (&term, &weight) in terms {
+            for &(id, target_weight) in index.postings.get(term).into_iter().flatten() {
+                let hit = matches.entry(id).or_default();
+                let contribution = weight * target_weight;
+                hit.dot += contribution;
+                hit.max_idf = hit.max_idf.max(self.idf[term]);
+                hit.terms.push((term, contribution));
+            }
+        }
+        for term in bigrams {
+            for &(id, _) in index.postings.get(term).into_iter().flatten() {
+                let hit = matches.entry(id).or_default();
+                hit.bigram_idf += self.idf[term];
+                hit.terms.push((term, self.idf[term] * 2.0));
+            }
+        }
+        matches
     }
 
     /// Score a free-text query against every indexed section using BM25F + word-boundary title matching.
@@ -317,7 +413,10 @@ fn score_section_impl(
 
     let mut candidates: Vec<ShadowLink> = Vec::new();
 
-    for target in &corpus.docs {
+    let target_index = corpus.target_index();
+    let matches = corpus.candidates(&src_vec, &src_bigrams, &src_tags, src_emb.is_some());
+    for (id, overlap) in matches {
+        let target = &corpus.docs[id];
         // Skip same-file sections (already structurally connected)
         if target.rel_path == source.rel_path {
             continue;
@@ -328,44 +427,11 @@ fn score_section_impl(
             }
         }
 
-        // 1. Field-weighted unigram TF-IDF cosine similarity + separate rare bigram keyphrase boost
-        let mut dot = 0.0;
-        let mut tgt_norm_sq = 0.0;
-        let mut shared_terms: Vec<(&str, f64)> = Vec::new();
-        let mut shared_unigram_count = 0usize;
-        let mut max_shared_rel_idf = 0.0f64;
-        let mut bigram_boost = 0.0;
-
-        for (term, &freq) in &target.tf {
-            let idf = corpus.idf.get(term).copied().unwrap_or(0.0);
-            if idf <= 0.0 {
-                continue;
-            }
-            if term.contains('_') {
-                if src_bigrams.contains(term) {
-                    let rel_idf = idf / max_idf;
-                    bigram_boost += 0.14 * rel_idf;
-                    shared_terms.push((term.as_str(), idf * 2.0));
-                }
-                continue;
-            }
-            let tw = (1.0 + freq.ln()) * idf;
-            tgt_norm_sq += tw * tw;
-            if let Some(&sw) = src_vec.get(term.as_str()) {
-                let contrib = sw * tw;
-                dot += contrib;
-                shared_terms.push((term.as_str(), contrib));
-                shared_unigram_count += 1;
-                max_shared_rel_idf = max_shared_rel_idf.max(idf / max_idf);
-            }
-        }
-        bigram_boost = bigram_boost.min(0.28);
-
-        let cosine = if src_norm > 0.0 && tgt_norm_sq > 0.0 {
-            dot / (src_norm * tgt_norm_sq.sqrt())
-        } else {
-            0.0
-        };
+        let mut shared_terms = overlap.terms;
+        let max_shared_rel_idf = overlap.max_idf / max_idf;
+        let bigram_boost = (0.14 * overlap.bigram_idf / max_idf).min(0.28);
+        let norm = src_norm * target_index.norms[id];
+        let cosine = if norm > 0.0 { overlap.dot / norm } else { 0.0 };
 
         // 2. Word-boundary, relative-IDF-gated section/file title mention boost
         // Works across both tiny (3-file) and large (5000-file) vaults while blocking generic words & substring bugs.
@@ -411,7 +477,7 @@ fn score_section_impl(
         let tag_boost = (shared_tags.len() as f64 * 0.12).min(0.30);
 
         // Suppress weak 1-word accidental overlap only when that single word is generic (low rel_idf)
-        let lex_raw = if shared_unigram_count <= 1
+        let lex_raw = if shared_terms.len() <= 1
             && max_shared_rel_idf < 0.62
             && mention_boost == 0.0
             && tag_boost == 0.0
@@ -507,7 +573,8 @@ fn add_adamic_adar_predictions(
     cfg: &Config,
 ) {
     // Build undirected file-level adjacency graph from high-confidence Pass 1 shadow links
-    let mut adj: HashMap<String, HashSet<String>> = HashMap::new();
+    // Stable summation order prevents floating-point noise from deciding tied bridges.
+    let mut adj: HashMap<String, BTreeSet<String>> = HashMap::new();
     for (src_rel, fshadow) in all_shadows.iter() {
         for sec in fshadow.sections.values() {
             for link in &sec.links {
@@ -1093,6 +1160,28 @@ fn is_stopword(w: &str) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn candidate_index_preserves_titles_tags_and_semantic_only_targets() {
+        let mut files = BTreeMap::new();
+        for path in ["quartz.md", "falcon.md", "lemon.md"] {
+            let mut file = crate::parser::parse_markdown_str(path, "unrelated", 0, 9);
+            if path == "falcon.md" {
+                file.sections[0].tags.push("rare".into());
+            }
+            files.insert(path.to_string(), file);
+        }
+        let corpus = CorpusIndex::build(&files);
+        let terms = HashMap::from([("quartz", 1.0)]);
+        let bigrams = HashSet::new();
+        let tags = HashSet::from(["rare"]);
+        let hits = corpus.candidates(&terms, &bigrams, &tags, false);
+        let mut paths: Vec<_> = hits.keys().map(|&i| corpus.docs[i].rel_path.as_str()).collect();
+        paths.sort_unstable();
+        assert_eq!(paths, ["falcon.md", "quartz.md"]);
+        let semantic = corpus.candidates(&terms, &bigrams, &tags, true);
+        assert_eq!(semantic.len(), corpus.docs.len());
+    }
 
     #[test]
     fn word_boundary_query_does_not_match_substring_ast_in_elastycznosc() {
