@@ -1,0 +1,2084 @@
+{
+  "version": 1,
+  "files": {
+    "Bounty on the Rust Hound.md": {
+      "hash": "16a9c80bf944",
+      "sections": {
+        "bounty-on-the-rust-hound": {
+          "hash": "58bca4cfcbde",
+          "links": [
+            {
+              "to": "bestiary/Rust Hound.md#rust-hound",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rust Hound'; terms: hound, rust, rust hound"
+            },
+            {
+              "to": "Rumors and Hooks.md",
+              "score": 0.818,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Rust Hound.md, The Rust Wastes.md)"
+            },
+            {
+              "to": "players/Sera Vane.md",
+              "score": 0.577,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Rust Hound.md, Tides of the Drowned Sovereign.md)"
+            },
+            {
+              "to": "bestiary/Rust Hound.md#rust-hound/overview",
+              "score": 0.363,
+              "strategy": "graph-native",
+              "reason": "terms: hound, rust, rust hound"
+            },
+            {
+              "to": "sessions/Session 14 - Rust Wastes Crossing.md#session-14-rust-wastes-crossing/timeline",
+              "score": 0.323,
+              "strategy": "graph-native",
+              "reason": "terms: rust, hound, rust hound"
+            }
+          ]
+        },
+        "bounty-on-the-rust-hound/details": {
+          "hash": "49fdbaaa9def",
+          "links": [
+            {
+              "to": "npcs/minor/Lord Cassian Vane.md#lord-cassian-vane",
+              "score": 0.846,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lord Cassian Vane'; terms: cassian, lord, vane"
+            },
+            {
+              "to": "missions/The Smuggler's Run.md#the-smugglers-run/details",
+              "score": 0.764,
+              "strategy": "graph-native",
+              "reason": "terms: detail, availabl, rattl"
+            },
+            {
+              "to": "npcs/minor/Alchemist Zephyr.md#alchemist-zephyr",
+              "score": 0.757,
+              "strategy": "graph-native",
+              "reason": "mentions 'Alchemist Zephyr'; terms: zephyr, alchemist, alchemist zephyr"
+            },
+            {
+              "to": "missions/The Ashen Blight.md#the-ashen-blight/details",
+              "score": 0.709,
+              "strategy": "graph-native",
+              "reason": "terms: detail, giver, npcs"
+            },
+            {
+              "to": "locations/The Rust Wastes.md#the-rust-wastes",
+              "score": 0.658,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Rust Wastes'; terms: wast, rust, rust wast"
+            }
+          ]
+        },
+        "bounty-on-the-rust-hound/objectives": {
+          "hash": "8dd455e7cff0",
+          "links": [
+            {
+              "to": "bestiary/Rust Hound.md#rust-hound",
+              "score": 0.682,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rust Hound'; terms: rust, hound, rust hound"
+            },
+            {
+              "to": "missions/The Missing Inquisitor.md#the-missing-inquisitor/secrets-gm-notes",
+              "score": 0.377,
+              "strategy": "graph-native",
+              "reason": "terms: bait, lure, trap"
+            },
+            {
+              "to": "bestiary/Rust Hound.md#rust-hound/overview",
+              "score": 0.273,
+              "strategy": "graph-native",
+              "reason": "terms: rust, beast, hound"
+            },
+            {
+              "to": "locations/The Rust Wastes.md#the-rust-wastes/key-residents-factions",
+              "score": 0.258,
+              "strategy": "graph-native",
+              "reason": "terms: beast, rust, scrap"
+            },
+            {
+              "to": "missions/The Ashen Blight.md#the-ashen-blight/objectives",
+              "score": 0.258,
+              "strategy": "graph-native",
+              "reason": "terms: objectiv, follow, track"
+            }
+          ]
+        },
+        "bounty-on-the-rust-hound/overview": {
+          "hash": "02a53fa29194",
+          "links": [
+            {
+              "to": "bestiary/Rust Hound.md#rust-hound",
+              "score": 0.753,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rust Hound'; terms: rust, hound, rust hound"
+            },
+            {
+              "to": "locations/The Rust Wastes.md#the-rust-wastes",
+              "score": 0.723,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Rust Wastes'; terms: rust, wast, rust wast"
+            },
+            {
+              "to": "bestiary/Rust Hound.md#rust-hound/overview",
+              "score": 0.525,
+              "strategy": "graph-native",
+              "reason": "terms: rust, hound, expans"
+            },
+            {
+              "to": "npcs/minor/Rattles.md#rattles/overview",
+              "score": 0.507,
+              "strategy": "graph-native",
+              "reason": "terms: rattl, hazardou, expans"
+            },
+            {
+              "to": "sessions/Session 14 - Rust Wastes Crossing.md#session-14-rust-wastes-crossing/timeline",
+              "score": 0.446,
+              "strategy": "graph-native",
+              "reason": "terms: rust, wast, rattl"
+            }
+          ]
+        },
+        "bounty-on-the-rust-hound/rewards-consequences": {
+          "hash": "9806836d6aa5",
+          "links": [
+            {
+              "to": "missions/Main Quest - The Sunken Crown.md#main-quest-the-sunken-crown/rewards-consequences",
+              "score": 0.997,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rewards & Consequences'; terms: reward, consequenc, result"
+            },
+            {
+              "to": "missions/The Smuggler's Run.md#the-smugglers-run/rewards-consequences",
+              "score": 0.992,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rewards & Consequences'; terms: reward, consequenc, result"
+            },
+            {
+              "to": "missions/Relics of Saint Caelia.md#relics-of-saint-caelia/rewards-consequences",
+              "score": 0.864,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rewards & Consequences'; terms: reward, consequenc, consequenc reward"
+            },
+            {
+              "to": "missions/The Missing Inquisitor.md#the-missing-inquisitor/rewards-consequences",
+              "score": 0.856,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rewards & Consequences'; terms: reward, consequenc, consequenc reward"
+            },
+            {
+              "to": "missions/Tides of the Drowned Sovereign.md#tides-of-the-drowned-sovereign/rewards-consequences",
+              "score": 0.845,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rewards & Consequences'; terms: reward, consequenc, consequenc reward"
+            }
+          ]
+        },
+        "bounty-on-the-rust-hound/secrets-gm-notes": {
+          "hash": "e462f7bc9b58",
+          "links": [
+            {
+              "to": "npcs/minor/Alchemist Zephyr.md#alchemist-zephyr",
+              "score": 0.724,
+              "strategy": "graph-native",
+              "reason": "mentions 'Alchemist Zephyr'; terms: zephyr, alchemist, alchemist zephyr"
+            },
+            {
+              "to": "bestiary/Rust Hound.md#rust-hound",
+              "score": 0.667,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rust Hound'; terms: hound, rust, rust hound"
+            },
+            {
+              "to": "players/Bramwell Ironfoot.md#bramwell-ironfoot",
+              "score": 0.634,
+              "strategy": "graph-native",
+              "reason": "mentions 'Bramwell Ironfoot'; terms: ironfoot, bramwell, bramwell ironfoot"
+            },
+            {
+              "to": "items/Alchemical Blight Vial.md#alchemical-blight-vial/mechanical-properties",
+              "score": 0.392,
+              "strategy": "graph-native",
+              "reason": "terms: mechanical, used, be"
+            },
+            {
+              "to": "npcs/minor/Rattles.md#rattles/secrets-gm-notes",
+              "score": 0.361,
+              "strategy": "graph-native",
+              "reason": "terms: note, gm, secret"
+            }
+          ]
+        }
+      }
+    },
+    "Debt to the Glass Syndicate.md": {
+      "hash": "b47c10ca59f7",
+      "sections": {
+        "debt-to-the-glass-syndicate": {
+          "hash": "ceaf5ee37096",
+          "links": [
+            {
+              "to": "factions/The Glass Syndicate.md#the-glass-syndicate",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Glass Syndicate'; terms: glas, syndicat, glas syndicat"
+            },
+            {
+              "to": "factions/The Silver Lanterns.md",
+              "score": 0.578,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Ironspire Garrison.md, The Glass Syndicate.md)"
+            },
+            {
+              "to": "Rumors and Hooks.md",
+              "score": 0.572,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: The Silver Lantern Cipher.md, The Smuggler's Run.md)"
+            },
+            {
+              "to": "npcs/minor/Alchemist Zephyr.md#alchemist-zephyr/secrets-gm-notes",
+              "score": 0.487,
+              "strategy": "graph-native",
+              "reason": "terms: debt, glas, syndicat"
+            },
+            {
+              "to": "factions/The Glass Syndicate.md#the-glass-syndicate/secrets-gm-notes",
+              "score": 0.368,
+              "strategy": "graph-native",
+              "reason": "terms: debt, syndicat, glas"
+            }
+          ]
+        },
+        "debt-to-the-glass-syndicate/details": {
+          "hash": "d063476a44ce",
+          "links": [
+            {
+              "to": "npcs/major/Vespera Noctis.md#vespera-noctis",
+              "score": 0.835,
+              "strategy": "graph-native",
+              "reason": "mentions 'Vespera Noctis'; terms: nocti, vesper, vesper nocti"
+            },
+            {
+              "to": "npcs/minor/Barkeep Borin.md#barkeep-borin",
+              "score": 0.804,
+              "strategy": "graph-native",
+              "reason": "mentions 'Barkeep Borin'; terms: barkeep, borin, barkeep borin"
+            },
+            {
+              "to": "npcs/major/Captain Redrick Hale.md#captain-redrick-hale",
+              "score": 0.803,
+              "strategy": "graph-native",
+              "reason": "mentions 'Captain Redrick Hale'; terms: redrick, hale, captain"
+            },
+            {
+              "to": "missions/The Smuggler's Run.md#the-smugglers-run/details",
+              "score": 0.784,
+              "strategy": "graph-native",
+              "reason": "terms: detail, npcs, giver"
+            },
+            {
+              "to": "factions/The Glass Syndicate.md#the-glass-syndicate",
+              "score": 0.682,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Glass Syndicate'; terms: syndicat, glas, glas syndicat"
+            }
+          ]
+        },
+        "debt-to-the-glass-syndicate/objectives": {
+          "hash": "8108a4b7d10d",
+          "links": [
+            {
+              "to": "npcs/major/Vespera Noctis.md#vespera-noctis",
+              "score": 0.611,
+              "strategy": "graph-native",
+              "reason": "mentions 'Vespera Noctis'; terms: nocti, vesper, vesper nocti"
+            },
+            {
+              "to": "factions/Ironspire Garrison.md#ironspire-garrison",
+              "score": 0.569,
+              "strategy": "graph-native",
+              "reason": "mentions 'Ironspire Garrison'; terms: garrison, ironspir, ironspir garrison"
+            },
+            {
+              "to": "npcs/minor/Dockmaster Hrolf.md#dockmaster-hrolf/connections-hooks",
+              "score": 0.255,
+              "strategy": "graph-native",
+              "reason": "terms: manifest, steal, ship"
+            },
+            {
+              "to": "missions/The Smuggler's Run.md#the-smugglers-run/objectives",
+              "score": 0.244,
+              "strategy": "graph-native",
+              "reason": "terms: objectiv, deliver, of silver"
+            },
+            {
+              "to": "missions/Tides of the Drowned Sovereign.md#tides-of-the-drowned-sovereign/objectives",
+              "score": 0.244,
+              "strategy": "graph-native",
+              "reason": "terms: objectiv, siren, answer"
+            }
+          ]
+        },
+        "debt-to-the-glass-syndicate/overview": {
+          "hash": "c4afe5d4f763",
+          "links": [
+            {
+              "to": "npcs/major/Vespera Noctis.md#vespera-noctis",
+              "score": 0.69,
+              "strategy": "graph-native",
+              "reason": "mentions 'Vespera Noctis'; terms: nocti, vesper, vesper nocti"
+            },
+            {
+              "to": "players/Lyra Thorne.md#lyra-thorne",
+              "score": 0.661,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lyra Thorne'; terms: thorn, lyra, lyra thorn"
+            },
+            {
+              "to": "npcs/major/Vespera Noctis.md#vespera-noctis/relationships",
+              "score": 0.551,
+              "strategy": "graph-native",
+              "reason": "terms: botch, debt, vesper"
+            },
+            {
+              "to": "factions/The Glass Syndicate.md#the-glass-syndicate/secrets-gm-notes",
+              "score": 0.4,
+              "strategy": "graph-native",
+              "reason": "terms: vesper, debt, her"
+            },
+            {
+              "to": "sessions/Session 08 - The Porcelain Mask.md#session-08-the-porcelain-mask/overview",
+              "score": 0.396,
+              "strategy": "graph-native",
+              "reason": "terms: overview, vesper, debt"
+            }
+          ]
+        },
+        "debt-to-the-glass-syndicate/rewards-consequences": {
+          "hash": "61e61f95e297",
+          "links": [
+            {
+              "to": "missions/The Silver Lantern Cipher.md#the-silver-lantern-cipher/rewards-consequences",
+              "score": 0.964,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rewards & Consequences'; terms: reward, consequenc, lead"
+            },
+            {
+              "to": "missions/Relics of Saint Caelia.md#relics-of-saint-caelia/rewards-consequences",
+              "score": 0.935,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rewards & Consequences'; terms: reward, consequenc, fail"
+            },
+            {
+              "to": "missions/Main Quest - The Sunken Crown.md#main-quest-the-sunken-crown/rewards-consequences",
+              "score": 0.9,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rewards & Consequences'; terms: reward, consequenc, realm"
+            },
+            {
+              "to": "missions/Tides of the Drowned Sovereign.md#tides-of-the-drowned-sovereign/rewards-consequences",
+              "score": 0.888,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rewards & Consequences'; terms: reward, consequenc, ledger"
+            },
+            {
+              "to": "missions/The Missing Inquisitor.md#the-missing-inquisitor/rewards-consequences",
+              "score": 0.874,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rewards & Consequences'; terms: reward, consequenc, consequenc reward"
+            }
+          ]
+        },
+        "debt-to-the-glass-syndicate/secrets-gm-notes": {
+          "hash": "c050e25cac3f",
+          "links": [
+            {
+              "to": "npcs/major/Captain Redrick Hale.md#captain-redrick-hale",
+              "score": 0.752,
+              "strategy": "graph-native",
+              "reason": "mentions 'Captain Redrick Hale'; terms: redrick, hale, captain"
+            },
+            {
+              "to": "npcs/major/Vespera Noctis.md#vespera-noctis",
+              "score": 0.632,
+              "strategy": "graph-native",
+              "reason": "mentions 'Vespera Noctis'; terms: nocti, vesper, vesper nocti"
+            },
+            {
+              "to": "factions/The Glass Syndicate.md#the-glass-syndicate/secrets-gm-notes",
+              "score": 0.447,
+              "strategy": "graph-native",
+              "reason": "terms: gm, note, secret"
+            },
+            {
+              "to": "npcs/minor/Dockmaster Hrolf.md#dockmaster-hrolf/connections-hooks",
+              "score": 0.423,
+              "strategy": "graph-native",
+              "reason": "terms: brib, carg, forc"
+            },
+            {
+              "to": "sessions/Session 11 - Siege of the Lower Docks.md#session-11-siege-of-the-lower-docks/secrets-gm-notes",
+              "score": 0.418,
+              "strategy": "graph-native",
+              "reason": "terms: note, gm, secret"
+            }
+          ]
+        }
+      }
+    },
+    "Main Quest - The Sunken Crown.md": {
+      "hash": "eb38a7c86edd",
+      "sections": {
+        "main-quest-the-sunken-crown": {
+          "hash": "9aa188193d7b",
+          "links": [
+            {
+              "to": "npcs/major/Captain Redrick Hale.md",
+              "score": 0.677,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: The Sunken Crown.md, Debt to the Glass Syndicate.md)"
+            },
+            {
+              "to": "items/The Sunken Crown.md#the-sunken-crown",
+              "score": 0.633,
+              "strategy": "graph-native",
+              "reason": "terms: crown, sunken, sunken crown"
+            },
+            {
+              "to": "sessions/Session 20 - The Sunken Crown.md#session-20-the-sunken-crown/overview",
+              "score": 0.602,
+              "strategy": "graph-native",
+              "reason": "terms: main, crown, sunken"
+            },
+            {
+              "to": "players/Bramwell Ironfoot.md",
+              "score": 0.581,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Sunstone Shard.md, Bounty on the Rust Hound.md)"
+            },
+            {
+              "to": "README.md#the-sunken-crown-of-vaeloria/vault-structure",
+              "score": 0.573,
+              "strategy": "graph-native",
+              "reason": "terms: main, quest, crown"
+            }
+          ]
+        },
+        "main-quest-the-sunken-crown/details": {
+          "hash": "b81eb73e95b8",
+          "links": [
+            {
+              "to": "missions/The Missing Inquisitor.md#the-missing-inquisitor/details",
+              "score": 0.622,
+              "strategy": "graph-native",
+              "reason": "terms: detail, activ, giver"
+            },
+            {
+              "to": "missions/Tides of the Drowned Sovereign.md#tides-of-the-drowned-sovereign/details",
+              "score": 0.622,
+              "strategy": "graph-native",
+              "reason": "terms: detail, activ, giver"
+            },
+            {
+              "to": "missions/The Ashen Blight.md#the-ashen-blight/details",
+              "score": 0.594,
+              "strategy": "graph-native",
+              "reason": "terms: detail, activ, giver"
+            },
+            {
+              "to": "npcs/major/Archon Malakor.md#archon-malakor",
+              "score": 0.585,
+              "strategy": "graph-native",
+              "reason": "mentions 'Archon Malakor'; terms: malakor, archon, archon malakor"
+            },
+            {
+              "to": "missions/Relics of Saint Caelia.md#relics-of-saint-caelia/details",
+              "score": 0.567,
+              "strategy": "graph-native",
+              "reason": "terms: detail, activ, giver"
+            }
+          ]
+        },
+        "main-quest-the-sunken-crown/milestones-objectives": {
+          "hash": "2b2d179aa704",
+          "links": [
+            {
+              "to": "sessions/Session 20 - The Sunken Crown.md#session-20-the-sunken-crown",
+              "score": 0.907,
+              "strategy": "graph-native",
+              "reason": "mentions 'Session 20 - The Sunken Crown'; terms: 20, sunken, crown"
+            },
+            {
+              "to": "items/Sunstone Shard.md#sunstone-shard",
+              "score": 0.61,
+              "strategy": "graph-native",
+              "reason": "mentions 'Sunstone Shard'; terms: shard, sunston, sunston shard"
+            },
+            {
+              "to": "npcs/major/Archon Malakor.md#archon-malakor",
+              "score": 0.551,
+              "strategy": "graph-native",
+              "reason": "mentions 'Archon Malakor'; terms: malakor, archon, archon malakor"
+            },
+            {
+              "to": "sessions/Session 20 - The Sunken Crown.md#session-20-the-sunken-crown/timeline",
+              "score": 0.432,
+              "strategy": "graph-native",
+              "reason": "terms: defeat, 20, sunken"
+            },
+            {
+              "to": "README.md#the-sunken-crown-of-vaeloria/vault-structure",
+              "score": 0.389,
+              "strategy": "graph-native",
+              "reason": "terms: vault, 20, sunken"
+            }
+          ]
+        },
+        "main-quest-the-sunken-crown/overview": {
+          "hash": "be28d6197f77",
+          "links": [
+            {
+              "to": "npcs/major/Archon Malakor.md#archon-malakor",
+              "score": 0.603,
+              "strategy": "graph-native",
+              "reason": "mentions 'Archon Malakor'; terms: malakor, archon, archon malakor"
+            },
+            {
+              "to": "players/House Rules.md#house-rules/overview",
+              "score": 0.534,
+              "strategy": "graph-native",
+              "reason": "terms: campaign, overview, vaelori campaign"
+            },
+            {
+              "to": "players/Party Treasury.md#party-treasury/overview",
+              "score": 0.5,
+              "strategy": "graph-native",
+              "reason": "terms: campaign, overview, vaelori campaign"
+            },
+            {
+              "to": "players/Party Roster.md#party-roster/overview",
+              "score": 0.487,
+              "strategy": "graph-native",
+              "reason": "terms: campaign, overview, within sunken"
+            },
+            {
+              "to": "README.md#the-sunken-crown-of-vaeloria",
+              "score": 0.486,
+              "strategy": "graph-native",
+              "reason": "terms: campaign, crown, sunken"
+            }
+          ]
+        },
+        "main-quest-the-sunken-crown/rewards-consequences": {
+          "hash": "61ad4542cef8",
+          "links": [
+            {
+              "to": "missions/The Silver Lantern Cipher.md#the-silver-lantern-cipher/rewards-consequences",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rewards & Consequences'; terms: reward, consequenc, failur"
+            },
+            {
+              "to": "missions/Bounty on the Rust Hound.md#bounty-on-the-rust-hound/rewards-consequences",
+              "score": 0.999,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rewards & Consequences'; terms: reward, consequenc, result"
+            },
+            {
+              "to": "missions/The Smuggler's Run.md#the-smugglers-run/rewards-consequences",
+              "score": 0.993,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rewards & Consequences'; terms: reward, consequenc, result"
+            },
+            {
+              "to": "missions/Debt to the Glass Syndicate.md#debt-to-the-glass-syndicate/rewards-consequences",
+              "score": 0.904,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rewards & Consequences'; terms: reward, consequenc, realm"
+            },
+            {
+              "to": "missions/Relics of Saint Caelia.md#relics-of-saint-caelia/rewards-consequences",
+              "score": 0.894,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rewards & Consequences'; terms: reward, consequenc, consequenc reward"
+            }
+          ]
+        },
+        "main-quest-the-sunken-crown/secrets-gm-notes": {
+          "hash": "bfad65ebf934",
+          "links": [
+            {
+              "to": "npcs/major/Mira Voss.md#mira-voss",
+              "score": 0.695,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mira Voss'; terms: voss, mira, mira voss"
+            },
+            {
+              "to": "players/Kaelen Voss.md#kaelen-voss",
+              "score": 0.677,
+              "strategy": "graph-native",
+              "reason": "mentions 'Kaelen Voss'; terms: voss, kaelen, kaelen voss"
+            },
+            {
+              "to": "npcs/major/Archon Malakor.md#archon-malakor",
+              "score": 0.594,
+              "strategy": "graph-native",
+              "reason": "mentions 'Archon Malakor'; terms: malakor, archon, archon malakor"
+            },
+            {
+              "to": "factions/The Obsidian Synod.md#the-obsidian-synod/secrets-gm-notes",
+              "score": 0.502,
+              "strategy": "graph-native",
+              "reason": "terms: note, gm, secret"
+            },
+            {
+              "to": "sessions/Session 13 - Echoes of the Shattering.md#session-13-echoes-of-the-shattering/details",
+              "score": 0.446,
+              "strategy": "graph-native",
+              "reason": "terms: drain, life, forc"
+            }
+          ]
+        }
+      }
+    },
+    "Relics of Saint Caelia.md": {
+      "hash": "299dcff39033",
+      "sections": {
+        "relics-of-saint-caelia": {
+          "hash": "6a491b889ceb",
+          "links": [
+            {
+              "to": "players/Sera Vane.md",
+              "score": 0.797,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Drowned Leviathan.md, The Silver Lantern Cipher.md)"
+            },
+            {
+              "to": "npcs/minor/Alchemist Zephyr.md",
+              "score": 0.792,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Bounty on the Rust Hound.md, Debt to the Glass Syndicate.md)"
+            },
+            {
+              "to": "locations/Abbey of Saint Caelia.md#abbey-of-saint-caelia",
+              "score": 0.787,
+              "strategy": "graph-native",
+              "reason": "terms: saint, caeli, of saint"
+            },
+            {
+              "to": "items/Ward-Bell of Saint Caelia.md#ward-bell-of-saint-caelia",
+              "score": 0.72,
+              "strategy": "graph-native",
+              "reason": "terms: saint, caeli, of saint"
+            },
+            {
+              "to": "sessions/Session 04 - The Abbey of Saint Caelia.md#session-04-the-abbey-of-saint-caelia",
+              "score": 0.591,
+              "strategy": "graph-native",
+              "reason": "terms: saint, caeli, of saint"
+            }
+          ]
+        },
+        "relics-of-saint-caelia/details": {
+          "hash": "6b8f3da496b8",
+          "links": [
+            {
+              "to": "npcs/minor/Sister Olenna.md#sister-olenna",
+              "score": 0.991,
+              "strategy": "graph-native",
+              "reason": "mentions 'Sister Olenna'; terms: olenn, sister, sister olenn"
+            },
+            {
+              "to": "missions/The Ashen Blight.md#the-ashen-blight/details",
+              "score": 0.958,
+              "strategy": "graph-native",
+              "reason": "terms: detail, olenn, sister"
+            },
+            {
+              "to": "npcs/major/Brother Aldous.md#brother-aldous",
+              "score": 0.931,
+              "strategy": "graph-native",
+              "reason": "mentions 'Brother Aldous'; terms: aldou, brother, brother aldou"
+            },
+            {
+              "to": "missions/Tides of the Drowned Sovereign.md#tides-of-the-drowned-sovereign/details",
+              "score": 0.857,
+              "strategy": "graph-native",
+              "reason": "terms: detail, olenn, sister"
+            },
+            {
+              "to": "npcs/major/General Corvus Blackthorn.md#general-corvus-blackthorn",
+              "score": 0.788,
+              "strategy": "graph-native",
+              "reason": "mentions 'General Corvus Blackthorn'; terms: corvu, general, blackthorn"
+            }
+          ]
+        },
+        "relics-of-saint-caelia/objectives": {
+          "hash": "bed0ecd72157",
+          "links": [
+            {
+              "to": "locations/Weeping Fen.md#weeping-fen",
+              "score": 0.563,
+              "strategy": "graph-native",
+              "reason": "mentions 'Weeping Fen'; terms: weep, fen, weep fen"
+            },
+            {
+              "to": "items/Ward-Bell of Saint Caelia.md#ward-bell-of-saint-caelia",
+              "score": 0.532,
+              "strategy": "graph-native",
+              "reason": "terms: bell, saint, caeli"
+            },
+            {
+              "to": "sessions/Session 04 - The Abbey of Saint Caelia.md#session-04-the-abbey-of-saint-caelia/overview",
+              "score": 0.444,
+              "strategy": "graph-native",
+              "reason": "terms: caeli, saint, abbe"
+            },
+            {
+              "to": "Rumors and Hooks.md#rumors-and-hooks/the-weeping-fen-and-abbey",
+              "score": 0.425,
+              "strategy": "graph-native",
+              "reason": "terms: bootprint, abbe, weep"
+            },
+            {
+              "to": "bestiary/Saltmarsh Wraith.md#saltmarsh-wraith/lore-weaknesses",
+              "score": 0.413,
+              "strategy": "graph-native",
+              "reason": "terms: return, bell, relic"
+            }
+          ]
+        },
+        "relics-of-saint-caelia/overview": {
+          "hash": "27ab5da79157",
+          "links": [
+            {
+              "to": "npcs/minor/Sister Olenna.md#sister-olenna",
+              "score": 0.794,
+              "strategy": "graph-native",
+              "reason": "mentions 'Sister Olenna'; terms: olenn, sister, sister olenn"
+            },
+            {
+              "to": "sessions/Session 04 - The Abbey of Saint Caelia.md#session-04-the-abbey-of-saint-caelia/overview",
+              "score": 0.792,
+              "strategy": "graph-native",
+              "reason": "terms: caeli, saint, overview"
+            },
+            {
+              "to": "npcs/major/Brother Aldous.md#brother-aldous",
+              "score": 0.749,
+              "strategy": "graph-native",
+              "reason": "mentions 'Brother Aldous'; terms: aldou, brother, brother aldou"
+            },
+            {
+              "to": "items/Ward-Bell of Saint Caelia.md#ward-bell-of-saint-caelia",
+              "score": 0.742,
+              "strategy": "graph-native",
+              "reason": "terms: saint, caeli, bell"
+            },
+            {
+              "to": "locations/Abbey of Saint Caelia.md#abbey-of-saint-caelia",
+              "score": 0.634,
+              "strategy": "graph-native",
+              "reason": "terms: saint, caeli, abbe"
+            }
+          ]
+        },
+        "relics-of-saint-caelia/rewards-consequences": {
+          "hash": "5f21e813fc07",
+          "links": [
+            {
+              "to": "missions/Debt to the Glass Syndicate.md#debt-to-the-glass-syndicate/rewards-consequences",
+              "score": 0.939,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rewards & Consequences'; terms: reward, consequenc, fail"
+            },
+            {
+              "to": "missions/The Missing Inquisitor.md#the-missing-inquisitor/rewards-consequences",
+              "score": 0.905,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rewards & Consequences'; terms: reward, consequenc, consequenc reward"
+            },
+            {
+              "to": "missions/Main Quest - The Sunken Crown.md#main-quest-the-sunken-crown/rewards-consequences",
+              "score": 0.895,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rewards & Consequences'; terms: reward, consequenc, consequenc reward"
+            },
+            {
+              "to": "missions/Tides of the Drowned Sovereign.md#tides-of-the-drowned-sovereign/rewards-consequences",
+              "score": 0.892,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rewards & Consequences'; terms: reward, consequenc, consequenc reward"
+            },
+            {
+              "to": "missions/The Silver Lantern Cipher.md#the-silver-lantern-cipher/rewards-consequences",
+              "score": 0.88,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rewards & Consequences'; terms: reward, consequenc, consequenc reward"
+            }
+          ]
+        },
+        "relics-of-saint-caelia/secrets-gm-notes": {
+          "hash": "6b2abb2ebc7d",
+          "links": [
+            {
+              "to": "npcs/major/General Corvus Blackthorn.md#general-corvus-blackthorn",
+              "score": 0.768,
+              "strategy": "graph-native",
+              "reason": "mentions 'General Corvus Blackthorn'; terms: corvu, general, blackthorn"
+            },
+            {
+              "to": "sessions/Session 19 - March on Ironspire.md#session-19-march-on-ironspire/secrets-gm-notes",
+              "score": 0.489,
+              "strategy": "graph-native",
+              "reason": "terms: gm, note, secret"
+            },
+            {
+              "to": "sessions/Session 11 - Siege of the Lower Docks.md#session-11-siege-of-the-lower-docks/secrets-gm-notes",
+              "score": 0.456,
+              "strategy": "graph-native",
+              "reason": "terms: note, gm, secret"
+            },
+            {
+              "to": "npcs/minor/Dockmaster Hrolf.md#dockmaster-hrolf/secrets-gm-notes",
+              "score": 0.446,
+              "strategy": "graph-native",
+              "reason": "terms: note, gm, agent"
+            },
+            {
+              "to": "npcs/minor/Sister Olenna.md#sister-olenna/secrets-gm-notes",
+              "score": 0.44,
+              "strategy": "graph-native",
+              "reason": "terms: note, gm, secret"
+            }
+          ]
+        }
+      }
+    },
+    "Secrets of Khaz-Durel.md": {
+      "hash": "6ba5d58367c8",
+      "sections": {
+        "secrets-of-khaz-durel": {
+          "hash": "4be0bdc44ddd",
+          "links": [
+            {
+              "to": "locations/Khaz-Durel.md#khaz-durel",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Khaz-Durel'; terms: khaz, durel, khaz durel"
+            },
+            {
+              "to": "npcs/major/Archon Malakor.md",
+              "score": 0.759,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Obsidian Golem.md, Ironspire Garrison.md)"
+            },
+            {
+              "to": "history/The Dwarven Schism of Khaz-Durel.md#the-dwarven-schism-of-khaz-durel",
+              "score": 0.738,
+              "strategy": "graph-native",
+              "reason": "terms: khaz, durel, of khaz"
+            },
+            {
+              "to": "players/Kaelen Voss.md",
+              "score": 0.652,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Main Quest - The Sunken Crown.md, The Missing Inquisitor.md)"
+            },
+            {
+              "to": "sessions/Session 09 - Descent to Khaz-Durel.md#session-09-descent-to-khaz-durel",
+              "score": 0.552,
+              "strategy": "graph-native",
+              "reason": "terms: durel, khaz, khaz durel"
+            }
+          ]
+        },
+        "secrets-of-khaz-durel/key-milestones": {
+          "hash": "e16560fed4cd",
+          "links": [
+            {
+              "to": "npcs/major/High Forgemaster Torin.md#high-forgemaster-torin",
+              "score": 0.7,
+              "strategy": "graph-native",
+              "reason": "mentions 'High Forgemaster Torin'; terms: forgemaster, torin, high"
+            },
+            {
+              "to": "npcs/major/General Corvus Blackthorn.md#general-corvus-blackthorn",
+              "score": 0.665,
+              "strategy": "graph-native",
+              "reason": "mentions 'General Corvus Blackthorn'; terms: corvu, general, blackthorn"
+            },
+            {
+              "to": "npcs/minor/Garrick the Bellfounder.md#garrick-the-bellfounder",
+              "score": 0.66,
+              "strategy": "graph-native",
+              "reason": "mentions 'Garrick the Bellfounder'; terms: bellfounder, garrick, garrick bellfounder"
+            },
+            {
+              "to": "bestiary/Obsidian Golem.md#obsidian-golem",
+              "score": 0.581,
+              "strategy": "graph-native",
+              "reason": "mentions 'Obsidian Golem'; terms: golem, obsidian, obsidian golem"
+            },
+            {
+              "to": "items/Sunstone Shard.md#sunstone-shard",
+              "score": 0.58,
+              "strategy": "graph-native",
+              "reason": "mentions 'Sunstone Shard'; terms: shard, sunston, sunston shard"
+            }
+          ]
+        },
+        "secrets-of-khaz-durel/objectives": {
+          "hash": "78a8905f0f7b",
+          "links": [
+            {
+              "to": "npcs/major/High Forgemaster Torin.md#high-forgemaster-torin",
+              "score": 0.733,
+              "strategy": "graph-native",
+              "reason": "mentions 'High Forgemaster Torin'; terms: forgemaster, torin, high"
+            },
+            {
+              "to": "items/Sunstone Shard.md#sunstone-shard",
+              "score": 0.606,
+              "strategy": "graph-native",
+              "reason": "mentions 'Sunstone Shard'; terms: shard, sunston, sunston shard"
+            },
+            {
+              "to": "locations/Khaz-Durel.md#khaz-durel",
+              "score": 0.572,
+              "strategy": "graph-native",
+              "reason": "mentions 'Khaz-Durel'; terms: khaz, durel, khaz durel"
+            },
+            {
+              "to": "factions/Ironspire Garrison.md#ironspire-garrison",
+              "score": 0.566,
+              "strategy": "graph-native",
+              "reason": "mentions 'Ironspire Garrison'; terms: garrison, ironspir, ironspir garrison"
+            },
+            {
+              "to": "sessions/Session 09 - Descent to Khaz-Durel.md#session-09-descent-to-khaz-durel/key-events",
+              "score": 0.492,
+              "strategy": "graph-native",
+              "reason": "terms: entr, confront, gate"
+            }
+          ]
+        },
+        "secrets-of-khaz-durel/quest-overview": {
+          "hash": "555aa5e42170",
+          "links": [
+            {
+              "to": "history/The Dwarven Schism of Khaz-Durel.md#the-dwarven-schism-of-khaz-durel",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Dwarven Schism of Khaz-Durel'; terms: dwarven, schism, khaz"
+            },
+            {
+              "to": "npcs/major/High Forgemaster Torin.md#high-forgemaster-torin",
+              "score": 0.834,
+              "strategy": "graph-native",
+              "reason": "mentions 'High Forgemaster Torin'; terms: forgemaster, torin, high"
+            },
+            {
+              "to": "players/Bramwell Ironfoot.md#bramwell-ironfoot",
+              "score": 0.704,
+              "strategy": "graph-native",
+              "reason": "mentions 'Bramwell Ironfoot'; terms: bramwell, ironfoot, bramwell ironfoot"
+            },
+            {
+              "to": "locations/Khaz-Durel.md#khaz-durel",
+              "score": 0.698,
+              "strategy": "graph-native",
+              "reason": "mentions 'Khaz-Durel'; terms: khaz, durel, khaz durel"
+            },
+            {
+              "to": "sessions/Session 09 - Descent to Khaz-Durel.md#session-09-descent-to-khaz-durel/overview",
+              "score": 0.683,
+              "strategy": "graph-native",
+              "reason": "terms: khaz, durel, forgemaster"
+            }
+          ]
+        },
+        "secrets-of-khaz-durel/rewards-and-consequences": {
+          "hash": "72edee0a6c1c",
+          "links": [
+            {
+              "to": "missions/Relics of Saint Caelia.md#relics-of-saint-caelia/rewards-consequences",
+              "score": 0.727,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rewards & Consequences'; terms: reward, consequenc, reward consequenc"
+            },
+            {
+              "to": "missions/Tides of the Drowned Sovereign.md#tides-of-the-drowned-sovereign/rewards-consequences",
+              "score": 0.725,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rewards & Consequences'; terms: reward, consequenc, break"
+            },
+            {
+              "to": "missions/The Missing Inquisitor.md#the-missing-inquisitor/rewards-consequences",
+              "score": 0.715,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rewards & Consequences'; terms: reward, consequenc, reward consequenc"
+            },
+            {
+              "to": "missions/Main Quest - The Sunken Crown.md#main-quest-the-sunken-crown/rewards-consequences",
+              "score": 0.702,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rewards & Consequences'; terms: reward, consequenc, reward consequenc"
+            },
+            {
+              "to": "missions/Debt to the Glass Syndicate.md#debt-to-the-glass-syndicate/rewards-consequences",
+              "score": 0.7,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rewards & Consequences'; terms: reward, consequenc, reward consequenc"
+            }
+          ]
+        }
+      }
+    },
+    "The Ashen Blight.md": {
+      "hash": "6f2a86802c05",
+      "sections": {
+        "the-ashen-blight": {
+          "hash": "c5f3e127b884",
+          "links": [
+            {
+              "to": "history/The First Ashen Blight.md#the-first-ashen-blight",
+              "score": 0.855,
+              "strategy": "graph-native",
+              "reason": "terms: ashen, blight, ashen blight"
+            },
+            {
+              "to": "missions/The Smuggler's Run.md",
+              "score": 0.85,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Circle of the Fen.md, Bounty on the Rust Hound.md)"
+            },
+            {
+              "to": "sessions/Session 04 - The Abbey of Saint Caelia.md",
+              "score": 0.85,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: The First Ashen Blight.md, Alchemical Blight Vial.md)"
+            },
+            {
+              "to": "sessions/Session 03 - Into the Weeping Fen.md#session-03-into-the-weeping-fen/overview",
+              "score": 0.362,
+              "strategy": "graph-native",
+              "reason": "terms: ashen, blight, ashen blight"
+            },
+            {
+              "to": "players/House Rules.md#house-rules/ashen-blight-corruption-clock",
+              "score": 0.348,
+              "strategy": "graph-native",
+              "reason": "terms: ashen, blight, ashen blight"
+            }
+          ]
+        },
+        "the-ashen-blight/details": {
+          "hash": "13612edcb878",
+          "links": [
+            {
+              "to": "missions/Relics of Saint Caelia.md#relics-of-saint-caelia/details",
+              "score": 0.966,
+              "strategy": "graph-native",
+              "reason": "terms: detail, olenn, sister"
+            },
+            {
+              "to": "missions/Tides of the Drowned Sovereign.md#tides-of-the-drowned-sovereign/details",
+              "score": 0.835,
+              "strategy": "graph-native",
+              "reason": "terms: detail, activ, npcs"
+            },
+            {
+              "to": "Rumors and Hooks.md#rumors-and-hooks/the-weeping-fen-and-abbey",
+              "score": 0.832,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Weeping Fen and Abbey'; terms: abbe, fen, weep"
+            },
+            {
+              "to": "npcs/minor/Sister Olenna.md#sister-olenna",
+              "score": 0.801,
+              "strategy": "graph-native",
+              "reason": "mentions 'Sister Olenna'; terms: olenn, sister, sister olenn"
+            },
+            {
+              "to": "npcs/minor/Alchemist Zephyr.md#alchemist-zephyr",
+              "score": 0.794,
+              "strategy": "graph-native",
+              "reason": "mentions 'Alchemist Zephyr'; terms: zephyr, alchemist, alchemist zephyr"
+            }
+          ]
+        },
+        "the-ashen-blight/objectives": {
+          "hash": "f2d9b6c89882",
+          "links": [
+            {
+              "to": "npcs/minor/Alchemist Zephyr.md#alchemist-zephyr",
+              "score": 0.682,
+              "strategy": "graph-native",
+              "reason": "mentions 'Alchemist Zephyr'; terms: zephyr, alchemist, alchemist zephyr"
+            },
+            {
+              "to": "locations/Abbey of Saint Caelia.md#abbey-of-saint-caelia",
+              "score": 0.411,
+              "strategy": "graph-native",
+              "reason": "terms: abbe, saint, caeli"
+            },
+            {
+              "to": "sessions/Session 03 - Into the Weeping Fen.md#session-03-into-the-weeping-fen/loot-clues",
+              "score": 0.403,
+              "strategy": "graph-native",
+              "reason": "terms: sampl, collect, moss"
+            },
+            {
+              "to": "items/Ward-Bell of Saint Caelia.md#ward-bell-of-saint-caelia/history-provenance",
+              "score": 0.373,
+              "strategy": "graph-native",
+              "reason": "terms: caeli, saint, of abbe"
+            },
+            {
+              "to": "npcs/minor/Sister Olenna.md#sister-olenna/overview",
+              "score": 0.354,
+              "strategy": "graph-native",
+              "reason": "terms: abbe, of abbe, caeli"
+            }
+          ]
+        },
+        "the-ashen-blight/overview": {
+          "hash": "e2781af3ca0f",
+          "links": [
+            {
+              "to": "players/Orin Mossback.md#orin-mossback",
+              "score": 0.709,
+              "strategy": "graph-native",
+              "reason": "mentions 'Orin Mossback'; terms: mossback, orin, orin mossback"
+            },
+            {
+              "to": "locations/Weeping Fen.md#weeping-fen",
+              "score": 0.643,
+              "strategy": "graph-native",
+              "reason": "mentions 'Weeping Fen'; terms: weep, fen, weep fen"
+            },
+            {
+              "to": "sessions/Session 03 - Into the Weeping Fen.md#session-03-into-the-weeping-fen/overview",
+              "score": 0.353,
+              "strategy": "graph-native",
+              "reason": "terms: overview, weep, fen"
+            },
+            {
+              "to": "sessions/Session 02 - The Smuggler's Ledger.md#session-02-the-smugglers-ledger/next-session-hooks",
+              "score": 0.328,
+              "strategy": "graph-native",
+              "reason": "terms: mossback, orin, of weep"
+            },
+            {
+              "to": "sessions/Session 03 - Into the Weeping Fen.md#session-03-into-the-weeping-fen/summary",
+              "score": 0.311,
+              "strategy": "graph-native",
+              "reason": "terms: weep, fen, mossback"
+            }
+          ]
+        },
+        "the-ashen-blight/rewards-consequences": {
+          "hash": "ff1de28d2464",
+          "links": [
+            {
+              "to": "missions/Tides of the Drowned Sovereign.md#tides-of-the-drowned-sovereign/rewards-consequences",
+              "score": 0.873,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rewards & Consequences'; terms: reward, consequenc, rare"
+            },
+            {
+              "to": "missions/Relics of Saint Caelia.md#relics-of-saint-caelia/rewards-consequences",
+              "score": 0.865,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rewards & Consequences'; terms: reward, consequenc, consequenc reward"
+            },
+            {
+              "to": "missions/The Missing Inquisitor.md#the-missing-inquisitor/rewards-consequences",
+              "score": 0.857,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rewards & Consequences'; terms: reward, consequenc, consequenc reward"
+            },
+            {
+              "to": "missions/Main Quest - The Sunken Crown.md#main-quest-the-sunken-crown/rewards-consequences",
+              "score": 0.849,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rewards & Consequences'; terms: reward, consequenc, consequenc reward"
+            },
+            {
+              "to": "missions/Debt to the Glass Syndicate.md#debt-to-the-glass-syndicate/rewards-consequences",
+              "score": 0.844,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rewards & Consequences'; terms: reward, consequenc, consequenc reward"
+            }
+          ]
+        },
+        "the-ashen-blight/secrets-gm-notes": {
+          "hash": "7e4533f2dcc5",
+          "links": [
+            {
+              "to": "npcs/minor/Old Mags.md#old-mags",
+              "score": 0.683,
+              "strategy": "graph-native",
+              "reason": "mentions 'Old Mags'; terms: mags, old, old mags"
+            },
+            {
+              "to": "missions/Relics of Saint Caelia.md#relics-of-saint-caelia/secrets-gm-notes",
+              "score": 0.367,
+              "strategy": "graph-native",
+              "reason": "terms: gm, note, secret"
+            },
+            {
+              "to": "npcs/minor/Sister Olenna.md#sister-olenna/secrets-gm-notes",
+              "score": 0.355,
+              "strategy": "graph-native",
+              "reason": "terms: note, gm, secret"
+            },
+            {
+              "to": "npcs/minor/Dockmaster Hrolf.md#dockmaster-hrolf/secrets-gm-notes",
+              "score": 0.354,
+              "strategy": "graph-native",
+              "reason": "terms: note, gm, secret"
+            },
+            {
+              "to": "npcs/minor/Lord Cassian Vane.md#lord-cassian-vane/secrets-gm-notes",
+              "score": 0.354,
+              "strategy": "graph-native",
+              "reason": "terms: note, gm, secret"
+            }
+          ]
+        }
+      }
+    },
+    "The Missing Inquisitor.md": {
+      "hash": "95646c7a7842",
+      "sections": {
+        "the-missing-inquisitor": {
+          "hash": "9792741ad9d4",
+          "links": [
+            {
+              "to": "sessions/Session 14 - Rust Wastes Crossing.md",
+              "score": 0.738,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: The Obsidian Synod.md, Bounty on the Rust Hound.md)"
+            },
+            {
+              "to": "factions/The Silver Lanterns.md",
+              "score": 0.718,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Ironspire Garrison.md, The Glass Syndicate.md)"
+            }
+          ]
+        },
+        "the-missing-inquisitor/details": {
+          "hash": "84815719be30",
+          "links": [
+            {
+              "to": "npcs/minor/Scribe Fenwick.md#scribe-fenwick",
+              "score": 0.933,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scribe Fenwick'; terms: fenwick, scrib, scrib fenwick"
+            },
+            {
+              "to": "missions/Tides of the Drowned Sovereign.md#tides-of-the-drowned-sovereign/details",
+              "score": 0.749,
+              "strategy": "graph-native",
+              "reason": "terms: detail, activ, npcs"
+            },
+            {
+              "to": "missions/The Silver Lantern Cipher.md#the-silver-lantern-cipher/details",
+              "score": 0.733,
+              "strategy": "graph-native",
+              "reason": "terms: detail, fenwick, scrib"
+            },
+            {
+              "to": "npcs/major/Mira Voss.md#mira-voss",
+              "score": 0.717,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mira Voss'; terms: voss, mira, mira voss"
+            },
+            {
+              "to": "missions/The Ashen Blight.md#the-ashen-blight/details",
+              "score": 0.708,
+              "strategy": "graph-native",
+              "reason": "terms: detail, activ, giver"
+            }
+          ]
+        },
+        "the-missing-inquisitor/objectives": {
+          "hash": "24c123e5d3d0",
+          "links": [
+            {
+              "to": "npcs/minor/Scribe Fenwick.md#scribe-fenwick",
+              "score": 0.738,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scribe Fenwick'; terms: scrib, fenwick, scrib fenwick"
+            },
+            {
+              "to": "locations/Whispering Pines.md#whispering-pines",
+              "score": 0.642,
+              "strategy": "graph-native",
+              "reason": "mentions 'Whispering Pines'; terms: pine, whisper, whisper pine"
+            },
+            {
+              "to": "npcs/major/Mira Voss.md#mira-voss",
+              "score": 0.597,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mira Voss'; terms: mira, voss, mira voss"
+            },
+            {
+              "to": "README.md#the-sunken-crown-of-vaeloria/campaign-overview",
+              "score": 0.457,
+              "strategy": "graph-native",
+              "reason": "terms: uncover, meet, archiv"
+            },
+            {
+              "to": "npcs/major/Mira Voss.md#mira-voss/overview",
+              "score": 0.395,
+              "strategy": "graph-native",
+              "reason": "terms: mira, voss, librar"
+            }
+          ]
+        },
+        "the-missing-inquisitor/overview": {
+          "hash": "5279a9ebce79",
+          "links": [
+            {
+              "to": "npcs/major/Mira Voss.md#mira-voss",
+              "score": 0.717,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mira Voss'; terms: voss, mira, mira voss"
+            },
+            {
+              "to": "players/Kaelen Voss.md#kaelen-voss",
+              "score": 0.699,
+              "strategy": "graph-native",
+              "reason": "mentions 'Kaelen Voss'; terms: voss, kaelen, kaelen voss"
+            },
+            {
+              "to": "npcs/minor/Scribe Fenwick.md#scribe-fenwick/connections-hooks",
+              "score": 0.355,
+              "strategy": "graph-native",
+              "reason": "terms: last, trac, voss"
+            },
+            {
+              "to": "sessions/Session 01 - Rain Over Duskport.md#session-01-rain-over-duskport/key-events",
+              "score": 0.341,
+              "strategy": "graph-native",
+              "reason": "terms: trac, vanish, without"
+            },
+            {
+              "to": "sessions/Session 12 - The Sunken Library.md#session-12-the-sunken-library/overview",
+              "score": 0.312,
+              "strategy": "graph-native",
+              "reason": "terms: voss, overview, sister"
+            }
+          ]
+        },
+        "the-missing-inquisitor/rewards-consequences": {
+          "hash": "b00f2eb9cd71",
+          "links": [
+            {
+              "to": "missions/The Silver Lantern Cipher.md#the-silver-lantern-cipher/rewards-consequences",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rewards & Consequences'; terms: reward, consequenc, execution"
+            },
+            {
+              "to": "missions/Main Quest - The Sunken Crown.md#main-quest-the-sunken-crown/rewards-consequences",
+              "score": 0.908,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rewards & Consequences'; terms: reward, consequenc, quest"
+            },
+            {
+              "to": "missions/Relics of Saint Caelia.md#relics-of-saint-caelia/rewards-consequences",
+              "score": 0.905,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rewards & Consequences'; terms: reward, consequenc, consequenc reward"
+            },
+            {
+              "to": "missions/Tides of the Drowned Sovereign.md#tides-of-the-drowned-sovereign/rewards-consequences",
+              "score": 0.884,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rewards & Consequences'; terms: reward, consequenc, consequenc reward"
+            },
+            {
+              "to": "missions/Debt to the Glass Syndicate.md#debt-to-the-glass-syndicate/rewards-consequences",
+              "score": 0.878,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rewards & Consequences'; terms: reward, consequenc, consequenc reward"
+            }
+          ]
+        },
+        "the-missing-inquisitor/secrets-gm-notes": {
+          "hash": "2cdfc6462012",
+          "links": [
+            {
+              "to": "npcs/minor/Scribe Fenwick.md#scribe-fenwick",
+              "score": 0.72,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scribe Fenwick'; terms: fenwick, scrib, scrib fenwick"
+            },
+            {
+              "to": "npcs/major/Mira Voss.md#mira-voss",
+              "score": 0.639,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mira Voss'; terms: mira, voss, mira voss"
+            },
+            {
+              "to": "factions/The Glass Syndicate.md#the-glass-syndicate",
+              "score": 0.609,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Glass Syndicate'; terms: glas, syndicat, glas syndicat"
+            },
+            {
+              "to": "npcs/major/Archon Malakor.md#archon-malakor",
+              "score": 0.596,
+              "strategy": "graph-native",
+              "reason": "mentions 'Archon Malakor'; terms: malakor, archon, archon malakor"
+            },
+            {
+              "to": "sessions/Session 16 - The Obsidian Banquet.md#session-16-the-obsidian-banquet/secrets-gm-notes",
+              "score": 0.536,
+              "strategy": "graph-native",
+              "reason": "terms: gm, note, secret"
+            }
+          ]
+        }
+      }
+    },
+    "The Silver Lantern Cipher.md": {
+      "hash": "a8359e86b4fc",
+      "sections": {
+        "the-silver-lantern-cipher": {
+          "hash": "22edfeb8c783",
+          "links": [
+            {
+              "to": "factions/The Silver Lanterns.md#the-silver-lanterns",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Silver Lanterns'; terms: lantern, silver, silver lantern"
+            },
+            {
+              "to": "Campaign Bible.md",
+              "score": 0.57,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: The Silver Lanterns.md, Whisper the Crow.md)"
+            },
+            {
+              "to": "players/Lyra Thorne.md",
+              "score": 0.57,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: The Silver Lanterns.md, Debt to the Glass Syndicate.md)"
+            },
+            {
+              "to": "sessions/Session 17 - Betrayal of the Lantern.md#session-17-betrayal-of-the-lantern/secrets-gm-notes",
+              "score": 0.267,
+              "strategy": "graph-native",
+              "reason": "terms: lantern, silver, silver lantern"
+            },
+            {
+              "to": "sessions/Session 17 - Betrayal of the Lantern.md#session-17-betrayal-of-the-lantern/overview",
+              "score": 0.25,
+              "strategy": "graph-native",
+              "reason": "terms: lantern, silver, silver lantern"
+            }
+          ]
+        },
+        "the-silver-lantern-cipher/details": {
+          "hash": "27483dcd48f8",
+          "links": [
+            {
+              "to": "npcs/major/Lady Evelina Ashford.md#lady-evelina-ashford",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lady Evelina Ashford'; terms: evelin, ashford, lady"
+            },
+            {
+              "to": "npcs/minor/Lord Cassian Vane.md#lord-cassian-vane",
+              "score": 0.835,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lord Cassian Vane'; terms: cassian, lord, vane"
+            },
+            {
+              "to": "missions/The Missing Inquisitor.md#the-missing-inquisitor/details",
+              "score": 0.733,
+              "strategy": "graph-native",
+              "reason": "terms: detail, scrib, fenwick"
+            },
+            {
+              "to": "npcs/minor/Scribe Fenwick.md#scribe-fenwick",
+              "score": 0.717,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scribe Fenwick'; terms: fenwick, scrib, scrib fenwick"
+            },
+            {
+              "to": "missions/Tides of the Drowned Sovereign.md#tides-of-the-drowned-sovereign/details",
+              "score": 0.679,
+              "strategy": "graph-native",
+              "reason": "terms: detail, activ, npcs"
+            }
+          ]
+        },
+        "the-silver-lantern-cipher/objectives": {
+          "hash": "c947f9aefb19",
+          "links": [
+            {
+              "to": "npcs/major/Lady Evelina Ashford.md#lady-evelina-ashford",
+              "score": 0.731,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lady Evelina Ashford'; terms: evelin, ashford, lady"
+            },
+            {
+              "to": "npcs/major/Whisper the Crow.md#whisper-the-crow/secrets-gm-notes",
+              "score": 0.371,
+              "strategy": "graph-native",
+              "reason": "terms: privat, ashford privat, hidden"
+            },
+            {
+              "to": "npcs/major/Lady Evelina Ashford.md#lady-evelina-ashford/overview",
+              "score": 0.286,
+              "strategy": "graph-native",
+              "reason": "terms: gala, ashford, evelin"
+            },
+            {
+              "to": "Timeline.md#timeline-of-vaeloria/recent-history-251412-ae",
+              "score": 0.257,
+              "strategy": "graph-native",
+              "reason": "terms: evelin, ashford, lady"
+            },
+            {
+              "to": "npcs/minor/Lord Cassian Vane.md#lord-cassian-vane/details-background",
+              "score": 0.241,
+              "strategy": "graph-native",
+              "reason": "terms: aristocrat, ashford, evelin"
+            }
+          ]
+        },
+        "the-silver-lantern-cipher/overview": {
+          "hash": "df4abb9fe050",
+          "links": [
+            {
+              "to": "npcs/major/Lady Evelina Ashford.md#lady-evelina-ashford",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lady Evelina Ashford'; terms: evelin, ashford, lady"
+            },
+            {
+              "to": "factions/The Silver Lanterns.md#the-silver-lanterns",
+              "score": 0.605,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Silver Lanterns'; terms: lantern, silver, silver lantern"
+            },
+            {
+              "to": "Rumors and Hooks.md#rumors-and-hooks/high-society-and-synod-whispers",
+              "score": 0.523,
+              "strategy": "graph-native",
+              "reason": "terms: societ, ashford, evelin"
+            },
+            {
+              "to": "npcs/major/Lady Evelina Ashford.md#lady-evelina-ashford/overview",
+              "score": 0.513,
+              "strategy": "graph-native",
+              "reason": "terms: ashford, evelin, lady"
+            },
+            {
+              "to": "npcs/minor/Lord Cassian Vane.md#lord-cassian-vane/connections-hooks",
+              "score": 0.473,
+              "strategy": "graph-native",
+              "reason": "terms: correspondenc, infiltrat, societ"
+            }
+          ]
+        },
+        "the-silver-lantern-cipher/rewards-consequences": {
+          "hash": "f2b6bf628045",
+          "links": [
+            {
+              "to": "missions/The Missing Inquisitor.md#the-missing-inquisitor/rewards-consequences",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rewards & Consequences'; terms: reward, consequenc, execution"
+            },
+            {
+              "to": "missions/Main Quest - The Sunken Crown.md#main-quest-the-sunken-crown/rewards-consequences",
+              "score": 0.997,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rewards & Consequences'; terms: reward, consequenc, failur"
+            },
+            {
+              "to": "missions/Debt to the Glass Syndicate.md#debt-to-the-glass-syndicate/rewards-consequences",
+              "score": 0.964,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rewards & Consequences'; terms: reward, consequenc, lead"
+            },
+            {
+              "to": "missions/Relics of Saint Caelia.md#relics-of-saint-caelia/rewards-consequences",
+              "score": 0.865,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rewards & Consequences'; terms: reward, consequenc, consequenc reward"
+            },
+            {
+              "to": "missions/Tides of the Drowned Sovereign.md#tides-of-the-drowned-sovereign/rewards-consequences",
+              "score": 0.849,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rewards & Consequences'; terms: reward, consequenc, consequenc reward"
+            }
+          ]
+        },
+        "the-silver-lantern-cipher/secrets-gm-notes": {
+          "hash": "124d32f83931",
+          "links": [
+            {
+              "to": "npcs/minor/Lord Cassian Vane.md#lord-cassian-vane",
+              "score": 0.818,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lord Cassian Vane'; terms: cassian, lord, vane"
+            },
+            {
+              "to": "sessions/Session 15 - Blood at Highcrown.md#session-15-blood-at-highcrown/secrets-gm-notes",
+              "score": 0.606,
+              "strategy": "graph-native",
+              "reason": "terms: suspect, true, note"
+            },
+            {
+              "to": "npcs/minor/Lord Cassian Vane.md#lord-cassian-vane/secrets-gm-notes",
+              "score": 0.53,
+              "strategy": "graph-native",
+              "reason": "terms: cassian, lord, note"
+            },
+            {
+              "to": "players/Sera Vane.md#sera-vane/secrets-gm-notes",
+              "score": 0.515,
+              "strategy": "graph-native",
+              "reason": "terms: gm, note, secret"
+            },
+            {
+              "to": "npcs/minor/Lord Cassian Vane.md#lord-cassian-vane/overview",
+              "score": 0.472,
+              "strategy": "graph-native",
+              "reason": "terms: cassian, lord, leverag"
+            }
+          ]
+        }
+      }
+    },
+    "The Smuggler's Run.md": {
+      "hash": "418ce04e777c",
+      "sections": {
+        "the-smugglers-run": {
+          "hash": "f4ffcb31c0f0",
+          "links": [
+            {
+              "to": "missions/The Ashen Blight.md",
+              "score": 0.85,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Circle of the Fen.md, Bounty on the Rust Hound.md)"
+            },
+            {
+              "to": "npcs/minor/Alchemist Zephyr.md",
+              "score": 0.679,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: The Glass Syndicate.md, Bounty on the Rust Hound.md)"
+            }
+          ]
+        },
+        "the-smugglers-run/details": {
+          "hash": "b2a654efb7a5",
+          "links": [
+            {
+              "to": "npcs/major/Captain Redrick Hale.md#captain-redrick-hale",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Captain Redrick Hale'; terms: redrick, hale, captain"
+            },
+            {
+              "to": "Rumors and Hooks.md#rumors-and-hooks/duskport-docks",
+              "score": 0.856,
+              "strategy": "graph-native",
+              "reason": "mentions 'Duskport Docks'; terms: dock, hale, redrick"
+            },
+            {
+              "to": "missions/Debt to the Glass Syndicate.md#debt-to-the-glass-syndicate/details",
+              "score": 0.783,
+              "strategy": "graph-native",
+              "reason": "terms: detail, npcs, giver"
+            },
+            {
+              "to": "npcs/minor/Dockmaster Hrolf.md#dockmaster-hrolf",
+              "score": 0.764,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dockmaster Hrolf'; terms: dockmaster, hrolf, dockmaster hrolf"
+            },
+            {
+              "to": "missions/Bounty on the Rust Hound.md#bounty-on-the-rust-hound/details",
+              "score": 0.757,
+              "strategy": "graph-native",
+              "reason": "terms: detail, availabl, rattl"
+            }
+          ]
+        },
+        "the-smugglers-run/objectives": {
+          "hash": "12ec3d96805d",
+          "links": [
+            {
+              "to": "npcs/minor/Dockmaster Hrolf.md#dockmaster-hrolf",
+              "score": 0.661,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dockmaster Hrolf'; terms: dockmaster, hrolf, dockmaster hrolf"
+            },
+            {
+              "to": "sessions/Session 02 - The Smuggler's Ledger.md#session-02-the-smugglers-ledger/summary",
+              "score": 0.439,
+              "strategy": "graph-native",
+              "reason": "terms: crat, cover, fog"
+            },
+            {
+              "to": "sessions/Session 11 - Siege of the Lower Docks.md#session-11-siege-of-the-lower-docks/details",
+              "score": 0.416,
+              "strategy": "graph-native",
+              "reason": "terms: onto, cover, fog"
+            },
+            {
+              "to": "Rumors and Hooks.md#rumors-and-hooks/duskport-docks",
+              "score": 0.333,
+              "strategy": "graph-native",
+              "reason": "terms: buyer, crat, bell"
+            },
+            {
+              "to": "npcs/major/Vespera Noctis.md#vespera-noctis/relationships",
+              "score": 0.321,
+              "strategy": "graph-native",
+              "reason": "terms: harbor, run, patrol"
+            }
+          ]
+        },
+        "the-smugglers-run/overview": {
+          "hash": "965f2b87d180",
+          "links": [
+            {
+              "to": "npcs/major/Captain Redrick Hale.md#captain-redrick-hale",
+              "score": 0.812,
+              "strategy": "graph-native",
+              "reason": "mentions 'Captain Redrick Hale'; terms: redrick, hale, captain"
+            },
+            {
+              "to": "npcs/minor/Dockmaster Hrolf.md#dockmaster-hrolf",
+              "score": 0.743,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dockmaster Hrolf'; terms: dockmaster, hrolf, dockmaster hrolf"
+            },
+            {
+              "to": "Rumors and Hooks.md#rumors-and-hooks/duskport-docks",
+              "score": 0.478,
+              "strategy": "graph-native",
+              "reason": "terms: past, ship, bell"
+            },
+            {
+              "to": "sessions/Session 02 - The Smuggler's Ledger.md#session-02-the-smugglers-ledger/overview",
+              "score": 0.422,
+              "strategy": "graph-native",
+              "reason": "terms: overview, hrolf, dockmaster"
+            },
+            {
+              "to": "npcs/minor/Dockmaster Hrolf.md#dockmaster-hrolf/connections-hooks",
+              "score": 0.367,
+              "strategy": "graph-native",
+              "reason": "terms: hrolf, need, ship"
+            }
+          ]
+        },
+        "the-smugglers-run/rewards-consequences": {
+          "hash": "5fe69482d670",
+          "links": [
+            {
+              "to": "missions/Bounty on the Rust Hound.md#bounty-on-the-rust-hound/rewards-consequences",
+              "score": 0.991,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rewards & Consequences'; terms: reward, consequenc, result"
+            },
+            {
+              "to": "missions/Main Quest - The Sunken Crown.md#main-quest-the-sunken-crown/rewards-consequences",
+              "score": 0.99,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rewards & Consequences'; terms: reward, consequenc, result"
+            },
+            {
+              "to": "missions/The Missing Inquisitor.md#the-missing-inquisitor/rewards-consequences",
+              "score": 0.858,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rewards & Consequences'; terms: reward, consequenc, consequenc reward"
+            },
+            {
+              "to": "missions/Relics of Saint Caelia.md#relics-of-saint-caelia/rewards-consequences",
+              "score": 0.855,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rewards & Consequences'; terms: reward, consequenc, consequenc reward"
+            },
+            {
+              "to": "missions/Tides of the Drowned Sovereign.md#tides-of-the-drowned-sovereign/rewards-consequences",
+              "score": 0.837,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rewards & Consequences'; terms: reward, consequenc, consequenc reward"
+            }
+          ]
+        },
+        "the-smugglers-run/secrets-gm-notes": {
+          "hash": "b310b4bfb392",
+          "links": [
+            {
+              "to": "npcs/minor/Dockmaster Hrolf.md#dockmaster-hrolf",
+              "score": 0.724,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dockmaster Hrolf'; terms: dockmaster, hrolf, dockmaster hrolf"
+            },
+            {
+              "to": "factions/Ironspire Garrison.md#ironspire-garrison",
+              "score": 0.612,
+              "strategy": "graph-native",
+              "reason": "mentions 'Ironspire Garrison'; terms: garrison, ironspir, ironspir garrison"
+            },
+            {
+              "to": "factions/The Glass Syndicate.md#the-glass-syndicate",
+              "score": 0.607,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Glass Syndicate'; terms: glas, syndicat, glas syndicat"
+            },
+            {
+              "to": "npcs/minor/Dockmaster Hrolf.md#dockmaster-hrolf/secrets-gm-notes",
+              "score": 0.536,
+              "strategy": "graph-native",
+              "reason": "terms: hrolf, brib, note"
+            },
+            {
+              "to": "sessions/Session 14 - Rust Wastes Crossing.md#session-14-rust-wastes-crossing/secrets-gm-notes",
+              "score": 0.528,
+              "strategy": "graph-native",
+              "reason": "terms: avoid, secret, note"
+            }
+          ]
+        }
+      }
+    },
+    "Tides of the Drowned Sovereign.md": {
+      "hash": "4b388c4dbba3",
+      "sections": {
+        "tides-of-the-drowned-sovereign": {
+          "hash": "4114d10e54be",
+          "links": [
+            {
+              "to": "npcs/major/Archon Malakor.md",
+              "score": 0.671,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Treaty of the Saltmarsh.md, Main Quest - The Sunken Crown.md)"
+            },
+            {
+              "to": "sessions/Session 14 - Rust Wastes Crossing.md",
+              "score": 0.615,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Drowned Leviathan.md, Bounty on the Rust Hound.md)"
+            },
+            {
+              "to": "sessions/Session 18 - The Drowned Sovereign's Bargain.md#session-18-the-drowned-sovereigns-bargain",
+              "score": 0.499,
+              "strategy": "graph-native",
+              "reason": "terms: sovereign, drown, drown sovereign"
+            },
+            {
+              "to": "bestiary/Drowned Leviathan.md#drowned-leviathan/overview",
+              "score": 0.428,
+              "strategy": "graph-native",
+              "reason": "terms: drown, tide, sovereign"
+            },
+            {
+              "to": "sessions/Session 18 - The Drowned Sovereign's Bargain.md#session-18-the-drowned-sovereigns-bargain/timeline",
+              "score": 0.33,
+              "strategy": "graph-native",
+              "reason": "terms: sovereign, drown, drown sovereign"
+            }
+          ]
+        },
+        "tides-of-the-drowned-sovereign/details": {
+          "hash": "72fae7ce086d",
+          "links": [
+            {
+              "to": "npcs/major/The Pale Ferryman.md#the-pale-ferryman",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Pale Ferryman'; terms: ferryman, pale, pale ferryman"
+            },
+            {
+              "to": "missions/Relics of Saint Caelia.md#relics-of-saint-caelia/details",
+              "score": 0.85,
+              "strategy": "graph-native",
+              "reason": "terms: detail, olenn, sister"
+            },
+            {
+              "to": "missions/The Ashen Blight.md#the-ashen-blight/details",
+              "score": 0.844,
+              "strategy": "graph-native",
+              "reason": "terms: detail, activ, giver"
+            },
+            {
+              "to": "npcs/minor/Sister Olenna.md#sister-olenna",
+              "score": 0.813,
+              "strategy": "graph-native",
+              "reason": "mentions 'Sister Olenna'; terms: olenn, sister, sister olenn"
+            },
+            {
+              "to": "missions/The Missing Inquisitor.md#the-missing-inquisitor/details",
+              "score": 0.749,
+              "strategy": "graph-native",
+              "reason": "terms: detail, activ, giver"
+            }
+          ]
+        },
+        "tides-of-the-drowned-sovereign/objectives": {
+          "hash": "adc0b1d5b9b6",
+          "links": [
+            {
+              "to": "npcs/major/The Pale Ferryman.md#the-pale-ferryman",
+              "score": 0.668,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Pale Ferryman'; terms: ferryman, pale, pale ferryman"
+            },
+            {
+              "to": "sessions/Session 05 - Bells of the Saltmarsh.md#session-05-bells-of-the-saltmarsh/overview",
+              "score": 0.461,
+              "strategy": "graph-native",
+              "reason": "terms: whisp, meet, ferryman"
+            },
+            {
+              "to": "npcs/major/The Pale Ferryman.md#the-pale-ferryman/overview",
+              "score": 0.355,
+              "strategy": "graph-native",
+              "reason": "terms: ferryman, pale, sovereign"
+            },
+            {
+              "to": "history/Treaty of the Saltmarsh.md#treaty-of-the-saltmarsh/terms-of-the-compact",
+              "score": 0.278,
+              "strategy": "graph-native",
+              "reason": "terms: oath, tide, drown"
+            },
+            {
+              "to": "sessions/Session 05 - Bells of the Saltmarsh.md#session-05-bells-of-the-saltmarsh/key-events",
+              "score": 0.273,
+              "strategy": "graph-native",
+              "reason": "terms: skeletal, echo, ferryman"
+            }
+          ]
+        },
+        "tides-of-the-drowned-sovereign/overview": {
+          "hash": "c177482bb1af",
+          "links": [
+            {
+              "to": "players/Sera Vane.md#sera-vane",
+              "score": 0.656,
+              "strategy": "graph-native",
+              "reason": "mentions 'Sera Vane'; terms: sera, vane, sera vane"
+            },
+            {
+              "to": "npcs/major/The Pale Ferryman.md#the-pale-ferryman/overview",
+              "score": 0.466,
+              "strategy": "graph-native",
+              "reason": "terms: shroud, overview, mist"
+            },
+            {
+              "to": "history/Treaty of the Saltmarsh.md#treaty-of-the-saltmarsh/legacy-in-412-ae",
+              "score": 0.439,
+              "strategy": "graph-native",
+              "reason": "terms: warlock, pact, warlock pact"
+            },
+            {
+              "to": "sessions/Session 04 - The Abbey of Saint Caelia.md#session-04-the-abbey-of-saint-caelia/next-session-hooks",
+              "score": 0.42,
+              "strategy": "graph-native",
+              "reason": "terms: expans, saltmarsh to, expans of"
+            },
+            {
+              "to": "history/Treaty of the Saltmarsh.md#treaty-of-the-saltmarsh/terms-of-the-compact",
+              "score": 0.41,
+              "strategy": "graph-native",
+              "reason": "terms: term, saltmarsh, saltmarsh to"
+            }
+          ]
+        },
+        "tides-of-the-drowned-sovereign/rewards-consequences": {
+          "hash": "00250c1c7b3b",
+          "links": [
+            {
+              "to": "missions/Debt to the Glass Syndicate.md#debt-to-the-glass-syndicate/rewards-consequences",
+              "score": 0.889,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rewards & Consequences'; terms: reward, consequenc, ledger"
+            },
+            {
+              "to": "missions/Relics of Saint Caelia.md#relics-of-saint-caelia/rewards-consequences",
+              "score": 0.889,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rewards & Consequences'; terms: reward, consequenc, consequenc reward"
+            },
+            {
+              "to": "missions/The Missing Inquisitor.md#the-missing-inquisitor/rewards-consequences",
+              "score": 0.881,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rewards & Consequences'; terms: reward, consequenc, consequenc reward"
+            },
+            {
+              "to": "missions/The Ashen Blight.md#the-ashen-blight/rewards-consequences",
+              "score": 0.878,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rewards & Consequences'; terms: reward, consequenc, rare"
+            },
+            {
+              "to": "missions/Main Quest - The Sunken Crown.md#main-quest-the-sunken-crown/rewards-consequences",
+              "score": 0.872,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rewards & Consequences'; terms: reward, consequenc, consequenc reward"
+            }
+          ]
+        },
+        "tides-of-the-drowned-sovereign/secrets-gm-notes": {
+          "hash": "57b77e0583d6",
+          "links": [
+            {
+              "to": "npcs/major/The Pale Ferryman.md#the-pale-ferryman",
+              "score": 0.725,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Pale Ferryman'; terms: ferryman, pale, pale ferryman"
+            },
+            {
+              "to": "npcs/major/Whisper the Crow.md#whisper-the-crow",
+              "score": 0.677,
+              "strategy": "graph-native",
+              "reason": "mentions 'Whisper the Crow'; terms: crow, whisper, whisper crow"
+            },
+            {
+              "to": "npcs/major/The Pale Ferryman.md#the-pale-ferryman/overview",
+              "score": 0.431,
+              "strategy": "graph-native",
+              "reason": "terms: ferryman, pale, ferryman is"
+            },
+            {
+              "to": "players/Sera Vane.md#sera-vane/secrets-gm-notes",
+              "score": 0.417,
+              "strategy": "graph-native",
+              "reason": "terms: gm, note, secret"
+            },
+            {
+              "to": "sessions/Session 17 - Betrayal of the Lantern.md#session-17-betrayal-of-the-lantern/secrets-gm-notes",
+              "score": 0.373,
+              "strategy": "graph-native",
+              "reason": "terms: note, gm, secret"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

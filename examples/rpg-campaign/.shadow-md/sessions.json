@@ -1,0 +1,4083 @@
+{
+  "version": 1,
+  "files": {
+    "Session 01 - Rain Over Duskport.md": {
+      "hash": "26a23a93d3c1",
+      "sections": {
+        "session-01-rain-over-duskport": {
+          "hash": "3039566fc165",
+          "links": [
+            {
+              "to": "history/Reign of King Aurelius IV.md",
+              "score": 0.85,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Timeline.md, Rise of the Obsidian Synod.md)"
+            },
+            {
+              "to": "history/The First Ashen Blight.md",
+              "score": 0.85,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Timeline.md, Rise of the Obsidian Synod.md)"
+            },
+            {
+              "to": "README.md#the-sunken-crown-of-vaeloria/vault-structure",
+              "score": 0.531,
+              "strategy": "graph-native",
+              "reason": "terms: rain, 01, duskport"
+            },
+            {
+              "to": "Timeline.md#timeline-of-vaeloria/recent-history-251412-ae",
+              "score": 0.507,
+              "strategy": "graph-native",
+              "reason": "terms: 01, rain, duskport"
+            },
+            {
+              "to": "npcs/major/Lady Evelina Ashford.md#lady-evelina-ashford/secrets-gm-notes",
+              "score": 0.215,
+              "strategy": "graph-native",
+              "reason": "terms: 01, session 01, session"
+            }
+          ]
+        },
+        "session-01-rain-over-duskport/key-events": {
+          "hash": "04a0d4678c5c",
+          "links": [
+            {
+              "to": "npcs/major/Lady Evelina Ashford.md#lady-evelina-ashford",
+              "score": 0.708,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lady Evelina Ashford'; terms: ashford, evelin, lady"
+            },
+            {
+              "to": "history/The Dwarven Schism of Khaz-Durel.md#the-dwarven-schism-of-khaz-durel/key-events",
+              "score": 0.555,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, lower"
+            },
+            {
+              "to": "history/The Smuggler Wars.md#the-smuggler-wars/key-events",
+              "score": 0.555,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, lower"
+            },
+            {
+              "to": "history/Rise of the Obsidian Synod.md#rise-of-the-obsidian-synod/key-events",
+              "score": 0.532,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, arcan"
+            },
+            {
+              "to": "history/The Shattering of Vaeloria.md#the-shattering-of-vaeloria/key-events",
+              "score": 0.53,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, seal"
+            }
+          ]
+        },
+        "session-01-rain-over-duskport/loot-clues": {
+          "hash": "0efbc8942dcb",
+          "links": [
+            {
+              "to": "sessions/Session 02 - The Smuggler's Ledger.md#session-02-the-smugglers-ledger/loot-clues",
+              "score": 0.89,
+              "strategy": "graph-native",
+              "reason": "mentions 'Loot & Clues'; terms: clue, loot, bear"
+            },
+            {
+              "to": "sessions/Session 10 - The Forge Awakens.md#session-10-the-forge-awakens/loot-clues",
+              "score": 0.683,
+              "strategy": "graph-native",
+              "reason": "mentions 'Loot & Clues'; terms: clue, loot, loot clue"
+            },
+            {
+              "to": "sessions/Session 03 - Into the Weeping Fen.md#session-03-into-the-weeping-fen/loot-clues",
+              "score": 0.682,
+              "strategy": "graph-native",
+              "reason": "mentions 'Loot & Clues'; terms: clue, loot, loot clue"
+            },
+            {
+              "to": "sessions/Session 07 - Ambush at Whispering Pines.md#session-07-ambush-at-whispering-pines/loot-clues",
+              "score": 0.68,
+              "strategy": "graph-native",
+              "reason": "mentions 'Loot & Clues'; terms: clue, loot, bear"
+            },
+            {
+              "to": "sessions/Session 05 - Bells of the Saltmarsh.md#session-05-bells-of-the-saltmarsh/loot-clues",
+              "score": 0.671,
+              "strategy": "graph-native",
+              "reason": "mentions 'Loot & Clues'; terms: clue, loot, loot clue"
+            }
+          ]
+        },
+        "session-01-rain-over-duskport/next-session-hooks": {
+          "hash": "4f61ffd5ef31",
+          "links": [
+            {
+              "to": "sessions/Session 08 - The Porcelain Mask.md#session-08-the-porcelain-mask/next-session-hooks",
+              "score": 0.869,
+              "strategy": "graph-native",
+              "reason": "mentions 'Next Session Hooks'; terms: next, hook, down"
+            },
+            {
+              "to": "sessions/Session 04 - The Abbey of Saint Caelia.md#session-04-the-abbey-of-saint-caelia/next-session-hooks",
+              "score": 0.866,
+              "strategy": "graph-native",
+              "reason": "mentions 'Next Session Hooks'; terms: next, hook, track"
+            },
+            {
+              "to": "sessions/Session 02 - The Smuggler's Ledger.md#session-02-the-smugglers-ledger/next-session-hooks",
+              "score": 0.86,
+              "strategy": "graph-native",
+              "reason": "mentions 'Next Session Hooks'; terms: next, hook, ledger"
+            },
+            {
+              "to": "sessions/Session 05 - Bells of the Saltmarsh.md#session-05-bells-of-the-saltmarsh/next-session-hooks",
+              "score": 0.847,
+              "strategy": "graph-native",
+              "reason": "mentions 'Next Session Hooks'; terms: next, hook, session"
+            },
+            {
+              "to": "sessions/Session 07 - Ambush at Whispering Pines.md#session-07-ambush-at-whispering-pines/next-session-hooks",
+              "score": 0.828,
+              "strategy": "graph-native",
+              "reason": "mentions 'Next Session Hooks'; terms: next, hook, session"
+            }
+          ]
+        },
+        "session-01-rain-over-duskport/overview": {
+          "hash": "5c70ffc46e54",
+          "links": [
+            {
+              "to": "npcs/major/Lady Evelina Ashford.md#lady-evelina-ashford",
+              "score": 0.819,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lady Evelina Ashford'; terms: evelin, ashford, lady"
+            },
+            {
+              "to": "players/Party Roster.md#party-roster",
+              "score": 0.766,
+              "strategy": "graph-native",
+              "reason": "mentions 'Party Roster'; terms: roster, part, part roster"
+            },
+            {
+              "to": "players/Orin Mossback.md#orin-mossback",
+              "score": 0.658,
+              "strategy": "graph-native",
+              "reason": "mentions 'Orin Mossback'; terms: mossback, orin, orin mossback"
+            },
+            {
+              "to": "Campaign Bible.md#campaign-bible/the-party",
+              "score": 0.657,
+              "strategy": "graph-native",
+              "reason": "terms: anna, kasi, marek"
+            },
+            {
+              "to": "players/Bramwell Ironfoot.md#bramwell-ironfoot",
+              "score": 0.654,
+              "strategy": "graph-native",
+              "reason": "mentions 'Bramwell Ironfoot'; terms: ironfoot, bramwell, bramwell ironfoot"
+            }
+          ]
+        },
+        "session-01-rain-over-duskport/summary": {
+          "hash": "d841f78a188e",
+          "links": [
+            {
+              "to": "npcs/major/Lady Evelina Ashford.md#lady-evelina-ashford",
+              "score": 0.69,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lady Evelina Ashford'; terms: evelin, ashford, lady"
+            },
+            {
+              "to": "npcs/minor/Barkeep Borin.md#barkeep-borin",
+              "score": 0.661,
+              "strategy": "graph-native",
+              "reason": "mentions 'Barkeep Borin'; terms: barkeep, borin, barkeep borin"
+            },
+            {
+              "to": "players/Party Roster.md#party-roster/key-assets-connections",
+              "score": 0.406,
+              "strategy": "graph-native",
+              "reason": "terms: borin, barkeep, lantern"
+            },
+            {
+              "to": "players/Downtime Log.md#downtime-log/carousing-socializing",
+              "score": 0.396,
+              "strategy": "graph-native",
+              "reason": "terms: gath, borin, barkeep"
+            },
+            {
+              "to": "Timeline.md#timeline-of-vaeloria/recent-history-251412-ae",
+              "score": 0.386,
+              "strategy": "graph-native",
+              "reason": "terms: rain, adventur, lantern"
+            }
+          ]
+        }
+      }
+    },
+    "Session 02 - The Smuggler's Ledger.md": {
+      "hash": "989b521836ae",
+      "sections": {
+        "session-02-the-smugglers-ledger": {
+          "hash": "78ceecdc5839",
+          "links": [
+            {
+              "to": "players/Lyra Thorne.md",
+              "score": 0.674,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: The Glass Syndicate.md, Whisper the Crow.md)"
+            },
+            {
+              "to": "sessions/Session 06 - Ruins of Old Vaeloria.md",
+              "score": 0.643,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Session 01 - Rain Over Duskport.md, Session 03 - Into the Weeping Fen.md)"
+            }
+          ]
+        },
+        "session-02-the-smugglers-ledger/key-events": {
+          "hash": "9012cd544efa",
+          "links": [
+            {
+              "to": "sessions/Session 03 - Into the Weeping Fen.md#session-03-into-the-weeping-fen/key-events",
+              "score": 0.757,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, rott"
+            },
+            {
+              "to": "npcs/major/Captain Redrick Hale.md#captain-redrick-hale",
+              "score": 0.682,
+              "strategy": "graph-native",
+              "reason": "mentions 'Captain Redrick Hale'; terms: redrick, hale, captain"
+            },
+            {
+              "to": "npcs/minor/Dockmaster Hrolf.md#dockmaster-hrolf",
+              "score": 0.622,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dockmaster Hrolf'; terms: dockmaster, hrolf, dockmaster hrolf"
+            },
+            {
+              "to": "npcs/major/Whisper the Crow.md#whisper-the-crow",
+              "score": 0.592,
+              "strategy": "graph-native",
+              "reason": "mentions 'Whisper the Crow'; terms: crow, whisper, whisper crow"
+            },
+            {
+              "to": "npcs/major/Vespera Noctis.md#vespera-noctis",
+              "score": 0.576,
+              "strategy": "graph-native",
+              "reason": "mentions 'Vespera Noctis'; terms: nocti, vesper, vesper nocti"
+            }
+          ]
+        },
+        "session-02-the-smugglers-ledger/loot-clues": {
+          "hash": "b09c5b4a4698",
+          "links": [
+            {
+              "to": "sessions/Session 01 - Rain Over Duskport.md#session-01-rain-over-duskport/loot-clues",
+              "score": 0.894,
+              "strategy": "graph-native",
+              "reason": "mentions 'Loot & Clues'; terms: clue, loot, bear"
+            },
+            {
+              "to": "sessions/Session 04 - The Abbey of Saint Caelia.md#session-04-the-abbey-of-saint-caelia/loot-clues",
+              "score": 0.671,
+              "strategy": "graph-native",
+              "reason": "mentions 'Loot & Clues'; terms: loot, clue, contain"
+            },
+            {
+              "to": "npcs/minor/Dockmaster Hrolf.md#dockmaster-hrolf",
+              "score": 0.666,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dockmaster Hrolf'; terms: dockmaster, hrolf, dockmaster hrolf"
+            },
+            {
+              "to": "sessions/Session 03 - Into the Weeping Fen.md#session-03-into-the-weeping-fen/loot-clues",
+              "score": 0.663,
+              "strategy": "graph-native",
+              "reason": "mentions 'Loot & Clues'; terms: loot, clue, loot clue"
+            },
+            {
+              "to": "sessions/Session 07 - Ambush at Whispering Pines.md#session-07-ambush-at-whispering-pines/loot-clues",
+              "score": 0.66,
+              "strategy": "graph-native",
+              "reason": "mentions 'Loot & Clues'; terms: loot, clue, bear"
+            }
+          ]
+        },
+        "session-02-the-smugglers-ledger/next-session-hooks": {
+          "hash": "50217d63ae78",
+          "links": [
+            {
+              "to": "sessions/Session 04 - The Abbey of Saint Caelia.md#session-04-the-abbey-of-saint-caelia/next-session-hooks",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Next Session Hooks'; terms: next, hook, expans"
+            },
+            {
+              "to": "sessions/Session 05 - Bells of the Saltmarsh.md#session-05-bells-of-the-saltmarsh/next-session-hooks",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Next Session Hooks'; terms: next, hook, follow"
+            },
+            {
+              "to": "sessions/Session 08 - The Porcelain Mask.md#session-08-the-porcelain-mask/next-session-hooks",
+              "score": 0.891,
+              "strategy": "graph-native",
+              "reason": "mentions 'Next Session Hooks'; terms: next, hook, session"
+            },
+            {
+              "to": "sessions/Session 03 - Into the Weeping Fen.md#session-03-into-the-weeping-fen/next-session-hooks",
+              "score": 0.889,
+              "strategy": "graph-native",
+              "reason": "mentions 'Next Session Hooks'; terms: next, hook, session"
+            },
+            {
+              "to": "sessions/Session 07 - Ambush at Whispering Pines.md#session-07-ambush-at-whispering-pines/next-session-hooks",
+              "score": 0.88,
+              "strategy": "graph-native",
+              "reason": "mentions 'Next Session Hooks'; terms: next, hook, session"
+            }
+          ]
+        },
+        "session-02-the-smugglers-ledger/overview": {
+          "hash": "6f4fc9e514bc",
+          "links": [
+            {
+              "to": "npcs/major/Captain Redrick Hale.md#captain-redrick-hale",
+              "score": 0.825,
+              "strategy": "graph-native",
+              "reason": "mentions 'Captain Redrick Hale'; terms: redrick, hale, captain"
+            },
+            {
+              "to": "npcs/minor/Dockmaster Hrolf.md#dockmaster-hrolf",
+              "score": 0.756,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dockmaster Hrolf'; terms: dockmaster, hrolf, dockmaster hrolf"
+            },
+            {
+              "to": "npcs/major/Whisper the Crow.md#whisper-the-crow",
+              "score": 0.71,
+              "strategy": "graph-native",
+              "reason": "mentions 'Whisper the Crow'; terms: crow, whisper, whisper crow"
+            },
+            {
+              "to": "factions/The Glass Syndicate.md#the-glass-syndicate",
+              "score": 0.631,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Glass Syndicate'; terms: glas, syndicat, glas syndicat"
+            },
+            {
+              "to": "sessions/Session 01 - Rain Over Duskport.md#session-01-rain-over-duskport/overview",
+              "score": 0.629,
+              "strategy": "graph-native",
+              "reason": "terms: smog, overview, salt"
+            }
+          ]
+        },
+        "session-02-the-smugglers-ledger/summary": {
+          "hash": "ace770e20091",
+          "links": [
+            {
+              "to": "npcs/minor/Dockmaster Hrolf.md#dockmaster-hrolf",
+              "score": 0.636,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dockmaster Hrolf'; terms: dockmaster, hrolf, dockmaster hrolf"
+            },
+            {
+              "to": "missions/The Smuggler's Run.md#the-smugglers-run/objectives",
+              "score": 0.439,
+              "strategy": "graph-native",
+              "reason": "terms: crat, cover, fog"
+            },
+            {
+              "to": "sessions/Session 11 - Siege of the Lower Docks.md#session-11-siege-of-the-lower-docks/details",
+              "score": 0.401,
+              "strategy": "graph-native",
+              "reason": "terms: timber, cover, detail"
+            },
+            {
+              "to": "npcs/major/Whisper the Crow.md#whisper-the-crow/overview",
+              "score": 0.373,
+              "strategy": "graph-native",
+              "reason": "terms: adventur, lower, dock"
+            },
+            {
+              "to": "sessions/Session 11 - Siege of the Lower Docks.md#session-11-siege-of-the-lower-docks/overview",
+              "score": 0.345,
+              "strategy": "graph-native",
+              "reason": "terms: summar, lower, way"
+            }
+          ]
+        }
+      }
+    },
+    "Session 03 - Into the Weeping Fen.md": {
+      "hash": "f7c3c46fcb30",
+      "sections": {
+        "session-03-into-the-weeping-fen": {
+          "hash": "dc999759230e",
+          "links": [
+            {
+              "to": "locations/Weeping Fen.md#weeping-fen",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Weeping Fen'; terms: weep, fen, weep fen"
+            },
+            {
+              "to": "sessions/Session 09 - Descent to Khaz-Durel.md",
+              "score": 0.85,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: The First Ashen Blight.md, Session 01 - Rain Over Duskport.md)"
+            },
+            {
+              "to": "history/The Shattering of Vaeloria.md",
+              "score": 0.781,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Founding of Duskport.md, The First Ashen Blight.md)"
+            },
+            {
+              "to": "locations/Weeping Fen.md#weeping-fen/overview",
+              "score": 0.255,
+              "strategy": "graph-native",
+              "reason": "terms: fen, weep, weep fen"
+            },
+            {
+              "to": "missions/The Ashen Blight.md#the-ashen-blight/details",
+              "score": 0.226,
+              "strategy": "graph-native",
+              "reason": "terms: fen, weep, weep fen"
+            }
+          ]
+        },
+        "session-03-into-the-weeping-fen/key-events": {
+          "hash": "d0d115bb8dbc",
+          "links": [
+            {
+              "to": "sessions/Session 02 - The Smuggler's Ledger.md#session-02-the-smugglers-ledger/key-events",
+              "score": 0.756,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, rott"
+            },
+            {
+              "to": "bestiary/Ashen Stalker.md#ashen-stalker",
+              "score": 0.658,
+              "strategy": "graph-native",
+              "reason": "mentions 'Ashen Stalker'; terms: stalker, ashen, ashen stalker"
+            },
+            {
+              "to": "sessions/Session 06 - Ruins of Old Vaeloria.md#session-06-ruins-of-old-vaeloria/key-events",
+              "score": 0.648,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, navigat"
+            },
+            {
+              "to": "npcs/minor/Old Mags.md#old-mags",
+              "score": 0.598,
+              "strategy": "graph-native",
+              "reason": "mentions 'Old Mags'; terms: mags, old, old mags"
+            },
+            {
+              "to": "history/The First Ashen Blight.md#the-first-ashen-blight/key-events",
+              "score": 0.587,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, bitter"
+            }
+          ]
+        },
+        "session-03-into-the-weeping-fen/loot-clues": {
+          "hash": "0f330e0e6247",
+          "links": [
+            {
+              "to": "sessions/Session 05 - Bells of the Saltmarsh.md#session-05-bells-of-the-saltmarsh/loot-clues",
+              "score": 0.695,
+              "strategy": "graph-native",
+              "reason": "mentions 'Loot & Clues'; terms: loot, clue, loot clue"
+            },
+            {
+              "to": "sessions/Session 10 - The Forge Awakens.md#session-10-the-forge-awakens/loot-clues",
+              "score": 0.681,
+              "strategy": "graph-native",
+              "reason": "mentions 'Loot & Clues'; terms: loot, clue, loot clue"
+            },
+            {
+              "to": "sessions/Session 04 - The Abbey of Saint Caelia.md#session-04-the-abbey-of-saint-caelia/loot-clues",
+              "score": 0.678,
+              "strategy": "graph-native",
+              "reason": "mentions 'Loot & Clues'; terms: loot, clue, alchemical"
+            },
+            {
+              "to": "sessions/Session 06 - Ruins of Old Vaeloria.md#session-06-ruins-of-old-vaeloria/loot-clues",
+              "score": 0.675,
+              "strategy": "graph-native",
+              "reason": "mentions 'Loot & Clues'; terms: loot, clue, loot clue"
+            },
+            {
+              "to": "sessions/Session 08 - The Porcelain Mask.md#session-08-the-porcelain-mask/loot-clues",
+              "score": 0.675,
+              "strategy": "graph-native",
+              "reason": "mentions 'Loot & Clues'; terms: loot, clue, reveal"
+            }
+          ]
+        },
+        "session-03-into-the-weeping-fen/next-session-hooks": {
+          "hash": "a7103c6293ea",
+          "links": [
+            {
+              "to": "sessions/Session 05 - Bells of the Saltmarsh.md#session-05-bells-of-the-saltmarsh/next-session-hooks",
+              "score": 0.941,
+              "strategy": "graph-native",
+              "reason": "mentions 'Next Session Hooks'; terms: next, hook, toward"
+            },
+            {
+              "to": "sessions/Session 04 - The Abbey of Saint Caelia.md#session-04-the-abbey-of-saint-caelia/next-session-hooks",
+              "score": 0.938,
+              "strategy": "graph-native",
+              "reason": "mentions 'Next Session Hooks'; terms: next, hook, session"
+            },
+            {
+              "to": "sessions/Session 08 - The Porcelain Mask.md#session-08-the-porcelain-mask/next-session-hooks",
+              "score": 0.871,
+              "strategy": "graph-native",
+              "reason": "mentions 'Next Session Hooks'; terms: next, hook, session"
+            },
+            {
+              "to": "sessions/Session 07 - Ambush at Whispering Pines.md#session-07-ambush-at-whispering-pines/next-session-hooks",
+              "score": 0.866,
+              "strategy": "graph-native",
+              "reason": "mentions 'Next Session Hooks'; terms: next, hook, session"
+            },
+            {
+              "to": "sessions/Session 10 - The Forge Awakens.md#session-10-the-forge-awakens/next-session-hooks",
+              "score": 0.853,
+              "strategy": "graph-native",
+              "reason": "mentions 'Next Session Hooks'; terms: next, hook, session"
+            }
+          ]
+        },
+        "session-03-into-the-weeping-fen/overview": {
+          "hash": "3601fce259f5",
+          "links": [
+            {
+              "to": "bestiary/Ashen Stalker.md#ashen-stalker",
+              "score": 0.861,
+              "strategy": "graph-native",
+              "reason": "mentions 'Ashen Stalker'; terms: stalker, ashen, ashen stalker"
+            },
+            {
+              "to": "locations/Weeping Fen.md#weeping-fen",
+              "score": 0.8,
+              "strategy": "graph-native",
+              "reason": "mentions 'Weeping Fen'; terms: fen, weep, weep fen"
+            },
+            {
+              "to": "sessions/Session 05 - Bells of the Saltmarsh.md#session-05-bells-of-the-saltmarsh/overview",
+              "score": 0.757,
+              "strategy": "graph-native",
+              "reason": "terms: ii, fight, overview"
+            },
+            {
+              "to": "missions/The Ashen Blight.md#the-ashen-blight",
+              "score": 0.733,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Ashen Blight'; terms: ashen, blight, ashen blight"
+            },
+            {
+              "to": "npcs/minor/Old Mags.md#old-mags",
+              "score": 0.721,
+              "strategy": "graph-native",
+              "reason": "mentions 'Old Mags'; terms: mags, old, old mags"
+            }
+          ]
+        },
+        "session-03-into-the-weeping-fen/summary": {
+          "hash": "b1a79979d29d",
+          "links": [
+            {
+              "to": "npcs/minor/Old Mags.md#old-mags",
+              "score": 0.599,
+              "strategy": "graph-native",
+              "reason": "mentions 'Old Mags'; terms: mags, old, old mags"
+            },
+            {
+              "to": "players/Orin Mossback.md#orin-mossback",
+              "score": 0.57,
+              "strategy": "graph-native",
+              "reason": "mentions 'Orin Mossback'; terms: mossback, orin, orin mossback"
+            },
+            {
+              "to": "locations/Weeping Fen.md#weeping-fen",
+              "score": 0.528,
+              "strategy": "graph-native",
+              "reason": "mentions 'Weeping Fen'; terms: weep, fen, weep fen"
+            },
+            {
+              "to": "npcs/minor/Old Mags.md#old-mags/overview",
+              "score": 0.494,
+              "strategy": "graph-native",
+              "reason": "terms: herbalist, reclusiv, she"
+            },
+            {
+              "to": "sessions/Session 11 - Siege of the Lower Docks.md#session-11-siege-of-the-lower-docks/overview",
+              "score": 0.344,
+              "strategy": "graph-native",
+              "reason": "terms: summar, way, rout"
+            }
+          ]
+        }
+      }
+    },
+    "Session 04 - The Abbey of Saint Caelia.md": {
+      "hash": "3defdcaf5cd5",
+      "sections": {
+        "session-04-the-abbey-of-saint-caelia": {
+          "hash": "740fa1db5bda",
+          "links": [
+            {
+              "to": "locations/Abbey of Saint Caelia.md#abbey-of-saint-caelia",
+              "score": 0.987,
+              "strategy": "graph-native",
+              "reason": "terms: abbe, saint, caeli"
+            },
+            {
+              "to": "history/The Dwarven Schism of Khaz-Durel.md",
+              "score": 0.85,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Reign of King Aurelius IV.md, The First Ashen Blight.md)"
+            },
+            {
+              "to": "history/The Shattering of Vaeloria.md",
+              "score": 0.85,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Reign of King Aurelius IV.md, The First Ashen Blight.md)"
+            },
+            {
+              "to": "missions/Relics of Saint Caelia.md#relics-of-saint-caelia",
+              "score": 0.591,
+              "strategy": "graph-native",
+              "reason": "terms: saint, caeli, of saint"
+            },
+            {
+              "to": "items/Ward-Bell of Saint Caelia.md#ward-bell-of-saint-caelia",
+              "score": 0.573,
+              "strategy": "graph-native",
+              "reason": "terms: saint, caeli, of saint"
+            }
+          ]
+        },
+        "session-04-the-abbey-of-saint-caelia/key-events": {
+          "hash": "c77de51b1700",
+          "links": [
+            {
+              "to": "items/Alchemical Blight Vial.md#alchemical-blight-vial",
+              "score": 0.734,
+              "strategy": "graph-native",
+              "reason": "mentions 'Alchemical Blight Vial'; terms: vial, alchemical, blight"
+            },
+            {
+              "to": "sessions/Session 05 - Bells of the Saltmarsh.md#session-05-bells-of-the-saltmarsh/key-events",
+              "score": 0.586,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, key event"
+            },
+            {
+              "to": "players/Bramwell Ironfoot.md#bramwell-ironfoot",
+              "score": 0.578,
+              "strategy": "graph-native",
+              "reason": "mentions 'Bramwell Ironfoot'; terms: ironfoot, bramwell, bramwell ironfoot"
+            },
+            {
+              "to": "players/Sera Vane.md#sera-vane",
+              "score": 0.556,
+              "strategy": "graph-native",
+              "reason": "mentions 'Sera Vane'; terms: sera, vane, sera vane"
+            },
+            {
+              "to": "history/The Smuggler Wars.md#the-smuggler-wars/key-events",
+              "score": 0.554,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, night"
+            }
+          ]
+        },
+        "session-04-the-abbey-of-saint-caelia/loot-clues": {
+          "hash": "57a26685a872",
+          "links": [
+            {
+              "to": "items/Alchemical Blight Vial.md#alchemical-blight-vial",
+              "score": 0.78,
+              "strategy": "graph-native",
+              "reason": "mentions 'Alchemical Blight Vial'; terms: vial, alchemical, blight"
+            },
+            {
+              "to": "sessions/Session 03 - Into the Weeping Fen.md#session-03-into-the-weeping-fen/loot-clues",
+              "score": 0.679,
+              "strategy": "graph-native",
+              "reason": "mentions 'Loot & Clues'; terms: loot, clue, alchemical"
+            },
+            {
+              "to": "sessions/Session 08 - The Porcelain Mask.md#session-08-the-porcelain-mask/loot-clues",
+              "score": 0.676,
+              "strategy": "graph-native",
+              "reason": "mentions 'Loot & Clues'; terms: loot, clue, grant"
+            },
+            {
+              "to": "sessions/Session 02 - The Smuggler's Ledger.md#session-02-the-smugglers-ledger/loot-clues",
+              "score": 0.668,
+              "strategy": "graph-native",
+              "reason": "mentions 'Loot & Clues'; terms: loot, clue, contain"
+            },
+            {
+              "to": "npcs/major/Brother Aldous.md#brother-aldous",
+              "score": 0.667,
+              "strategy": "graph-native",
+              "reason": "mentions 'Brother Aldous'; terms: aldou, brother, brother aldou"
+            }
+          ]
+        },
+        "session-04-the-abbey-of-saint-caelia/next-session-hooks": {
+          "hash": "fff5d4fe489d",
+          "links": [
+            {
+              "to": "sessions/Session 02 - The Smuggler's Ledger.md#session-02-the-smugglers-ledger/next-session-hooks",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Next Session Hooks'; terms: next, hook, expans"
+            },
+            {
+              "to": "sessions/Session 05 - Bells of the Saltmarsh.md#session-05-bells-of-the-saltmarsh/next-session-hooks",
+              "score": 0.98,
+              "strategy": "graph-native",
+              "reason": "mentions 'Next Session Hooks'; terms: next, hook, session"
+            },
+            {
+              "to": "sessions/Session 08 - The Porcelain Mask.md#session-08-the-porcelain-mask/next-session-hooks",
+              "score": 0.917,
+              "strategy": "graph-native",
+              "reason": "mentions 'Next Session Hooks'; terms: next, hook, session"
+            },
+            {
+              "to": "sessions/Session 07 - Ambush at Whispering Pines.md#session-07-ambush-at-whispering-pines/next-session-hooks",
+              "score": 0.911,
+              "strategy": "graph-native",
+              "reason": "mentions 'Next Session Hooks'; terms: next, hook, session"
+            },
+            {
+              "to": "sessions/Session 10 - The Forge Awakens.md#session-10-the-forge-awakens/next-session-hooks",
+              "score": 0.897,
+              "strategy": "graph-native",
+              "reason": "mentions 'Next Session Hooks'; terms: next, hook, session"
+            }
+          ]
+        },
+        "session-04-the-abbey-of-saint-caelia/overview": {
+          "hash": "9cc853ca685d",
+          "links": [
+            {
+              "to": "items/Alchemical Blight Vial.md#alchemical-blight-vial",
+              "score": 0.873,
+              "strategy": "graph-native",
+              "reason": "mentions 'Alchemical Blight Vial'; terms: vial, alchemical, blight"
+            },
+            {
+              "to": "npcs/minor/Sister Olenna.md#sister-olenna",
+              "score": 0.795,
+              "strategy": "graph-native",
+              "reason": "mentions 'Sister Olenna'; terms: olenn, sister, sister olenn"
+            },
+            {
+              "to": "missions/Relics of Saint Caelia.md#relics-of-saint-caelia/overview",
+              "score": 0.787,
+              "strategy": "graph-native",
+              "reason": "terms: saint, caeli, overview"
+            },
+            {
+              "to": "missions/Relics of Saint Caelia.md#relics-of-saint-caelia/details",
+              "score": 0.758,
+              "strategy": "graph-native",
+              "reason": "terms: olenn, sister, saint"
+            },
+            {
+              "to": "sessions/Session 05 - Bells of the Saltmarsh.md#session-05-bells-of-the-saltmarsh/overview",
+              "score": 0.756,
+              "strategy": "graph-native",
+              "reason": "terms: ii, meet, overview"
+            }
+          ]
+        },
+        "session-04-the-abbey-of-saint-caelia/summary": {
+          "hash": "081de63c7155",
+          "links": [
+            {
+              "to": "npcs/minor/Sister Olenna.md#sister-olenna",
+              "score": 0.665,
+              "strategy": "graph-native",
+              "reason": "mentions 'Sister Olenna'; terms: olenn, sister, sister olenn"
+            },
+            {
+              "to": "npcs/major/Brother Aldous.md#brother-aldous",
+              "score": 0.63,
+              "strategy": "graph-native",
+              "reason": "mentions 'Brother Aldous'; terms: aldou, brother, brother aldou"
+            },
+            {
+              "to": "missions/Relics of Saint Caelia.md#relics-of-saint-caelia/details",
+              "score": 0.571,
+              "strategy": "graph-native",
+              "reason": "terms: olenn, sister, saint"
+            },
+            {
+              "to": "items/Ward-Bell of Saint Caelia.md#ward-bell-of-saint-caelia",
+              "score": 0.563,
+              "strategy": "graph-native",
+              "reason": "terms: saint, caeli, bell"
+            },
+            {
+              "to": "missions/Relics of Saint Caelia.md#relics-of-saint-caelia/overview",
+              "score": 0.55,
+              "strategy": "graph-native",
+              "reason": "terms: saint, caeli, olenn"
+            }
+          ]
+        }
+      }
+    },
+    "Session 05 - Bells of the Saltmarsh.md": {
+      "hash": "159658a857a5",
+      "sections": {
+        "session-05-bells-of-the-saltmarsh": {
+          "hash": "b2de60bd738c",
+          "links": [
+            {
+              "to": "history/Rise of the Obsidian Synod.md",
+              "score": 0.85,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: The Dwarven Schism of Khaz-Durel.md, The Shattering of Vaeloria.md)"
+            },
+            {
+              "to": "history/The First Ashen Blight.md",
+              "score": 0.85,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: The Dwarven Schism of Khaz-Durel.md, The Shattering of Vaeloria.md)"
+            },
+            {
+              "to": "items/Ward-Bell of Saint Caelia.md#ward-bell-of-saint-caelia",
+              "score": 0.352,
+              "strategy": "graph-native",
+              "reason": "terms: bell, bell of, of"
+            },
+            {
+              "to": "history/Treaty of the Saltmarsh.md#treaty-of-the-saltmarsh",
+              "score": 0.311,
+              "strategy": "graph-native",
+              "reason": "terms: saltmarsh, of saltmarsh, of"
+            },
+            {
+              "to": "sessions/Session 04 - The Abbey of Saint Caelia.md#session-04-the-abbey-of-saint-caelia/next-session-hooks",
+              "score": 0.25,
+              "strategy": "graph-native",
+              "reason": "terms: bell, session, saltmarsh"
+            }
+          ]
+        },
+        "session-05-bells-of-the-saltmarsh/key-events": {
+          "hash": "d8cffae7bd49",
+          "links": [
+            {
+              "to": "npcs/major/The Pale Ferryman.md#the-pale-ferryman",
+              "score": 0.638,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Pale Ferryman'; terms: ferryman, pale, pale ferryman"
+            },
+            {
+              "to": "history/The Smuggler Wars.md#the-smuggler-wars/key-events",
+              "score": 0.573,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, fall"
+            },
+            {
+              "to": "sessions/Session 04 - The Abbey of Saint Caelia.md#session-04-the-abbey-of-saint-caelia/key-events",
+              "score": 0.573,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, key event"
+            },
+            {
+              "to": "history/The Shattering of Vaeloria.md#the-shattering-of-vaeloria/key-events",
+              "score": 0.555,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, demand"
+            },
+            {
+              "to": "history/The Dwarven Schism of Khaz-Durel.md#the-dwarven-schism-of-khaz-durel/key-events",
+              "score": 0.554,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, craft"
+            }
+          ]
+        },
+        "session-05-bells-of-the-saltmarsh/loot-clues": {
+          "hash": "7906f0de2b36",
+          "links": [
+            {
+              "to": "sessions/Session 06 - Ruins of Old Vaeloria.md#session-06-ruins-of-old-vaeloria/loot-clues",
+              "score": 0.91,
+              "strategy": "graph-native",
+              "reason": "mentions 'Loot & Clues'; terms: loot, clue, radiat"
+            },
+            {
+              "to": "sessions/Session 10 - The Forge Awakens.md#session-10-the-forge-awakens/loot-clues",
+              "score": 0.7,
+              "strategy": "graph-native",
+              "reason": "mentions 'Loot & Clues'; terms: loot, clue, magic"
+            },
+            {
+              "to": "sessions/Session 03 - Into the Weeping Fen.md#session-03-into-the-weeping-fen/loot-clues",
+              "score": 0.695,
+              "strategy": "graph-native",
+              "reason": "mentions 'Loot & Clues'; terms: loot, clue, loot clue"
+            },
+            {
+              "to": "sessions/Session 08 - The Porcelain Mask.md#session-08-the-porcelain-mask/loot-clues",
+              "score": 0.689,
+              "strategy": "graph-native",
+              "reason": "mentions 'Loot & Clues'; terms: loot, clue, loot clue"
+            },
+            {
+              "to": "sessions/Session 01 - Rain Over Duskport.md#session-01-rain-over-duskport/loot-clues",
+              "score": 0.672,
+              "strategy": "graph-native",
+              "reason": "mentions 'Loot & Clues'; terms: clue, loot, loot clue"
+            }
+          ]
+        },
+        "session-05-bells-of-the-saltmarsh/next-session-hooks": {
+          "hash": "4c7539da5bdf",
+          "links": [
+            {
+              "to": "sessions/Session 02 - The Smuggler's Ledger.md#session-02-the-smugglers-ledger/next-session-hooks",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Next Session Hooks'; terms: next, hook, follow"
+            },
+            {
+              "to": "sessions/Session 06 - Ruins of Old Vaeloria.md#session-06-ruins-of-old-vaeloria/next-session-hooks",
+              "score": 0.991,
+              "strategy": "graph-native",
+              "reason": "mentions 'Next Session Hooks'; terms: next, hook, ruin"
+            },
+            {
+              "to": "sessions/Session 03 - Into the Weeping Fen.md#session-03-into-the-weeping-fen/next-session-hooks",
+              "score": 0.948,
+              "strategy": "graph-native",
+              "reason": "mentions 'Next Session Hooks'; terms: next, hook, toward"
+            },
+            {
+              "to": "sessions/Session 08 - The Porcelain Mask.md#session-08-the-porcelain-mask/next-session-hooks",
+              "score": 0.933,
+              "strategy": "graph-native",
+              "reason": "mentions 'Next Session Hooks'; terms: next, hook, session"
+            },
+            {
+              "to": "sessions/Session 04 - The Abbey of Saint Caelia.md#session-04-the-abbey-of-saint-caelia/next-session-hooks",
+              "score": 0.929,
+              "strategy": "graph-native",
+              "reason": "mentions 'Next Session Hooks'; terms: next, hook, session"
+            }
+          ]
+        },
+        "session-05-bells-of-the-saltmarsh/overview": {
+          "hash": "f47023579ce2",
+          "links": [
+            {
+              "to": "bestiary/Saltmarsh Wraith.md#saltmarsh-wraith",
+              "score": 0.85,
+              "strategy": "graph-native",
+              "reason": "mentions 'Saltmarsh Wraith'; terms: wraith, saltmarsh, saltmarsh wraith"
+            },
+            {
+              "to": "npcs/major/The Pale Ferryman.md#the-pale-ferryman",
+              "score": 0.786,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Pale Ferryman'; terms: ferryman, pale, pale ferryman"
+            },
+            {
+              "to": "sessions/Session 03 - Into the Weeping Fen.md#session-03-into-the-weeping-fen/overview",
+              "score": 0.763,
+              "strategy": "graph-native",
+              "reason": "terms: fight, ii, overview"
+            },
+            {
+              "to": "sessions/Session 04 - The Abbey of Saint Caelia.md#session-04-the-abbey-of-saint-caelia/overview",
+              "score": 0.722,
+              "strategy": "graph-native",
+              "reason": "terms: ii, meet, overview"
+            },
+            {
+              "to": "players/Sera Vane.md#sera-vane",
+              "score": 0.666,
+              "strategy": "graph-native",
+              "reason": "mentions 'Sera Vane'; terms: sera, vane, sera vane"
+            }
+          ]
+        },
+        "session-05-bells-of-the-saltmarsh/summary": {
+          "hash": "65a49b984ce0",
+          "links": [
+            {
+              "to": "npcs/major/The Pale Ferryman.md#the-pale-ferryman",
+              "score": 0.628,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Pale Ferryman'; terms: ferryman, pale, pale ferryman"
+            },
+            {
+              "to": "missions/Tides of the Drowned Sovereign.md#tides-of-the-drowned-sovereign/secrets-gm-notes",
+              "score": 0.35,
+              "strategy": "graph-native",
+              "reason": "terms: resolv, test, ferryman"
+            },
+            {
+              "to": "history/Treaty of the Saltmarsh.md#treaty-of-the-saltmarsh/legacy-in-412-ae",
+              "score": 0.347,
+              "strategy": "graph-native",
+              "reason": "terms: way, ferryman, pale"
+            },
+            {
+              "to": "npcs/major/The Pale Ferryman.md#the-pale-ferryman/overview",
+              "score": 0.311,
+              "strategy": "graph-native",
+              "reason": "terms: silent, ferryman, pale"
+            },
+            {
+              "to": "locations/The Saltmarsh.md#the-saltmarsh/key-residents-factions",
+              "score": 0.277,
+              "strategy": "graph-native",
+              "reason": "terms: restles, silent, channel"
+            }
+          ]
+        }
+      }
+    },
+    "Session 06 - Ruins of Old Vaeloria.md": {
+      "hash": "93ffe5bd8098",
+      "sections": {
+        "session-06-ruins-of-old-vaeloria": {
+          "hash": "386918d345ed",
+          "links": [
+            {
+              "to": "history/Rise of the Obsidian Synod.md",
+              "score": 0.85,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Founding of Duskport.md, Reign of King Aurelius IV.md)"
+            },
+            {
+              "to": "history/The Dwarven Schism of Khaz-Durel.md",
+              "score": 0.85,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Founding of Duskport.md, Reign of King Aurelius IV.md)"
+            },
+            {
+              "to": "sessions/Session 05 - Bells of the Saltmarsh.md#session-05-bells-of-the-saltmarsh/next-session-hooks",
+              "score": 0.515,
+              "strategy": "graph-native",
+              "reason": "terms: old, ruin, session"
+            },
+            {
+              "to": "locations/Sunken Library of Vaeloria.md#sunken-library-of-vaeloria/overview",
+              "score": 0.349,
+              "strategy": "graph-native",
+              "reason": "terms: vaelori, old, old vaelori"
+            },
+            {
+              "to": "Campaign Bible.md#campaign-bible/tone-and-themes",
+              "score": 0.322,
+              "strategy": "graph-native",
+              "reason": "terms: vaelori, old, ruin"
+            }
+          ]
+        },
+        "session-06-ruins-of-old-vaeloria/key-events": {
+          "hash": "f04d23dd6d11",
+          "links": [
+            {
+              "to": "items/Cartographer's Astrolabe.md#cartographers-astrolabe",
+              "score": 0.784,
+              "strategy": "graph-native",
+              "reason": "mentions 'Cartographer's Astrolabe'; terms: astrolab, cartographer, cartographer astrolab"
+            },
+            {
+              "to": "sessions/Session 03 - Into the Weeping Fen.md#session-03-into-the-weeping-fen/key-events",
+              "score": 0.636,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, navigat"
+            },
+            {
+              "to": "sessions/Session 10 - The Forge Awakens.md#session-10-the-forge-awakens/key-events",
+              "score": 0.589,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, chamber, key"
+            },
+            {
+              "to": "sessions/Session 07 - Ambush at Whispering Pines.md#session-07-ambush-at-whispering-pines/key-events",
+              "score": 0.577,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, key event"
+            },
+            {
+              "to": "history/The Shattering of Vaeloria.md#the-shattering-of-vaeloria/key-events",
+              "score": 0.569,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, palac"
+            }
+          ]
+        },
+        "session-06-ruins-of-old-vaeloria/loot-clues": {
+          "hash": "85a248099e2f",
+          "links": [
+            {
+              "to": "sessions/Session 05 - Bells of the Saltmarsh.md#session-05-bells-of-the-saltmarsh/loot-clues",
+              "score": 0.889,
+              "strategy": "graph-native",
+              "reason": "mentions 'Loot & Clues'; terms: loot, clue, radiat"
+            },
+            {
+              "to": "sessions/Session 08 - The Porcelain Mask.md#session-08-the-porcelain-mask/loot-clues",
+              "score": 0.761,
+              "strategy": "graph-native",
+              "reason": "mentions 'Loot & Clues'; terms: loot, clue, frag"
+            },
+            {
+              "to": "sessions/Session 10 - The Forge Awakens.md#session-10-the-forge-awakens/loot-clues",
+              "score": 0.705,
+              "strategy": "graph-native",
+              "reason": "mentions 'Loot & Clues'; terms: loot, clue, frag"
+            },
+            {
+              "to": "sessions/Session 09 - Descent to Khaz-Durel.md#session-09-descent-to-khaz-durel/loot-clues",
+              "score": 0.69,
+              "strategy": "graph-native",
+              "reason": "mentions 'Loot & Clues'; terms: loot, clue, political"
+            },
+            {
+              "to": "sessions/Session 01 - Rain Over Duskport.md#session-01-rain-over-duskport/loot-clues",
+              "score": 0.664,
+              "strategy": "graph-native",
+              "reason": "mentions 'Loot & Clues'; terms: clue, loot, loot clue"
+            }
+          ]
+        },
+        "session-06-ruins-of-old-vaeloria/next-session-hooks": {
+          "hash": "8fe26bcb69a5",
+          "links": [
+            {
+              "to": "sessions/Session 07 - Ambush at Whispering Pines.md#session-07-ambush-at-whispering-pines/next-session-hooks",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Next Session Hooks'; terms: next, hook, return"
+            },
+            {
+              "to": "sessions/Session 05 - Bells of the Saltmarsh.md#session-05-bells-of-the-saltmarsh/next-session-hooks",
+              "score": 0.934,
+              "strategy": "graph-native",
+              "reason": "mentions 'Next Session Hooks'; terms: next, hook, session"
+            },
+            {
+              "to": "sessions/Session 08 - The Porcelain Mask.md#session-08-the-porcelain-mask/next-session-hooks",
+              "score": 0.893,
+              "strategy": "graph-native",
+              "reason": "mentions 'Next Session Hooks'; terms: next, hook, session"
+            },
+            {
+              "to": "sessions/Session 04 - The Abbey of Saint Caelia.md#session-04-the-abbey-of-saint-caelia/next-session-hooks",
+              "score": 0.892,
+              "strategy": "graph-native",
+              "reason": "mentions 'Next Session Hooks'; terms: next, hook, session"
+            },
+            {
+              "to": "sessions/Session 10 - The Forge Awakens.md#session-10-the-forge-awakens/next-session-hooks",
+              "score": 0.874,
+              "strategy": "graph-native",
+              "reason": "mentions 'Next Session Hooks'; terms: next, hook, session"
+            }
+          ]
+        },
+        "session-06-ruins-of-old-vaeloria/overview": {
+          "hash": "ae20bc30e002",
+          "links": [
+            {
+              "to": "items/Cartographer's Astrolabe.md#cartographers-astrolabe",
+              "score": 0.909,
+              "strategy": "graph-native",
+              "reason": "mentions 'Cartographer's Astrolabe'; terms: astrolab, cartographer, cartographer astrolab"
+            },
+            {
+              "to": "locations/Sunken Library of Vaeloria.md#sunken-library-of-vaeloria",
+              "score": 0.69,
+              "strategy": "graph-native",
+              "reason": "terms: librar, vaelori, sunken"
+            },
+            {
+              "to": "sessions/Session 10 - The Forge Awakens.md#session-10-the-forge-awakens/overview",
+              "score": 0.665,
+              "strategy": "graph-native",
+              "reason": "terms: item, md, overview"
+            },
+            {
+              "to": "sessions/Session 12 - The Sunken Library.md#session-12-the-sunken-library/overview",
+              "score": 0.625,
+              "strategy": "graph-native",
+              "reason": "terms: librar, md, sunken"
+            },
+            {
+              "to": "items/The Sunken Crown.md#the-sunken-crown/overview",
+              "score": 0.605,
+              "strategy": "graph-native",
+              "reason": "terms: md, shatter, vaelori"
+            }
+          ]
+        },
+        "session-06-ruins-of-old-vaeloria/summary": {
+          "hash": "2ed53613da81",
+          "links": [
+            {
+              "to": "items/Cartographer's Astrolabe.md#cartographers-astrolabe",
+              "score": 0.795,
+              "strategy": "graph-native",
+              "reason": "mentions 'Cartographer's Astrolabe'; terms: astrolab, cartographer, cartographer astrolab"
+            },
+            {
+              "to": "items/The Sunken Crown.md#the-sunken-crown/overview",
+              "score": 0.497,
+              "strategy": "graph-native",
+              "reason": "terms: md, shatter, vaelori"
+            },
+            {
+              "to": "locations/Sunken Library of Vaeloria.md#sunken-library-of-vaeloria/overview",
+              "score": 0.484,
+              "strategy": "graph-native",
+              "reason": "terms: marbl, vaelori, wave"
+            },
+            {
+              "to": "sessions/Session 12 - The Sunken Library.md#session-12-the-sunken-library/details",
+              "score": 0.435,
+              "strategy": "graph-native",
+              "reason": "terms: grand, marbl, breath"
+            },
+            {
+              "to": "history/The Shattering of Vaeloria.md#the-shattering-of-vaeloria",
+              "score": 0.4,
+              "strategy": "graph-native",
+              "reason": "terms: shatter, vaelori, shatter of"
+            }
+          ]
+        }
+      }
+    },
+    "Session 07 - Ambush at Whispering Pines.md": {
+      "hash": "9860ae42b86f",
+      "sections": {
+        "session-07-ambush-at-whispering-pines": {
+          "hash": "73e71e099e32",
+          "links": [
+            {
+              "to": "locations/Whispering Pines.md#whispering-pines",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Whispering Pines'; terms: pine, whisper, whisper pine"
+            },
+            {
+              "to": "history/The Dwarven Schism of Khaz-Durel.md",
+              "score": 0.659,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: The First Ashen Blight.md, Session 01 - Rain Over Duskport.md)"
+            },
+            {
+              "to": "history/The Shattering of Vaeloria.md",
+              "score": 0.656,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: The First Ashen Blight.md, Session 01 - Rain Over Duskport.md)"
+            },
+            {
+              "to": "locations/Whispering Pines.md#whispering-pines/gm-notes",
+              "score": 0.343,
+              "strategy": "graph-native",
+              "reason": "terms: pine, whisper, whisper pine"
+            },
+            {
+              "to": "locations/Whispering Pines.md#whispering-pines/overview",
+              "score": 0.305,
+              "strategy": "graph-native",
+              "reason": "terms: pine, whisper, whisper pine"
+            }
+          ]
+        },
+        "session-07-ambush-at-whispering-pines/key-events": {
+          "hash": "53dcad7b6998",
+          "links": [
+            {
+              "to": "items/Obsidian Signet.md#obsidian-signet",
+              "score": 0.719,
+              "strategy": "graph-native",
+              "reason": "mentions 'Obsidian Signet'; terms: signet, obsidian, obsidian signet"
+            },
+            {
+              "to": "npcs/minor/Warden Petra.md#warden-petra",
+              "score": 0.681,
+              "strategy": "graph-native",
+              "reason": "mentions 'Warden Petra'; terms: petr, warden, warden petr"
+            },
+            {
+              "to": "sessions/Session 08 - The Porcelain Mask.md#session-08-the-porcelain-mask/key-events",
+              "score": 0.612,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, tactical"
+            },
+            {
+              "to": "sessions/Session 06 - Ruins of Old Vaeloria.md#session-06-ruins-of-old-vaeloria/key-events",
+              "score": 0.572,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, key event"
+            },
+            {
+              "to": "history/The First Ashen Blight.md#the-first-ashen-blight/key-events",
+              "score": 0.556,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, near"
+            }
+          ]
+        },
+        "session-07-ambush-at-whispering-pines/loot-clues": {
+          "hash": "8774ab42754b",
+          "links": [
+            {
+              "to": "sessions/Session 01 - Rain Over Duskport.md#session-01-rain-over-duskport/loot-clues",
+              "score": 0.684,
+              "strategy": "graph-native",
+              "reason": "mentions 'Loot & Clues'; terms: clue, loot, bear"
+            },
+            {
+              "to": "sessions/Session 10 - The Forge Awakens.md#session-10-the-forge-awakens/loot-clues",
+              "score": 0.684,
+              "strategy": "graph-native",
+              "reason": "mentions 'Loot & Clues'; terms: loot, clue, order"
+            },
+            {
+              "to": "sessions/Session 09 - Descent to Khaz-Durel.md#session-09-descent-to-khaz-durel/loot-clues",
+              "score": 0.68,
+              "strategy": "graph-native",
+              "reason": "mentions 'Loot & Clues'; terms: loot, clue, scroll"
+            },
+            {
+              "to": "sessions/Session 03 - Into the Weeping Fen.md#session-03-into-the-weeping-fen/loot-clues",
+              "score": 0.663,
+              "strategy": "graph-native",
+              "reason": "mentions 'Loot & Clues'; terms: loot, clue, loot clue"
+            },
+            {
+              "to": "sessions/Session 02 - The Smuggler's Ledger.md#session-02-the-smugglers-ledger/loot-clues",
+              "score": 0.661,
+              "strategy": "graph-native",
+              "reason": "mentions 'Loot & Clues'; terms: loot, clue, bear"
+            }
+          ]
+        },
+        "session-07-ambush-at-whispering-pines/next-session-hooks": {
+          "hash": "db20204e3707",
+          "links": [
+            {
+              "to": "sessions/Session 06 - Ruins of Old Vaeloria.md#session-06-ruins-of-old-vaeloria/next-session-hooks",
+              "score": 0.955,
+              "strategy": "graph-native",
+              "reason": "mentions 'Next Session Hooks'; terms: next, hook, return"
+            },
+            {
+              "to": "sessions/Session 05 - Bells of the Saltmarsh.md#session-05-bells-of-the-saltmarsh/next-session-hooks",
+              "score": 0.935,
+              "strategy": "graph-native",
+              "reason": "mentions 'Next Session Hooks'; terms: next, hook, session"
+            },
+            {
+              "to": "sessions/Session 04 - The Abbey of Saint Caelia.md#session-04-the-abbey-of-saint-caelia/next-session-hooks",
+              "score": 0.92,
+              "strategy": "graph-native",
+              "reason": "mentions 'Next Session Hooks'; terms: next, hook, session"
+            },
+            {
+              "to": "sessions/Session 08 - The Porcelain Mask.md#session-08-the-porcelain-mask/next-session-hooks",
+              "score": 0.918,
+              "strategy": "graph-native",
+              "reason": "mentions 'Next Session Hooks'; terms: next, hook, session"
+            },
+            {
+              "to": "sessions/Session 10 - The Forge Awakens.md#session-10-the-forge-awakens/next-session-hooks",
+              "score": 0.909,
+              "strategy": "graph-native",
+              "reason": "mentions 'Next Session Hooks'; terms: next, hook, session"
+            }
+          ]
+        },
+        "session-07-ambush-at-whispering-pines/overview": {
+          "hash": "992ea37c5798",
+          "links": [
+            {
+              "to": "locations/Whispering Pines.md#whispering-pines",
+              "score": 0.888,
+              "strategy": "graph-native",
+              "reason": "mentions 'Whispering Pines'; terms: pine, whisper, whisper pine"
+            },
+            {
+              "to": "npcs/minor/Warden Petra.md#warden-petra",
+              "score": 0.811,
+              "strategy": "graph-native",
+              "reason": "mentions 'Warden Petra'; terms: petr, warden, warden petr"
+            },
+            {
+              "to": "items/Obsidian Signet.md#obsidian-signet",
+              "score": 0.719,
+              "strategy": "graph-native",
+              "reason": "mentions 'Obsidian Signet'; terms: signet, obsidian signet, obsidian"
+            },
+            {
+              "to": "factions/Ironspire Garrison.md#ironspire-garrison",
+              "score": 0.633,
+              "strategy": "graph-native",
+              "reason": "mentions 'Ironspire Garrison'; terms: garrison, ironspir, ironspir garrison"
+            },
+            {
+              "to": "sessions/Session 08 - The Porcelain Mask.md#session-08-the-porcelain-mask/overview",
+              "score": 0.609,
+              "strategy": "graph-native",
+              "reason": "terms: iii, overview, act"
+            }
+          ]
+        },
+        "session-07-ambush-at-whispering-pines/summary": {
+          "hash": "c85d0f823493",
+          "links": [
+            {
+              "to": "npcs/minor/Warden Petra.md#warden-petra",
+              "score": 0.686,
+              "strategy": "graph-native",
+              "reason": "mentions 'Warden Petra'; terms: petr, warden, warden petr"
+            },
+            {
+              "to": "locations/Whispering Pines.md#whispering-pines",
+              "score": 0.653,
+              "strategy": "graph-native",
+              "reason": "mentions 'Whispering Pines'; terms: whisper, pine, whisper pine"
+            },
+            {
+              "to": "factions/Ironspire Garrison.md#ironspire-garrison",
+              "score": 0.553,
+              "strategy": "graph-native",
+              "reason": "mentions 'Ironspire Garrison'; terms: garrison, ironspir, ironspir garrison"
+            },
+            {
+              "to": "npcs/minor/Warden Petra.md#warden-petra/overview",
+              "score": 0.495,
+              "strategy": "graph-native",
+              "reason": "terms: petr, warden, forest"
+            },
+            {
+              "to": "Rumors and Hooks.md#rumors-and-hooks/the-weeping-fen-and-abbey",
+              "score": 0.38,
+              "strategy": "graph-native",
+              "reason": "terms: petr, warden, whisper"
+            }
+          ]
+        }
+      }
+    },
+    "Session 08 - The Porcelain Mask.md": {
+      "hash": "a2d386402c9c",
+      "sections": {
+        "session-08-the-porcelain-mask": {
+          "hash": "5a2d82b53b4e",
+          "links": [
+            {
+              "to": "history/The Shattering of Vaeloria.md",
+              "score": 0.85,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Founding of Duskport.md, Rise of the Obsidian Synod.md)"
+            },
+            {
+              "to": "items/Porcelain Mask of Vespera.md#porcelain-mask-of-vespera",
+              "score": 0.809,
+              "strategy": "graph-native",
+              "reason": "terms: porcelain, mask, porcelain mask"
+            },
+            {
+              "to": "history/Reign of King Aurelius IV.md",
+              "score": 0.787,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Founding of Duskport.md, Rise of the Obsidian Synod.md)"
+            },
+            {
+              "to": "npcs/major/Vespera Noctis.md#vespera-noctis/secrets-and-gm-notes",
+              "score": 0.459,
+              "strategy": "graph-native",
+              "reason": "terms: 08, porcelain, mask"
+            },
+            {
+              "to": "items/Porcelain Mask of Vespera.md#porcelain-mask-of-vespera/gm-secrets-notes",
+              "score": 0.309,
+              "strategy": "graph-native",
+              "reason": "terms: porcelain, mask"
+            }
+          ]
+        },
+        "session-08-the-porcelain-mask/key-events": {
+          "hash": "be2665dd8624",
+          "links": [
+            {
+              "to": "sessions/Session 09 - Descent to Khaz-Durel.md#session-09-descent-to-khaz-durel/key-events",
+              "score": 0.683,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, allianc"
+            },
+            {
+              "to": "history/Rise of the Obsidian Synod.md#rise-of-the-obsidian-synod/key-events",
+              "score": 0.649,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, secur"
+            },
+            {
+              "to": "sessions/Session 07 - Ambush at Whispering Pines.md#session-07-ambush-at-whispering-pines/key-events",
+              "score": 0.611,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, tactical"
+            },
+            {
+              "to": "sessions/Session 10 - The Forge Awakens.md#session-10-the-forge-awakens/key-events",
+              "score": 0.595,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, key event"
+            },
+            {
+              "to": "history/The Dwarven Schism of Khaz-Durel.md#the-dwarven-schism-of-khaz-durel/key-events",
+              "score": 0.564,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, tunnel"
+            }
+          ]
+        },
+        "session-08-the-porcelain-mask/loot-clues": {
+          "hash": "52cd354f28a1",
+          "links": [
+            {
+              "to": "sessions/Session 06 - Ruins of Old Vaeloria.md#session-06-ruins-of-old-vaeloria/loot-clues",
+              "score": 0.761,
+              "strategy": "graph-native",
+              "reason": "mentions 'Loot & Clues'; terms: loot, clue, frag"
+            },
+            {
+              "to": "locations/Khaz-Durel.md#khaz-durel",
+              "score": 0.692,
+              "strategy": "graph-native",
+              "reason": "mentions 'Khaz-Durel'; terms: khaz, durel, khaz durel"
+            },
+            {
+              "to": "sessions/Session 10 - The Forge Awakens.md#session-10-the-forge-awakens/loot-clues",
+              "score": 0.692,
+              "strategy": "graph-native",
+              "reason": "mentions 'Loot & Clues'; terms: loot, clue, dwarven"
+            },
+            {
+              "to": "sessions/Session 05 - Bells of the Saltmarsh.md#session-05-bells-of-the-saltmarsh/loot-clues",
+              "score": 0.69,
+              "strategy": "graph-native",
+              "reason": "mentions 'Loot & Clues'; terms: loot, clue, loot clue"
+            },
+            {
+              "to": "sessions/Session 09 - Descent to Khaz-Durel.md#session-09-descent-to-khaz-durel/loot-clues",
+              "score": 0.688,
+              "strategy": "graph-native",
+              "reason": "mentions 'Loot & Clues'; terms: loot, clue, khaz"
+            }
+          ]
+        },
+        "session-08-the-porcelain-mask/next-session-hooks": {
+          "hash": "8bc167af79fa",
+          "links": [
+            {
+              "to": "sessions/Session 05 - Bells of the Saltmarsh.md#session-05-bells-of-the-saltmarsh/next-session-hooks",
+              "score": 0.941,
+              "strategy": "graph-native",
+              "reason": "mentions 'Next Session Hooks'; terms: next, hook, session"
+            },
+            {
+              "to": "sessions/Session 04 - The Abbey of Saint Caelia.md#session-04-the-abbey-of-saint-caelia/next-session-hooks",
+              "score": 0.919,
+              "strategy": "graph-native",
+              "reason": "mentions 'Next Session Hooks'; terms: next, hook, session"
+            },
+            {
+              "to": "sessions/Session 07 - Ambush at Whispering Pines.md#session-07-ambush-at-whispering-pines/next-session-hooks",
+              "score": 0.911,
+              "strategy": "graph-native",
+              "reason": "mentions 'Next Session Hooks'; terms: next, hook, session"
+            },
+            {
+              "to": "sessions/Session 09 - Descent to Khaz-Durel.md#session-09-descent-to-khaz-durel/next-session-hooks",
+              "score": 0.908,
+              "strategy": "graph-native",
+              "reason": "mentions 'Next Session Hooks'; terms: next, hook, session"
+            },
+            {
+              "to": "sessions/Session 10 - The Forge Awakens.md#session-10-the-forge-awakens/next-session-hooks",
+              "score": 0.902,
+              "strategy": "graph-native",
+              "reason": "mentions 'Next Session Hooks'; terms: next, hook, session"
+            }
+          ]
+        },
+        "session-08-the-porcelain-mask/overview": {
+          "hash": "c8e628550a8f",
+          "links": [
+            {
+              "to": "items/Porcelain Mask of Vespera.md#porcelain-mask-of-vespera",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Porcelain Mask of Vespera'; terms: vesper, porcelain, mask"
+            },
+            {
+              "to": "npcs/major/Vespera Noctis.md#vespera-noctis",
+              "score": 0.761,
+              "strategy": "graph-native",
+              "reason": "mentions 'Vespera Noctis'; terms: vesper, nocti, vesper nocti"
+            },
+            {
+              "to": "factions/The Glass Syndicate.md#the-glass-syndicate",
+              "score": 0.624,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Glass Syndicate'; terms: glas, syndicat, glas syndicat"
+            },
+            {
+              "to": "sessions/Session 07 - Ambush at Whispering Pines.md#session-07-ambush-at-whispering-pines/overview",
+              "score": 0.607,
+              "strategy": "graph-native",
+              "reason": "terms: iii, overview, act"
+            },
+            {
+              "to": "npcs/major/Vespera Noctis.md#vespera-noctis/role-and-appearance",
+              "score": 0.597,
+              "strategy": "graph-native",
+              "reason": "terms: undercroft, vesper, mask"
+            }
+          ]
+        },
+        "session-08-the-porcelain-mask/summary": {
+          "hash": "99ade13c9b52",
+          "links": [
+            {
+              "to": "items/Porcelain Mask of Vespera.md#porcelain-mask-of-vespera",
+              "score": 0.902,
+              "strategy": "graph-native",
+              "reason": "mentions 'Porcelain Mask of Vespera'; terms: vesper, porcelain, mask"
+            },
+            {
+              "to": "npcs/major/Vespera Noctis.md#vespera-noctis",
+              "score": 0.635,
+              "strategy": "graph-native",
+              "reason": "mentions 'Vespera Noctis'; terms: vesper, nocti, vesper nocti"
+            },
+            {
+              "to": "players/Lyra Thorne.md#lyra-thorne",
+              "score": 0.566,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lyra Thorne'; terms: thorn, lyra, lyra thorn"
+            },
+            {
+              "to": "factions/The Glass Syndicate.md#the-glass-syndicate",
+              "score": 0.544,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Glass Syndicate'; terms: glas, syndicat, glas syndicat"
+            },
+            {
+              "to": "npcs/major/Vespera Noctis.md#vespera-noctis/role-and-appearance",
+              "score": 0.499,
+              "strategy": "graph-native",
+              "reason": "terms: vesper, elusiv, she"
+            }
+          ]
+        }
+      }
+    },
+    "Session 09 - Descent to Khaz-Durel.md": {
+      "hash": "843f2cf81c9e",
+      "sections": {
+        "session-09-descent-to-khaz-durel": {
+          "hash": "8a2cd1ee9123",
+          "links": [
+            {
+              "to": "locations/Khaz-Durel.md#khaz-durel",
+              "score": 0.971,
+              "strategy": "graph-native",
+              "reason": "mentions 'Khaz-Durel'; terms: khaz, durel, khaz durel"
+            },
+            {
+              "to": "history/The Smuggler Wars.md",
+              "score": 0.85,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Rise of the Obsidian Synod.md, The Dwarven Schism of Khaz-Durel.md)"
+            },
+            {
+              "to": "sessions/Session 03 - Into the Weeping Fen.md",
+              "score": 0.85,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: The First Ashen Blight.md, Session 01 - Rain Over Duskport.md)"
+            },
+            {
+              "to": "missions/Secrets of Khaz-Durel.md#secrets-of-khaz-durel",
+              "score": 0.552,
+              "strategy": "graph-native",
+              "reason": "terms: durel, khaz, khaz durel"
+            },
+            {
+              "to": "history/The Dwarven Schism of Khaz-Durel.md#the-dwarven-schism-of-khaz-durel",
+              "score": 0.394,
+              "strategy": "graph-native",
+              "reason": "terms: khaz, durel, khaz durel"
+            }
+          ]
+        },
+        "session-09-descent-to-khaz-durel/key-events": {
+          "hash": "f7da79f5969f",
+          "links": [
+            {
+              "to": "npcs/major/High Forgemaster Torin.md#high-forgemaster-torin",
+              "score": 0.704,
+              "strategy": "graph-native",
+              "reason": "mentions 'High Forgemaster Torin'; terms: forgemaster, torin, high"
+            },
+            {
+              "to": "sessions/Session 08 - The Porcelain Mask.md#session-08-the-porcelain-mask/key-events",
+              "score": 0.664,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, allianc"
+            },
+            {
+              "to": "history/The Dwarven Schism of Khaz-Durel.md#the-dwarven-schism-of-khaz-durel/key-events",
+              "score": 0.638,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, traditional"
+            },
+            {
+              "to": "sessions/Session 10 - The Forge Awakens.md#session-10-the-forge-awakens/key-events",
+              "score": 0.611,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, forg"
+            },
+            {
+              "to": "items/Sunstone Shard.md#sunstone-shard",
+              "score": 0.583,
+              "strategy": "graph-native",
+              "reason": "mentions 'Sunstone Shard'; terms: shard, sunston, sunston shard"
+            }
+          ]
+        },
+        "session-09-descent-to-khaz-durel/loot-clues": {
+          "hash": "884bdc73a3c1",
+          "links": [
+            {
+              "to": "sessions/Session 10 - The Forge Awakens.md#session-10-the-forge-awakens/loot-clues",
+              "score": 0.716,
+              "strategy": "graph-native",
+              "reason": "mentions 'Loot & Clues'; terms: loot, clue, mountain"
+            },
+            {
+              "to": "sessions/Session 06 - Ruins of Old Vaeloria.md#session-06-ruins-of-old-vaeloria/loot-clues",
+              "score": 0.691,
+              "strategy": "graph-native",
+              "reason": "mentions 'Loot & Clues'; terms: loot, clue, political"
+            },
+            {
+              "to": "sessions/Session 07 - Ambush at Whispering Pines.md#session-07-ambush-at-whispering-pines/loot-clues",
+              "score": 0.679,
+              "strategy": "graph-native",
+              "reason": "mentions 'Loot & Clues'; terms: loot, clue, scroll"
+            },
+            {
+              "to": "sessions/Session 05 - Bells of the Saltmarsh.md#session-05-bells-of-the-saltmarsh/loot-clues",
+              "score": 0.665,
+              "strategy": "graph-native",
+              "reason": "mentions 'Loot & Clues'; terms: loot, clue, loot clue"
+            },
+            {
+              "to": "sessions/Session 01 - Rain Over Duskport.md#session-01-rain-over-duskport/loot-clues",
+              "score": 0.656,
+              "strategy": "graph-native",
+              "reason": "mentions 'Loot & Clues'; terms: clue, loot, loot clue"
+            }
+          ]
+        },
+        "session-09-descent-to-khaz-durel/next-session-hooks": {
+          "hash": "30dc13b4aebe",
+          "links": [
+            {
+              "to": "sessions/Session 10 - The Forge Awakens.md#session-10-the-forge-awakens/next-session-hooks",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Next Session Hooks'; terms: next, hook, citadel"
+            },
+            {
+              "to": "sessions/Session 05 - Bells of the Saltmarsh.md#session-05-bells-of-the-saltmarsh/next-session-hooks",
+              "score": 0.878,
+              "strategy": "graph-native",
+              "reason": "mentions 'Next Session Hooks'; terms: next, hook, session"
+            },
+            {
+              "to": "sessions/Session 08 - The Porcelain Mask.md#session-08-the-porcelain-mask/next-session-hooks",
+              "score": 0.863,
+              "strategy": "graph-native",
+              "reason": "mentions 'Next Session Hooks'; terms: next, hook, session"
+            },
+            {
+              "to": "sessions/Session 04 - The Abbey of Saint Caelia.md#session-04-the-abbey-of-saint-caelia/next-session-hooks",
+              "score": 0.862,
+              "strategy": "graph-native",
+              "reason": "mentions 'Next Session Hooks'; terms: next, hook, session"
+            },
+            {
+              "to": "sessions/Session 07 - Ambush at Whispering Pines.md#session-07-ambush-at-whispering-pines/next-session-hooks",
+              "score": 0.858,
+              "strategy": "graph-native",
+              "reason": "mentions 'Next Session Hooks'; terms: next, hook, session"
+            }
+          ]
+        },
+        "session-09-descent-to-khaz-durel/overview": {
+          "hash": "bef9c6db78f4",
+          "links": [
+            {
+              "to": "npcs/major/High Forgemaster Torin.md#high-forgemaster-torin",
+              "score": 0.853,
+              "strategy": "graph-native",
+              "reason": "mentions 'High Forgemaster Torin'; terms: forgemaster, torin, high"
+            },
+            {
+              "to": "locations/Khaz-Durel.md#khaz-durel",
+              "score": 0.822,
+              "strategy": "graph-native",
+              "reason": "mentions 'Khaz-Durel'; terms: khaz, durel, khaz durel"
+            },
+            {
+              "to": "missions/Secrets of Khaz-Durel.md#secrets-of-khaz-durel/quest-overview",
+              "score": 0.703,
+              "strategy": "graph-native",
+              "reason": "terms: durel, khaz, forgemaster"
+            },
+            {
+              "to": "players/Bramwell Ironfoot.md#bramwell-ironfoot",
+              "score": 0.692,
+              "strategy": "graph-native",
+              "reason": "mentions 'Bramwell Ironfoot'; terms: ironfoot, bramwell, bramwell ironfoot"
+            },
+            {
+              "to": "history/The Dwarven Schism of Khaz-Durel.md#the-dwarven-schism-of-khaz-durel",
+              "score": 0.667,
+              "strategy": "graph-native",
+              "reason": "terms: schism, khaz, durel"
+            }
+          ]
+        },
+        "session-09-descent-to-khaz-durel/summary": {
+          "hash": "77fc2f95625f",
+          "links": [
+            {
+              "to": "npcs/major/High Forgemaster Torin.md#high-forgemaster-torin",
+              "score": 0.714,
+              "strategy": "graph-native",
+              "reason": "mentions 'High Forgemaster Torin'; terms: forgemaster, torin, high"
+            },
+            {
+              "to": "players/Bramwell Ironfoot.md#bramwell-ironfoot",
+              "score": 0.583,
+              "strategy": "graph-native",
+              "reason": "mentions 'Bramwell Ironfoot'; terms: ironfoot, bramwell, bramwell ironfoot"
+            },
+            {
+              "to": "locations/Khaz-Durel.md#khaz-durel",
+              "score": 0.558,
+              "strategy": "graph-native",
+              "reason": "mentions 'Khaz-Durel'; terms: khaz, durel, khaz durel"
+            },
+            {
+              "to": "history/The Dwarven Schism of Khaz-Durel.md#the-dwarven-schism-of-khaz-durel/overview",
+              "score": 0.507,
+              "strategy": "graph-native",
+              "reason": "terms: rang, peak, northern"
+            },
+            {
+              "to": "missions/Secrets of Khaz-Durel.md#secrets-of-khaz-durel/quest-overview",
+              "score": 0.493,
+              "strategy": "graph-native",
+              "reason": "terms: rune, forgemaster, torin"
+            }
+          ]
+        }
+      }
+    },
+    "Session 10 - The Forge Awakens.md": {
+      "hash": "330bed8d6a09",
+      "sections": {
+        "session-10-the-forge-awakens": {
+          "hash": "562b29b5e25b",
+          "links": [
+            {
+              "to": "history/The First Ashen Blight.md",
+              "score": 0.85,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Rise of the Obsidian Synod.md, The Dwarven Schism of Khaz-Durel.md)"
+            },
+            {
+              "to": "players/Bramwell Ironfoot.md",
+              "score": 0.85,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Sunstone Shard.md, Khaz-Durel.md)"
+            },
+            {
+              "to": "missions/Secrets of Khaz-Durel.md#secrets-of-khaz-durel/quest-overview",
+              "score": 0.282,
+              "strategy": "graph-native",
+              "reason": "terms: 10, forg, session 10"
+            },
+            {
+              "to": "missions/Secrets of Khaz-Durel.md#secrets-of-khaz-durel/key-milestones",
+              "score": 0.268,
+              "strategy": "graph-native",
+              "reason": "terms: awaken, forg, forg awaken"
+            }
+          ]
+        },
+        "session-10-the-forge-awakens/key-events": {
+          "hash": "41704d4c627e",
+          "links": [
+            {
+              "to": "history/The Dwarven Schism of Khaz-Durel.md#the-dwarven-schism-of-khaz-durel/key-events",
+              "score": 0.679,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, forg"
+            },
+            {
+              "to": "items/Sunstone Shard.md#sunstone-shard",
+              "score": 0.672,
+              "strategy": "graph-native",
+              "reason": "mentions 'Sunstone Shard'; terms: shard, sunston, sunston shard"
+            },
+            {
+              "to": "npcs/major/General Corvus Blackthorn.md#general-corvus-blackthorn",
+              "score": 0.662,
+              "strategy": "graph-native",
+              "reason": "mentions 'General Corvus Blackthorn'; terms: corvu, general, blackthorn"
+            },
+            {
+              "to": "history/Rise of the Obsidian Synod.md#rise-of-the-obsidian-synod/key-events",
+              "score": 0.628,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, arcan"
+            },
+            {
+              "to": "sessions/Session 09 - Descent to Khaz-Durel.md#session-09-descent-to-khaz-durel/key-events",
+              "score": 0.608,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, shard"
+            }
+          ]
+        },
+        "session-10-the-forge-awakens/loot-clues": {
+          "hash": "56fdd76fbc69",
+          "links": [
+            {
+              "to": "sessions/Session 09 - Descent to Khaz-Durel.md#session-09-descent-to-khaz-durel/loot-clues",
+              "score": 0.716,
+              "strategy": "graph-native",
+              "reason": "mentions 'Loot & Clues'; terms: loot, clue, mountain"
+            },
+            {
+              "to": "sessions/Session 06 - Ruins of Old Vaeloria.md#session-06-ruins-of-old-vaeloria/loot-clues",
+              "score": 0.706,
+              "strategy": "graph-native",
+              "reason": "mentions 'Loot & Clues'; terms: loot, clue, frag"
+            },
+            {
+              "to": "sessions/Session 05 - Bells of the Saltmarsh.md#session-05-bells-of-the-saltmarsh/loot-clues",
+              "score": 0.702,
+              "strategy": "graph-native",
+              "reason": "mentions 'Loot & Clues'; terms: loot, clue, magic"
+            },
+            {
+              "to": "sessions/Session 08 - The Porcelain Mask.md#session-08-the-porcelain-mask/loot-clues",
+              "score": 0.693,
+              "strategy": "graph-native",
+              "reason": "mentions 'Loot & Clues'; terms: loot, clue, dwarven"
+            },
+            {
+              "to": "sessions/Session 03 - Into the Weeping Fen.md#session-03-into-the-weeping-fen/loot-clues",
+              "score": 0.683,
+              "strategy": "graph-native",
+              "reason": "mentions 'Loot & Clues'; terms: loot, clue, loot clue"
+            }
+          ]
+        },
+        "session-10-the-forge-awakens/next-session-hooks": {
+          "hash": "e00daf463fca",
+          "links": [
+            {
+              "to": "sessions/Session 09 - Descent to Khaz-Durel.md#session-09-descent-to-khaz-durel/next-session-hooks",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Next Session Hooks'; terms: next, hook, citadel"
+            },
+            {
+              "to": "sessions/Session 05 - Bells of the Saltmarsh.md#session-05-bells-of-the-saltmarsh/next-session-hooks",
+              "score": 0.918,
+              "strategy": "graph-native",
+              "reason": "mentions 'Next Session Hooks'; terms: next, hook, session"
+            },
+            {
+              "to": "sessions/Session 08 - The Porcelain Mask.md#session-08-the-porcelain-mask/next-session-hooks",
+              "score": 0.902,
+              "strategy": "graph-native",
+              "reason": "mentions 'Next Session Hooks'; terms: next, hook, session"
+            },
+            {
+              "to": "sessions/Session 07 - Ambush at Whispering Pines.md#session-07-ambush-at-whispering-pines/next-session-hooks",
+              "score": 0.901,
+              "strategy": "graph-native",
+              "reason": "mentions 'Next Session Hooks'; terms: next, hook, session"
+            },
+            {
+              "to": "sessions/Session 04 - The Abbey of Saint Caelia.md#session-04-the-abbey-of-saint-caelia/next-session-hooks",
+              "score": 0.897,
+              "strategy": "graph-native",
+              "reason": "mentions 'Next Session Hooks'; terms: next, hook, session"
+            }
+          ]
+        },
+        "session-10-the-forge-awakens/overview": {
+          "hash": "0449439fdea0",
+          "links": [
+            {
+              "to": "items/Sunstone Shard.md#sunstone-shard",
+              "score": 0.923,
+              "strategy": "graph-native",
+              "reason": "mentions 'Sunstone Shard'; terms: shard, sunston, sunston shard"
+            },
+            {
+              "to": "npcs/major/General Corvus Blackthorn.md#general-corvus-blackthorn",
+              "score": 0.739,
+              "strategy": "graph-native",
+              "reason": "mentions 'General Corvus Blackthorn'; terms: corvu, general, blackthorn"
+            },
+            {
+              "to": "sessions/Session 06 - Ruins of Old Vaeloria.md#session-06-ruins-of-old-vaeloria/overview",
+              "score": 0.674,
+              "strategy": "graph-native",
+              "reason": "terms: item, md, overview"
+            },
+            {
+              "to": "sessions/Session 09 - Descent to Khaz-Durel.md#session-09-descent-to-khaz-durel/overview",
+              "score": 0.658,
+              "strategy": "graph-native",
+              "reason": "terms: fire, overview, khaz"
+            },
+            {
+              "to": "bestiary/Obsidian Golem.md#obsidian-golem",
+              "score": 0.642,
+              "strategy": "graph-native",
+              "reason": "mentions 'Obsidian Golem'; terms: golem, obsidian, obsidian golem"
+            }
+          ]
+        },
+        "session-10-the-forge-awakens/summary": {
+          "hash": "10249513c9fd",
+          "links": [
+            {
+              "to": "items/Sunstone Shard.md#sunstone-shard",
+              "score": 0.667,
+              "strategy": "graph-native",
+              "reason": "mentions 'Sunstone Shard'; terms: shard, sunston, sunston shard"
+            },
+            {
+              "to": "npcs/major/General Corvus Blackthorn.md#general-corvus-blackthorn",
+              "score": 0.659,
+              "strategy": "graph-native",
+              "reason": "mentions 'General Corvus Blackthorn'; terms: corvu, general, blackthorn"
+            },
+            {
+              "to": "bestiary/Obsidian Golem.md#obsidian-golem",
+              "score": 0.576,
+              "strategy": "graph-native",
+              "reason": "mentions 'Obsidian Golem'; terms: golem, obsidian, obsidian golem"
+            },
+            {
+              "to": "locations/Khaz-Durel.md#khaz-durel",
+              "score": 0.544,
+              "strategy": "graph-native",
+              "reason": "mentions 'Khaz-Durel'; terms: khaz, durel, khaz durel"
+            },
+            {
+              "to": "missions/Secrets of Khaz-Durel.md#secrets-of-khaz-durel/key-milestones",
+              "score": 0.531,
+              "strategy": "graph-native",
+              "reason": "terms: channel, reveal, shard"
+            }
+          ]
+        }
+      }
+    },
+    "Session 11 - Siege of the Lower Docks.md": {
+      "hash": "98122a3f98e3",
+      "sections": {
+        "session-11-siege-of-the-lower-docks": {
+          "hash": "4663817e6e22",
+          "links": [
+            {
+              "to": "factions/The Glass Syndicate.md",
+              "score": 0.783,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Ironspire Garrison.md, The Silver Lanterns.md)"
+            },
+            {
+              "to": "missions/The Ashen Blight.md",
+              "score": 0.674,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Alchemical Blight Vial.md, Debt to the Glass Syndicate.md)"
+            },
+            {
+              "to": "sessions/Session 02 - The Smuggler's Ledger.md#session-02-the-smugglers-ledger/overview",
+              "score": 0.339,
+              "strategy": "graph-native",
+              "reason": "terms: lower, dock, session"
+            },
+            {
+              "to": "items/The Sunken Crown.md#the-sunken-crown/fragments",
+              "score": 0.27,
+              "strategy": "graph-native",
+              "reason": "terms: sieg, lower, sieg of"
+            },
+            {
+              "to": "sessions/Session 01 - Rain Over Duskport.md#session-01-rain-over-duskport/next-session-hooks",
+              "score": 0.245,
+              "strategy": "graph-native",
+              "reason": "terms: lower, dock, session"
+            }
+          ]
+        },
+        "session-11-siege-of-the-lower-docks/connections": {
+          "hash": "f2e84c1f0db4",
+          "links": [
+            {
+              "to": "factions/Ironspire Garrison.md#ironspire-garrison",
+              "score": 0.68,
+              "strategy": "graph-native",
+              "reason": "mentions 'Ironspire Garrison'; terms: garrison, ironspir, ironspir garrison"
+            },
+            {
+              "to": "locations/Sunken Library of Vaeloria.md#sunken-library-of-vaeloria",
+              "score": 0.316,
+              "strategy": "graph-native",
+              "reason": "terms: librar, sunken, sunken librar"
+            },
+            {
+              "to": "sessions/Session 12 - The Sunken Library.md#session-12-the-sunken-library",
+              "score": 0.238,
+              "strategy": "graph-native",
+              "reason": "terms: librar, sunken, sunken librar"
+            },
+            {
+              "to": "sessions/Session 12 - The Sunken Library.md#session-12-the-sunken-library/connections",
+              "score": 0.236,
+              "strategy": "graph-native",
+              "reason": "terms: connection, directl, librar"
+            },
+            {
+              "to": "npcs/minor/Warden Petra.md#warden-petra/connections-hooks",
+              "score": 0.23,
+              "strategy": "graph-native",
+              "reason": "terms: connection, garrison, ironspir garrison"
+            }
+          ]
+        },
+        "session-11-siege-of-the-lower-docks/details": {
+          "hash": "8c3b5cac14ad",
+          "links": [
+            {
+              "to": "npcs/major/Captain Redrick Hale.md#captain-redrick-hale",
+              "score": 0.66,
+              "strategy": "graph-native",
+              "reason": "mentions 'Captain Redrick Hale'; terms: redrick, hale, captain"
+            },
+            {
+              "to": "npcs/major/General Corvus Blackthorn.md#general-corvus-blackthorn",
+              "score": 0.638,
+              "strategy": "graph-native",
+              "reason": "mentions 'General Corvus Blackthorn'; terms: corvu, general, blackthorn"
+            },
+            {
+              "to": "npcs/minor/Dockmaster Hrolf.md#dockmaster-hrolf",
+              "score": 0.601,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dockmaster Hrolf'; terms: dockmaster, hrolf, dockmaster hrolf"
+            },
+            {
+              "to": "players/Orin Mossback.md#orin-mossback",
+              "score": 0.552,
+              "strategy": "graph-native",
+              "reason": "mentions 'Orin Mossback'; terms: mossback, orin, orin mossback"
+            },
+            {
+              "to": "Rumors and Hooks.md#rumors-and-hooks/duskport-docks",
+              "score": 0.415,
+              "strategy": "graph-native",
+              "reason": "terms: queen, barnacl, past"
+            }
+          ]
+        },
+        "session-11-siege-of-the-lower-docks/overview": {
+          "hash": "10a5511fa188",
+          "links": [
+            {
+              "to": "players/Orin Mossback.md#orin-mossback",
+              "score": 0.606,
+              "strategy": "graph-native",
+              "reason": "mentions 'Orin Mossback'; terms: mossback, orin, orin mossback"
+            },
+            {
+              "to": "players/Bramwell Ironfoot.md#bramwell-ironfoot",
+              "score": 0.603,
+              "strategy": "graph-native",
+              "reason": "mentions 'Bramwell Ironfoot'; terms: ironfoot, bramwell, bramwell ironfoot"
+            },
+            {
+              "to": "players/Lyra Thorne.md#lyra-thorne",
+              "score": 0.59,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lyra Thorne'; terms: thorn, lyra, lyra thorn"
+            },
+            {
+              "to": "players/Sera Vane.md#sera-vane",
+              "score": 0.58,
+              "strategy": "graph-native",
+              "reason": "mentions 'Sera Vane'; terms: sera, vane, sera vane"
+            },
+            {
+              "to": "players/Kaelen Voss.md#kaelen-voss",
+              "score": 0.573,
+              "strategy": "graph-native",
+              "reason": "mentions 'Kaelen Voss'; terms: kaelen, voss, kaelen voss"
+            }
+          ]
+        },
+        "session-11-siege-of-the-lower-docks/secrets-gm-notes": {
+          "hash": "a51f9c7f25ff",
+          "links": [
+            {
+              "to": "items/Alchemical Blight Vial.md#alchemical-blight-vial",
+              "score": 0.766,
+              "strategy": "graph-native",
+              "reason": "mentions 'Alchemical Blight Vial'; terms: vial, alchemical, blight"
+            },
+            {
+              "to": "npcs/major/Captain Redrick Hale.md#captain-redrick-hale",
+              "score": 0.727,
+              "strategy": "graph-native",
+              "reason": "mentions 'Captain Redrick Hale'; terms: redrick, hale, captain"
+            },
+            {
+              "to": "npcs/major/General Corvus Blackthorn.md#general-corvus-blackthorn",
+              "score": 0.701,
+              "strategy": "graph-native",
+              "reason": "mentions 'General Corvus Blackthorn'; terms: corvu, general, blackthorn"
+            },
+            {
+              "to": "players/Bramwell Ironfoot.md#bramwell-ironfoot",
+              "score": 0.602,
+              "strategy": "graph-native",
+              "reason": "mentions 'Bramwell Ironfoot'; terms: ironfoot, bramwell, bramwell ironfoot"
+            },
+            {
+              "to": "factions/The Silver Lanterns.md#the-silver-lanterns",
+              "score": 0.566,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Silver Lanterns'; terms: lantern, silver, silver lantern"
+            }
+          ]
+        },
+        "session-11-siege-of-the-lower-docks/timeline": {
+          "hash": "1891a900ea08",
+          "links": [
+            {
+              "to": "npcs/major/Vespera Noctis.md#vespera-noctis/relationships",
+              "score": 0.273,
+              "strategy": "graph-native",
+              "reason": "terms: queen, barnacl, lower"
+            },
+            {
+              "to": "Rumors and Hooks.md#rumors-and-hooks/duskport-docks",
+              "score": 0.205,
+              "strategy": "graph-native",
+              "reason": "terms: dock, queen, barnacl"
+            }
+          ]
+        }
+      }
+    },
+    "Session 12 - The Sunken Library.md": {
+      "hash": "52e547ed5940",
+      "sections": {
+        "session-12-the-sunken-library": {
+          "hash": "52569b7e8dfa",
+          "links": [
+            {
+              "to": "locations/Sunken Library of Vaeloria.md#sunken-library-of-vaeloria",
+              "score": 0.697,
+              "strategy": "graph-native",
+              "reason": "terms: librar, sunken, sunken librar"
+            },
+            {
+              "to": "Campaign Bible.md",
+              "score": 0.555,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Cartographer's Astrolabe.md, Sunken Library of Vaeloria.md)"
+            },
+            {
+              "to": "players/Party Roster.md",
+              "score": 0.551,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Cartographer's Astrolabe.md, Mira Voss.md)"
+            },
+            {
+              "to": "sessions/Session 06 - Ruins of Old Vaeloria.md#session-06-ruins-of-old-vaeloria/overview",
+              "score": 0.31,
+              "strategy": "graph-native",
+              "reason": "terms: librar, sunken, session"
+            },
+            {
+              "to": "locations/Sunken Library of Vaeloria.md#sunken-library-of-vaeloria/overview",
+              "score": 0.291,
+              "strategy": "graph-native",
+              "reason": "terms: librar, sunken, sunken librar"
+            }
+          ]
+        },
+        "session-12-the-sunken-library/connections": {
+          "hash": "fb902d388aec",
+          "links": [
+            {
+              "to": "sessions/Session 14 - Rust Wastes Crossing.md#session-14-rust-wastes-crossing/connections",
+              "score": 0.301,
+              "strategy": "graph-native",
+              "reason": "terms: connection, connect, connection connect"
+            },
+            {
+              "to": "sessions/Session 19 - March on Ironspire.md#session-19-march-on-ironspire/connections",
+              "score": 0.269,
+              "strategy": "graph-native",
+              "reason": "terms: connection, directl, directl to"
+            },
+            {
+              "to": "sessions/Session 16 - The Obsidian Banquet.md#session-16-the-obsidian-banquet/connections",
+              "score": 0.239,
+              "strategy": "graph-native",
+              "reason": "terms: connection, connect, establish"
+            },
+            {
+              "to": "sessions/Session 15 - Blood at Highcrown.md#session-15-blood-at-highcrown/connections",
+              "score": 0.216,
+              "strategy": "graph-native",
+              "reason": "terms: connection, futur, directl"
+            }
+          ]
+        },
+        "session-12-the-sunken-library/details": {
+          "hash": "78e0a8b203f0",
+          "links": [
+            {
+              "to": "npcs/major/Mira Voss.md#mira-voss",
+              "score": 0.674,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mira Voss'; terms: mira, voss, mira voss"
+            },
+            {
+              "to": "players/Kaelen Voss.md#kaelen-voss",
+              "score": 0.653,
+              "strategy": "graph-native",
+              "reason": "mentions 'Kaelen Voss'; terms: voss, kaelen, kaelen voss"
+            },
+            {
+              "to": "players/Orin Mossback.md#orin-mossback",
+              "score": 0.576,
+              "strategy": "graph-native",
+              "reason": "mentions 'Orin Mossback'; terms: mossback, orin, orin mossback"
+            },
+            {
+              "to": "players/Lyra Thorne.md#lyra-thorne",
+              "score": 0.561,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lyra Thorne'; terms: thorn, lyra, lyra thorn"
+            },
+            {
+              "to": "sessions/Session 06 - Ruins of Old Vaeloria.md#session-06-ruins-of-old-vaeloria/summary",
+              "score": 0.433,
+              "strategy": "graph-native",
+              "reason": "terms: grand, marbl, breath"
+            }
+          ]
+        },
+        "session-12-the-sunken-library/overview": {
+          "hash": "503b277f2629",
+          "links": [
+            {
+              "to": "npcs/major/Mira Voss.md#mira-voss",
+              "score": 0.64,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mira Voss'; terms: voss, mira, mira voss"
+            },
+            {
+              "to": "players/Kaelen Voss.md#kaelen-voss",
+              "score": 0.625,
+              "strategy": "graph-native",
+              "reason": "mentions 'Kaelen Voss'; terms: voss, kaelen, kaelen voss"
+            },
+            {
+              "to": "sessions/Session 06 - Ruins of Old Vaeloria.md#session-06-ruins-of-old-vaeloria/overview",
+              "score": 0.614,
+              "strategy": "graph-native",
+              "reason": "terms: md, librar, vaelori"
+            },
+            {
+              "to": "locations/Sunken Library of Vaeloria.md#sunken-library-of-vaeloria",
+              "score": 0.559,
+              "strategy": "graph-native",
+              "reason": "terms: librar, vaelori, sunken"
+            },
+            {
+              "to": "npcs/major/Mira Voss.md#mira-voss/overview",
+              "score": 0.552,
+              "strategy": "graph-native",
+              "reason": "terms: voss, archivist, estrang"
+            }
+          ]
+        },
+        "session-12-the-sunken-library/secrets-gm-notes": {
+          "hash": "98b3f6113781",
+          "links": [
+            {
+              "to": "items/Cartographer's Astrolabe.md#cartographers-astrolabe",
+              "score": 0.698,
+              "strategy": "graph-native",
+              "reason": "mentions 'Cartographer's Astrolabe'; terms: astrolab, cartographer, cartographer astrolab"
+            },
+            {
+              "to": "npcs/major/Mira Voss.md#mira-voss",
+              "score": 0.595,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mira Voss'; terms: mira, voss, mira voss"
+            },
+            {
+              "to": "locations/Sunken Library of Vaeloria.md#sunken-library-of-vaeloria",
+              "score": 0.559,
+              "strategy": "graph-native",
+              "reason": "terms: librar, vaelori, sunken"
+            },
+            {
+              "to": "sessions/Session 06 - Ruins of Old Vaeloria.md#session-06-ruins-of-old-vaeloria/overview",
+              "score": 0.541,
+              "strategy": "graph-native",
+              "reason": "terms: md, librar, astrolab"
+            },
+            {
+              "to": "npcs/major/Mira Voss.md#mira-voss/overview",
+              "score": 0.445,
+              "strategy": "graph-native",
+              "reason": "terms: archivist, librar, mira"
+            }
+          ]
+        },
+        "session-12-the-sunken-library/timeline": {
+          "hash": "8b6b65389c16",
+          "links": [
+            {
+              "to": "npcs/major/Mira Voss.md#mira-voss",
+              "score": 0.628,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mira Voss'; terms: mira, voss, mira voss"
+            },
+            {
+              "to": "sessions/Session 18 - The Drowned Sovereign's Bargain.md#session-18-the-drowned-sovereigns-bargain/timeline",
+              "score": 0.403,
+              "strategy": "graph-native",
+              "reason": "terms: timelin, midda, even"
+            },
+            {
+              "to": "missions/The Missing Inquisitor.md#the-missing-inquisitor/rewards-consequences",
+              "score": 0.34,
+              "strategy": "graph-native",
+              "reason": "terms: reunion, mira, lore"
+            }
+          ]
+        }
+      }
+    },
+    "Session 13 - Echoes of the Shattering.md": {
+      "hash": "133e535badf5",
+      "sections": {
+        "session-13-echoes-of-the-shattering": {
+          "hash": "1b2f09e3111b",
+          "links": [
+            {
+              "to": "sessions/Session 06 - Ruins of Old Vaeloria.md",
+              "score": 0.85,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Reign of King Aurelius IV.md, The Shattering of Vaeloria.md)"
+            },
+            {
+              "to": "history/The Smuggler Wars.md",
+              "score": 0.656,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Calendar and Ages.md, Reign of King Aurelius IV.md)"
+            },
+            {
+              "to": "history/The Shattering of Vaeloria.md#the-shattering-of-vaeloria",
+              "score": 0.35,
+              "strategy": "graph-native",
+              "reason": "terms: shatter, of"
+            },
+            {
+              "to": "sessions/Session 09 - Descent to Khaz-Durel.md#session-09-descent-to-khaz-durel/overview",
+              "score": 0.248,
+              "strategy": "graph-native",
+              "reason": "terms: echo, echo of, session"
+            }
+          ]
+        },
+        "session-13-echoes-of-the-shattering/connections": {
+          "hash": "1a582694b1e0",
+          "links": [
+            {
+              "to": "npcs/major/Archon Malakor.md#archon-malakor",
+              "score": 0.641,
+              "strategy": "graph-native",
+              "reason": "mentions 'Archon Malakor'; terms: malakor, archon, archon malakor"
+            },
+            {
+              "to": "players/Orin Mossback.md#orin-mossback/connections",
+              "score": 0.249,
+              "strategy": "graph-native",
+              "reason": "terms: connection, archon, malakor"
+            },
+            {
+              "to": "missions/Tides of the Drowned Sovereign.md#tides-of-the-drowned-sovereign/secrets-gm-notes",
+              "score": 0.228,
+              "strategy": "graph-native",
+              "reason": "terms: resolv, resolv against, against"
+            },
+            {
+              "to": "sessions/Session 17 - Betrayal of the Lantern.md#session-17-betrayal-of-the-lantern/connections",
+              "score": 0.22,
+              "strategy": "graph-native",
+              "reason": "terms: connection, strengthen"
+            }
+          ]
+        },
+        "session-13-echoes-of-the-shattering/details": {
+          "hash": "bf6babf2b5bc",
+          "links": [
+            {
+              "to": "players/Sera Vane.md#sera-vane",
+              "score": 0.544,
+              "strategy": "graph-native",
+              "reason": "mentions 'Sera Vane'; terms: sera, vane, sera vane"
+            },
+            {
+              "to": "npcs/major/Archon Malakor.md#archon-malakor",
+              "score": 0.52,
+              "strategy": "graph-native",
+              "reason": "mentions 'Archon Malakor'; terms: malakor, archon, archon malakor"
+            },
+            {
+              "to": "missions/Main Quest - The Sunken Crown.md#main-quest-the-sunken-crown/secrets-gm-notes",
+              "score": 0.452,
+              "strategy": "graph-native",
+              "reason": "terms: drain, life, crown"
+            },
+            {
+              "to": "bestiary/Saltmarsh Wraith.md#saltmarsh-wraith/ecology",
+              "score": 0.358,
+              "strategy": "graph-native",
+              "reason": "terms: drain, manifest, life"
+            },
+            {
+              "to": "history/Calendar and Ages.md#calendar-and-ages/eras-of-vaeloria",
+              "score": 0.316,
+              "strategy": "graph-native",
+              "reason": "terms: height, vaelori, height of"
+            }
+          ]
+        },
+        "session-13-echoes-of-the-shattering/overview": {
+          "hash": "ad352c576bcb",
+          "links": [
+            {
+              "to": "sessions/Session 03 - Into the Weeping Fen.md#session-03-into-the-weeping-fen/overview",
+              "score": 0.536,
+              "strategy": "graph-native",
+              "reason": "terms: ii, sign, overview"
+            },
+            {
+              "to": "history/Treaty of the Saltmarsh.md#treaty-of-the-saltmarsh/overview",
+              "score": 0.535,
+              "strategy": "graph-native",
+              "reason": "terms: treat, sign, overview"
+            },
+            {
+              "to": "sessions/Session 05 - Bells of the Saltmarsh.md#session-05-bells-of-the-saltmarsh/overview",
+              "score": 0.53,
+              "strategy": "graph-native",
+              "reason": "terms: ii, overview, saltmarsh"
+            },
+            {
+              "to": "sessions/Session 12 - The Sunken Library.md#session-12-the-sunken-library/overview",
+              "score": 0.527,
+              "strategy": "graph-native",
+              "reason": "terms: ii, rising, overview"
+            },
+            {
+              "to": "sessions/Session 04 - The Abbey of Saint Caelia.md#session-04-the-abbey-of-saint-caelia/overview",
+              "score": 0.487,
+              "strategy": "graph-native",
+              "reason": "terms: ii, overview, date"
+            }
+          ]
+        },
+        "session-13-echoes-of-the-shattering/secrets-gm-notes": {
+          "hash": "bbdbe15e8e26",
+          "links": [
+            {
+              "to": "players/Kaelen Voss.md#kaelen-voss",
+              "score": 0.592,
+              "strategy": "graph-native",
+              "reason": "mentions 'Kaelen Voss'; terms: kaelen, voss, kaelen voss"
+            },
+            {
+              "to": "history/Reign of King Aurelius IV.md#reign-of-king-aurelius-iv",
+              "score": 0.484,
+              "strategy": "graph-native",
+              "reason": "terms: king, aureliu, iv"
+            },
+            {
+              "to": "items/Cartographer's Astrolabe.md#cartographers-astrolabe/gm-secrets-notes",
+              "score": 0.468,
+              "strategy": "graph-native",
+              "reason": "terms: note, gm, secret"
+            },
+            {
+              "to": "npcs/major/Captain Redrick Hale.md#captain-redrick-hale/secrets-gm-notes",
+              "score": 0.391,
+              "strategy": "graph-native",
+              "reason": "terms: hint, note, gm"
+            },
+            {
+              "to": "items/The Sunken Crown.md#the-sunken-crown/overview",
+              "score": 0.382,
+              "strategy": "graph-native",
+              "reason": "terms: king, aureliu, histor"
+            }
+          ]
+        },
+        "session-13-echoes-of-the-shattering/timeline": {
+          "hash": "02a331e4a7ea",
+          "links": [
+            {
+              "to": "sessions/Session 17 - Betrayal of the Lantern.md#session-17-betrayal-of-the-lantern/timeline",
+              "score": 0.335,
+              "strategy": "graph-native",
+              "reason": "terms: timelin, morn, dawn"
+            },
+            {
+              "to": "sessions/Session 19 - March on Ironspire.md#session-19-march-on-ironspire/timeline",
+              "score": 0.322,
+              "strategy": "graph-native",
+              "reason": "terms: timelin, dawn, morn"
+            }
+          ]
+        }
+      }
+    },
+    "Session 14 - Rust Wastes Crossing.md": {
+      "hash": "d9d7f90ac92d",
+      "sections": {
+        "session-14-rust-wastes-crossing": {
+          "hash": "f8f024cac88a",
+          "links": [
+            {
+              "to": "locations/The Rust Wastes.md#the-rust-wastes",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Rust Wastes'; terms: wast, rust, rust wast"
+            },
+            {
+              "to": "missions/The Missing Inquisitor.md",
+              "score": 0.738,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: The Obsidian Synod.md, Bounty on the Rust Hound.md)"
+            },
+            {
+              "to": "sessions/Session 20 - The Sunken Crown.md",
+              "score": 0.695,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: The Obsidian Synod.md, The Rust Wastes.md)"
+            },
+            {
+              "to": "locations/The Rust Wastes.md#the-rust-wastes/overview",
+              "score": 0.255,
+              "strategy": "graph-native",
+              "reason": "terms: wast, rust, rust wast"
+            },
+            {
+              "to": "bestiary/Rust Hound.md#rust-hound/overview",
+              "score": 0.245,
+              "strategy": "graph-native",
+              "reason": "terms: rust, wast, rust wast"
+            }
+          ]
+        },
+        "session-14-rust-wastes-crossing/connections": {
+          "hash": "95fef953836c",
+          "links": [
+            {
+              "to": "sessions/Session 12 - The Sunken Library.md#session-12-the-sunken-library/connections",
+              "score": 0.307,
+              "strategy": "graph-native",
+              "reason": "terms: connection, connect, connection connect"
+            }
+          ]
+        },
+        "session-14-rust-wastes-crossing/details": {
+          "hash": "d1f6b4dccf50",
+          "links": [
+            {
+              "to": "bestiary/Rust Hound.md#rust-hound",
+              "score": 0.591,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rust Hound'; terms: hound, rust, rust hound"
+            },
+            {
+              "to": "players/Orin Mossback.md#orin-mossback",
+              "score": 0.566,
+              "strategy": "graph-native",
+              "reason": "mentions 'Orin Mossback'; terms: mossback, orin, orin mossback"
+            },
+            {
+              "to": "players/Bramwell Ironfoot.md#bramwell-ironfoot",
+              "score": 0.563,
+              "strategy": "graph-native",
+              "reason": "mentions 'Bramwell Ironfoot'; terms: ironfoot, bramwell, bramwell ironfoot"
+            },
+            {
+              "to": "players/Lyra Thorne.md#lyra-thorne",
+              "score": 0.552,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lyra Thorne'; terms: thorn, lyra, lyra thorn"
+            },
+            {
+              "to": "players/Sera Vane.md#sera-vane",
+              "score": 0.543,
+              "strategy": "graph-native",
+              "reason": "mentions 'Sera Vane'; terms: sera, vane, sera vane"
+            }
+          ]
+        },
+        "session-14-rust-wastes-crossing/overview": {
+          "hash": "e8bcaad4eb53",
+          "links": [
+            {
+              "to": "locations/The Rust Wastes.md#the-rust-wastes",
+              "score": 0.737,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Rust Wastes'; terms: wast, rust, rust wast"
+            },
+            {
+              "to": "bestiary/Rust Hound.md#rust-hound",
+              "score": 0.701,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rust Hound'; terms: rust, hound, rust hound"
+            },
+            {
+              "to": "Rumors and Hooks.md#rumors-and-hooks/mountains-and-wastes",
+              "score": 0.529,
+              "strategy": "graph-native",
+              "reason": "terms: wast, goblin, salvager"
+            },
+            {
+              "to": "sessions/Session 15 - Blood at Highcrown.md#session-15-blood-at-highcrown/overview",
+              "score": 0.488,
+              "strategy": "graph-native",
+              "reason": "terms: iii, overview, highcrown"
+            },
+            {
+              "to": "sessions/Session 16 - The Obsidian Banquet.md#session-16-the-obsidian-banquet/overview",
+              "score": 0.483,
+              "strategy": "graph-native",
+              "reason": "terms: iii, date, overview"
+            }
+          ]
+        },
+        "session-14-rust-wastes-crossing/secrets-gm-notes": {
+          "hash": "26c0989f04dc",
+          "links": [
+            {
+              "to": "bestiary/Drowned Leviathan.md#drowned-leviathan",
+              "score": 0.661,
+              "strategy": "graph-native",
+              "reason": "mentions 'Drowned Leviathan'; terms: leviathan, drown, drown leviathan"
+            },
+            {
+              "to": "missions/The Smuggler's Run.md#the-smugglers-run/secrets-gm-notes",
+              "score": 0.53,
+              "strategy": "graph-native",
+              "reason": "terms: avoid, secret, gm"
+            },
+            {
+              "to": "factions/The Obsidian Synod.md#the-obsidian-synod/secrets-gm-notes",
+              "score": 0.4,
+              "strategy": "graph-native",
+              "reason": "terms: regular, requir, note"
+            },
+            {
+              "to": "npcs/minor/Rattles.md#rattles/secrets-gm-notes",
+              "score": 0.392,
+              "strategy": "graph-native",
+              "reason": "terms: rattl, note, gm"
+            },
+            {
+              "to": "factions/Circle of the Fen.md#circle-of-the-fen/secrets-gm-notes",
+              "score": 0.387,
+              "strategy": "graph-native",
+              "reason": "terms: beneath, secret, note"
+            }
+          ]
+        },
+        "session-14-rust-wastes-crossing/timeline": {
+          "hash": "4230420eae31",
+          "links": [
+            {
+              "to": "bestiary/Rust Hound.md#rust-hound",
+              "score": 0.793,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rust Hound'; terms: rust, hound, rust hound"
+            },
+            {
+              "to": "locations/The Rust Wastes.md#the-rust-wastes",
+              "score": 0.761,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Rust Wastes'; terms: rust, wast, rust wast"
+            },
+            {
+              "to": "missions/Bounty on the Rust Hound.md#bounty-on-the-rust-hound/overview",
+              "score": 0.456,
+              "strategy": "graph-native",
+              "reason": "terms: rust, hound, rattl"
+            },
+            {
+              "to": "bestiary/Rust Hound.md#rust-hound/overview",
+              "score": 0.423,
+              "strategy": "graph-native",
+              "reason": "terms: rust, hound, of rust"
+            },
+            {
+              "to": "Rumors and Hooks.md#rumors-and-hooks/mountains-and-wastes",
+              "score": 0.399,
+              "strategy": "graph-native",
+              "reason": "terms: rust, wast, rattl"
+            }
+          ]
+        }
+      }
+    },
+    "Session 15 - Blood at Highcrown.md": {
+      "hash": "3e7949e1ad2b",
+      "sections": {
+        "session-15-blood-at-highcrown": {
+          "hash": "995ec992880e",
+          "links": [
+            {
+              "to": "npcs/minor/Scribe Fenwick.md",
+              "score": 0.361,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: The Silver Lantern Cipher.md, Lord Cassian Vane.md)"
+            },
+            {
+              "to": "Rumors and Hooks.md",
+              "score": 0.351,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: The Silver Lantern Cipher.md, Lord Cassian Vane.md)"
+            }
+          ]
+        },
+        "session-15-blood-at-highcrown/connections": {
+          "hash": "8a68c4652dcb",
+          "links": [
+            {
+              "to": "npcs/minor/Lord Cassian Vane.md#lord-cassian-vane/connections-hooks",
+              "score": 0.269,
+              "strategy": "graph-native",
+              "reason": "terms: connection, societ, vane"
+            },
+            {
+              "to": "locations/Highcrown.md#highcrown/notable-landmarks",
+              "score": 0.263,
+              "strategy": "graph-native",
+              "reason": "terms: intrigu, societ, famil"
+            },
+            {
+              "to": "Rumors and Hooks.md#rumors-and-hooks/high-society-and-synod-whispers",
+              "score": 0.231,
+              "strategy": "graph-native",
+              "reason": "terms: societ, high, vane"
+            },
+            {
+              "to": "missions/The Silver Lantern Cipher.md#the-silver-lantern-cipher/secrets-gm-notes",
+              "score": 0.221,
+              "strategy": "graph-native",
+              "reason": "terms: societ, political, high societ"
+            },
+            {
+              "to": "sessions/Session 12 - The Sunken Library.md#session-12-the-sunken-library/connections",
+              "score": 0.22,
+              "strategy": "graph-native",
+              "reason": "terms: connection, futur, directl"
+            }
+          ]
+        },
+        "session-15-blood-at-highcrown/details": {
+          "hash": "6920539d647d",
+          "links": [
+            {
+              "to": "npcs/minor/Lord Cassian Vane.md#lord-cassian-vane",
+              "score": 0.744,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lord Cassian Vane'; terms: cassian, lord, vane"
+            },
+            {
+              "to": "players/Sera Vane.md#sera-vane",
+              "score": 0.584,
+              "strategy": "graph-native",
+              "reason": "mentions 'Sera Vane'; terms: vane, sera, sera vane"
+            },
+            {
+              "to": "players/Lyra Thorne.md#lyra-thorne",
+              "score": 0.554,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lyra Thorne'; terms: thorn, lyra, lyra thorn"
+            },
+            {
+              "to": "players/Kaelen Voss.md#kaelen-voss",
+              "score": 0.539,
+              "strategy": "graph-native",
+              "reason": "mentions 'Kaelen Voss'; terms: kaelen, voss, kaelen voss"
+            },
+            {
+              "to": "Campaign Bible.md#campaign-bible/the-party",
+              "score": 0.405,
+              "strategy": "graph-native",
+              "reason": "terms: vane, cassian, lord"
+            }
+          ]
+        },
+        "session-15-blood-at-highcrown/overview": {
+          "hash": "b78c5fef24b0",
+          "links": [
+            {
+              "to": "npcs/minor/Lord Cassian Vane.md#lord-cassian-vane",
+              "score": 0.822,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lord Cassian Vane'; terms: cassian, lord, vane"
+            },
+            {
+              "to": "players/Sera Vane.md#sera-vane",
+              "score": 0.645,
+              "strategy": "graph-native",
+              "reason": "mentions 'Sera Vane'; terms: vane, sera, sera vane"
+            },
+            {
+              "to": "sessions/Session 16 - The Obsidian Banquet.md#session-16-the-obsidian-banquet/overview",
+              "score": 0.557,
+              "strategy": "graph-native",
+              "reason": "terms: infiltrat, transit, iii"
+            },
+            {
+              "to": "npcs/minor/Lord Cassian Vane.md#lord-cassian-vane/overview",
+              "score": 0.531,
+              "strategy": "graph-native",
+              "reason": "terms: opulent, cassian, lord"
+            },
+            {
+              "to": "sessions/Session 05 - Bells of the Saltmarsh.md#session-05-bells-of-the-saltmarsh/overview",
+              "score": 0.496,
+              "strategy": "graph-native",
+              "reason": "terms: overview, arc, date"
+            }
+          ]
+        },
+        "session-15-blood-at-highcrown/secrets-gm-notes": {
+          "hash": "1e803b060062",
+          "links": [
+            {
+              "to": "npcs/minor/Lord Cassian Vane.md#lord-cassian-vane",
+              "score": 0.807,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lord Cassian Vane'; terms: cassian, lord, vane"
+            },
+            {
+              "to": "npcs/major/General Corvus Blackthorn.md#general-corvus-blackthorn",
+              "score": 0.735,
+              "strategy": "graph-native",
+              "reason": "mentions 'General Corvus Blackthorn'; terms: corvu, general, blackthorn"
+            },
+            {
+              "to": "missions/The Silver Lantern Cipher.md#the-silver-lantern-cipher/secrets-gm-notes",
+              "score": 0.61,
+              "strategy": "graph-native",
+              "reason": "terms: suspect, true, gm"
+            },
+            {
+              "to": "npcs/minor/Lord Cassian Vane.md#lord-cassian-vane/secrets-gm-notes",
+              "score": 0.518,
+              "strategy": "graph-native",
+              "reason": "terms: cassian, lord, note"
+            },
+            {
+              "to": "players/Sera Vane.md#sera-vane/secrets-gm-notes",
+              "score": 0.499,
+              "strategy": "graph-native",
+              "reason": "terms: gm, note, secret"
+            }
+          ]
+        },
+        "session-15-blood-at-highcrown/timeline": {
+          "hash": "863b862ff5fd",
+          "links": [
+            {
+              "to": "sessions/Session 16 - The Obsidian Banquet.md#session-16-the-obsidian-banquet/timeline",
+              "score": 0.356,
+              "strategy": "graph-native",
+              "reason": "terms: timelin, midnight, even"
+            },
+            {
+              "to": "Timeline.md#timeline-of-vaeloria",
+              "score": 0.218,
+              "strategy": "graph-native",
+              "reason": "terms: timelin, in, of"
+            },
+            {
+              "to": "sessions/Session 20 - The Sunken Crown.md#session-20-the-sunken-crown/timeline",
+              "score": 0.21,
+              "strategy": "graph-native",
+              "reason": "terms: timelin, midnight, even"
+            }
+          ]
+        }
+      }
+    },
+    "Session 16 - The Obsidian Banquet.md": {
+      "hash": "3be278f695cf",
+      "sections": {
+        "session-16-the-obsidian-banquet": {
+          "hash": "a8ba86b78f57",
+          "links": [
+            {
+              "to": "players/Lyra Thorne.md",
+              "score": 0.686,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Scribe Fenwick.md, Bramwell Ironfoot.md)"
+            },
+            {
+              "to": "sessions/Session 01 - Rain Over Duskport.md",
+              "score": 0.658,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Timeline.md, The Missing Inquisitor.md)"
+            }
+          ]
+        },
+        "session-16-the-obsidian-banquet/connections": {
+          "hash": "4e0cf11d9bfb",
+          "links": [
+            {
+              "to": "sessions/Session 19 - March on Ironspire.md#session-19-march-on-ironspire/overview",
+              "score": 0.32,
+              "strategy": "graph-native",
+              "reason": "terms: assault, final, assault on"
+            },
+            {
+              "to": "sessions/Session 10 - The Forge Awakens.md#session-10-the-forge-awakens/next-session-hooks",
+              "score": 0.303,
+              "strategy": "graph-native",
+              "reason": "terms: assault, assault on, on ironspir"
+            },
+            {
+              "to": "sessions/Session 12 - The Sunken Library.md#session-12-the-sunken-library/connections",
+              "score": 0.245,
+              "strategy": "graph-native",
+              "reason": "terms: connection, connect, establish"
+            },
+            {
+              "to": "factions/The Silver Lanterns.md#the-silver-lanterns/overview",
+              "score": 0.206,
+              "strategy": "graph-native",
+              "reason": "terms: underground, resistanc, underground resistanc"
+            }
+          ]
+        },
+        "session-16-the-obsidian-banquet/details": {
+          "hash": "aceb33be1b8b",
+          "links": [
+            {
+              "to": "npcs/minor/Scribe Fenwick.md#scribe-fenwick",
+              "score": 0.627,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scribe Fenwick'; terms: fenwick, scrib, scrib fenwick"
+            },
+            {
+              "to": "players/Bramwell Ironfoot.md#bramwell-ironfoot",
+              "score": 0.575,
+              "strategy": "graph-native",
+              "reason": "mentions 'Bramwell Ironfoot'; terms: ironfoot, bramwell, bramwell ironfoot"
+            },
+            {
+              "to": "npcs/major/Archon Malakor.md#archon-malakor",
+              "score": 0.529,
+              "strategy": "graph-native",
+              "reason": "mentions 'Archon Malakor'; terms: malakor, archon, archon malakor"
+            },
+            {
+              "to": "sessions/Session 20 - The Sunken Crown.md#session-20-the-sunken-crown/overview",
+              "score": 0.388,
+              "strategy": "graph-native",
+              "reason": "terms: ascend, solstic, spir"
+            },
+            {
+              "to": "Timeline.md#timeline-of-vaeloria/recent-history-251412-ae",
+              "score": 0.371,
+              "strategy": "graph-native",
+              "reason": "terms: ascend, frag, malakor ascend"
+            }
+          ]
+        },
+        "session-16-the-obsidian-banquet/overview": {
+          "hash": "ccb5cf79cbe0",
+          "links": [
+            {
+              "to": "npcs/minor/Scribe Fenwick.md#scribe-fenwick",
+              "score": 0.681,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scribe Fenwick'; terms: fenwick, scrib, scrib fenwick"
+            },
+            {
+              "to": "npcs/major/Archon Malakor.md#archon-malakor",
+              "score": 0.568,
+              "strategy": "graph-native",
+              "reason": "mentions 'Archon Malakor'; terms: malakor, archon, archon malakor"
+            },
+            {
+              "to": "sessions/Session 15 - Blood at Highcrown.md#session-15-blood-at-highcrown/overview",
+              "score": 0.56,
+              "strategy": "graph-native",
+              "reason": "terms: infiltrat, transit, iii"
+            },
+            {
+              "to": "sessions/Session 07 - Ambush at Whispering Pines.md#session-07-ambush-at-whispering-pines/overview",
+              "score": 0.525,
+              "strategy": "graph-native",
+              "reason": "terms: iii, date, overview"
+            },
+            {
+              "to": "sessions/Session 08 - The Porcelain Mask.md#session-08-the-porcelain-mask/overview",
+              "score": 0.498,
+              "strategy": "graph-native",
+              "reason": "terms: iii, date, overview"
+            }
+          ]
+        },
+        "session-16-the-obsidian-banquet/secrets-gm-notes": {
+          "hash": "2f78756bafc8",
+          "links": [
+            {
+              "to": "items/Porcelain Mask of Vespera.md#porcelain-mask-of-vespera",
+              "score": 0.956,
+              "strategy": "graph-native",
+              "reason": "mentions 'Porcelain Mask of Vespera'; terms: porcelain, mask, vesper"
+            },
+            {
+              "to": "npcs/minor/Scribe Fenwick.md#scribe-fenwick",
+              "score": 0.703,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scribe Fenwick'; terms: fenwick, scrib, scrib fenwick"
+            },
+            {
+              "to": "npcs/major/Archon Malakor.md#archon-malakor",
+              "score": 0.583,
+              "strategy": "graph-native",
+              "reason": "mentions 'Archon Malakor'; terms: malakor, archon, archon malakor"
+            },
+            {
+              "to": "missions/The Missing Inquisitor.md#the-missing-inquisitor/secrets-gm-notes",
+              "score": 0.539,
+              "strategy": "graph-native",
+              "reason": "terms: note, gm, secret"
+            },
+            {
+              "to": "npcs/major/Vespera Noctis.md#vespera-noctis/secrets-and-gm-notes",
+              "score": 0.508,
+              "strategy": "graph-native",
+              "reason": "terms: vesper, note, gm"
+            }
+          ]
+        },
+        "session-16-the-obsidian-banquet/timeline": {
+          "hash": "b22b6aecb845",
+          "links": [
+            {
+              "to": "npcs/minor/Scribe Fenwick.md#scribe-fenwick",
+              "score": 0.708,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scribe Fenwick'; terms: fenwick, scrib, scrib fenwick"
+            },
+            {
+              "to": "sessions/Session 15 - Blood at Highcrown.md#session-15-blood-at-highcrown/timeline",
+              "score": 0.354,
+              "strategy": "graph-native",
+              "reason": "terms: timelin, midnight, even"
+            },
+            {
+              "to": "missions/The Missing Inquisitor.md#the-missing-inquisitor/objectives",
+              "score": 0.312,
+              "strategy": "graph-native",
+              "reason": "terms: scrib, meet, fenwick"
+            },
+            {
+              "to": "sessions/Session 14 - Rust Wastes Crossing.md#session-14-rust-wastes-crossing/timeline",
+              "score": 0.226,
+              "strategy": "graph-native",
+              "reason": "terms: timelin, enter, night"
+            }
+          ]
+        }
+      }
+    },
+    "Session 17 - Betrayal of the Lantern.md": {
+      "hash": "31fb35928811",
+      "sections": {
+        "session-17-betrayal-of-the-lantern": {
+          "hash": "f8f2c5b95b01",
+          "links": [
+            {
+              "to": "missions/The Silver Lantern Cipher.md",
+              "score": 0.534,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: The Silver Lanterns.md, The Missing Inquisitor.md)"
+            },
+            {
+              "to": "sessions/Session 05 - Bells of the Saltmarsh.md",
+              "score": 0.449,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Tides of the Drowned Sovereign.md, Session 02 - The Smuggler's Ledger.md)"
+            }
+          ]
+        },
+        "session-17-betrayal-of-the-lantern/connections": {
+          "hash": "e7c9561087ad",
+          "links": [
+            {
+              "to": "npcs/major/Whisper the Crow.md#whisper-the-crow",
+              "score": 0.709,
+              "strategy": "graph-native",
+              "reason": "mentions 'Whisper the Crow'; terms: crow, whisper, whisper crow"
+            },
+            {
+              "to": "players/Lyra Thorne.md#lyra-thorne",
+              "score": 0.661,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lyra Thorne'; terms: thorn, lyra, lyra thorn"
+            },
+            {
+              "to": "npcs/major/Vespera Noctis.md#vespera-noctis/relationships",
+              "score": 0.358,
+              "strategy": "graph-native",
+              "reason": "terms: between, lyra, crow"
+            },
+            {
+              "to": "npcs/major/Whisper the Crow.md#whisper-the-crow/secrets-gm-notes",
+              "score": 0.298,
+              "strategy": "graph-native",
+              "reason": "terms: rescu, whisper, crow"
+            },
+            {
+              "to": "npcs/major/Lady Evelina Ashford.md#lady-evelina-ashford",
+              "score": 0.292,
+              "strategy": "graph-native",
+              "reason": "terms: evelin, lady, lady evelin"
+            }
+          ]
+        },
+        "session-17-betrayal-of-the-lantern/details": {
+          "hash": "87f7426a1dc0",
+          "links": [
+            {
+              "to": "npcs/major/Lady Evelina Ashford.md#lady-evelina-ashford",
+              "score": 0.783,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lady Evelina Ashford'; terms: evelin, lady, ashford"
+            },
+            {
+              "to": "npcs/major/Whisper the Crow.md#whisper-the-crow",
+              "score": 0.592,
+              "strategy": "graph-native",
+              "reason": "mentions 'Whisper the Crow'; terms: crow, whisper, whisper crow"
+            },
+            {
+              "to": "players/Lyra Thorne.md#lyra-thorne",
+              "score": 0.555,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lyra Thorne'; terms: thorn, lyra, lyra thorn"
+            },
+            {
+              "to": "npcs/major/Vespera Noctis.md#vespera-noctis/relationships",
+              "score": 0.417,
+              "strategy": "graph-native",
+              "reason": "terms: informant, doubl, evelin"
+            },
+            {
+              "to": "factions/The Silver Lanterns.md#the-silver-lanterns/leadership-hierarchy",
+              "score": 0.377,
+              "strategy": "graph-native",
+              "reason": "terms: rescu, informant, agent"
+            }
+          ]
+        },
+        "session-17-betrayal-of-the-lantern/overview": {
+          "hash": "cf47eac3dc04",
+          "links": [
+            {
+              "to": "npcs/major/Lady Evelina Ashford.md#lady-evelina-ashford",
+              "score": 0.778,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lady Evelina Ashford'; terms: evelin, ashford, lady"
+            },
+            {
+              "to": "factions/The Silver Lanterns.md#the-silver-lanterns",
+              "score": 0.693,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Silver Lanterns'; terms: lantern, silver, silver lantern"
+            },
+            {
+              "to": "npcs/major/Whisper the Crow.md#whisper-the-crow",
+              "score": 0.651,
+              "strategy": "graph-native",
+              "reason": "mentions 'Whisper the Crow'; terms: crow, whisper, whisper crow"
+            },
+            {
+              "to": "players/Lyra Thorne.md#lyra-thorne",
+              "score": 0.609,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lyra Thorne'; terms: thorn, lyra, lyra thorn"
+            },
+            {
+              "to": "sessions/Session 02 - The Smuggler's Ledger.md#session-02-the-smugglers-ledger/overview",
+              "score": 0.516,
+              "strategy": "graph-native",
+              "reason": "terms: overview, arc, act"
+            }
+          ]
+        },
+        "session-17-betrayal-of-the-lantern/secrets-gm-notes": {
+          "hash": "5b8892dd3c98",
+          "links": [
+            {
+              "to": "factions/The Silver Lanterns.md#the-silver-lanterns",
+              "score": 0.721,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Silver Lanterns'; terms: lantern, silver, silver lantern"
+            },
+            {
+              "to": "npcs/major/Whisper the Crow.md#whisper-the-crow",
+              "score": 0.672,
+              "strategy": "graph-native",
+              "reason": "mentions 'Whisper the Crow'; terms: crow, whisper, whisper crow"
+            },
+            {
+              "to": "npcs/major/Archon Malakor.md#archon-malakor",
+              "score": 0.586,
+              "strategy": "graph-native",
+              "reason": "mentions 'Archon Malakor'; terms: malakor, archon, archon malakor"
+            },
+            {
+              "to": "missions/The Missing Inquisitor.md#the-missing-inquisitor/secrets-gm-notes",
+              "score": 0.47,
+              "strategy": "graph-native",
+              "reason": "terms: note, gm, secret"
+            },
+            {
+              "to": "factions/The Silver Lanterns.md#the-silver-lanterns/secrets-gm-notes",
+              "score": 0.439,
+              "strategy": "graph-native",
+              "reason": "terms: mole, lantern, gm"
+            }
+          ]
+        },
+        "session-17-betrayal-of-the-lantern/timeline": {
+          "hash": "d1b1eec79d03",
+          "links": [
+            {
+              "to": "npcs/major/Whisper the Crow.md#whisper-the-crow",
+              "score": 0.694,
+              "strategy": "graph-native",
+              "reason": "mentions 'Whisper the Crow'; terms: crow, whisper, whisper crow"
+            },
+            {
+              "to": "sessions/Session 19 - March on Ironspire.md#session-19-march-on-ironspire/timeline",
+              "score": 0.421,
+              "strategy": "graph-native",
+              "reason": "terms: timelin, afternoon, dawn"
+            },
+            {
+              "to": "sessions/Session 13 - Echoes of the Shattering.md#session-13-echoes-of-the-shattering/timeline",
+              "score": 0.337,
+              "strategy": "graph-native",
+              "reason": "terms: timelin, dawn, morn"
+            },
+            {
+              "to": "sessions/Session 14 - Rust Wastes Crossing.md#session-14-rust-wastes-crossing/timeline",
+              "score": 0.302,
+              "strategy": "graph-native",
+              "reason": "terms: timelin, afternoon, morn"
+            },
+            {
+              "to": "npcs/major/Lady Evelina Ashford.md#lady-evelina-ashford",
+              "score": 0.279,
+              "strategy": "graph-native",
+              "reason": "terms: evelin, lady, lady evelin"
+            }
+          ]
+        }
+      }
+    },
+    "Session 18 - The Drowned Sovereign's Bargain.md": {
+      "hash": "4579815b9925",
+      "sections": {
+        "session-18-the-drowned-sovereigns-bargain": {
+          "hash": "67e317977443",
+          "links": [
+            {
+              "to": "sessions/Session 06 - Ruins of Old Vaeloria.md",
+              "score": 0.573,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Treaty of the Saltmarsh.md, Session 05 - Bells of the Saltmarsh.md)"
+            },
+            {
+              "to": "missions/Tides of the Drowned Sovereign.md#tides-of-the-drowned-sovereign",
+              "score": 0.499,
+              "strategy": "graph-native",
+              "reason": "terms: sovereign, drown, drown sovereign"
+            },
+            {
+              "to": "npcs/major/Mira Voss.md",
+              "score": 0.463,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Treaty of the Saltmarsh.md, The Pale Ferryman.md)"
+            },
+            {
+              "to": "history/Treaty of the Saltmarsh.md#treaty-of-the-saltmarsh/legacy-in-412-ae",
+              "score": 0.374,
+              "strategy": "graph-native",
+              "reason": "terms: 18, sovereign, drown"
+            },
+            {
+              "to": "npcs/major/The Pale Ferryman.md#the-pale-ferryman/overview",
+              "score": 0.263,
+              "strategy": "graph-native",
+              "reason": "terms: bargain, sovereign, drown"
+            }
+          ]
+        },
+        "session-18-the-drowned-sovereigns-bargain/connections": {
+          "hash": "37398bf3c228",
+          "links": [
+            {
+              "to": "Campaign Bible.md#campaign-bible/central-conflict",
+              "score": 0.427,
+              "strategy": "graph-native",
+              "reason": "terms: centur, campaign, thre"
+            },
+            {
+              "to": "sessions/Session 20 - The Sunken Crown.md#session-20-the-sunken-crown/details",
+              "score": 0.388,
+              "strategy": "graph-native",
+              "reason": "terms: climax, unit, unit thre"
+            },
+            {
+              "to": "history/Treaty of the Saltmarsh.md#treaty-of-the-saltmarsh/legacy-in-412-ae",
+              "score": 0.306,
+              "strategy": "graph-native",
+              "reason": "terms: directl, frag, frag of"
+            },
+            {
+              "to": "items/The Sunken Crown.md#the-sunken-crown/gm-secrets-campaign-notes",
+              "score": 0.29,
+              "strategy": "graph-native",
+              "reason": "terms: campaign, thre, thre frag"
+            },
+            {
+              "to": "missions/Main Quest - The Sunken Crown.md#main-quest-the-sunken-crown/overview",
+              "score": 0.29,
+              "strategy": "graph-native",
+              "reason": "terms: campaign, thre, crown"
+            }
+          ]
+        },
+        "session-18-the-drowned-sovereigns-bargain/details": {
+          "hash": "75e5db2b1958",
+          "links": [
+            {
+              "to": "npcs/minor/Lord Cassian Vane.md#lord-cassian-vane",
+              "score": 0.766,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lord Cassian Vane'; terms: cassian, lord, vane"
+            },
+            {
+              "to": "players/Sera Vane.md#sera-vane",
+              "score": 0.601,
+              "strategy": "graph-native",
+              "reason": "mentions 'Sera Vane'; terms: vane, sera, sera vane"
+            },
+            {
+              "to": "players/Orin Mossback.md#orin-mossback",
+              "score": 0.582,
+              "strategy": "graph-native",
+              "reason": "mentions 'Orin Mossback'; terms: mossback, orin, orin mossback"
+            },
+            {
+              "to": "players/Sera Vane.md#sera-vane/secrets-gm-notes",
+              "score": 0.445,
+              "strategy": "graph-native",
+              "reason": "terms: vane, demand, sera"
+            },
+            {
+              "to": "players/Sera Vane.md#sera-vane/overview",
+              "score": 0.434,
+              "strategy": "graph-native",
+              "reason": "terms: vane, pact, cassian"
+            }
+          ]
+        },
+        "session-18-the-drowned-sovereigns-bargain/overview": {
+          "hash": "7c2d9bc35924",
+          "links": [
+            {
+              "to": "bestiary/Drowned Leviathan.md#drowned-leviathan",
+              "score": 0.737,
+              "strategy": "graph-native",
+              "reason": "mentions 'Drowned Leviathan'; terms: leviathan, drown, drown leviathan"
+            },
+            {
+              "to": "players/Sera Vane.md#sera-vane",
+              "score": 0.608,
+              "strategy": "graph-native",
+              "reason": "mentions 'Sera Vane'; terms: sera, vane, sera vane"
+            },
+            {
+              "to": "sessions/Session 05 - Bells of the Saltmarsh.md#session-05-bells-of-the-saltmarsh/overview",
+              "score": 0.589,
+              "strategy": "graph-native",
+              "reason": "terms: overview, saltmarsh, arc"
+            },
+            {
+              "to": "history/Treaty of the Saltmarsh.md#treaty-of-the-saltmarsh/legacy-in-412-ae",
+              "score": 0.536,
+              "strategy": "graph-native",
+              "reason": "terms: third, 412, leviathan"
+            },
+            {
+              "to": "sessions/Session 09 - Descent to Khaz-Durel.md#session-09-descent-to-khaz-durel/overview",
+              "score": 0.497,
+              "strategy": "graph-native",
+              "reason": "terms: overview, arc, act"
+            }
+          ]
+        },
+        "session-18-the-drowned-sovereigns-bargain/secrets-gm-notes": {
+          "hash": "c41c7b166435",
+          "links": [
+            {
+              "to": "players/Sera Vane.md#sera-vane/secrets-gm-notes",
+              "score": 0.458,
+              "strategy": "graph-native",
+              "reason": "terms: gm, note, secret"
+            },
+            {
+              "to": "players/Kaelen Voss.md#kaelen-voss/secrets-gm-notes",
+              "score": 0.366,
+              "strategy": "graph-native",
+              "reason": "terms: gm, note, secret"
+            },
+            {
+              "to": "npcs/major/The Pale Ferryman.md#the-pale-ferryman/secrets-gm-notes",
+              "score": 0.326,
+              "strategy": "graph-native",
+              "reason": "terms: gm, note, secret"
+            },
+            {
+              "to": "history/Treaty of the Saltmarsh.md#treaty-of-the-saltmarsh/legacy-in-412-ae",
+              "score": 0.296,
+              "strategy": "graph-native",
+              "reason": "terms: third, echo, third frag"
+            },
+            {
+              "to": "sessions/Session 13 - Echoes of the Shattering.md#session-13-echoes-of-the-shattering/secrets-gm-notes",
+              "score": 0.292,
+              "strategy": "graph-native",
+              "reason": "terms: echo, charact, note"
+            }
+          ]
+        },
+        "session-18-the-drowned-sovereigns-bargain/timeline": {
+          "hash": "9a0d9819531a",
+          "links": [
+            {
+              "to": "sessions/Session 12 - The Sunken Library.md#session-12-the-sunken-library/timeline",
+              "score": 0.417,
+              "strategy": "graph-native",
+              "reason": "terms: timelin, midda, even"
+            },
+            {
+              "to": "history/Treaty of the Saltmarsh.md#treaty-of-the-saltmarsh/legacy-in-412-ae",
+              "score": 0.371,
+              "strategy": "graph-native",
+              "reason": "terms: third, third frag, frag"
+            },
+            {
+              "to": "sessions/Session 14 - Rust Wastes Crossing.md#session-14-rust-wastes-crossing/timeline",
+              "score": 0.336,
+              "strategy": "graph-native",
+              "reason": "terms: timelin, morn, timelin morn"
+            },
+            {
+              "to": "Timeline.md#timeline-of-vaeloria/before-the-eclipse-be",
+              "score": 0.267,
+              "strategy": "graph-native",
+              "reason": "terms: timelin, sovereign, of saltmarsh"
+            },
+            {
+              "to": "sessions/Session 19 - March on Ironspire.md#session-19-march-on-ironspire/timeline",
+              "score": 0.262,
+              "strategy": "graph-native",
+              "reason": "terms: timelin, morn, outer"
+            }
+          ]
+        }
+      }
+    },
+    "Session 19 - March on Ironspire.md": {
+      "hash": "c5d414b938b6",
+      "sections": {
+        "session-19-march-on-ironspire": {
+          "hash": "574a6225436b",
+          "links": [
+            {
+              "to": "npcs/major/Archon Malakor.md",
+              "score": 0.59,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: High Forgemaster Torin.md, Session 13 - Echoes of the Shattering.md)"
+            },
+            {
+              "to": "missions/Secrets of Khaz-Durel.md#secrets-of-khaz-durel/rewards-and-consequences",
+              "score": 0.392,
+              "strategy": "graph-native",
+              "reason": "terms: march, march on, on"
+            },
+            {
+              "to": "sessions/Session 10 - The Forge Awakens.md#session-10-the-forge-awakens/next-session-hooks",
+              "score": 0.211,
+              "strategy": "graph-native",
+              "reason": "terms: session, on, on ironspir"
+            }
+          ]
+        },
+        "session-19-march-on-ironspire/connections": {
+          "hash": "69ccd0467eb8",
+          "links": [
+            {
+              "to": "sessions/Session 16 - The Obsidian Banquet.md#session-16-the-obsidian-banquet/details",
+              "score": 0.339,
+              "strategy": "graph-native",
+              "reason": "terms: spir, ash, of spir"
+            },
+            {
+              "to": "locations/Ironspire.md#ironspire/notable-landmarks",
+              "score": 0.274,
+              "strategy": "graph-native",
+              "reason": "terms: spir, ash, of ash"
+            },
+            {
+              "to": "sessions/Session 12 - The Sunken Library.md#session-12-the-sunken-library/connections",
+              "score": 0.274,
+              "strategy": "graph-native",
+              "reason": "terms: connection, directl, directl to"
+            },
+            {
+              "to": "sessions/Session 20 - The Sunken Crown.md#session-20-the-sunken-crown/timeline",
+              "score": 0.273,
+              "strategy": "graph-native",
+              "reason": "terms: spir, ash, spir of"
+            },
+            {
+              "to": "sessions/Session 20 - The Sunken Crown.md#session-20-the-sunken-crown/overview",
+              "score": 0.252,
+              "strategy": "graph-native",
+              "reason": "terms: spir, ash, spir of"
+            }
+          ]
+        },
+        "session-19-march-on-ironspire/details": {
+          "hash": "1cec1b1c82d0",
+          "links": [
+            {
+              "to": "npcs/major/High Forgemaster Torin.md#high-forgemaster-torin",
+              "score": 0.698,
+              "strategy": "graph-native",
+              "reason": "mentions 'High Forgemaster Torin'; terms: forgemaster, torin, high"
+            },
+            {
+              "to": "npcs/major/General Corvus Blackthorn.md#general-corvus-blackthorn",
+              "score": 0.663,
+              "strategy": "graph-native",
+              "reason": "mentions 'General Corvus Blackthorn'; terms: corvu, general, blackthorn"
+            },
+            {
+              "to": "players/Orin Mossback.md#orin-mossback",
+              "score": 0.573,
+              "strategy": "graph-native",
+              "reason": "mentions 'Orin Mossback'; terms: mossback, orin, orin mossback"
+            },
+            {
+              "to": "players/Bramwell Ironfoot.md#bramwell-ironfoot",
+              "score": 0.571,
+              "strategy": "graph-native",
+              "reason": "mentions 'Bramwell Ironfoot'; terms: ironfoot, bramwell, bramwell ironfoot"
+            },
+            {
+              "to": "players/Kaelen Voss.md#kaelen-voss",
+              "score": 0.544,
+              "strategy": "graph-native",
+              "reason": "mentions 'Kaelen Voss'; terms: kaelen, voss, kaelen voss"
+            }
+          ]
+        },
+        "session-19-march-on-ironspire/overview": {
+          "hash": "558c1aa93959",
+          "links": [
+            {
+              "to": "npcs/major/High Forgemaster Torin.md#high-forgemaster-torin",
+              "score": 0.748,
+              "strategy": "graph-native",
+              "reason": "mentions 'High Forgemaster Torin'; terms: forgemaster, torin, high"
+            },
+            {
+              "to": "npcs/major/General Corvus Blackthorn.md#general-corvus-blackthorn",
+              "score": 0.71,
+              "strategy": "graph-native",
+              "reason": "mentions 'General Corvus Blackthorn'; terms: corvu, general, blackthorn"
+            },
+            {
+              "to": "sessions/Session 09 - Descent to Khaz-Durel.md#session-09-descent-to-khaz-durel/overview",
+              "score": 0.518,
+              "strategy": "graph-native",
+              "reason": "terms: overview, arc, act"
+            },
+            {
+              "to": "sessions/Session 03 - Into the Weeping Fen.md#session-03-into-the-weeping-fen/overview",
+              "score": 0.478,
+              "strategy": "graph-native",
+              "reason": "terms: overview, fen, arc"
+            },
+            {
+              "to": "sessions/Session 05 - Bells of the Saltmarsh.md#session-05-bells-of-the-saltmarsh/overview",
+              "score": 0.466,
+              "strategy": "graph-native",
+              "reason": "terms: overview, arc, date"
+            }
+          ]
+        },
+        "session-19-march-on-ironspire/secrets-gm-notes": {
+          "hash": "fa71b7145030",
+          "links": [
+            {
+              "to": "npcs/major/General Corvus Blackthorn.md#general-corvus-blackthorn",
+              "score": 0.743,
+              "strategy": "graph-native",
+              "reason": "mentions 'General Corvus Blackthorn'; terms: corvu, general, blackthorn"
+            },
+            {
+              "to": "missions/Relics of Saint Caelia.md#relics-of-saint-caelia/secrets-gm-notes",
+              "score": 0.492,
+              "strategy": "graph-native",
+              "reason": "terms: gm, note, secret"
+            },
+            {
+              "to": "npcs/minor/Scribe Fenwick.md#scribe-fenwick/secrets-gm-notes",
+              "score": 0.404,
+              "strategy": "graph-native",
+              "reason": "terms: note, gm, secret"
+            },
+            {
+              "to": "sessions/Session 11 - Siege of the Lower Docks.md#session-11-siege-of-the-lower-docks/secrets-gm-notes",
+              "score": 0.402,
+              "strategy": "graph-native",
+              "reason": "terms: note, gm, secret"
+            },
+            {
+              "to": "npcs/major/High Forgemaster Torin.md#high-forgemaster-torin/secrets-gm-notes",
+              "score": 0.394,
+              "strategy": "graph-native",
+              "reason": "terms: note, gm, secret"
+            }
+          ]
+        },
+        "session-19-march-on-ironspire/timeline": {
+          "hash": "e0a2d56a7024",
+          "links": [
+            {
+              "to": "npcs/major/General Corvus Blackthorn.md#general-corvus-blackthorn",
+              "score": 0.756,
+              "strategy": "graph-native",
+              "reason": "mentions 'General Corvus Blackthorn'; terms: corvu, general, blackthorn"
+            },
+            {
+              "to": "sessions/Session 17 - Betrayal of the Lantern.md#session-17-betrayal-of-the-lantern/timeline",
+              "score": 0.414,
+              "strategy": "graph-native",
+              "reason": "terms: timelin, afternoon, morn"
+            },
+            {
+              "to": "sessions/Session 13 - Echoes of the Shattering.md#session-13-echoes-of-the-shattering/timeline",
+              "score": 0.322,
+              "strategy": "graph-native",
+              "reason": "terms: timelin, dawn, morn"
+            },
+            {
+              "to": "missions/Relics of Saint Caelia.md#relics-of-saint-caelia/secrets-gm-notes",
+              "score": 0.296,
+              "strategy": "graph-native",
+              "reason": "terms: wall, breach, corvu"
+            },
+            {
+              "to": "npcs/major/High Forgemaster Torin.md#high-forgemaster-torin/relationships",
+              "score": 0.287,
+              "strategy": "graph-native",
+              "reason": "terms: outer, torin, gate"
+            }
+          ]
+        }
+      }
+    },
+    "Session 20 - The Sunken Crown.md": {
+      "hash": "47da06e5eb9e",
+      "sections": {
+        "session-20-the-sunken-crown": {
+          "hash": "f251927150c9",
+          "links": [
+            {
+              "to": "players/Party Roster.md",
+              "score": 0.779,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: README.md, The Rust Wastes.md)"
+            },
+            {
+              "to": "sessions/Session 14 - Rust Wastes Crossing.md",
+              "score": 0.695,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: The Obsidian Synod.md, The Rust Wastes.md)"
+            },
+            {
+              "to": "items/The Sunken Crown.md#the-sunken-crown",
+              "score": 0.673,
+              "strategy": "graph-native",
+              "reason": "terms: crown, sunken, sunken crown"
+            },
+            {
+              "to": "missions/Main Quest - The Sunken Crown.md#main-quest-the-sunken-crown/milestones-objectives",
+              "score": 0.584,
+              "strategy": "graph-native",
+              "reason": "terms: 20, crown, sunken"
+            },
+            {
+              "to": "README.md#the-sunken-crown-of-vaeloria/vault-structure",
+              "score": 0.552,
+              "strategy": "graph-native",
+              "reason": "terms: 20, crown, sunken"
+            }
+          ]
+        },
+        "session-20-the-sunken-crown/connections": {
+          "hash": "3ce5d7c55d8e",
+          "links": [
+            {
+              "to": "sessions/Session 18 - The Drowned Sovereign's Bargain.md#session-18-the-drowned-sovereigns-bargain/connections",
+              "score": 0.231,
+              "strategy": "graph-native",
+              "reason": "terms: connection, ties, campaign"
+            },
+            {
+              "to": "sessions/Session 19 - March on Ironspire.md#session-19-march-on-ironspire/connections",
+              "score": 0.201,
+              "strategy": "graph-native",
+              "reason": "terms: connection, campaign, faction"
+            }
+          ]
+        },
+        "session-20-the-sunken-crown/details": {
+          "hash": "ff758123f0a2",
+          "links": [
+            {
+              "to": "players/Kaelen Voss.md#kaelen-voss",
+              "score": 0.59,
+              "strategy": "graph-native",
+              "reason": "mentions 'Kaelen Voss'; terms: kaelen, voss, kaelen voss"
+            },
+            {
+              "to": "players/Orin Mossback.md#orin-mossback",
+              "score": 0.575,
+              "strategy": "graph-native",
+              "reason": "mentions 'Orin Mossback'; terms: mossback, orin, orin mossback"
+            },
+            {
+              "to": "players/Bramwell Ironfoot.md#bramwell-ironfoot",
+              "score": 0.572,
+              "strategy": "graph-native",
+              "reason": "mentions 'Bramwell Ironfoot'; terms: ironfoot, bramwell, bramwell ironfoot"
+            },
+            {
+              "to": "npcs/major/Archon Malakor.md#archon-malakor",
+              "score": 0.566,
+              "strategy": "graph-native",
+              "reason": "mentions 'Archon Malakor'; terms: malakor, archon, archon malakor"
+            },
+            {
+              "to": "players/Lyra Thorne.md#lyra-thorne",
+              "score": 0.56,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lyra Thorne'; terms: thorn, lyra, lyra thorn"
+            }
+          ]
+        },
+        "session-20-the-sunken-crown/overview": {
+          "hash": "03d348c45c74",
+          "links": [
+            {
+              "to": "missions/Main Quest - The Sunken Crown.md#main-quest-the-sunken-crown",
+              "score": 0.954,
+              "strategy": "graph-native",
+              "reason": "mentions 'Main Quest - The Sunken Crown'; terms: main, crown, quest"
+            },
+            {
+              "to": "sessions/Session 06 - Ruins of Old Vaeloria.md#session-06-ruins-of-old-vaeloria/overview",
+              "score": 0.559,
+              "strategy": "graph-native",
+              "reason": "terms: md, item, sunken"
+            },
+            {
+              "to": "npcs/major/Archon Malakor.md#archon-malakor",
+              "score": 0.539,
+              "strategy": "graph-native",
+              "reason": "mentions 'Archon Malakor'; terms: malakor, archon, archon malakor"
+            },
+            {
+              "to": "missions/Main Quest - The Sunken Crown.md#main-quest-the-sunken-crown/overview",
+              "score": 0.513,
+              "strategy": "graph-native",
+              "reason": "terms: crown, sunken, main"
+            },
+            {
+              "to": "sessions/Session 19 - March on Ironspire.md#session-19-march-on-ironspire/overview",
+              "score": 0.463,
+              "strategy": "graph-native",
+              "reason": "terms: bastion, final, arc"
+            }
+          ]
+        },
+        "session-20-the-sunken-crown/secrets-gm-notes": {
+          "hash": "a5f48f83bc7f",
+          "links": [
+            {
+              "to": "locations/The Rust Wastes.md#the-rust-wastes",
+              "score": 0.622,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Rust Wastes'; terms: wast, rust, rust wast"
+            },
+            {
+              "to": "players/Orin Mossback.md#orin-mossback/secrets-gm-notes",
+              "score": 0.323,
+              "strategy": "graph-native",
+              "reason": "terms: gm, note, secret"
+            },
+            {
+              "to": "npcs/major/Mira Voss.md#mira-voss/secrets-gm-notes",
+              "score": 0.322,
+              "strategy": "graph-native",
+              "reason": "terms: gm, note, secret"
+            },
+            {
+              "to": "npcs/minor/Rattles.md#rattles/secrets-gm-notes",
+              "score": 0.316,
+              "strategy": "graph-native",
+              "reason": "terms: note, gm, secret"
+            },
+            {
+              "to": "npcs/major/Archon Malakor.md#archon-malakor/secrets-gm-notes",
+              "score": 0.296,
+              "strategy": "graph-native",
+              "reason": "terms: note, gm, secret"
+            }
+          ]
+        },
+        "session-20-the-sunken-crown/timeline": {
+          "hash": "040abee45ec1",
+          "links": [
+            {
+              "to": "npcs/major/Archon Malakor.md#archon-malakor",
+              "score": 0.588,
+              "strategy": "graph-native",
+              "reason": "mentions 'Archon Malakor'; terms: malakor, archon, archon malakor"
+            },
+            {
+              "to": "sessions/Session 06 - Ruins of Old Vaeloria.md#session-06-ruins-of-old-vaeloria/overview",
+              "score": 0.488,
+              "strategy": "graph-native",
+              "reason": "terms: md, item, sunken"
+            },
+            {
+              "to": "missions/Main Quest - The Sunken Crown.md#main-quest-the-sunken-crown/milestones-objectives",
+              "score": 0.402,
+              "strategy": "graph-native",
+              "reason": "terms: defeat, crown, sunken"
+            },
+            {
+              "to": "sessions/Session 06 - Ruins of Old Vaeloria.md#session-06-ruins-of-old-vaeloria/key-events",
+              "score": 0.385,
+              "strategy": "graph-native",
+              "reason": "terms: item, md, crown"
+            },
+            {
+              "to": "sessions/Session 16 - The Obsidian Banquet.md#session-16-the-obsidian-banquet/details",
+              "score": 0.349,
+              "strategy": "graph-native",
+              "reason": "terms: solstic, spir, ash"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

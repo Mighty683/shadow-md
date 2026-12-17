@@ -1,0 +1,1987 @@
+{
+  "version": 1,
+  "files": {
+    "Calendar and Ages.md": {
+      "hash": "10be78eb42c0",
+      "sections": {
+        "calendar-and-ages": {
+          "hash": "00f22c6a60ae",
+          "links": [
+            {
+              "to": "history/Treaty of the Saltmarsh.md",
+              "score": 0.85,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Timeline.md, Myth of the Three Moons.md)"
+            },
+            {
+              "to": "npcs/major/High Forgemaster Torin.md",
+              "score": 0.76,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Rise of the Obsidian Synod.md, The Dwarven Schism of Khaz-Durel.md)"
+            },
+            {
+              "to": "Timeline.md#timeline-of-vaeloria/the-shattering-and-early-ages-0250-ae",
+              "score": 0.217,
+              "strategy": "graph-native",
+              "reason": "terms: ages"
+            }
+          ]
+        },
+        "calendar-and-ages/eras-of-vaeloria": {
+          "hash": "6ee50bdb2282",
+          "links": [
+            {
+              "to": "history/The Dwarven Schism of Khaz-Durel.md#the-dwarven-schism-of-khaz-durel",
+              "score": 0.799,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Dwarven Schism of Khaz-Durel'; terms: schism, khaz, durel"
+            },
+            {
+              "to": "Timeline.md#timeline-of-vaeloria/before-the-eclipse-be",
+              "score": 0.7,
+              "strategy": "graph-native",
+              "reason": "terms: be, 114, found"
+            },
+            {
+              "to": "history/The First Ashen Blight.md#the-first-ashen-blight",
+              "score": 0.629,
+              "strategy": "graph-native",
+              "reason": "mentions 'The First Ashen Blight'; terms: first, ashen, blight"
+            },
+            {
+              "to": "history/The Smuggler Wars.md#the-smuggler-wars",
+              "score": 0.601,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Smuggler Wars'; terms: smuggler, wars, smuggler wars"
+            },
+            {
+              "to": "locations/Khaz-Durel.md#khaz-durel",
+              "score": 0.598,
+              "strategy": "graph-native",
+              "reason": "mentions 'Khaz-Durel'; terms: khaz, durel, khaz durel"
+            }
+          ]
+        },
+        "calendar-and-ages/festivals-and-omens": {
+          "hash": "b7b8560e602f",
+          "links": [
+            {
+              "to": "npcs/major/Lady Evelina Ashford.md#lady-evelina-ashford",
+              "score": 0.686,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lady Evelina Ashford'; terms: evelin, ashford, lady"
+            },
+            {
+              "to": "npcs/major/The Pale Ferryman.md#the-pale-ferryman",
+              "score": 0.66,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Pale Ferryman'; terms: pale, ferryman, pale ferryman"
+            },
+            {
+              "to": "npcs/minor/Scribe Fenwick.md#scribe-fenwick",
+              "score": 0.602,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scribe Fenwick'; terms: fenwick, scrib, scrib fenwick"
+            },
+            {
+              "to": "items/Sunstone Shard.md#sunstone-shard",
+              "score": 0.561,
+              "strategy": "graph-native",
+              "reason": "mentions 'Sunstone Shard'; terms: shard, sunston, sunston shard"
+            },
+            {
+              "to": "missions/The Ashen Blight.md#the-ashen-blight",
+              "score": 0.537,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Ashen Blight'; terms: ashen, blight, ashen blight"
+            }
+          ]
+        },
+        "calendar-and-ages/months-and-seasons": {
+          "hash": "fc2d5205bcb0"
+        },
+        "calendar-and-ages/overview": {
+          "hash": "f7e09fa74033",
+          "links": [
+            {
+              "to": "Timeline.md#timeline-of-vaeloria",
+              "score": 0.762,
+              "strategy": "graph-native",
+              "reason": "terms: eclips, align, trigger"
+            },
+            {
+              "to": "Timeline.md#timeline-of-vaeloria/before-the-eclipse-be",
+              "score": 0.547,
+              "strategy": "graph-native",
+              "reason": "terms: eclips, be, befor"
+            },
+            {
+              "to": "history/The Shattering of Vaeloria.md#the-shattering-of-vaeloria/overview",
+              "score": 0.546,
+              "strategy": "graph-native",
+              "reason": "terms: eclips, catastrophic, trigger"
+            },
+            {
+              "to": "players/Party Roster.md#party-roster/overview",
+              "score": 0.431,
+              "strategy": "graph-native",
+              "reason": "terms: overview, ae, campaign year"
+            },
+            {
+              "to": "history/Myth of the Three Moons.md#myth-of-the-three-moons",
+              "score": 0.424,
+              "strategy": "graph-native",
+              "reason": "terms: moon, thre, of thre"
+            }
+          ]
+        }
+      }
+    },
+    "Founding of Duskport.md": {
+      "hash": "191a7fab4350",
+      "sections": {
+        "founding-of-duskport": {
+          "hash": "9651763878e6",
+          "links": [
+            {
+              "to": "sessions/Session 01 - Rain Over Duskport.md",
+              "score": 0.77,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Rise of the Obsidian Synod.md, The Dwarven Schism of Khaz-Durel.md)"
+            },
+            {
+              "to": "history/Calendar and Ages.md#calendar-and-ages/eras-of-vaeloria",
+              "score": 0.36,
+              "strategy": "graph-native",
+              "reason": "terms: found, found of, duskport"
+            },
+            {
+              "to": "Timeline.md#timeline-of-vaeloria/before-the-eclipse-be",
+              "score": 0.287,
+              "strategy": "graph-native",
+              "reason": "terms: found, found of, of"
+            }
+          ]
+        },
+        "founding-of-duskport/historical-figures": {
+          "hash": "4bd62b3cdd68",
+          "links": [
+            {
+              "to": "history/The Smuggler Wars.md#the-smuggler-wars/historical-figures",
+              "score": 0.871,
+              "strategy": "graph-native",
+              "reason": "mentions 'Historical Figures'; terms: figur, historical, harbor"
+            },
+            {
+              "to": "history/The First Ashen Blight.md#the-first-ashen-blight/historical-figures",
+              "score": 0.717,
+              "strategy": "graph-native",
+              "reason": "mentions 'Historical Figures'; terms: figur, historical, organiz"
+            },
+            {
+              "to": "history/The Dwarven Schism of Khaz-Durel.md#the-dwarven-schism-of-khaz-durel/historical-figures",
+              "score": 0.701,
+              "strategy": "graph-native",
+              "reason": "mentions 'Historical Figures'; terms: figur, historical, initial"
+            },
+            {
+              "to": "npcs/major/Captain Redrick Hale.md#captain-redrick-hale",
+              "score": 0.701,
+              "strategy": "graph-native",
+              "reason": "mentions 'Captain Redrick Hale'; terms: redrick, hale, captain"
+            },
+            {
+              "to": "history/The Shattering of Vaeloria.md#the-shattering-of-vaeloria/historical-figures",
+              "score": 0.621,
+              "strategy": "graph-native",
+              "reason": "mentions 'Historical Figures'; terms: figur, historical, inland"
+            }
+          ]
+        },
+        "founding-of-duskport/key-events": {
+          "hash": "5e8cdcb7aad9",
+          "links": [
+            {
+              "to": "history/Reign of King Aurelius IV.md#reign-of-king-aurelius-iv/key-events",
+              "score": 0.608,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, expansion"
+            },
+            {
+              "to": "sessions/Session 06 - Ruins of Old Vaeloria.md#session-06-ruins-of-old-vaeloria/key-events",
+              "score": 0.56,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, wash"
+            },
+            {
+              "to": "sessions/Session 08 - The Porcelain Mask.md#session-08-the-porcelain-mask/key-events",
+              "score": 0.545,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, trad"
+            },
+            {
+              "to": "sessions/Session 03 - Into the Weeping Fen.md#session-03-into-the-weeping-fen/key-events",
+              "score": 0.542,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, northern"
+            },
+            {
+              "to": "history/The Smuggler Wars.md#the-smuggler-wars/key-events",
+              "score": 0.538,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, carv"
+            }
+          ]
+        },
+        "founding-of-duskport/legacy-in-412-ae": {
+          "hash": "c36a830ad9c0",
+          "links": [
+            {
+              "to": "history/Rise of the Obsidian Synod.md#rise-of-the-obsidian-synod/legacy-in-412-ae",
+              "score": 0.842,
+              "strategy": "graph-native",
+              "reason": "mentions 'Legacy in 412 AE'; terms: legac, 412, ae"
+            },
+            {
+              "to": "history/Reign of King Aurelius IV.md#reign-of-king-aurelius-iv/legacy-in-412-ae",
+              "score": 0.823,
+              "strategy": "graph-native",
+              "reason": "mentions 'Legacy in 412 AE'; terms: legac, 412, ae"
+            },
+            {
+              "to": "history/The Smuggler Wars.md#the-smuggler-wars/legacy-in-412-ae",
+              "score": 0.811,
+              "strategy": "graph-native",
+              "reason": "mentions 'Legacy in 412 AE'; terms: legac, 412, ae"
+            },
+            {
+              "to": "history/The Dwarven Schism of Khaz-Durel.md#the-dwarven-schism-of-khaz-durel/legacy-in-412-ae",
+              "score": 0.804,
+              "strategy": "graph-native",
+              "reason": "mentions 'Legacy in 412 AE'; terms: legac, 412, ae"
+            },
+            {
+              "to": "history/The First Ashen Blight.md#the-first-ashen-blight/legacy-in-412-ae",
+              "score": 0.797,
+              "strategy": "graph-native",
+              "reason": "mentions 'Legacy in 412 AE'; terms: legac, 412, ae"
+            }
+          ]
+        },
+        "founding-of-duskport/overview": {
+          "hash": "05e02821a5b8",
+          "links": [
+            {
+              "to": "history/Calendar and Ages.md#calendar-and-ages/eras-of-vaeloria",
+              "score": 0.359,
+              "strategy": "graph-native",
+              "reason": "terms: found, ae, refuge"
+            },
+            {
+              "to": "locations/Duskport.md#duskport/overview",
+              "score": 0.313,
+              "strategy": "graph-native",
+              "reason": "terms: city, haven, crust"
+            },
+            {
+              "to": "history/The Shattering of Vaeloria.md#the-shattering-of-vaeloria/overview",
+              "score": 0.272,
+              "strategy": "graph-native",
+              "reason": "terms: cobalt, desperat, salvag"
+            },
+            {
+              "to": "history/Calendar and Ages.md#calendar-and-ages/festivals-and-omens",
+              "score": 0.265,
+              "strategy": "graph-native",
+              "reason": "terms: survivor, 12, in 12"
+            },
+            {
+              "to": "locations/Abbey of Saint Caelia.md#abbey-of-saint-caelia/overview",
+              "score": 0.238,
+              "strategy": "graph-native",
+              "reason": "terms: beacon, overlook, overview"
+            }
+          ]
+        },
+        "founding-of-duskport/scholarly-disputes-gm-notes": {
+          "hash": "5029798daab6",
+          "links": [
+            {
+              "to": "history/The Shattering of Vaeloria.md#the-shattering-of-vaeloria/scholarly-disputes-gm-notes",
+              "score": 0.916,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scholarly Disputes & GM Notes'; terms: disput, scholarl, gm"
+            },
+            {
+              "to": "history/The Smuggler Wars.md#the-smuggler-wars/scholarly-disputes-gm-notes",
+              "score": 0.916,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scholarly Disputes & GM Notes'; terms: disput, scholarl, gm"
+            },
+            {
+              "to": "history/The First Ashen Blight.md#the-first-ashen-blight/scholarly-disputes-gm-notes",
+              "score": 0.906,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scholarly Disputes & GM Notes'; terms: disput, scholarl, gm"
+            },
+            {
+              "to": "history/The Dwarven Schism of Khaz-Durel.md#the-dwarven-schism-of-khaz-durel/scholarly-disputes-gm-notes",
+              "score": 0.896,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scholarly Disputes & GM Notes'; terms: disput, scholarl, gm"
+            },
+            {
+              "to": "history/Rise of the Obsidian Synod.md#rise-of-the-obsidian-synod/scholarly-disputes-gm-notes",
+              "score": 0.883,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scholarly Disputes & GM Notes'; terms: disput, scholarl, gm"
+            }
+          ]
+        }
+      }
+    },
+    "Myth of the Three Moons.md": {
+      "hash": "45a30cfc9dbe",
+      "sections": {
+        "myth-of-the-three-moons": {
+          "hash": "7e88dc4f8f3b",
+          "links": [
+            {
+              "to": "sessions/Session 08 - The Porcelain Mask.md",
+              "score": 0.58,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Founding of Duskport.md, Rise of the Obsidian Synod.md)"
+            },
+            {
+              "to": "sessions/Session 06 - Ruins of Old Vaeloria.md",
+              "score": 0.57,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Founding of Duskport.md, Reign of King Aurelius IV.md)"
+            },
+            {
+              "to": "history/Calendar and Ages.md#calendar-and-ages/overview",
+              "score": 0.415,
+              "strategy": "graph-native",
+              "reason": "terms: moon, thre, of thre"
+            },
+            {
+              "to": "Timeline.md#timeline-of-vaeloria",
+              "score": 0.369,
+              "strategy": "graph-native",
+              "reason": "terms: moon, thre, thre moon"
+            }
+          ]
+        },
+        "myth-of-the-three-moons/legacy-in-412-ae": {
+          "hash": "01d648ed0927",
+          "links": [
+            {
+              "to": "history/Rise of the Obsidian Synod.md#rise-of-the-obsidian-synod/legacy-in-412-ae",
+              "score": 0.809,
+              "strategy": "graph-native",
+              "reason": "mentions 'Legacy in 412 AE'; terms: legac, 412, ae"
+            },
+            {
+              "to": "history/Reign of King Aurelius IV.md#reign-of-king-aurelius-iv/legacy-in-412-ae",
+              "score": 0.802,
+              "strategy": "graph-native",
+              "reason": "mentions 'Legacy in 412 AE'; terms: legac, 412, ae"
+            },
+            {
+              "to": "history/The Smuggler Wars.md#the-smuggler-wars/legacy-in-412-ae",
+              "score": 0.799,
+              "strategy": "graph-native",
+              "reason": "mentions 'Legacy in 412 AE'; terms: legac, 412, ae"
+            },
+            {
+              "to": "history/The Shattering of Vaeloria.md#the-shattering-of-vaeloria/legacy-in-412-ae",
+              "score": 0.793,
+              "strategy": "graph-native",
+              "reason": "mentions 'Legacy in 412 AE'; terms: legac, 412, ae"
+            },
+            {
+              "to": "history/The First Ashen Blight.md#the-first-ashen-blight/legacy-in-412-ae",
+              "score": 0.789,
+              "strategy": "graph-native",
+              "reason": "mentions 'Legacy in 412 AE'; terms: legac, 412, ae"
+            }
+          ]
+        },
+        "myth-of-the-three-moons/omens-and-the-shattering": {
+          "hash": "a6caabccb69b",
+          "links": [
+            {
+              "to": "Timeline.md#timeline-of-vaeloria",
+              "score": 0.323,
+              "strategy": "graph-native",
+              "reason": "terms: eclips, moon, shatter"
+            },
+            {
+              "to": "history/Calendar and Ages.md#calendar-and-ages/overview",
+              "score": 0.293,
+              "strategy": "graph-native",
+              "reason": "terms: eclips, moon, shatter"
+            },
+            {
+              "to": "missions/Relics of Saint Caelia.md#relics-of-saint-caelia/rewards-consequences",
+              "score": 0.224,
+              "strategy": "graph-native",
+              "reason": "terms: eclips, lunar, lunar eclips"
+            },
+            {
+              "to": "items/Tidecaller Grimoire.md#tidecaller-grimoire/gm-secrets-notes",
+              "score": 0.21,
+              "strategy": "graph-native",
+              "reason": "terms: moon, night, on night"
+            }
+          ]
+        },
+        "myth-of-the-three-moons/overview": {
+          "hash": "089eb7bcec78",
+          "links": [
+            {
+              "to": "history/Calendar and Ages.md#calendar-and-ages/festivals-and-omens",
+              "score": 0.449,
+              "strategy": "graph-native",
+              "reason": "terms: moon, omen, conjunction"
+            }
+          ]
+        },
+        "myth-of-the-three-moons/scholarly-disputes-gm-notes": {
+          "hash": "4a8489455a9b",
+          "links": [
+            {
+              "to": "history/Rise of the Obsidian Synod.md#rise-of-the-obsidian-synod/scholarly-disputes-gm-notes",
+              "score": 0.921,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scholarly Disputes & GM Notes'; terms: disput, scholarl, floor"
+            },
+            {
+              "to": "history/The First Ashen Blight.md#the-first-ashen-blight/scholarly-disputes-gm-notes",
+              "score": 0.899,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scholarly Disputes & GM Notes'; terms: disput, scholarl, insist"
+            },
+            {
+              "to": "history/Founding of Duskport.md#founding-of-duskport/scholarly-disputes-gm-notes",
+              "score": 0.875,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scholarly Disputes & GM Notes'; terms: disput, scholarl, gm"
+            },
+            {
+              "to": "history/The Shattering of Vaeloria.md#the-shattering-of-vaeloria/scholarly-disputes-gm-notes",
+              "score": 0.873,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scholarly Disputes & GM Notes'; terms: disput, scholarl, gm"
+            },
+            {
+              "to": "history/The Dwarven Schism of Khaz-Durel.md#the-dwarven-schism-of-khaz-durel/scholarly-disputes-gm-notes",
+              "score": 0.861,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scholarly Disputes & GM Notes'; terms: disput, scholarl, gm"
+            }
+          ]
+        },
+        "myth-of-the-three-moons/the-three-celestials": {
+          "hash": "6bd21b8615e1",
+          "links": [
+            {
+              "to": "history/Calendar and Ages.md#calendar-and-ages/festivals-and-omens",
+              "score": 0.368,
+              "strategy": "graph-native",
+              "reason": "terms: moon, activit, vigil"
+            },
+            {
+              "to": "items/Cartographer's Astrolabe.md#cartographers-astrolabe/mechanical-properties",
+              "score": 0.324,
+              "strategy": "graph-native",
+              "reason": "terms: navigat, treacherou, coastal"
+            },
+            {
+              "to": "items/Tidecaller Grimoire.md#tidecaller-grimoire/gm-secrets-notes",
+              "score": 0.269,
+              "strategy": "graph-native",
+              "reason": "terms: moon, ocean, forgotten"
+            },
+            {
+              "to": "sessions/Session 05 - Bells of the Saltmarsh.md#session-05-bells-of-the-saltmarsh/summary",
+              "score": 0.219,
+              "strategy": "graph-native",
+              "reason": "terms: restles, spectral, navigat"
+            }
+          ]
+        }
+      }
+    },
+    "Reign of King Aurelius IV.md": {
+      "hash": "d14a49241794",
+      "sections": {
+        "reign-of-king-aurelius-iv": {
+          "hash": "d29db96849ec",
+          "links": [
+            {
+              "to": "sessions/Session 01 - Rain Over Duskport.md",
+              "score": 0.85,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Timeline.md, Rise of the Obsidian Synod.md)"
+            },
+            {
+              "to": "sessions/Session 08 - The Porcelain Mask.md",
+              "score": 0.787,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Founding of Duskport.md, Rise of the Obsidian Synod.md)"
+            },
+            {
+              "to": "items/Cartographer's Astrolabe.md#cartographers-astrolabe/gm-secrets-notes",
+              "score": 0.708,
+              "strategy": "graph-native",
+              "reason": "terms: reign, aureliu, king"
+            },
+            {
+              "to": "items/The Sunken Crown.md#the-sunken-crown/overview",
+              "score": 0.676,
+              "strategy": "graph-native",
+              "reason": "terms: reign, king, aureliu"
+            },
+            {
+              "to": "Timeline.md#timeline-of-vaeloria/before-the-eclipse-be",
+              "score": 0.48,
+              "strategy": "graph-native",
+              "reason": "terms: aureliu, king, iv"
+            }
+          ]
+        },
+        "reign-of-king-aurelius-iv/historical-figures": {
+          "hash": "a1ee87c1b0e6",
+          "links": [
+            {
+              "to": "history/The Shattering of Vaeloria.md#the-shattering-of-vaeloria/historical-figures",
+              "score": 0.839,
+              "strategy": "graph-native",
+              "reason": "mentions 'Historical Figures'; terms: figur, historical, whos"
+            },
+            {
+              "to": "npcs/major/Lady Evelina Ashford.md#lady-evelina-ashford",
+              "score": 0.706,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lady Evelina Ashford'; terms: evelin, ashford, lady"
+            },
+            {
+              "to": "history/Rise of the Obsidian Synod.md#rise-of-the-obsidian-synod/historical-figures",
+              "score": 0.704,
+              "strategy": "graph-native",
+              "reason": "mentions 'Historical Figures'; terms: figur, historical, visionar"
+            },
+            {
+              "to": "history/The Dwarven Schism of Khaz-Durel.md#the-dwarven-schism-of-khaz-durel/historical-figures",
+              "score": 0.654,
+              "strategy": "graph-native",
+              "reason": "mentions 'Historical Figures'; terms: figur, historical, exil"
+            },
+            {
+              "to": "npcs/minor/Scribe Fenwick.md#scribe-fenwick",
+              "score": 0.62,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scribe Fenwick'; terms: fenwick, scrib, scrib fenwick"
+            }
+          ]
+        },
+        "reign-of-king-aurelius-iv/key-events": {
+          "hash": "4f7f78b15190",
+          "links": [
+            {
+              "to": "history/The Shattering of Vaeloria.md#the-shattering-of-vaeloria/key-events",
+              "score": 0.709,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, commission"
+            },
+            {
+              "to": "history/Rise of the Obsidian Synod.md#rise-of-the-obsidian-synod/key-events",
+              "score": 0.661,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, edict"
+            },
+            {
+              "to": "history/Founding of Duskport.md#founding-of-duskport/key-events",
+              "score": 0.609,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, expansion"
+            },
+            {
+              "to": "sessions/Session 06 - Ruins of Old Vaeloria.md#session-06-ruins-of-old-vaeloria/key-events",
+              "score": 0.553,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, palac"
+            },
+            {
+              "to": "sessions/Session 04 - The Abbey of Saint Caelia.md#session-04-the-abbey-of-saint-caelia/key-events",
+              "score": 0.55,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, mark"
+            }
+          ]
+        },
+        "reign-of-king-aurelius-iv/legacy-in-412-ae": {
+          "hash": "a7696ed2a744",
+          "links": [
+            {
+              "to": "history/Founding of Duskport.md#founding-of-duskport/legacy-in-412-ae",
+              "score": 0.837,
+              "strategy": "graph-native",
+              "reason": "mentions 'Legacy in 412 AE'; terms: legac, 412, ae"
+            },
+            {
+              "to": "history/Rise of the Obsidian Synod.md#rise-of-the-obsidian-synod/legacy-in-412-ae",
+              "score": 0.823,
+              "strategy": "graph-native",
+              "reason": "mentions 'Legacy in 412 AE'; terms: legac, 412, ae"
+            },
+            {
+              "to": "history/The Smuggler Wars.md#the-smuggler-wars/legacy-in-412-ae",
+              "score": 0.813,
+              "strategy": "graph-native",
+              "reason": "mentions 'Legacy in 412 AE'; terms: legac, 412, ae"
+            },
+            {
+              "to": "history/Myth of the Three Moons.md#myth-of-the-three-moons/legacy-in-412-ae",
+              "score": 0.806,
+              "strategy": "graph-native",
+              "reason": "mentions 'Legacy in 412 AE'; terms: legac, 412, ae"
+            },
+            {
+              "to": "history/The First Ashen Blight.md#the-first-ashen-blight/legacy-in-412-ae",
+              "score": 0.79,
+              "strategy": "graph-native",
+              "reason": "mentions 'Legacy in 412 AE'; terms: legac, 412, ae"
+            }
+          ]
+        },
+        "reign-of-king-aurelius-iv/overview": {
+          "hash": "597ffe59666d",
+          "links": [
+            {
+              "to": "Timeline.md#timeline-of-vaeloria/before-the-eclipse-be",
+              "score": 0.454,
+              "strategy": "graph-native",
+              "reason": "terms: be, 42, aureliu"
+            },
+            {
+              "to": "history/Calendar and Ages.md#calendar-and-ages/eras-of-vaeloria",
+              "score": 0.436,
+              "strategy": "graph-native",
+              "reason": "terms: age, be, 42"
+            },
+            {
+              "to": "history/Treaty of the Saltmarsh.md#treaty-of-the-saltmarsh/overview",
+              "score": 0.432,
+              "strategy": "graph-native",
+              "reason": "terms: desperat, overview, be"
+            },
+            {
+              "to": "items/The Sunken Crown.md#the-sunken-crown/overview",
+              "score": 0.385,
+              "strategy": "graph-native",
+              "reason": "terms: reign, overview, king"
+            },
+            {
+              "to": "history/The Shattering of Vaeloria.md#the-shattering-of-vaeloria/overview",
+              "score": 0.377,
+              "strategy": "graph-native",
+              "reason": "terms: catastrophic, empir, desperat"
+            }
+          ]
+        },
+        "reign-of-king-aurelius-iv/scholarly-disputes-gm-notes": {
+          "hash": "1ae1b43623c6",
+          "links": [
+            {
+              "to": "history/The Shattering of Vaeloria.md#the-shattering-of-vaeloria/scholarly-disputes-gm-notes",
+              "score": 0.892,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scholarly Disputes & GM Notes'; terms: disput, scholarl, tragic"
+            },
+            {
+              "to": "history/The Smuggler Wars.md#the-smuggler-wars/scholarly-disputes-gm-notes",
+              "score": 0.879,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scholarly Disputes & GM Notes'; terms: disput, scholarl, gm"
+            },
+            {
+              "to": "history/Rise of the Obsidian Synod.md#rise-of-the-obsidian-synod/scholarly-disputes-gm-notes",
+              "score": 0.873,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scholarly Disputes & GM Notes'; terms: disput, scholarl, gm"
+            },
+            {
+              "to": "history/Founding of Duskport.md#founding-of-duskport/scholarly-disputes-gm-notes",
+              "score": 0.869,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scholarly Disputes & GM Notes'; terms: disput, scholarl, gm"
+            },
+            {
+              "to": "history/The First Ashen Blight.md#the-first-ashen-blight/scholarly-disputes-gm-notes",
+              "score": 0.865,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scholarly Disputes & GM Notes'; terms: disput, scholarl, gm"
+            }
+          ]
+        }
+      }
+    },
+    "Rise of the Obsidian Synod.md": {
+      "hash": "389a86a68789",
+      "sections": {
+        "rise-of-the-obsidian-synod": {
+          "hash": "6f53e3949903",
+          "links": [
+            {
+              "to": "sessions/Session 05 - Bells of the Saltmarsh.md",
+              "score": 0.85,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: The Dwarven Schism of Khaz-Durel.md, The Shattering of Vaeloria.md)"
+            },
+            {
+              "to": "sessions/Session 06 - Ruins of Old Vaeloria.md",
+              "score": 0.85,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Founding of Duskport.md, Reign of King Aurelius IV.md)"
+            },
+            {
+              "to": "factions/The Obsidian Synod.md#the-obsidian-synod",
+              "score": 0.653,
+              "strategy": "graph-native",
+              "reason": "terms: synod, obsidian, obsidian synod"
+            },
+            {
+              "to": "history/Calendar and Ages.md#calendar-and-ages/eras-of-vaeloria",
+              "score": 0.444,
+              "strategy": "graph-native",
+              "reason": "terms: rise, rise of, synod"
+            },
+            {
+              "to": "Campaign Bible.md#campaign-bible/central-conflict",
+              "score": 0.246,
+              "strategy": "graph-native",
+              "reason": "terms: synod, obsidian, of obsidian"
+            }
+          ]
+        },
+        "rise-of-the-obsidian-synod/historical-figures": {
+          "hash": "9aa240b015a5",
+          "links": [
+            {
+              "to": "history/The Shattering of Vaeloria.md#the-shattering-of-vaeloria/historical-figures",
+              "score": 0.87,
+              "strategy": "graph-native",
+              "reason": "mentions 'Historical Figures'; terms: figur, historical, dwarf"
+            },
+            {
+              "to": "history/The Dwarven Schism of Khaz-Durel.md#the-dwarven-schism-of-khaz-durel/historical-figures",
+              "score": 0.782,
+              "strategy": "graph-native",
+              "reason": "mentions 'Historical Figures'; terms: figur, historical, rigid"
+            },
+            {
+              "to": "npcs/major/High Forgemaster Torin.md#high-forgemaster-torin",
+              "score": 0.719,
+              "strategy": "graph-native",
+              "reason": "mentions 'High Forgemaster Torin'; terms: forgemaster, torin, high"
+            },
+            {
+              "to": "history/Reign of King Aurelius IV.md#reign-of-king-aurelius-iv/historical-figures",
+              "score": 0.703,
+              "strategy": "graph-native",
+              "reason": "mentions 'Historical Figures'; terms: figur, historical, visionar"
+            },
+            {
+              "to": "history/The Smuggler Wars.md#the-smuggler-wars/historical-figures",
+              "score": 0.662,
+              "strategy": "graph-native",
+              "reason": "mentions 'Historical Figures'; terms: figur, historical, historical figur"
+            }
+          ]
+        },
+        "rise-of-the-obsidian-synod/key-events": {
+          "hash": "7465b990f778",
+          "links": [
+            {
+              "to": "history/Reign of King Aurelius IV.md#reign-of-king-aurelius-iv/key-events",
+              "score": 0.659,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, edict"
+            },
+            {
+              "to": "sessions/Session 08 - The Porcelain Mask.md#session-08-the-porcelain-mask/key-events",
+              "score": 0.647,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, secur"
+            },
+            {
+              "to": "history/The Smuggler Wars.md#the-smuggler-wars/key-events",
+              "score": 0.64,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, coordinat"
+            },
+            {
+              "to": "sessions/Session 10 - The Forge Awakens.md#session-10-the-forge-awakens/key-events",
+              "score": 0.624,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, arcan"
+            },
+            {
+              "to": "sessions/Session 09 - Descent to Khaz-Durel.md#session-09-descent-to-khaz-durel/key-events",
+              "score": 0.559,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, traditional"
+            }
+          ]
+        },
+        "rise-of-the-obsidian-synod/legacy-in-412-ae": {
+          "hash": "e05e19647bd9",
+          "links": [
+            {
+              "to": "history/The Shattering of Vaeloria.md#the-shattering-of-vaeloria/legacy-in-412-ae",
+              "score": 0.928,
+              "strategy": "graph-native",
+              "reason": "mentions 'Legacy in 412 AE'; terms: legac, 412, ae"
+            },
+            {
+              "to": "history/The Smuggler Wars.md#the-smuggler-wars/legacy-in-412-ae",
+              "score": 0.848,
+              "strategy": "graph-native",
+              "reason": "mentions 'Legacy in 412 AE'; terms: legac, 412, ae"
+            },
+            {
+              "to": "history/Founding of Duskport.md#founding-of-duskport/legacy-in-412-ae",
+              "score": 0.846,
+              "strategy": "graph-native",
+              "reason": "mentions 'Legacy in 412 AE'; terms: legac, 412, ae"
+            },
+            {
+              "to": "history/The First Ashen Blight.md#the-first-ashen-blight/legacy-in-412-ae",
+              "score": 0.82,
+              "strategy": "graph-native",
+              "reason": "mentions 'Legacy in 412 AE'; terms: legac, 412, ae"
+            },
+            {
+              "to": "history/Reign of King Aurelius IV.md#reign-of-king-aurelius-iv/legacy-in-412-ae",
+              "score": 0.817,
+              "strategy": "graph-native",
+              "reason": "mentions 'Legacy in 412 AE'; terms: legac, 412, ae"
+            }
+          ]
+        },
+        "rise-of-the-obsidian-synod/overview": {
+          "hash": "bf986e46ef24",
+          "links": [
+            {
+              "to": "factions/The Obsidian Synod.md#the-obsidian-synod/overview",
+              "score": 0.487,
+              "strategy": "graph-native",
+              "reason": "terms: fist, synod, overview"
+            },
+            {
+              "to": "Timeline.md#timeline-of-vaeloria/the-shattering-and-early-ages-0250-ae",
+              "score": 0.365,
+              "strategy": "graph-native",
+              "reason": "terms: 47, ae, volcanic"
+            },
+            {
+              "to": "history/Calendar and Ages.md#calendar-and-ages/eras-of-vaeloria",
+              "score": 0.352,
+              "strategy": "graph-native",
+              "reason": "terms: 47, ae, power"
+            },
+            {
+              "to": "bestiary/Obsidian Golem.md#obsidian-golem/overview",
+              "score": 0.298,
+              "strategy": "graph-native",
+              "reason": "terms: volcanic, overview, arcan"
+            },
+            {
+              "to": "items/Obsidian Signet.md#obsidian-signet/overview",
+              "score": 0.285,
+              "strategy": "graph-native",
+              "reason": "terms: volcanic, overview, heav"
+            }
+          ]
+        },
+        "rise-of-the-obsidian-synod/scholarly-disputes-gm-notes": {
+          "hash": "f5594a72c485",
+          "links": [
+            {
+              "to": "history/The Shattering of Vaeloria.md#the-shattering-of-vaeloria/scholarly-disputes-gm-notes",
+              "score": 0.924,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scholarly Disputes & GM Notes'; terms: disput, scholarl, argu"
+            },
+            {
+              "to": "history/Myth of the Three Moons.md#myth-of-the-three-moons/scholarly-disputes-gm-notes",
+              "score": 0.918,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scholarly Disputes & GM Notes'; terms: disput, scholarl, floor"
+            },
+            {
+              "to": "history/The Smuggler Wars.md#the-smuggler-wars/scholarly-disputes-gm-notes",
+              "score": 0.911,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scholarly Disputes & GM Notes'; terms: disput, scholarl, argu"
+            },
+            {
+              "to": "history/The First Ashen Blight.md#the-first-ashen-blight/scholarly-disputes-gm-notes",
+              "score": 0.894,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scholarly Disputes & GM Notes'; terms: disput, scholarl, gm"
+            },
+            {
+              "to": "history/Founding of Duskport.md#founding-of-duskport/scholarly-disputes-gm-notes",
+              "score": 0.881,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scholarly Disputes & GM Notes'; terms: disput, scholarl, gm"
+            }
+          ]
+        }
+      }
+    },
+    "The Dwarven Schism of Khaz-Durel.md": {
+      "hash": "21e397aeaa03",
+      "sections": {
+        "the-dwarven-schism-of-khaz-durel": {
+          "hash": "bc01cdb90893",
+          "links": [
+            {
+              "to": "locations/Khaz-Durel.md#khaz-durel",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Khaz-Durel'; terms: khaz, durel, khaz durel"
+            },
+            {
+              "to": "sessions/Session 04 - The Abbey of Saint Caelia.md",
+              "score": 0.85,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Reign of King Aurelius IV.md, The First Ashen Blight.md)"
+            },
+            {
+              "to": "sessions/Session 06 - Ruins of Old Vaeloria.md",
+              "score": 0.85,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Founding of Duskport.md, Reign of King Aurelius IV.md)"
+            },
+            {
+              "to": "missions/Secrets of Khaz-Durel.md#secrets-of-khaz-durel",
+              "score": 0.738,
+              "strategy": "graph-native",
+              "reason": "terms: durel, khaz, of khaz"
+            },
+            {
+              "to": "sessions/Session 09 - Descent to Khaz-Durel.md#session-09-descent-to-khaz-durel/overview",
+              "score": 0.672,
+              "strategy": "graph-native",
+              "reason": "terms: schism, khaz, durel"
+            }
+          ]
+        },
+        "the-dwarven-schism-of-khaz-durel/historical-figures": {
+          "hash": "31c1096b2e2e",
+          "links": [
+            {
+              "to": "history/The Shattering of Vaeloria.md#the-shattering-of-vaeloria/historical-figures",
+              "score": 0.833,
+              "strategy": "graph-native",
+              "reason": "mentions 'Historical Figures'; terms: figur, historical, monarch"
+            },
+            {
+              "to": "history/Rise of the Obsidian Synod.md#rise-of-the-obsidian-synod/historical-figures",
+              "score": 0.768,
+              "strategy": "graph-native",
+              "reason": "mentions 'Historical Figures'; terms: figur, historical, rigid"
+            },
+            {
+              "to": "history/Founding of Duskport.md#founding-of-duskport/historical-figures",
+              "score": 0.703,
+              "strategy": "graph-native",
+              "reason": "mentions 'Historical Figures'; terms: figur, historical, initial"
+            },
+            {
+              "to": "npcs/major/High Forgemaster Torin.md#high-forgemaster-torin",
+              "score": 0.692,
+              "strategy": "graph-native",
+              "reason": "mentions 'High Forgemaster Torin'; terms: forgemaster, torin, high"
+            },
+            {
+              "to": "history/The First Ashen Blight.md#the-first-ashen-blight/historical-figures",
+              "score": 0.671,
+              "strategy": "graph-native",
+              "reason": "mentions 'Historical Figures'; terms: figur, historical, first"
+            }
+          ]
+        },
+        "the-dwarven-schism-of-khaz-durel/key-events": {
+          "hash": "4a1e2e7ddbac",
+          "links": [
+            {
+              "to": "sessions/Session 10 - The Forge Awakens.md#session-10-the-forge-awakens/key-events",
+              "score": 0.674,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, forg"
+            },
+            {
+              "to": "history/The Shattering of Vaeloria.md#the-shattering-of-vaeloria/key-events",
+              "score": 0.641,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, trapp"
+            },
+            {
+              "to": "sessions/Session 09 - Descent to Khaz-Durel.md#session-09-descent-to-khaz-durel/key-events",
+              "score": 0.611,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, traditional"
+            },
+            {
+              "to": "sessions/Session 08 - The Porcelain Mask.md#session-08-the-porcelain-mask/key-events",
+              "score": 0.563,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, tunnel"
+            },
+            {
+              "to": "sessions/Session 01 - Rain Over Duskport.md#session-01-rain-over-duskport/key-events",
+              "score": 0.557,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, lower"
+            }
+          ]
+        },
+        "the-dwarven-schism-of-khaz-durel/legacy-in-412-ae": {
+          "hash": "becba30e35dd",
+          "links": [
+            {
+              "to": "history/The First Ashen Blight.md#the-first-ashen-blight/legacy-in-412-ae",
+              "score": 0.817,
+              "strategy": "graph-native",
+              "reason": "mentions 'Legacy in 412 AE'; terms: legac, 412, ae"
+            },
+            {
+              "to": "history/Founding of Duskport.md#founding-of-duskport/legacy-in-412-ae",
+              "score": 0.811,
+              "strategy": "graph-native",
+              "reason": "mentions 'Legacy in 412 AE'; terms: legac, 412, ae"
+            },
+            {
+              "to": "history/The Smuggler Wars.md#the-smuggler-wars/legacy-in-412-ae",
+              "score": 0.809,
+              "strategy": "graph-native",
+              "reason": "mentions 'Legacy in 412 AE'; terms: legac, 412, ae"
+            },
+            {
+              "to": "history/Rise of the Obsidian Synod.md#rise-of-the-obsidian-synod/legacy-in-412-ae",
+              "score": 0.805,
+              "strategy": "graph-native",
+              "reason": "mentions 'Legacy in 412 AE'; terms: legac, 412, ae"
+            },
+            {
+              "to": "history/The Shattering of Vaeloria.md#the-shattering-of-vaeloria/legacy-in-412-ae",
+              "score": 0.789,
+              "strategy": "graph-native",
+              "reason": "mentions 'Legacy in 412 AE'; terms: legac, 412, ae"
+            }
+          ]
+        },
+        "the-dwarven-schism-of-khaz-durel/overview": {
+          "hash": "0d645b593ad4",
+          "links": [
+            {
+              "to": "locations/Khaz-Durel.md#khaz-durel",
+              "score": 0.557,
+              "strategy": "graph-native",
+              "reason": "mentions 'Khaz-Durel'; terms: khaz, durel, khaz durel"
+            },
+            {
+              "to": "sessions/Session 09 - Descent to Khaz-Durel.md#session-09-descent-to-khaz-durel/summary",
+              "score": 0.499,
+              "strategy": "graph-native",
+              "reason": "terms: rang, peak, northern"
+            },
+            {
+              "to": "missions/Secrets of Khaz-Durel.md#secrets-of-khaz-durel/key-milestones",
+              "score": 0.421,
+              "strategy": "graph-native",
+              "reason": "terms: isolat, 134, schism"
+            },
+            {
+              "to": "Timeline.md#timeline-of-vaeloria/the-shattering-and-early-ages-0250-ae",
+              "score": 0.398,
+              "strategy": "graph-native",
+              "reason": "terms: 134, ae, schism"
+            },
+            {
+              "to": "missions/Secrets of Khaz-Durel.md#secrets-of-khaz-durel/quest-overview",
+              "score": 0.398,
+              "strategy": "graph-native",
+              "reason": "terms: durel, khaz, dwarven"
+            }
+          ]
+        },
+        "the-dwarven-schism-of-khaz-durel/scholarly-disputes-gm-notes": {
+          "hash": "e7f372561ca6",
+          "links": [
+            {
+              "to": "history/The Smuggler Wars.md#the-smuggler-wars/scholarly-disputes-gm-notes",
+              "score": 0.935,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scholarly Disputes & GM Notes'; terms: disput, scholarl, gm"
+            },
+            {
+              "to": "history/The Shattering of Vaeloria.md#the-shattering-of-vaeloria/scholarly-disputes-gm-notes",
+              "score": 0.919,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scholarly Disputes & GM Notes'; terms: disput, scholarl, gm"
+            },
+            {
+              "to": "history/Founding of Duskport.md#founding-of-duskport/scholarly-disputes-gm-notes",
+              "score": 0.902,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scholarly Disputes & GM Notes'; terms: disput, scholarl, gm"
+            },
+            {
+              "to": "history/The First Ashen Blight.md#the-first-ashen-blight/scholarly-disputes-gm-notes",
+              "score": 0.9,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scholarly Disputes & GM Notes'; terms: disput, scholarl, gm"
+            },
+            {
+              "to": "history/Rise of the Obsidian Synod.md#rise-of-the-obsidian-synod/scholarly-disputes-gm-notes",
+              "score": 0.868,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scholarly Disputes & GM Notes'; terms: disput, scholarl, gm"
+            }
+          ]
+        }
+      }
+    },
+    "The First Ashen Blight.md": {
+      "hash": "bc8008a595d3",
+      "sections": {
+        "the-first-ashen-blight": {
+          "hash": "c7bdd48e33be",
+          "links": [
+            {
+              "to": "missions/The Ashen Blight.md#the-ashen-blight",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Ashen Blight'; terms: ashen, blight, ashen blight"
+            },
+            {
+              "to": "sessions/Session 01 - Rain Over Duskport.md",
+              "score": 0.85,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Timeline.md, Rise of the Obsidian Synod.md)"
+            },
+            {
+              "to": "sessions/Session 05 - Bells of the Saltmarsh.md",
+              "score": 0.85,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: The Dwarven Schism of Khaz-Durel.md, The Shattering of Vaeloria.md)"
+            },
+            {
+              "to": "npcs/minor/Old Mags.md#old-mags/secrets-gm-notes",
+              "score": 0.382,
+              "strategy": "graph-native",
+              "reason": "terms: first, blight, ashen"
+            },
+            {
+              "to": "Rumors and Hooks.md#rumors-and-hooks/the-weeping-fen-and-abbey",
+              "score": 0.363,
+              "strategy": "graph-native",
+              "reason": "terms: first, ashen, blight"
+            }
+          ]
+        },
+        "the-first-ashen-blight/historical-figures": {
+          "hash": "4c8f95b07a7e",
+          "links": [
+            {
+              "to": "history/Founding of Duskport.md#founding-of-duskport/historical-figures",
+              "score": 0.718,
+              "strategy": "graph-native",
+              "reason": "mentions 'Historical Figures'; terms: figur, historical, organiz"
+            },
+            {
+              "to": "history/The Smuggler Wars.md#the-smuggler-wars/historical-figures",
+              "score": 0.672,
+              "strategy": "graph-native",
+              "reason": "mentions 'Historical Figures'; terms: figur, historical, permanent"
+            },
+            {
+              "to": "history/Rise of the Obsidian Synod.md#rise-of-the-obsidian-synod/historical-figures",
+              "score": 0.664,
+              "strategy": "graph-native",
+              "reason": "mentions 'Historical Figures'; terms: figur, historical, historical figur"
+            },
+            {
+              "to": "history/The Dwarven Schism of Khaz-Durel.md#the-dwarven-schism-of-khaz-durel/historical-figures",
+              "score": 0.659,
+              "strategy": "graph-native",
+              "reason": "mentions 'Historical Figures'; terms: figur, historical, mags"
+            },
+            {
+              "to": "history/The Shattering of Vaeloria.md#the-shattering-of-vaeloria/historical-figures",
+              "score": 0.639,
+              "strategy": "graph-native",
+              "reason": "mentions 'Historical Figures'; terms: figur, historical, historical figur"
+            }
+          ]
+        },
+        "the-first-ashen-blight/key-events": {
+          "hash": "807523323baa",
+          "links": [
+            {
+              "to": "sessions/Session 03 - Into the Weeping Fen.md#session-03-into-the-weeping-fen/key-events",
+              "score": 0.576,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, bitter"
+            },
+            {
+              "to": "sessions/Session 07 - Ambush at Whispering Pines.md#session-07-ambush-at-whispering-pines/key-events",
+              "score": 0.554,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, near"
+            },
+            {
+              "to": "sessions/Session 09 - Descent to Khaz-Durel.md#session-09-descent-to-khaz-durel/key-events",
+              "score": 0.547,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, gate"
+            },
+            {
+              "to": "sessions/Session 04 - The Abbey of Saint Caelia.md#session-04-the-abbey-of-saint-caelia/key-events",
+              "score": 0.544,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, sanctuar"
+            },
+            {
+              "to": "sessions/Session 08 - The Porcelain Mask.md#session-08-the-porcelain-mask/key-events",
+              "score": 0.542,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, key event"
+            }
+          ]
+        },
+        "the-first-ashen-blight/legacy-in-412-ae": {
+          "hash": "52beca4443e8",
+          "links": [
+            {
+              "to": "history/The Smuggler Wars.md#the-smuggler-wars/legacy-in-412-ae",
+              "score": 0.829,
+              "strategy": "graph-native",
+              "reason": "mentions 'Legacy in 412 AE'; terms: legac, 412, ae"
+            },
+            {
+              "to": "history/Rise of the Obsidian Synod.md#rise-of-the-obsidian-synod/legacy-in-412-ae",
+              "score": 0.819,
+              "strategy": "graph-native",
+              "reason": "mentions 'Legacy in 412 AE'; terms: legac, 412, ae"
+            },
+            {
+              "to": "history/The Dwarven Schism of Khaz-Durel.md#the-dwarven-schism-of-khaz-durel/legacy-in-412-ae",
+              "score": 0.816,
+              "strategy": "graph-native",
+              "reason": "mentions 'Legacy in 412 AE'; terms: legac, 412, ae"
+            },
+            {
+              "to": "history/Founding of Duskport.md#founding-of-duskport/legacy-in-412-ae",
+              "score": 0.799,
+              "strategy": "graph-native",
+              "reason": "mentions 'Legacy in 412 AE'; terms: legac, 412, ae"
+            },
+            {
+              "to": "history/The Shattering of Vaeloria.md#the-shattering-of-vaeloria/legacy-in-412-ae",
+              "score": 0.788,
+              "strategy": "graph-native",
+              "reason": "mentions 'Legacy in 412 AE'; terms: legac, 412, ae"
+            }
+          ]
+        },
+        "the-first-ashen-blight/overview": {
+          "hash": "01dc8973e62c",
+          "links": [
+            {
+              "to": "missions/The Ashen Blight.md#the-ashen-blight",
+              "score": 0.599,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Ashen Blight'; terms: blight, ashen, ashen blight"
+            },
+            {
+              "to": "Timeline.md#timeline-of-vaeloria/the-shattering-and-early-ages-0250-ae",
+              "score": 0.389,
+              "strategy": "graph-native",
+              "reason": "terms: 218, ae, first"
+            },
+            {
+              "to": "history/Calendar and Ages.md#calendar-and-ages/eras-of-vaeloria",
+              "score": 0.348,
+              "strategy": "graph-native",
+              "reason": "terms: 218, ae, first"
+            },
+            {
+              "to": "Rumors and Hooks.md#rumors-and-hooks/the-weeping-fen-and-abbey",
+              "score": 0.24,
+              "strategy": "graph-native",
+              "reason": "terms: turn, first, first ashen"
+            },
+            {
+              "to": "npcs/minor/Old Mags.md#old-mags/secrets-gm-notes",
+              "score": 0.239,
+              "strategy": "graph-native",
+              "reason": "terms: blight, first, first ashen"
+            }
+          ]
+        },
+        "the-first-ashen-blight/scholarly-disputes-gm-notes": {
+          "hash": "6cb654802096",
+          "links": [
+            {
+              "to": "history/The Smuggler Wars.md#the-smuggler-wars/scholarly-disputes-gm-notes",
+              "score": 0.933,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scholarly Disputes & GM Notes'; terms: disput, scholarl, gm"
+            },
+            {
+              "to": "history/Founding of Duskport.md#founding-of-duskport/scholarly-disputes-gm-notes",
+              "score": 0.905,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scholarly Disputes & GM Notes'; terms: disput, scholarl, gm"
+            },
+            {
+              "to": "history/The Shattering of Vaeloria.md#the-shattering-of-vaeloria/scholarly-disputes-gm-notes",
+              "score": 0.9,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scholarly Disputes & GM Notes'; terms: disput, scholarl, gm"
+            },
+            {
+              "to": "history/Myth of the Three Moons.md#myth-of-the-three-moons/scholarly-disputes-gm-notes",
+              "score": 0.897,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scholarly Disputes & GM Notes'; terms: disput, scholarl, insist"
+            },
+            {
+              "to": "history/Rise of the Obsidian Synod.md#rise-of-the-obsidian-synod/scholarly-disputes-gm-notes",
+              "score": 0.895,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scholarly Disputes & GM Notes'; terms: disput, scholarl, gm"
+            }
+          ]
+        }
+      }
+    },
+    "The Shattering of Vaeloria.md": {
+      "hash": "4af69488354f",
+      "sections": {
+        "the-shattering-of-vaeloria": {
+          "hash": "54027c996cfd",
+          "links": [
+            {
+              "to": "sessions/Session 04 - The Abbey of Saint Caelia.md",
+              "score": 0.85,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Reign of King Aurelius IV.md, The First Ashen Blight.md)"
+            },
+            {
+              "to": "sessions/Session 08 - The Porcelain Mask.md",
+              "score": 0.85,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Founding of Duskport.md, Rise of the Obsidian Synod.md)"
+            },
+            {
+              "to": "Timeline.md#timeline-of-vaeloria",
+              "score": 0.528,
+              "strategy": "graph-native",
+              "reason": "terms: vaelori, shatter, shatter of"
+            },
+            {
+              "to": "sessions/Session 06 - Ruins of Old Vaeloria.md#session-06-ruins-of-old-vaeloria/overview",
+              "score": 0.506,
+              "strategy": "graph-native",
+              "reason": "terms: vaelori, shatter, shatter of"
+            },
+            {
+              "to": "items/The Sunken Crown.md#the-sunken-crown/overview",
+              "score": 0.466,
+              "strategy": "graph-native",
+              "reason": "terms: shatter, vaelori, shatter of"
+            }
+          ]
+        },
+        "the-shattering-of-vaeloria/historical-figures": {
+          "hash": "0d00e44edf56",
+          "links": [
+            {
+              "to": "history/Rise of the Obsidian Synod.md#rise-of-the-obsidian-synod/historical-figures",
+              "score": 0.865,
+              "strategy": "graph-native",
+              "reason": "mentions 'Historical Figures'; terms: figur, historical, artisan"
+            },
+            {
+              "to": "history/Reign of King Aurelius IV.md#reign-of-king-aurelius-iv/historical-figures",
+              "score": 0.852,
+              "strategy": "graph-native",
+              "reason": "mentions 'Historical Figures'; terms: figur, historical, whos"
+            },
+            {
+              "to": "history/The Dwarven Schism of Khaz-Durel.md#the-dwarven-schism-of-khaz-durel/historical-figures",
+              "score": 0.831,
+              "strategy": "graph-native",
+              "reason": "mentions 'Historical Figures'; terms: figur, historical, monarch"
+            },
+            {
+              "to": "npcs/major/High Forgemaster Torin.md#high-forgemaster-torin",
+              "score": 0.707,
+              "strategy": "graph-native",
+              "reason": "mentions 'High Forgemaster Torin'; terms: forgemaster, torin, high"
+            },
+            {
+              "to": "history/The Smuggler Wars.md#the-smuggler-wars/historical-figures",
+              "score": 0.651,
+              "strategy": "graph-native",
+              "reason": "mentions 'Historical Figures'; terms: figur, historical, historical figur"
+            }
+          ]
+        },
+        "the-shattering-of-vaeloria/key-events": {
+          "hash": "40f46777326a",
+          "links": [
+            {
+              "to": "history/Reign of King Aurelius IV.md#reign-of-king-aurelius-iv/key-events",
+              "score": 0.72,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, palac"
+            },
+            {
+              "to": "history/The Dwarven Schism of Khaz-Durel.md#the-dwarven-schism-of-khaz-durel/key-events",
+              "score": 0.635,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, trapp"
+            },
+            {
+              "to": "sessions/Session 09 - Descent to Khaz-Durel.md#session-09-descent-to-khaz-durel/key-events",
+              "score": 0.568,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, demand"
+            },
+            {
+              "to": "sessions/Session 06 - Ruins of Old Vaeloria.md#session-06-ruins-of-old-vaeloria/key-events",
+              "score": 0.567,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, palac"
+            },
+            {
+              "to": "sessions/Session 10 - The Forge Awakens.md#session-10-the-forge-awakens/key-events",
+              "score": 0.558,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, great"
+            }
+          ]
+        },
+        "the-shattering-of-vaeloria/legacy-in-412-ae": {
+          "hash": "6d46fa3536c6",
+          "links": [
+            {
+              "to": "history/Rise of the Obsidian Synod.md#rise-of-the-obsidian-synod/legacy-in-412-ae",
+              "score": 0.915,
+              "strategy": "graph-native",
+              "reason": "mentions 'Legacy in 412 AE'; terms: legac, 412, ae"
+            },
+            {
+              "to": "history/The Smuggler Wars.md#the-smuggler-wars/legacy-in-412-ae",
+              "score": 0.794,
+              "strategy": "graph-native",
+              "reason": "mentions 'Legacy in 412 AE'; terms: legac, 412, ae"
+            },
+            {
+              "to": "history/Myth of the Three Moons.md#myth-of-the-three-moons/legacy-in-412-ae",
+              "score": 0.787,
+              "strategy": "graph-native",
+              "reason": "mentions 'Legacy in 412 AE'; terms: legac, 412, ae"
+            },
+            {
+              "to": "history/The First Ashen Blight.md#the-first-ashen-blight/legacy-in-412-ae",
+              "score": 0.786,
+              "strategy": "graph-native",
+              "reason": "mentions 'Legacy in 412 AE'; terms: legac, 412, ae"
+            },
+            {
+              "to": "history/Founding of Duskport.md#founding-of-duskport/legacy-in-412-ae",
+              "score": 0.785,
+              "strategy": "graph-native",
+              "reason": "mentions 'Legacy in 412 AE'; terms: legac, 412, ae"
+            }
+          ]
+        },
+        "the-shattering-of-vaeloria/overview": {
+          "hash": "0426c74c3535",
+          "links": [
+            {
+              "to": "history/Calendar and Ages.md#calendar-and-ages/overview",
+              "score": 0.526,
+              "strategy": "graph-native",
+              "reason": "terms: eclips, catastrophic, trigger"
+            },
+            {
+              "to": "Timeline.md#timeline-of-vaeloria",
+              "score": 0.495,
+              "strategy": "graph-native",
+              "reason": "terms: vaelori, eclips, trigger"
+            },
+            {
+              "to": "items/The Sunken Crown.md#the-sunken-crown/overview",
+              "score": 0.493,
+              "strategy": "graph-native",
+              "reason": "terms: overview, vaelori, shatter"
+            },
+            {
+              "to": "Timeline.md#timeline-of-vaeloria/before-the-eclipse-be",
+              "score": 0.492,
+              "strategy": "graph-native",
+              "reason": "terms: eclips, coron, vaelori"
+            },
+            {
+              "to": "sessions/Session 13 - Echoes of the Shattering.md#session-13-echoes-of-the-shattering/overview",
+              "score": 0.46,
+              "strategy": "graph-native",
+              "reason": "terms: fateful, echo, overview"
+            }
+          ]
+        },
+        "the-shattering-of-vaeloria/scholarly-disputes-gm-notes": {
+          "hash": "9c641012a0bc",
+          "links": [
+            {
+              "to": "history/The Smuggler Wars.md#the-smuggler-wars/scholarly-disputes-gm-notes",
+              "score": 0.93,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scholarly Disputes & GM Notes'; terms: disput, scholarl, argu"
+            },
+            {
+              "to": "history/Rise of the Obsidian Synod.md#rise-of-the-obsidian-synod/scholarly-disputes-gm-notes",
+              "score": 0.918,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scholarly Disputes & GM Notes'; terms: disput, scholarl, argu"
+            },
+            {
+              "to": "history/The Dwarven Schism of Khaz-Durel.md#the-dwarven-schism-of-khaz-durel/scholarly-disputes-gm-notes",
+              "score": 0.911,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scholarly Disputes & GM Notes'; terms: disput, scholarl, gm"
+            },
+            {
+              "to": "history/Founding of Duskport.md#founding-of-duskport/scholarly-disputes-gm-notes",
+              "score": 0.909,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scholarly Disputes & GM Notes'; terms: disput, scholarl, gm"
+            },
+            {
+              "to": "history/The First Ashen Blight.md#the-first-ashen-blight/scholarly-disputes-gm-notes",
+              "score": 0.899,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scholarly Disputes & GM Notes'; terms: disput, scholarl, gm"
+            }
+          ]
+        }
+      }
+    },
+    "The Smuggler Wars.md": {
+      "hash": "5b638bacb935",
+      "sections": {
+        "the-smuggler-wars": {
+          "hash": "c04352a4aa0d",
+          "links": [
+            {
+              "to": "sessions/Session 06 - Ruins of Old Vaeloria.md",
+              "score": 0.85,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Founding of Duskport.md, Reign of King Aurelius IV.md)"
+            },
+            {
+              "to": "sessions/Session 09 - Descent to Khaz-Durel.md",
+              "score": 0.85,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Rise of the Obsidian Synod.md, The Dwarven Schism of Khaz-Durel.md)"
+            },
+            {
+              "to": "npcs/major/Captain Redrick Hale.md#captain-redrick-hale/overview",
+              "score": 0.357,
+              "strategy": "graph-native",
+              "reason": "terms: smuggler, wars, smuggler wars"
+            },
+            {
+              "to": "factions/The Glass Syndicate.md#the-glass-syndicate/assets-resources",
+              "score": 0.304,
+              "strategy": "graph-native",
+              "reason": "terms: wars, smuggler, smuggler wars"
+            },
+            {
+              "to": "history/Calendar and Ages.md#calendar-and-ages/eras-of-vaeloria",
+              "score": 0.252,
+              "strategy": "graph-native",
+              "reason": "terms: smuggler, wars, smuggler wars"
+            }
+          ]
+        },
+        "the-smuggler-wars/historical-figures": {
+          "hash": "25fc4afd0989",
+          "links": [
+            {
+              "to": "history/Founding of Duskport.md#founding-of-duskport/historical-figures",
+              "score": 0.872,
+              "strategy": "graph-native",
+              "reason": "mentions 'Historical Figures'; terms: figur, historical, harbor"
+            },
+            {
+              "to": "npcs/major/Captain Redrick Hale.md#captain-redrick-hale",
+              "score": 0.743,
+              "strategy": "graph-native",
+              "reason": "mentions 'Captain Redrick Hale'; terms: captain, redrick, hale"
+            },
+            {
+              "to": "history/The First Ashen Blight.md#the-first-ashen-blight/historical-figures",
+              "score": 0.672,
+              "strategy": "graph-native",
+              "reason": "mentions 'Historical Figures'; terms: figur, historical, permanent"
+            },
+            {
+              "to": "history/Rise of the Obsidian Synod.md#rise-of-the-obsidian-synod/historical-figures",
+              "score": 0.662,
+              "strategy": "graph-native",
+              "reason": "mentions 'Historical Figures'; terms: figur, historical, historical figur"
+            },
+            {
+              "to": "history/The Shattering of Vaeloria.md#the-shattering-of-vaeloria/historical-figures",
+              "score": 0.652,
+              "strategy": "graph-native",
+              "reason": "mentions 'Historical Figures'; terms: figur, historical, historical figur"
+            }
+          ]
+        },
+        "the-smuggler-wars/key-events": {
+          "hash": "208bea727b3c",
+          "links": [
+            {
+              "to": "history/Rise of the Obsidian Synod.md#rise-of-the-obsidian-synod/key-events",
+              "score": 0.642,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, coordinat"
+            },
+            {
+              "to": "sessions/Session 05 - Bells of the Saltmarsh.md#session-05-bells-of-the-saltmarsh/key-events",
+              "score": 0.577,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, fall"
+            },
+            {
+              "to": "sessions/Session 08 - The Porcelain Mask.md#session-08-the-porcelain-mask/key-events",
+              "score": 0.559,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, smuggl"
+            },
+            {
+              "to": "sessions/Session 01 - Rain Over Duskport.md#session-01-rain-over-duskport/key-events",
+              "score": 0.556,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, lower"
+            },
+            {
+              "to": "sessions/Session 02 - The Smuggler's Ledger.md#session-02-the-smugglers-ledger/key-events",
+              "score": 0.553,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Events'; terms: event, key, dock"
+            }
+          ]
+        },
+        "the-smuggler-wars/legacy-in-412-ae": {
+          "hash": "91f10ab7ea32",
+          "links": [
+            {
+              "to": "history/Rise of the Obsidian Synod.md#rise-of-the-obsidian-synod/legacy-in-412-ae",
+              "score": 0.85,
+              "strategy": "graph-native",
+              "reason": "mentions 'Legacy in 412 AE'; terms: legac, 412, ae"
+            },
+            {
+              "to": "history/The First Ashen Blight.md#the-first-ashen-blight/legacy-in-412-ae",
+              "score": 0.833,
+              "strategy": "graph-native",
+              "reason": "mentions 'Legacy in 412 AE'; terms: legac, 412, ae"
+            },
+            {
+              "to": "history/Founding of Duskport.md#founding-of-duskport/legacy-in-412-ae",
+              "score": 0.817,
+              "strategy": "graph-native",
+              "reason": "mentions 'Legacy in 412 AE'; terms: legac, 412, ae"
+            },
+            {
+              "to": "history/The Dwarven Schism of Khaz-Durel.md#the-dwarven-schism-of-khaz-durel/legacy-in-412-ae",
+              "score": 0.812,
+              "strategy": "graph-native",
+              "reason": "mentions 'Legacy in 412 AE'; terms: legac, 412, ae"
+            },
+            {
+              "to": "history/Reign of King Aurelius IV.md#reign-of-king-aurelius-iv/legacy-in-412-ae",
+              "score": 0.809,
+              "strategy": "graph-native",
+              "reason": "mentions 'Legacy in 412 AE'; terms: legac, 412, ae"
+            }
+          ]
+        },
+        "the-smuggler-wars/overview": {
+          "hash": "142f50d01316",
+          "links": [
+            {
+              "to": "locations/Weeping Fen.md#weeping-fen",
+              "score": 0.549,
+              "strategy": "graph-native",
+              "reason": "mentions 'Weeping Fen'; terms: weep, fen, weep fen"
+            },
+            {
+              "to": "sessions/Session 02 - The Smuggler's Ledger.md#session-02-the-smugglers-ledger/next-session-hooks",
+              "score": 0.439,
+              "strategy": "graph-native",
+              "reason": "terms: murk, expans, murk expans"
+            },
+            {
+              "to": "Timeline.md#timeline-of-vaeloria/recent-history-251412-ae",
+              "score": 0.421,
+              "strategy": "graph-native",
+              "reason": "terms: ae, 365, wars"
+            },
+            {
+              "to": "history/Calendar and Ages.md#calendar-and-ages/eras-of-vaeloria",
+              "score": 0.393,
+              "strategy": "graph-native",
+              "reason": "terms: ae, 365, smuggler"
+            },
+            {
+              "to": "locations/Abbey of Saint Caelia.md#abbey-of-saint-caelia/overview",
+              "score": 0.337,
+              "strategy": "graph-native",
+              "reason": "terms: expans, overview, expans of"
+            }
+          ]
+        },
+        "the-smuggler-wars/scholarly-disputes-gm-notes": {
+          "hash": "38966c3e7cd0",
+          "links": [
+            {
+              "to": "history/The First Ashen Blight.md#the-first-ashen-blight/scholarly-disputes-gm-notes",
+              "score": 0.936,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scholarly Disputes & GM Notes'; terms: disput, scholarl, gm"
+            },
+            {
+              "to": "history/The Shattering of Vaeloria.md#the-shattering-of-vaeloria/scholarly-disputes-gm-notes",
+              "score": 0.934,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scholarly Disputes & GM Notes'; terms: disput, scholarl, argu"
+            },
+            {
+              "to": "history/The Dwarven Schism of Khaz-Durel.md#the-dwarven-schism-of-khaz-durel/scholarly-disputes-gm-notes",
+              "score": 0.93,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scholarly Disputes & GM Notes'; terms: disput, scholarl, gm"
+            },
+            {
+              "to": "history/Founding of Duskport.md#founding-of-duskport/scholarly-disputes-gm-notes",
+              "score": 0.917,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scholarly Disputes & GM Notes'; terms: disput, scholarl, gm"
+            },
+            {
+              "to": "history/Rise of the Obsidian Synod.md#rise-of-the-obsidian-synod/scholarly-disputes-gm-notes",
+              "score": 0.913,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scholarly Disputes & GM Notes'; terms: disput, scholarl, argu"
+            }
+          ]
+        }
+      }
+    },
+    "Treaty of the Saltmarsh.md": {
+      "hash": "8b2d6e93f86a",
+      "sections": {
+        "treaty-of-the-saltmarsh": {
+          "hash": "7cfb6a91e071",
+          "links": [
+            {
+              "to": "history/Calendar and Ages.md",
+              "score": 0.85,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Timeline.md, Myth of the Three Moons.md)"
+            },
+            {
+              "to": "players/Sera Vane.md",
+              "score": 0.85,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Drowned Leviathan.md, Tidecaller Grimoire.md)"
+            },
+            {
+              "to": "npcs/major/The Pale Ferryman.md#the-pale-ferryman/overview",
+              "score": 0.42,
+              "strategy": "graph-native",
+              "reason": "terms: treat, saltmarsh, treat of"
+            },
+            {
+              "to": "Timeline.md#timeline-of-vaeloria/before-the-eclipse-be",
+              "score": 0.396,
+              "strategy": "graph-native",
+              "reason": "terms: treat, saltmarsh, treat of"
+            },
+            {
+              "to": "sessions/Session 13 - Echoes of the Shattering.md#session-13-echoes-of-the-shattering/overview",
+              "score": 0.378,
+              "strategy": "graph-native",
+              "reason": "terms: treat, saltmarsh, treat of"
+            }
+          ]
+        },
+        "treaty-of-the-saltmarsh/breaking-of-the-treaty": {
+          "hash": "84a9eae4560b",
+          "links": [
+            {
+              "to": "bestiary/Saltmarsh Wraith.md#saltmarsh-wraith",
+              "score": 0.672,
+              "strategy": "graph-native",
+              "reason": "mentions 'Saltmarsh Wraith'; terms: wraith, saltmarsh, saltmarsh wraith"
+            },
+            {
+              "to": "npcs/major/Archon Malakor.md#archon-malakor",
+              "score": 0.539,
+              "strategy": "graph-native",
+              "reason": "mentions 'Archon Malakor'; terms: malakor, archon, archon malakor"
+            },
+            {
+              "to": "Timeline.md#timeline-of-vaeloria/before-the-eclipse-be",
+              "score": 0.382,
+              "strategy": "graph-native",
+              "reason": "terms: treat, court, royal"
+            },
+            {
+              "to": "items/The Sunken Crown.md#the-sunken-crown/mechanical-properties",
+              "score": 0.312,
+              "strategy": "graph-native",
+              "reason": "terms: wave, wraith, wraith obsidian"
+            },
+            {
+              "to": "Rumors and Hooks.md#rumors-and-hooks/high-society-and-synod-whispers",
+              "score": 0.255,
+              "strategy": "graph-native",
+              "reason": "terms: athenaeum, claim, ironspir athenaeum"
+            }
+          ]
+        },
+        "treaty-of-the-saltmarsh/legacy-in-412-ae": {
+          "hash": "a53a82129726",
+          "links": [
+            {
+              "to": "history/The Shattering of Vaeloria.md#the-shattering-of-vaeloria/legacy-in-412-ae",
+              "score": 0.779,
+              "strategy": "graph-native",
+              "reason": "mentions 'Legacy in 412 AE'; terms: legac, 412, ae"
+            },
+            {
+              "to": "history/Rise of the Obsidian Synod.md#rise-of-the-obsidian-synod/legacy-in-412-ae",
+              "score": 0.778,
+              "strategy": "graph-native",
+              "reason": "mentions 'Legacy in 412 AE'; terms: legac, 412, ae"
+            },
+            {
+              "to": "history/Myth of the Three Moons.md#myth-of-the-three-moons/legacy-in-412-ae",
+              "score": 0.759,
+              "strategy": "graph-native",
+              "reason": "mentions 'Legacy in 412 AE'; terms: legac, 412, ae"
+            },
+            {
+              "to": "history/The Smuggler Wars.md#the-smuggler-wars/legacy-in-412-ae",
+              "score": 0.757,
+              "strategy": "graph-native",
+              "reason": "mentions 'Legacy in 412 AE'; terms: legac, 412, ae"
+            },
+            {
+              "to": "history/Reign of King Aurelius IV.md#reign-of-king-aurelius-iv/legacy-in-412-ae",
+              "score": 0.745,
+              "strategy": "graph-native",
+              "reason": "mentions 'Legacy in 412 AE'; terms: legac, 412, ae"
+            }
+          ]
+        },
+        "treaty-of-the-saltmarsh/overview": {
+          "hash": "3ea98c14a910",
+          "links": [
+            {
+              "to": "Timeline.md#timeline-of-vaeloria/before-the-eclipse-be",
+              "score": 0.631,
+              "strategy": "graph-native",
+              "reason": "terms: be, treat, sign"
+            },
+            {
+              "to": "missions/The Ashen Blight.md#the-ashen-blight",
+              "score": 0.58,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Ashen Blight'; terms: ashen, blight, ashen blight"
+            },
+            {
+              "to": "sessions/Session 13 - Echoes of the Shattering.md#session-13-echoes-of-the-shattering/overview",
+              "score": 0.522,
+              "strategy": "graph-native",
+              "reason": "terms: treat, sign, overview"
+            },
+            {
+              "to": "items/The Sunken Crown.md#the-sunken-crown/overview",
+              "score": 0.51,
+              "strategy": "graph-native",
+              "reason": "terms: overview, vaelori, shatter"
+            },
+            {
+              "to": "sessions/Session 06 - Ruins of Old Vaeloria.md#session-06-ruins-of-old-vaeloria/overview",
+              "score": 0.492,
+              "strategy": "graph-native",
+              "reason": "terms: vaelori, librar, overview"
+            }
+          ]
+        },
+        "treaty-of-the-saltmarsh/terms-of-the-compact": {
+          "hash": "95f894d97cda",
+          "links": [
+            {
+              "to": "bestiary/Drowned Leviathan.md#drowned-leviathan",
+              "score": 0.625,
+              "strategy": "graph-native",
+              "reason": "mentions 'Drowned Leviathan'; terms: leviathan, drown, drown leviathan"
+            },
+            {
+              "to": "npcs/major/The Pale Ferryman.md#the-pale-ferryman",
+              "score": 0.608,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Pale Ferryman'; terms: ferryman, pale, pale ferryman"
+            },
+            {
+              "to": "npcs/major/Mira Voss.md#mira-voss",
+              "score": 0.54,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mira Voss'; terms: mira, voss, mira voss"
+            },
+            {
+              "to": "Timeline.md#timeline-of-vaeloria/before-the-eclipse-be",
+              "score": 0.508,
+              "strategy": "graph-native",
+              "reason": "terms: eclips, royal, court"
+            },
+            {
+              "to": "bestiary/Drowned Leviathan.md#drowned-leviathan/overview",
+              "score": 0.451,
+              "strategy": "graph-native",
+              "reason": "terms: leviathan, deepest, trench"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

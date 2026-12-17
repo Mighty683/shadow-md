@@ -1,0 +1,607 @@
+{
+  "version": 1,
+  "files": {
+    "Campaign Bible.md": {
+      "hash": "3347fb9bb7b7",
+      "sections": {
+        "campaign-bible": {
+          "hash": "a621079c05ba",
+          "links": [
+            {
+              "to": "Rumors and Hooks.md",
+              "score": 0.75,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: The Silver Lanterns.md, Cartographer's Astrolabe.md)"
+            },
+            {
+              "to": "npcs/major/Lady Evelina Ashford.md",
+              "score": 0.75,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: The Silver Lanterns.md, Alchemical Blight Vial.md)"
+            }
+          ]
+        },
+        "campaign-bible/central-conflict": {
+          "hash": "9bcc94f93b10",
+          "links": [
+            {
+              "to": "npcs/major/General Corvus Blackthorn.md#general-corvus-blackthorn",
+              "score": 0.697,
+              "strategy": "graph-native",
+              "reason": "mentions 'General Corvus Blackthorn'; terms: corvu, general, blackthorn"
+            },
+            {
+              "to": "bestiary/Obsidian Golem.md#obsidian-golem",
+              "score": 0.632,
+              "strategy": "graph-native",
+              "reason": "mentions 'Obsidian Golem'; terms: golem, obsidian, obsidian golem"
+            },
+            {
+              "to": "items/Sunstone Shard.md#sunstone-shard",
+              "score": 0.607,
+              "strategy": "graph-native",
+              "reason": "mentions 'Sunstone Shard'; terms: shard, sunston, sunston shard"
+            },
+            {
+              "to": "factions/Ironspire Garrison.md#ironspire-garrison",
+              "score": 0.567,
+              "strategy": "graph-native",
+              "reason": "mentions 'Ironspire Garrison'; terms: garrison, ironspir, ironspir garrison"
+            },
+            {
+              "to": "npcs/major/Archon Malakor.md#archon-malakor",
+              "score": 0.549,
+              "strategy": "graph-native",
+              "reason": "mentions 'Archon Malakor'; terms: malakor, archon, archon malakor"
+            }
+          ]
+        },
+        "campaign-bible/gm-running-notes": {
+          "hash": "829bb622e193",
+          "links": [
+            {
+              "to": "items/Alchemical Blight Vial.md#alchemical-blight-vial",
+              "score": 0.776,
+              "strategy": "graph-native",
+              "reason": "mentions 'Alchemical Blight Vial'; terms: vial, alchemical, blight"
+            },
+            {
+              "to": "npcs/minor/Scribe Fenwick.md#scribe-fenwick",
+              "score": 0.644,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scribe Fenwick'; terms: fenwick, scrib, scrib fenwick"
+            },
+            {
+              "to": "npcs/major/Whisper the Crow.md#whisper-the-crow",
+              "score": 0.616,
+              "strategy": "graph-native",
+              "reason": "mentions 'Whisper the Crow'; terms: crow, whisper, whisper crow"
+            },
+            {
+              "to": "factions/The Silver Lanterns.md#the-silver-lanterns",
+              "score": 0.556,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Silver Lanterns'; terms: lantern, silver, silver lantern"
+            },
+            {
+              "to": "factions/The Glass Syndicate.md#the-glass-syndicate",
+              "score": 0.554,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Glass Syndicate'; terms: glas, syndicat, glas syndicat"
+            }
+          ]
+        },
+        "campaign-bible/the-party": {
+          "hash": "4e7a42a9794f",
+          "links": [
+            {
+              "to": "players/Party Roster.md#party-roster/members",
+              "score": 0.936,
+              "strategy": "graph-native",
+              "reason": "terms: paladin, artificer, firbolg"
+            },
+            {
+              "to": "npcs/minor/Lord Cassian Vane.md#lord-cassian-vane",
+              "score": 0.743,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lord Cassian Vane'; terms: cassian, lord, vane"
+            },
+            {
+              "to": "items/Cartographer's Astrolabe.md#cartographers-astrolabe",
+              "score": 0.698,
+              "strategy": "graph-native",
+              "reason": "mentions 'Cartographer's Astrolabe'; terms: cartographer, astrolab, cartographer astrolab"
+            },
+            {
+              "to": "npcs/major/High Forgemaster Torin.md#high-forgemaster-torin",
+              "score": 0.69,
+              "strategy": "graph-native",
+              "reason": "mentions 'High Forgemaster Torin'; terms: forgemaster, torin, high"
+            },
+            {
+              "to": "sessions/Session 01 - Rain Over Duskport.md#session-01-rain-over-duskport/overview",
+              "score": 0.644,
+              "strategy": "graph-native",
+              "reason": "terms: piotr, marek, tomek"
+            }
+          ]
+        },
+        "campaign-bible/tone-and-themes": {
+          "hash": "c6f93d38b730",
+          "links": [
+            {
+              "to": "npcs/major/Captain Redrick Hale.md#captain-redrick-hale",
+              "score": 0.656,
+              "strategy": "graph-native",
+              "reason": "mentions 'Captain Redrick Hale'; terms: redrick, hale, captain"
+            },
+            {
+              "to": "missions/The Ashen Blight.md#the-ashen-blight",
+              "score": 0.557,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Ashen Blight'; terms: blight, ashen, ashen blight"
+            },
+            {
+              "to": "npcs/major/Vespera Noctis.md#vespera-noctis",
+              "score": 0.555,
+              "strategy": "graph-native",
+              "reason": "mentions 'Vespera Noctis'; terms: nocti, vesper, vesper nocti"
+            },
+            {
+              "to": "locations/Khaz-Durel.md#khaz-durel",
+              "score": 0.524,
+              "strategy": "graph-native",
+              "reason": "mentions 'Khaz-Durel'; terms: khaz, durel, khaz durel"
+            },
+            {
+              "to": "factions/The Silver Lanterns.md#the-silver-lanterns",
+              "score": 0.519,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Silver Lanterns'; terms: lantern, silver, silver lantern"
+            }
+          ]
+        }
+      }
+    },
+    "README.md": {
+      "hash": "4f3d19bc155d",
+      "sections": {
+        "the-sunken-crown-of-vaeloria": {
+          "hash": "3983e81674cb",
+          "links": [
+            {
+              "to": "npcs/major/Archon Malakor.md",
+              "score": 0.664,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Obsidian Golem.md, The Sunken Crown.md)"
+            },
+            {
+              "to": "Campaign Bible.md",
+              "score": 0.561,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Obsidian Golem.md, Khaz-Durel.md)"
+            },
+            {
+              "to": "missions/Main Quest - The Sunken Crown.md#main-quest-the-sunken-crown/overview",
+              "score": 0.491,
+              "strategy": "graph-native",
+              "reason": "terms: campaign, crown, sunken"
+            },
+            {
+              "to": "items/The Sunken Crown.md#the-sunken-crown",
+              "score": 0.478,
+              "strategy": "graph-native",
+              "reason": "terms: crown, sunken, sunken crown"
+            },
+            {
+              "to": "players/House Rules.md#house-rules/overview",
+              "score": 0.473,
+              "strategy": "graph-native",
+              "reason": "terms: campaign, crown, vaelori"
+            }
+          ]
+        },
+        "the-sunken-crown-of-vaeloria/campaign-overview": {
+          "hash": "259e56cb0287",
+          "links": [
+            {
+              "to": "locations/Khaz-Durel.md#khaz-durel",
+              "score": 0.605,
+              "strategy": "graph-native",
+              "reason": "mentions 'Khaz-Durel'; terms: khaz, durel, khaz durel"
+            },
+            {
+              "to": "locations/Weeping Fen.md#weeping-fen",
+              "score": 0.584,
+              "strategy": "graph-native",
+              "reason": "mentions 'Weeping Fen'; terms: weep, fen, weep fen"
+            },
+            {
+              "to": "missions/The Missing Inquisitor.md#the-missing-inquisitor/objectives",
+              "score": 0.453,
+              "strategy": "graph-native",
+              "reason": "terms: uncover, meet, archiv"
+            },
+            {
+              "to": "bestiary/Obsidian Golem.md#obsidian-golem/overview",
+              "score": 0.415,
+              "strategy": "graph-native",
+              "reason": "terms: volcanic, overview, synod to"
+            },
+            {
+              "to": "missions/Main Quest - The Sunken Crown.md#main-quest-the-sunken-crown/overview",
+              "score": 0.41,
+              "strategy": "graph-native",
+              "reason": "terms: campaign, overview, sunken"
+            }
+          ]
+        },
+        "the-sunken-crown-of-vaeloria/notes-on-linking": {
+          "hash": "d3a831cf0843",
+          "links": [
+            {
+              "to": "npcs/major/Brother Aldous.md#brother-aldous/secrets-gm-notes",
+              "score": 0.238,
+              "strategy": "graph-native",
+              "reason": "terms: note, note on, on"
+            },
+            {
+              "to": "npcs/minor/Scribe Fenwick.md#scribe-fenwick/secrets-gm-notes",
+              "score": 0.238,
+              "strategy": "graph-native",
+              "reason": "terms: note, note on, on"
+            }
+          ]
+        },
+        "the-sunken-crown-of-vaeloria/vault-structure": {
+          "hash": "c59fa8727407",
+          "links": [
+            {
+              "to": "missions/Main Quest - The Sunken Crown.md#main-quest-the-sunken-crown",
+              "score": 0.919,
+              "strategy": "graph-native",
+              "reason": "mentions 'Main Quest - The Sunken Crown'; terms: main, quest, crown"
+            },
+            {
+              "to": "sessions/Session 01 - Rain Over Duskport.md#session-01-rain-over-duskport",
+              "score": 0.899,
+              "strategy": "graph-native",
+              "reason": "mentions 'Session 01 - Rain Over Duskport'; terms: rain, 01, duskport"
+            },
+            {
+              "to": "sessions/Session 20 - The Sunken Crown.md#session-20-the-sunken-crown",
+              "score": 0.888,
+              "strategy": "graph-native",
+              "reason": "mentions 'Session 20 - The Sunken Crown'; terms: 20, crown, sunken"
+            },
+            {
+              "to": "players/House Rules.md#house-rules",
+              "score": 0.677,
+              "strategy": "graph-native",
+              "reason": "mentions 'House Rules'; terms: rule, hous, hous rule"
+            },
+            {
+              "to": "players/Party Roster.md#party-roster",
+              "score": 0.675,
+              "strategy": "graph-native",
+              "reason": "mentions 'Party Roster'; terms: roster, part, part roster"
+            }
+          ]
+        }
+      }
+    },
+    "Rumors and Hooks.md": {
+      "hash": "f92ec3aa9250",
+      "sections": {
+        "rumors-and-hooks": {
+          "hash": "75c9bb4a31ec",
+          "links": [
+            {
+              "to": "npcs/major/General Corvus Blackthorn.md",
+              "score": 0.85,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: The Silver Lanterns.md, The Rust Wastes.md)"
+            },
+            {
+              "to": "npcs/major/Vespera Noctis.md",
+              "score": 0.85,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: The Silver Lanterns.md, Cartographer's Astrolabe.md)"
+            },
+            {
+              "to": "items/Porcelain Mask of Vespera.md#porcelain-mask-of-vespera/current-owner-location",
+              "score": 0.205,
+              "strategy": "graph-native",
+              "reason": "terms: tavern, duskport highcrown, highcrown"
+            }
+          ]
+        },
+        "rumors-and-hooks/duskport-docks": {
+          "hash": "8ac5e7701c44",
+          "links": [
+            {
+              "to": "npcs/major/Captain Redrick Hale.md#captain-redrick-hale",
+              "score": 0.693,
+              "strategy": "graph-native",
+              "reason": "mentions 'Captain Redrick Hale'; terms: redrick, hale, captain"
+            },
+            {
+              "to": "npcs/minor/Barkeep Borin.md#barkeep-borin",
+              "score": 0.686,
+              "strategy": "graph-native",
+              "reason": "mentions 'Barkeep Borin'; terms: barkeep, borin, barkeep borin"
+            },
+            {
+              "to": "npcs/minor/Garrick the Bellfounder.md#garrick-the-bellfounder",
+              "score": 0.664,
+              "strategy": "graph-native",
+              "reason": "mentions 'Garrick the Bellfounder'; terms: bellfounder, garrick, garrick bellfounder"
+            },
+            {
+              "to": "locations/Whispering Pines.md#whispering-pines",
+              "score": 0.644,
+              "strategy": "graph-native",
+              "reason": "mentions 'Whispering Pines'; terms: whisper, pine, whisper pine"
+            },
+            {
+              "to": "npcs/major/Whisper the Crow.md#whisper-the-crow",
+              "score": 0.639,
+              "strategy": "graph-native",
+              "reason": "mentions 'Whisper the Crow'; terms: whisper, crow, whisper crow"
+            }
+          ]
+        },
+        "rumors-and-hooks/high-society-and-synod-whispers": {
+          "hash": "05ea75ebfb93",
+          "links": [
+            {
+              "to": "npcs/minor/Lord Cassian Vane.md#lord-cassian-vane",
+              "score": 0.771,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lord Cassian Vane'; terms: cassian, lord, vane"
+            },
+            {
+              "to": "npcs/major/Lady Evelina Ashford.md#lady-evelina-ashford",
+              "score": 0.724,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lady Evelina Ashford'; terms: evelin, ashford, lady"
+            },
+            {
+              "to": "npcs/minor/Scribe Fenwick.md#scribe-fenwick",
+              "score": 0.636,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scribe Fenwick'; terms: fenwick, scrib, scrib fenwick"
+            },
+            {
+              "to": "players/Sera Vane.md#sera-vane",
+              "score": 0.605,
+              "strategy": "graph-native",
+              "reason": "mentions 'Sera Vane'; terms: vane, sera, sera vane"
+            },
+            {
+              "to": "factions/The Silver Lanterns.md#the-silver-lanterns",
+              "score": 0.549,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Silver Lanterns'; terms: lantern, silver, silver lantern"
+            }
+          ]
+        },
+        "rumors-and-hooks/mountains-and-wastes": {
+          "hash": "fca9afb09724",
+          "links": [
+            {
+              "to": "locations/The Rust Wastes.md#the-rust-wastes",
+              "score": 0.731,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Rust Wastes'; terms: wast, rust, rust wast"
+            },
+            {
+              "to": "npcs/major/High Forgemaster Torin.md#high-forgemaster-torin",
+              "score": 0.712,
+              "strategy": "graph-native",
+              "reason": "mentions 'High Forgemaster Torin'; terms: forgemaster, torin, high"
+            },
+            {
+              "to": "npcs/minor/Alchemist Zephyr.md#alchemist-zephyr",
+              "score": 0.659,
+              "strategy": "graph-native",
+              "reason": "mentions 'Alchemist Zephyr'; terms: zephyr, alchemist, alchemist zephyr"
+            },
+            {
+              "to": "bestiary/Rust Hound.md#rust-hound",
+              "score": 0.653,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rust Hound'; terms: rust, hound, rust hound"
+            },
+            {
+              "to": "items/Sunstone Shard.md#sunstone-shard",
+              "score": 0.59,
+              "strategy": "graph-native",
+              "reason": "mentions 'Sunstone Shard'; terms: shard, sunston, sunston shard"
+            }
+          ]
+        },
+        "rumors-and-hooks/the-weeping-fen-and-abbey": {
+          "hash": "b356de575382",
+          "links": [
+            {
+              "to": "history/The First Ashen Blight.md#the-first-ashen-blight",
+              "score": 0.729,
+              "strategy": "graph-native",
+              "reason": "mentions 'The First Ashen Blight'; terms: first, ashen, blight"
+            },
+            {
+              "to": "npcs/minor/Warden Petra.md#warden-petra",
+              "score": 0.681,
+              "strategy": "graph-native",
+              "reason": "mentions 'Warden Petra'; terms: petr, warden, warden petr"
+            },
+            {
+              "to": "locations/Weeping Fen.md#weeping-fen",
+              "score": 0.667,
+              "strategy": "graph-native",
+              "reason": "mentions 'Weeping Fen'; terms: weep, fen, weep fen"
+            },
+            {
+              "to": "npcs/major/Brother Aldous.md#brother-aldous",
+              "score": 0.625,
+              "strategy": "graph-native",
+              "reason": "mentions 'Brother Aldous'; terms: aldou, brother, brother aldou"
+            },
+            {
+              "to": "npcs/minor/Old Mags.md#old-mags",
+              "score": 0.611,
+              "strategy": "graph-native",
+              "reason": "mentions 'Old Mags'; terms: mags, old, old mags"
+            }
+          ]
+        }
+      }
+    },
+    "Timeline.md": {
+      "hash": "5f58339dd9e5",
+      "sections": {
+        "timeline-of-vaeloria": {
+          "hash": "b26f627e2a6a",
+          "links": [
+            {
+              "to": "history/Founding of Duskport.md",
+              "score": 0.85,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Calendar and Ages.md, Myth of the Three Moons.md)"
+            },
+            {
+              "to": "sessions/Session 08 - The Porcelain Mask.md",
+              "score": 0.785,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Rise of the Obsidian Synod.md, The Dwarven Schism of Khaz-Durel.md)"
+            },
+            {
+              "to": "history/Calendar and Ages.md#calendar-and-ages/overview",
+              "score": 0.754,
+              "strategy": "graph-native",
+              "reason": "terms: eclips, align, trigger"
+            },
+            {
+              "to": "history/The Shattering of Vaeloria.md#the-shattering-of-vaeloria",
+              "score": 0.521,
+              "strategy": "graph-native",
+              "reason": "terms: vaelori, shatter, shatter of"
+            },
+            {
+              "to": "history/The Shattering of Vaeloria.md#the-shattering-of-vaeloria/overview",
+              "score": 0.517,
+              "strategy": "graph-native",
+              "reason": "terms: vaelori, eclips, trigger"
+            }
+          ]
+        },
+        "timeline-of-vaeloria/before-the-eclipse-be": {
+          "hash": "622574568143",
+          "links": [
+            {
+              "to": "history/Calendar and Ages.md#calendar-and-ages/eras-of-vaeloria",
+              "score": 0.694,
+              "strategy": "graph-native",
+              "reason": "terms: be, 114, found"
+            },
+            {
+              "to": "history/Treaty of the Saltmarsh.md#treaty-of-the-saltmarsh/overview",
+              "score": 0.637,
+              "strategy": "graph-native",
+              "reason": "terms: be, treat, sign"
+            },
+            {
+              "to": "locations/Khaz-Durel.md#khaz-durel",
+              "score": 0.594,
+              "strategy": "graph-native",
+              "reason": "mentions 'Khaz-Durel'; terms: khaz, durel, khaz durel"
+            },
+            {
+              "to": "history/Calendar and Ages.md#calendar-and-ages/overview",
+              "score": 0.532,
+              "strategy": "graph-native",
+              "reason": "terms: eclips, be, befor"
+            },
+            {
+              "to": "history/Treaty of the Saltmarsh.md#treaty-of-the-saltmarsh/terms-of-the-compact",
+              "score": 0.525,
+              "strategy": "graph-native",
+              "reason": "terms: eclips, treat, royal"
+            }
+          ]
+        },
+        "timeline-of-vaeloria/recent-history-251412-ae": {
+          "hash": "da6204df5b62",
+          "links": [
+            {
+              "to": "sessions/Session 01 - Rain Over Duskport.md#session-01-rain-over-duskport",
+              "score": 0.873,
+              "strategy": "graph-native",
+              "reason": "mentions 'Session 01 - Rain Over Duskport'; terms: rain, 01, duskport"
+            },
+            {
+              "to": "npcs/major/Lady Evelina Ashford.md#lady-evelina-ashford",
+              "score": 0.69,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lady Evelina Ashford'; terms: evelin, ashford, lady"
+            },
+            {
+              "to": "history/The Smuggler Wars.md#the-smuggler-wars",
+              "score": 0.634,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Smuggler Wars'; terms: wars, smuggler, smuggler wars"
+            },
+            {
+              "to": "npcs/major/Mira Voss.md#mira-voss",
+              "score": 0.579,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mira Voss'; terms: voss, mira, mira voss"
+            },
+            {
+              "to": "factions/The Silver Lanterns.md#the-silver-lanterns",
+              "score": 0.566,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Silver Lanterns'; terms: lantern, silver, silver lantern"
+            }
+          ]
+        },
+        "timeline-of-vaeloria/the-shattering-and-early-ages-0250-ae": {
+          "hash": "87badd46c3b3",
+          "links": [
+            {
+              "to": "history/The Dwarven Schism of Khaz-Durel.md#the-dwarven-schism-of-khaz-durel",
+              "score": 0.86,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Dwarven Schism of Khaz-Durel'; terms: schism, dwarven, khaz"
+            },
+            {
+              "to": "history/The First Ashen Blight.md#the-first-ashen-blight",
+              "score": 0.713,
+              "strategy": "graph-native",
+              "reason": "mentions 'The First Ashen Blight'; terms: first, ashen, blight"
+            },
+            {
+              "to": "history/Calendar and Ages.md#calendar-and-ages/eras-of-vaeloria",
+              "score": 0.581,
+              "strategy": "graph-native",
+              "reason": "terms: ae, ages, 47"
+            },
+            {
+              "to": "missions/The Ashen Blight.md#the-ashen-blight",
+              "score": 0.547,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Ashen Blight'; terms: ashen, blight, ashen blight"
+            },
+            {
+              "to": "locations/Khaz-Durel.md#khaz-durel",
+              "score": 0.542,
+              "strategy": "graph-native",
+              "reason": "mentions 'Khaz-Durel'; terms: khaz, durel, khaz durel"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

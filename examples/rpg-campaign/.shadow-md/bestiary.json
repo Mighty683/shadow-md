@@ -1,0 +1,1032 @@
+{
+  "version": 1,
+  "files": {
+    "Ashen Stalker.md": {
+      "hash": "2ad02daba976",
+      "sections": {
+        "ashen-stalker": {
+          "hash": "d1401657d1f8",
+          "links": [
+            {
+              "to": "sessions/Session 03 - Into the Weeping Fen.md#session-03-into-the-weeping-fen/overview",
+              "score": 0.458,
+              "strategy": "graph-native",
+              "reason": "terms: stalker, ashen, ashen stalker"
+            },
+            {
+              "to": "sessions/Session 14 - Rust Wastes Crossing.md",
+              "score": 0.388,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Drowned Leviathan.md, Rust Hound.md)"
+            },
+            {
+              "to": "players/Sera Vane.md",
+              "score": 0.383,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Drowned Leviathan.md, Obsidian Golem.md)"
+            },
+            {
+              "to": "sessions/Session 03 - Into the Weeping Fen.md#session-03-into-the-weeping-fen/key-events",
+              "score": 0.274,
+              "strategy": "graph-native",
+              "reason": "terms: stalker, ashen, ashen stalker"
+            }
+          ]
+        },
+        "ashen-stalker/combat-tactics": {
+          "hash": "279fe9be1ef4",
+          "links": [
+            {
+              "to": "bestiary/Saltmarsh Wraith.md#saltmarsh-wraith/combat-tactics",
+              "score": 0.712,
+              "strategy": "graph-native",
+              "reason": "mentions 'Combat Tactics'; terms: tactic, combat, strik"
+            },
+            {
+              "to": "bestiary/Rust Hound.md#rust-hound/combat-tactics",
+              "score": 0.684,
+              "strategy": "graph-native",
+              "reason": "mentions 'Combat Tactics'; terms: tactic, combat, target"
+            },
+            {
+              "to": "bestiary/Obsidian Golem.md#obsidian-golem/combat-tactics",
+              "score": 0.683,
+              "strategy": "graph-native",
+              "reason": "mentions 'Combat Tactics'; terms: tactic, combat, dens"
+            },
+            {
+              "to": "bestiary/Drowned Leviathan.md#drowned-leviathan/combat-tactics",
+              "score": 0.682,
+              "strategy": "graph-native",
+              "reason": "mentions 'Combat Tactics'; terms: tactic, combat, combat tactic"
+            }
+          ]
+        },
+        "ashen-stalker/ecology": {
+          "hash": "b9e60d0ea43e",
+          "links": [
+            {
+              "to": "bestiary/Drowned Leviathan.md#drowned-leviathan/ecology",
+              "score": 0.723,
+              "strategy": "graph-native",
+              "reason": "mentions 'Ecology'; terms: ecolog, feed, diet"
+            },
+            {
+              "to": "bestiary/Saltmarsh Wraith.md#saltmarsh-wraith/ecology",
+              "score": 0.596,
+              "strategy": "graph-native",
+              "reason": "mentions 'Ecology'; terms: ecolog, diet, habitat"
+            },
+            {
+              "to": "bestiary/Obsidian Golem.md#obsidian-golem/ecology",
+              "score": 0.571,
+              "strategy": "graph-native",
+              "reason": "mentions 'Ecology'; terms: ecolog, habitat, heavil"
+            },
+            {
+              "to": "bestiary/Rust Hound.md#rust-hound/ecology",
+              "score": 0.548,
+              "strategy": "graph-native",
+              "reason": "mentions 'Ecology'; terms: ecolog, diet, habitat"
+            },
+            {
+              "to": "locations/Weeping Fen.md#weeping-fen",
+              "score": 0.548,
+              "strategy": "graph-native",
+              "reason": "mentions 'Weeping Fen'; terms: weep, fen, weep fen"
+            }
+          ]
+        },
+        "ashen-stalker/lore-weaknesses": {
+          "hash": "13da48491532",
+          "links": [
+            {
+              "to": "bestiary/Saltmarsh Wraith.md#saltmarsh-wraith/lore-weaknesses",
+              "score": 0.841,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lore & Weaknesses'; terms: weakness, lore, bell"
+            },
+            {
+              "to": "bestiary/Drowned Leviathan.md#drowned-leviathan/lore-weaknesses",
+              "score": 0.669,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lore & Weaknesses'; terms: weakness, lore, bloodlin"
+            },
+            {
+              "to": "bestiary/Obsidian Golem.md#obsidian-golem/lore-weaknesses",
+              "score": 0.636,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lore & Weaknesses'; terms: weakness, lore, caus"
+            },
+            {
+              "to": "bestiary/Rust Hound.md#rust-hound/lore-weaknesses",
+              "score": 0.624,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lore & Weaknesses'; terms: weakness, lore, caus"
+            },
+            {
+              "to": "locations/Abbey of Saint Caelia.md#abbey-of-saint-caelia/notable-landmarks",
+              "score": 0.376,
+              "strategy": "graph-native",
+              "reason": "terms: holy, sacr, bell"
+            }
+          ]
+        },
+        "ashen-stalker/overview": {
+          "hash": "0538c6f51588",
+          "links": [
+            {
+              "to": "locations/Weeping Fen.md#weeping-fen",
+              "score": 0.576,
+              "strategy": "graph-native",
+              "reason": "mentions 'Weeping Fen'; terms: weep, fen, weep fen"
+            },
+            {
+              "to": "sessions/Session 03 - Into the Weeping Fen.md#session-03-into-the-weeping-fen/overview",
+              "score": 0.393,
+              "strategy": "graph-native",
+              "reason": "terms: stalker, overview, weep"
+            },
+            {
+              "to": "locations/Weeping Fen.md#weeping-fen/overview",
+              "score": 0.351,
+              "strategy": "graph-native",
+              "reason": "terms: chok, overview, mist"
+            },
+            {
+              "to": "factions/Circle of the Fen.md#circle-of-the-fen/rivals-enemies",
+              "score": 0.337,
+              "strategy": "graph-native",
+              "reason": "terms: predator, creatur, stalk"
+            },
+            {
+              "to": "missions/The Ashen Blight.md#the-ashen-blight/overview",
+              "score": 0.306,
+              "strategy": "graph-native",
+              "reason": "terms: overview, corrupt, blight"
+            }
+          ]
+        },
+        "ashen-stalker/stat-summary": {
+          "hash": "7fe9ae3ebca9",
+          "links": [
+            {
+              "to": "bestiary/Drowned Leviathan.md#drowned-leviathan/stat-summary",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Stat Summary'; terms: stat, ft, summar"
+            },
+            {
+              "to": "bestiary/Rust Hound.md#rust-hound/stat-summary",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Stat Summary'; terms: stat, ft, summar"
+            },
+            {
+              "to": "bestiary/Saltmarsh Wraith.md#saltmarsh-wraith/stat-summary",
+              "score": 0.999,
+              "strategy": "graph-native",
+              "reason": "mentions 'Stat Summary'; terms: stat, ft, summar"
+            },
+            {
+              "to": "bestiary/Obsidian Golem.md#obsidian-golem/stat-summary",
+              "score": 0.992,
+              "strategy": "graph-native",
+              "reason": "mentions 'Stat Summary'; terms: stat, ft, summar"
+            }
+          ]
+        }
+      }
+    },
+    "Drowned Leviathan.md": {
+      "hash": "9995933bc54d",
+      "sections": {
+        "drowned-leviathan": {
+          "hash": "bd404c7f2b4a",
+          "links": [
+            {
+              "to": "sessions/Session 05 - Bells of the Saltmarsh.md",
+              "score": 0.688,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Saltmarsh Wraith.md, The Shattering of Vaeloria.md)"
+            },
+            {
+              "to": "locations/The Rust Wastes.md",
+              "score": 0.382,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Rust Hound.md, The Saltmarsh.md)"
+            },
+            {
+              "to": "sessions/Session 18 - The Drowned Sovereign's Bargain.md#session-18-the-drowned-sovereigns-bargain/overview",
+              "score": 0.371,
+              "strategy": "graph-native",
+              "reason": "terms: leviathan, drown, drown leviathan"
+            },
+            {
+              "to": "locations/The Saltmarsh.md#the-saltmarsh/dangers-rumors",
+              "score": 0.312,
+              "strategy": "graph-native",
+              "reason": "terms: leviathan, drown, drown leviathan"
+            },
+            {
+              "to": "sessions/Session 14 - Rust Wastes Crossing.md#session-14-rust-wastes-crossing/secrets-gm-notes",
+              "score": 0.283,
+              "strategy": "graph-native",
+              "reason": "terms: leviathan, drown, drown leviathan"
+            }
+          ]
+        },
+        "drowned-leviathan/combat-tactics": {
+          "hash": "0f46a5136b7e",
+          "links": [
+            {
+              "to": "bestiary/Rust Hound.md#rust-hound/combat-tactics",
+              "score": 0.756,
+              "strategy": "graph-native",
+              "reason": "mentions 'Combat Tactics'; terms: tactic, combat, corrosiv"
+            },
+            {
+              "to": "bestiary/Obsidian Golem.md#obsidian-golem/combat-tactics",
+              "score": 0.742,
+              "strategy": "graph-native",
+              "reason": "mentions 'Combat Tactics'; terms: tactic, combat, opponent"
+            },
+            {
+              "to": "bestiary/Saltmarsh Wraith.md#saltmarsh-wraith/combat-tactics",
+              "score": 0.731,
+              "strategy": "graph-native",
+              "reason": "mentions 'Combat Tactics'; terms: tactic, combat, opponent"
+            },
+            {
+              "to": "bestiary/Ashen Stalker.md#ashen-stalker/combat-tactics",
+              "score": 0.682,
+              "strategy": "graph-native",
+              "reason": "mentions 'Combat Tactics'; terms: tactic, combat, combat tactic"
+            },
+            {
+              "to": "history/The Shattering of Vaeloria.md#the-shattering-of-vaeloria/key-events",
+              "score": 0.22,
+              "strategy": "graph-native",
+              "reason": "terms: swallow, dragg, wave"
+            }
+          ]
+        },
+        "drowned-leviathan/ecology": {
+          "hash": "fe1c37bef44c",
+          "links": [
+            {
+              "to": "bestiary/Saltmarsh Wraith.md#saltmarsh-wraith/ecology",
+              "score": 0.81,
+              "strategy": "graph-native",
+              "reason": "mentions 'Ecology'; terms: ecolog, shipwreck, diet"
+            },
+            {
+              "to": "bestiary/Ashen Stalker.md#ashen-stalker/ecology",
+              "score": 0.723,
+              "strategy": "graph-native",
+              "reason": "mentions 'Ecology'; terms: ecolog, feed, diet"
+            },
+            {
+              "to": "bestiary/Rust Hound.md#rust-hound/ecology",
+              "score": 0.562,
+              "strategy": "graph-native",
+              "reason": "mentions 'Ecology'; terms: ecolog, diet, habitat"
+            },
+            {
+              "to": "bestiary/Obsidian Golem.md#obsidian-golem/ecology",
+              "score": 0.549,
+              "strategy": "graph-native",
+              "reason": "mentions 'Ecology'; terms: ecolog, habitat, ecolog habitat"
+            },
+            {
+              "to": "history/The Shattering of Vaeloria.md#the-shattering-of-vaeloria/legacy-in-412-ae",
+              "score": 0.344,
+              "strategy": "graph-native",
+              "reason": "terms: celestial, align, artifact"
+            }
+          ]
+        },
+        "drowned-leviathan/lore-weaknesses": {
+          "hash": "5454c97cf0b5",
+          "links": [
+            {
+              "to": "bestiary/Saltmarsh Wraith.md#saltmarsh-wraith/lore-weaknesses",
+              "score": 0.773,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lore & Weaknesses'; terms: weakness, lore, consecrat"
+            },
+            {
+              "to": "bestiary/Ashen Stalker.md#ashen-stalker/lore-weaknesses",
+              "score": 0.668,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lore & Weaknesses'; terms: weakness, lore, bloodlin"
+            },
+            {
+              "to": "bestiary/Obsidian Golem.md#obsidian-golem/lore-weaknesses",
+              "score": 0.628,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lore & Weaknesses'; terms: weakness, lore, resonanc"
+            },
+            {
+              "to": "bestiary/Rust Hound.md#rust-hound/lore-weaknesses",
+              "score": 0.61,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lore & Weaknesses'; terms: weakness, lore, lore weakness"
+            },
+            {
+              "to": "missions/Relics of Saint Caelia.md#relics-of-saint-caelia/overview",
+              "score": 0.361,
+              "strategy": "graph-native",
+              "reason": "terms: relic, holy, saint"
+            }
+          ]
+        },
+        "drowned-leviathan/overview": {
+          "hash": "61fc8918f920",
+          "links": [
+            {
+              "to": "history/Treaty of the Saltmarsh.md#treaty-of-the-saltmarsh/terms-of-the-compact",
+              "score": 0.44,
+              "strategy": "graph-native",
+              "reason": "terms: deepest, trench, leviathan"
+            },
+            {
+              "to": "sessions/Session 18 - The Drowned Sovereign's Bargain.md#session-18-the-drowned-sovereigns-bargain/overview",
+              "score": 0.429,
+              "strategy": "graph-native",
+              "reason": "terms: colossal, drown, leviathan"
+            },
+            {
+              "to": "missions/Tides of the Drowned Sovereign.md#tides-of-the-drowned-sovereign",
+              "score": 0.417,
+              "strategy": "graph-native",
+              "reason": "terms: tide, sovereign, drown"
+            },
+            {
+              "to": "npcs/major/The Pale Ferryman.md#the-pale-ferryman/overview",
+              "score": 0.358,
+              "strategy": "graph-native",
+              "reason": "terms: shroud, overview, saltmarsh"
+            },
+            {
+              "to": "history/Treaty of the Saltmarsh.md#treaty-of-the-saltmarsh/legacy-in-412-ae",
+              "score": 0.338,
+              "strategy": "graph-native",
+              "reason": "terms: leviathan, drown, saltmarsh"
+            }
+          ]
+        },
+        "drowned-leviathan/stat-summary": {
+          "hash": "619d70fbcdbd",
+          "links": [
+            {
+              "to": "bestiary/Ashen Stalker.md#ashen-stalker/stat-summary",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Stat Summary'; terms: stat, ft, summar"
+            },
+            {
+              "to": "bestiary/Obsidian Golem.md#obsidian-golem/stat-summary",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Stat Summary'; terms: stat, summar, slam"
+            },
+            {
+              "to": "bestiary/Rust Hound.md#rust-hound/stat-summary",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Stat Summary'; terms: stat, summar, bite"
+            },
+            {
+              "to": "bestiary/Saltmarsh Wraith.md#saltmarsh-wraith/stat-summary",
+              "score": 0.955,
+              "strategy": "graph-native",
+              "reason": "mentions 'Stat Summary'; terms: stat, summar, ft"
+            }
+          ]
+        }
+      }
+    },
+    "Obsidian Golem.md": {
+      "hash": "7c94fad117a3",
+      "sections": {
+        "obsidian-golem": {
+          "hash": "4ae1ba93a39a",
+          "links": [
+            {
+              "to": "locations/Khaz-Durel.md",
+              "score": 0.587,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: README.md, Sunstone Shard.md)"
+            },
+            {
+              "to": "missions/Relics of Saint Caelia.md",
+              "score": 0.485,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Drowned Leviathan.md, Saltmarsh Wraith.md)"
+            },
+            {
+              "to": "items/Sunstone Shard.md#sunstone-shard/gm-secrets-notes",
+              "score": 0.318,
+              "strategy": "graph-native",
+              "reason": "terms: golem, obsidian golem, obsidian"
+            },
+            {
+              "to": "sessions/Session 10 - The Forge Awakens.md#session-10-the-forge-awakens/overview",
+              "score": 0.271,
+              "strategy": "graph-native",
+              "reason": "terms: golem, obsidian golem, obsidian"
+            },
+            {
+              "to": "Campaign Bible.md#campaign-bible/central-conflict",
+              "score": 0.269,
+              "strategy": "graph-native",
+              "reason": "terms: golem, obsidian, obsidian golem"
+            }
+          ]
+        },
+        "obsidian-golem/combat-tactics": {
+          "hash": "019c59130c1c",
+          "links": [
+            {
+              "to": "bestiary/Drowned Leviathan.md#drowned-leviathan/combat-tactics",
+              "score": 0.741,
+              "strategy": "graph-native",
+              "reason": "mentions 'Combat Tactics'; terms: tactic, combat, opponent"
+            },
+            {
+              "to": "bestiary/Rust Hound.md#rust-hound/combat-tactics",
+              "score": 0.692,
+              "strategy": "graph-native",
+              "reason": "mentions 'Combat Tactics'; terms: tactic, combat, opponent"
+            },
+            {
+              "to": "bestiary/Saltmarsh Wraith.md#saltmarsh-wraith/combat-tactics",
+              "score": 0.688,
+              "strategy": "graph-native",
+              "reason": "mentions 'Combat Tactics'; terms: tactic, combat, opponent"
+            },
+            {
+              "to": "bestiary/Ashen Stalker.md#ashen-stalker/combat-tactics",
+              "score": 0.681,
+              "strategy": "graph-native",
+              "reason": "mentions 'Combat Tactics'; terms: tactic, combat, dens"
+            }
+          ]
+        },
+        "obsidian-golem/ecology": {
+          "hash": "732b0c13d11e",
+          "links": [
+            {
+              "to": "items/Sunstone Shard.md#sunstone-shard",
+              "score": 0.623,
+              "strategy": "graph-native",
+              "reason": "mentions 'Sunstone Shard'; terms: shard, sunston, sunston shard"
+            },
+            {
+              "to": "bestiary/Ashen Stalker.md#ashen-stalker/ecology",
+              "score": 0.57,
+              "strategy": "graph-native",
+              "reason": "mentions 'Ecology'; terms: ecolog, habitat, heavil"
+            },
+            {
+              "to": "bestiary/Saltmarsh Wraith.md#saltmarsh-wraith/ecology",
+              "score": 0.568,
+              "strategy": "graph-native",
+              "reason": "mentions 'Ecology'; terms: ecolog, habitat, ecolog habitat"
+            },
+            {
+              "to": "bestiary/Drowned Leviathan.md#drowned-leviathan/ecology",
+              "score": 0.549,
+              "strategy": "graph-native",
+              "reason": "mentions 'Ecology'; terms: ecolog, habitat, ecolog habitat"
+            },
+            {
+              "to": "bestiary/Rust Hound.md#rust-hound/ecology",
+              "score": 0.539,
+              "strategy": "graph-native",
+              "reason": "mentions 'Ecology'; terms: ecolog, habitat, ecolog habitat"
+            }
+          ]
+        },
+        "obsidian-golem/lore-weaknesses": {
+          "hash": "7239431df9d8",
+          "links": [
+            {
+              "to": "bestiary/Saltmarsh Wraith.md#saltmarsh-wraith/lore-weaknesses",
+              "score": 0.671,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lore & Weaknesses'; terms: weakness, lore, temporaril"
+            },
+            {
+              "to": "bestiary/Rust Hound.md#rust-hound/lore-weaknesses",
+              "score": 0.668,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lore & Weaknesses'; terms: weakness, lore, frequenc"
+            },
+            {
+              "to": "bestiary/Ashen Stalker.md#ashen-stalker/lore-weaknesses",
+              "score": 0.634,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lore & Weaknesses'; terms: weakness, lore, caus"
+            },
+            {
+              "to": "bestiary/Drowned Leviathan.md#drowned-leviathan/lore-weaknesses",
+              "score": 0.627,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lore & Weaknesses'; terms: weakness, lore, resonanc"
+            },
+            {
+              "to": "items/Sunstone Shard.md#sunstone-shard",
+              "score": 0.622,
+              "strategy": "graph-native",
+              "reason": "mentions 'Sunstone Shard'; terms: sunston, shard, sunston shard"
+            }
+          ]
+        },
+        "obsidian-golem/overview": {
+          "hash": "7a53b2cedad7",
+          "links": [
+            {
+              "to": "items/Sunstone Shard.md#sunstone-shard",
+              "score": 0.642,
+              "strategy": "graph-native",
+              "reason": "mentions 'Sunstone Shard'; terms: shard, sunston, sunston shard"
+            },
+            {
+              "to": "items/Obsidian Signet.md#obsidian-signet/overview",
+              "score": 0.468,
+              "strategy": "graph-native",
+              "reason": "terms: jagg, volcanic, carv"
+            },
+            {
+              "to": "Campaign Bible.md#campaign-bible/central-conflict",
+              "score": 0.435,
+              "strategy": "graph-native",
+              "reason": "terms: golem, obsidian, frag"
+            },
+            {
+              "to": "README.md#the-sunken-crown-of-vaeloria/campaign-overview",
+              "score": 0.413,
+              "strategy": "graph-native",
+              "reason": "terms: volcanic, overview, by obsidian"
+            },
+            {
+              "to": "locations/Ironspire.md#ironspire/overview",
+              "score": 0.387,
+              "strategy": "graph-native",
+              "reason": "terms: jagg, volcanic, carv"
+            }
+          ]
+        },
+        "obsidian-golem/stat-summary": {
+          "hash": "519686950a8a",
+          "links": [
+            {
+              "to": "bestiary/Drowned Leviathan.md#drowned-leviathan/stat-summary",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Stat Summary'; terms: stat, summar, slam"
+            },
+            {
+              "to": "bestiary/Rust Hound.md#rust-hound/stat-summary",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Stat Summary'; terms: stat, summar, attack"
+            },
+            {
+              "to": "bestiary/Ashen Stalker.md#ashen-stalker/stat-summary",
+              "score": 0.991,
+              "strategy": "graph-native",
+              "reason": "mentions 'Stat Summary'; terms: stat, ft, summar"
+            },
+            {
+              "to": "bestiary/Saltmarsh Wraith.md#saltmarsh-wraith/stat-summary",
+              "score": 0.968,
+              "strategy": "graph-native",
+              "reason": "mentions 'Stat Summary'; terms: stat, summar, attack"
+            }
+          ]
+        }
+      }
+    },
+    "Rust Hound.md": {
+      "hash": "212f24090107",
+      "sections": {
+        "rust-hound": {
+          "hash": "e3cce3a9d439",
+          "links": [
+            {
+              "to": "missions/Bounty on the Rust Hound.md#bounty-on-the-rust-hound",
+              "score": 0.838,
+              "strategy": "graph-native",
+              "reason": "terms: hound, rust, rust hound"
+            },
+            {
+              "to": "missions/Bounty on the Rust Hound.md#bounty-on-the-rust-hound/overview",
+              "score": 0.488,
+              "strategy": "graph-native",
+              "reason": "terms: hound, rust, rust hound"
+            },
+            {
+              "to": "sessions/Session 14 - Rust Wastes Crossing.md#session-14-rust-wastes-crossing/timeline",
+              "score": 0.433,
+              "strategy": "graph-native",
+              "reason": "terms: rust, hound, rust hound"
+            },
+            {
+              "to": "missions/Bounty on the Rust Hound.md#bounty-on-the-rust-hound/secrets-gm-notes",
+              "score": 0.426,
+              "strategy": "graph-native",
+              "reason": "terms: hound, rust, rust hound"
+            },
+            {
+              "to": "missions/Bounty on the Rust Hound.md#bounty-on-the-rust-hound/objectives",
+              "score": 0.405,
+              "strategy": "graph-native",
+              "reason": "terms: hound, rust, rust hound"
+            }
+          ]
+        },
+        "rust-hound/combat-tactics": {
+          "hash": "483bb411fc8f",
+          "links": [
+            {
+              "to": "bestiary/Saltmarsh Wraith.md#saltmarsh-wraith/combat-tactics",
+              "score": 0.757,
+              "strategy": "graph-native",
+              "reason": "mentions 'Combat Tactics'; terms: tactic, combat, obscur"
+            },
+            {
+              "to": "bestiary/Drowned Leviathan.md#drowned-leviathan/combat-tactics",
+              "score": 0.756,
+              "strategy": "graph-native",
+              "reason": "mentions 'Combat Tactics'; terms: tactic, combat, corrosiv"
+            },
+            {
+              "to": "bestiary/Obsidian Golem.md#obsidian-golem/combat-tactics",
+              "score": 0.693,
+              "strategy": "graph-native",
+              "reason": "mentions 'Combat Tactics'; terms: tactic, combat, opponent"
+            },
+            {
+              "to": "bestiary/Ashen Stalker.md#ashen-stalker/combat-tactics",
+              "score": 0.684,
+              "strategy": "graph-native",
+              "reason": "mentions 'Combat Tactics'; terms: tactic, combat, target"
+            },
+            {
+              "to": "sessions/Session 11 - Siege of the Lower Docks.md#session-11-siege-of-the-lower-docks/overview",
+              "score": 0.207,
+              "strategy": "graph-native",
+              "reason": "terms: escap, rout, escap rout"
+            }
+          ]
+        },
+        "rust-hound/ecology": {
+          "hash": "c2c3cf7a1fba",
+          "links": [
+            {
+              "to": "bestiary/Saltmarsh Wraith.md#saltmarsh-wraith/ecology",
+              "score": 0.624,
+              "strategy": "graph-native",
+              "reason": "mentions 'Ecology'; terms: ecolog, origin, diet"
+            },
+            {
+              "to": "locations/The Rust Wastes.md#the-rust-wastes",
+              "score": 0.59,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Rust Wastes'; terms: wast, rust, rust wast"
+            },
+            {
+              "to": "bestiary/Drowned Leviathan.md#drowned-leviathan/ecology",
+              "score": 0.562,
+              "strategy": "graph-native",
+              "reason": "mentions 'Ecology'; terms: ecolog, diet, habitat"
+            },
+            {
+              "to": "bestiary/Ashen Stalker.md#ashen-stalker/ecology",
+              "score": 0.548,
+              "strategy": "graph-native",
+              "reason": "mentions 'Ecology'; terms: ecolog, diet, habitat"
+            },
+            {
+              "to": "bestiary/Obsidian Golem.md#obsidian-golem/ecology",
+              "score": 0.54,
+              "strategy": "graph-native",
+              "reason": "mentions 'Ecology'; terms: ecolog, habitat, ecolog habitat"
+            }
+          ]
+        },
+        "rust-hound/lore-weaknesses": {
+          "hash": "7c6561efdad1",
+          "links": [
+            {
+              "to": "bestiary/Obsidian Golem.md#obsidian-golem/lore-weaknesses",
+              "score": 0.669,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lore & Weaknesses'; terms: weakness, lore, frequenc"
+            },
+            {
+              "to": "bestiary/Saltmarsh Wraith.md#saltmarsh-wraith/lore-weaknesses",
+              "score": 0.657,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lore & Weaknesses'; terms: weakness, lore, disrupt"
+            },
+            {
+              "to": "bestiary/Ashen Stalker.md#ashen-stalker/lore-weaknesses",
+              "score": 0.622,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lore & Weaknesses'; terms: weakness, lore, caus"
+            },
+            {
+              "to": "bestiary/Drowned Leviathan.md#drowned-leviathan/lore-weaknesses",
+              "score": 0.609,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lore & Weaknesses'; terms: weakness, lore, lore weakness"
+            },
+            {
+              "to": "missions/Bounty on the Rust Hound.md#bounty-on-the-rust-hound/overview",
+              "score": 0.211,
+              "strategy": "graph-native",
+              "reason": "terms: valu, rattl, hound"
+            }
+          ]
+        },
+        "rust-hound/overview": {
+          "hash": "c950f6e9ed98",
+          "links": [
+            {
+              "to": "locations/The Rust Wastes.md#the-rust-wastes",
+              "score": 0.734,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Rust Wastes'; terms: rust, wast, rust wast"
+            },
+            {
+              "to": "locations/The Rust Wastes.md#the-rust-wastes/overview",
+              "score": 0.545,
+              "strategy": "graph-native",
+              "reason": "terms: rust, pre, relentles"
+            },
+            {
+              "to": "Rumors and Hooks.md#rumors-and-hooks/mountains-and-wastes",
+              "score": 0.533,
+              "strategy": "graph-native",
+              "reason": "terms: rust, pre, wast"
+            },
+            {
+              "to": "missions/Bounty on the Rust Hound.md#bounty-on-the-rust-hound/overview",
+              "score": 0.521,
+              "strategy": "graph-native",
+              "reason": "terms: rust, hound, expans"
+            },
+            {
+              "to": "npcs/minor/Rattles.md#rattles/overview",
+              "score": 0.475,
+              "strategy": "graph-native",
+              "reason": "terms: expans, bras, rust"
+            }
+          ]
+        },
+        "rust-hound/stat-summary": {
+          "hash": "fda7c8c9b87b",
+          "links": [
+            {
+              "to": "bestiary/Ashen Stalker.md#ashen-stalker/stat-summary",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Stat Summary'; terms: stat, ft, summar"
+            },
+            {
+              "to": "bestiary/Drowned Leviathan.md#drowned-leviathan/stat-summary",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Stat Summary'; terms: stat, summar, bite"
+            },
+            {
+              "to": "bestiary/Obsidian Golem.md#obsidian-golem/stat-summary",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Stat Summary'; terms: stat, summar, attack"
+            },
+            {
+              "to": "bestiary/Saltmarsh Wraith.md#saltmarsh-wraith/stat-summary",
+              "score": 0.968,
+              "strategy": "graph-native",
+              "reason": "mentions 'Stat Summary'; terms: stat, summar, ft"
+            }
+          ]
+        }
+      }
+    },
+    "Saltmarsh Wraith.md": {
+      "hash": "cba9715c8519",
+      "sections": {
+        "saltmarsh-wraith": {
+          "hash": "6c171c93066f",
+          "links": [
+            {
+              "to": "players/Sera Vane.md",
+              "score": 0.71,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Drowned Leviathan.md, Obsidian Golem.md)"
+            },
+            {
+              "to": "history/The Shattering of Vaeloria.md",
+              "score": 0.565,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Drowned Leviathan.md, Treaty of the Saltmarsh.md)"
+            },
+            {
+              "to": "sessions/Session 05 - Bells of the Saltmarsh.md#session-05-bells-of-the-saltmarsh/overview",
+              "score": 0.479,
+              "strategy": "graph-native",
+              "reason": "terms: wraith, saltmarsh, saltmarsh wraith"
+            },
+            {
+              "to": "locations/The Saltmarsh.md#the-saltmarsh/key-residents-factions",
+              "score": 0.34,
+              "strategy": "graph-native",
+              "reason": "terms: wraith, saltmarsh, saltmarsh wraith"
+            },
+            {
+              "to": "history/Treaty of the Saltmarsh.md#treaty-of-the-saltmarsh/breaking-of-the-treaty",
+              "score": 0.317,
+              "strategy": "graph-native",
+              "reason": "terms: wraith, saltmarsh, saltmarsh wraith"
+            }
+          ]
+        },
+        "saltmarsh-wraith/combat-tactics": {
+          "hash": "174f2b26df05",
+          "links": [
+            {
+              "to": "bestiary/Rust Hound.md#rust-hound/combat-tactics",
+              "score": 0.756,
+              "strategy": "graph-native",
+              "reason": "mentions 'Combat Tactics'; terms: tactic, combat, obscur"
+            },
+            {
+              "to": "bestiary/Drowned Leviathan.md#drowned-leviathan/combat-tactics",
+              "score": 0.73,
+              "strategy": "graph-native",
+              "reason": "mentions 'Combat Tactics'; terms: tactic, combat, opponent"
+            },
+            {
+              "to": "bestiary/Ashen Stalker.md#ashen-stalker/combat-tactics",
+              "score": 0.711,
+              "strategy": "graph-native",
+              "reason": "mentions 'Combat Tactics'; terms: tactic, combat, strik"
+            },
+            {
+              "to": "bestiary/Obsidian Golem.md#obsidian-golem/combat-tactics",
+              "score": 0.688,
+              "strategy": "graph-native",
+              "reason": "mentions 'Combat Tactics'; terms: tactic, combat, opponent"
+            }
+          ]
+        },
+        "saltmarsh-wraith/ecology": {
+          "hash": "c4a133756811",
+          "links": [
+            {
+              "to": "bestiary/Drowned Leviathan.md#drowned-leviathan/ecology",
+              "score": 0.811,
+              "strategy": "graph-native",
+              "reason": "mentions 'Ecology'; terms: ecolog, shipwreck, diet"
+            },
+            {
+              "to": "bestiary/Rust Hound.md#rust-hound/ecology",
+              "score": 0.625,
+              "strategy": "graph-native",
+              "reason": "mentions 'Ecology'; terms: ecolog, origin, diet"
+            },
+            {
+              "to": "bestiary/Ashen Stalker.md#ashen-stalker/ecology",
+              "score": 0.596,
+              "strategy": "graph-native",
+              "reason": "mentions 'Ecology'; terms: ecolog, diet, habitat"
+            },
+            {
+              "to": "bestiary/Obsidian Golem.md#obsidian-golem/ecology",
+              "score": 0.569,
+              "strategy": "graph-native",
+              "reason": "mentions 'Ecology'; terms: ecolog, habitat, ecolog habitat"
+            },
+            {
+              "to": "sessions/Session 13 - Echoes of the Shattering.md#session-13-echoes-of-the-shattering/details",
+              "score": 0.358,
+              "strategy": "graph-native",
+              "reason": "terms: drain, manifest, life"
+            }
+          ]
+        },
+        "saltmarsh-wraith/lore-weaknesses": {
+          "hash": "f0baf5f320fe",
+          "links": [
+            {
+              "to": "bestiary/Ashen Stalker.md#ashen-stalker/lore-weaknesses",
+              "score": 0.841,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lore & Weaknesses'; terms: weakness, lore, bell"
+            },
+            {
+              "to": "bestiary/Drowned Leviathan.md#drowned-leviathan/lore-weaknesses",
+              "score": 0.774,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lore & Weaknesses'; terms: weakness, lore, consecrat"
+            },
+            {
+              "to": "bestiary/Obsidian Golem.md#obsidian-golem/lore-weaknesses",
+              "score": 0.673,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lore & Weaknesses'; terms: weakness, lore, plac"
+            },
+            {
+              "to": "bestiary/Rust Hound.md#rust-hound/lore-weaknesses",
+              "score": 0.658,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lore & Weaknesses'; terms: weakness, lore, disrupt"
+            },
+            {
+              "to": "items/Ward-Bell of Saint Caelia.md#ward-bell-of-saint-caelia",
+              "score": 0.563,
+              "strategy": "graph-native",
+              "reason": "terms: bell, ward, saint"
+            }
+          ]
+        },
+        "saltmarsh-wraith/overview": {
+          "hash": "f92c89dfe7c7",
+          "links": [
+            {
+              "to": "locations/The Saltmarsh.md#the-saltmarsh/key-residents-factions",
+              "score": 0.355,
+              "strategy": "graph-native",
+              "reason": "terms: saltmarsh, bound, wraith"
+            },
+            {
+              "to": "npcs/major/The Pale Ferryman.md#the-pale-ferryman/overview",
+              "score": 0.336,
+              "strategy": "graph-native",
+              "reason": "terms: saltmarsh, bound, overview"
+            },
+            {
+              "to": "history/Treaty of the Saltmarsh.md#treaty-of-the-saltmarsh/terms-of-the-compact",
+              "score": 0.263,
+              "strategy": "graph-native",
+              "reason": "terms: vessel, bound, saltmarsh"
+            },
+            {
+              "to": "sessions/Session 05 - Bells of the Saltmarsh.md#session-05-bells-of-the-saltmarsh/overview",
+              "score": 0.255,
+              "strategy": "graph-native",
+              "reason": "terms: saltmarsh, wraith, overview"
+            },
+            {
+              "to": "npcs/minor/Old Mags.md#old-mags/secrets-gm-notes",
+              "score": 0.236,
+              "strategy": "graph-native",
+              "reason": "terms: help, ruin of, ruin"
+            }
+          ]
+        },
+        "saltmarsh-wraith/stat-summary": {
+          "hash": "c9fb479ae93d",
+          "links": [
+            {
+              "to": "bestiary/Ashen Stalker.md#ashen-stalker/stat-summary",
+              "score": 0.998,
+              "strategy": "graph-native",
+              "reason": "mentions 'Stat Summary'; terms: stat, ft, summar"
+            },
+            {
+              "to": "bestiary/Obsidian Golem.md#obsidian-golem/stat-summary",
+              "score": 0.968,
+              "strategy": "graph-native",
+              "reason": "mentions 'Stat Summary'; terms: stat, summar, attack"
+            },
+            {
+              "to": "bestiary/Rust Hound.md#rust-hound/stat-summary",
+              "score": 0.967,
+              "strategy": "graph-native",
+              "reason": "mentions 'Stat Summary'; terms: stat, summar, ft"
+            },
+            {
+              "to": "bestiary/Drowned Leviathan.md#drowned-leviathan/stat-summary",
+              "score": 0.955,
+              "strategy": "graph-native",
+              "reason": "mentions 'Stat Summary'; terms: stat, summar, ft"
+            },
+            {
+              "to": "npcs/major/Archon Malakor.md#archon-malakor/secrets-gm-notes",
+              "score": 0.268,
+              "strategy": "graph-native",
+              "reason": "terms: stat, touch, necrotic"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

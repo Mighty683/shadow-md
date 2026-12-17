@@ -1,0 +1,1939 @@
+{
+  "version": 1,
+  "files": {
+    "Abbey of Saint Caelia.md": {
+      "hash": "3bf8aa19bc84",
+      "sections": {
+        "abbey-of-saint-caelia": {
+          "hash": "210159700aef",
+          "links": [
+            {
+              "to": "sessions/Session 04 - The Abbey of Saint Caelia.md#session-04-the-abbey-of-saint-caelia",
+              "score": 0.987,
+              "strategy": "graph-native",
+              "reason": "terms: abbe, saint, caeli"
+            },
+            {
+              "to": "missions/Relics of Saint Caelia.md#relics-of-saint-caelia",
+              "score": 0.787,
+              "strategy": "graph-native",
+              "reason": "terms: saint, caeli, of saint"
+            },
+            {
+              "to": "items/Ward-Bell of Saint Caelia.md#ward-bell-of-saint-caelia",
+              "score": 0.76,
+              "strategy": "graph-native",
+              "reason": "terms: saint, caeli, of saint"
+            },
+            {
+              "to": "sessions/Session 04 - The Abbey of Saint Caelia.md#session-04-the-abbey-of-saint-caelia/overview",
+              "score": 0.737,
+              "strategy": "graph-native",
+              "reason": "terms: caeli, saint, abbe"
+            },
+            {
+              "to": "missions/Relics of Saint Caelia.md#relics-of-saint-caelia/overview",
+              "score": 0.678,
+              "strategy": "graph-native",
+              "reason": "terms: saint, caeli, abbe"
+            }
+          ]
+        },
+        "abbey-of-saint-caelia/dangers-rumors": {
+          "hash": "3f8bb96eb806",
+          "links": [
+            {
+              "to": "locations/Khaz-Durel.md#khaz-durel/dangers-rumors",
+              "score": 0.706,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dangers & Rumors'; terms: dang, rumor, begun"
+            },
+            {
+              "to": "locations/Duskport.md#duskport/dangers-rumors",
+              "score": 0.675,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dangers & Rumors'; terms: dang, rumor, unseen"
+            },
+            {
+              "to": "locations/Ironspire.md#ironspire/dangers-rumors",
+              "score": 0.646,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dangers & Rumors'; terms: dang, rumor, dang rumor"
+            },
+            {
+              "to": "locations/Highcrown.md#highcrown/dangers-rumors",
+              "score": 0.644,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dangers & Rumors'; terms: dang, rumor, dang rumor"
+            },
+            {
+              "to": "locations/The Saltmarsh.md#the-saltmarsh/dangers-rumors",
+              "score": 0.641,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dangers & Rumors'; terms: dang, rumor, dang rumor"
+            }
+          ]
+        },
+        "abbey-of-saint-caelia/gm-notes": {
+          "hash": "7b7de0349279",
+          "links": [
+            {
+              "to": "locations/Sunken Library of Vaeloria.md#sunken-library-of-vaeloria/gm-notes",
+              "score": 0.25,
+              "strategy": "graph-native",
+              "reason": "terms: uncover, gm, note"
+            },
+            {
+              "to": "npcs/minor/Sister Olenna.md#sister-olenna/secrets-gm-notes",
+              "score": 0.214,
+              "strategy": "graph-native",
+              "reason": "terms: heal, note, gm"
+            }
+          ]
+        },
+        "abbey-of-saint-caelia/key-residents-factions": {
+          "hash": "4345f50677be",
+          "links": [
+            {
+              "to": "locations/Highcrown.md#highcrown/key-residents-factions",
+              "score": 0.819,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Residents & Factions'; terms: resident, faction, key"
+            },
+            {
+              "to": "locations/Sunken Library of Vaeloria.md#sunken-library-of-vaeloria/key-residents-factions",
+              "score": 0.789,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Residents & Factions'; terms: resident, faction, key"
+            },
+            {
+              "to": "locations/Khaz-Durel.md#khaz-durel/key-residents-factions",
+              "score": 0.784,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Residents & Factions'; terms: resident, faction, key"
+            },
+            {
+              "to": "locations/The Saltmarsh.md#the-saltmarsh/key-residents-factions",
+              "score": 0.775,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Residents & Factions'; terms: resident, faction, key"
+            },
+            {
+              "to": "locations/Weeping Fen.md#weeping-fen/key-residents-factions",
+              "score": 0.775,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Residents & Factions'; terms: resident, faction, key"
+            }
+          ]
+        },
+        "abbey-of-saint-caelia/notable-landmarks": {
+          "hash": "76d61a95532a",
+          "links": [
+            {
+              "to": "locations/The Rust Wastes.md#the-rust-wastes/notable-landmarks",
+              "score": 0.733,
+              "strategy": "graph-native",
+              "reason": "mentions 'Notable Landmarks'; terms: landmark, notabl, remain"
+            },
+            {
+              "to": "locations/Highcrown.md#highcrown/notable-landmarks",
+              "score": 0.662,
+              "strategy": "graph-native",
+              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, terrac"
+            },
+            {
+              "to": "locations/The Saltmarsh.md#the-saltmarsh/notable-landmarks",
+              "score": 0.644,
+              "strategy": "graph-native",
+              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, spect"
+            },
+            {
+              "to": "locations/Sunken Library of Vaeloria.md#sunken-library-of-vaeloria/notable-landmarks",
+              "score": 0.64,
+              "strategy": "graph-native",
+              "reason": "mentions 'Notable Landmarks'; terms: landmark, notabl, hous"
+            },
+            {
+              "to": "locations/Ironspire.md#ironspire/notable-landmarks",
+              "score": 0.633,
+              "strategy": "graph-native",
+              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, hous"
+            }
+          ]
+        },
+        "abbey-of-saint-caelia/overview": {
+          "hash": "47614895ff88",
+          "links": [
+            {
+              "to": "locations/Weeping Fen.md#weeping-fen",
+              "score": 0.54,
+              "strategy": "graph-native",
+              "reason": "mentions 'Weeping Fen'; terms: weep, fen, weep fen"
+            },
+            {
+              "to": "missions/Relics of Saint Caelia.md#relics-of-saint-caelia/overview",
+              "score": 0.468,
+              "strategy": "graph-native",
+              "reason": "terms: overview, saint, caeli"
+            },
+            {
+              "to": "sessions/Session 04 - The Abbey of Saint Caelia.md#session-04-the-abbey-of-saint-caelia/overview",
+              "score": 0.44,
+              "strategy": "graph-native",
+              "reason": "terms: overview, caeli, saint"
+            },
+            {
+              "to": "missions/Relics of Saint Caelia.md#relics-of-saint-caelia/details",
+              "score": 0.402,
+              "strategy": "graph-native",
+              "reason": "terms: saint, caeli, abbe"
+            },
+            {
+              "to": "missions/The Ashen Blight.md#the-ashen-blight/details",
+              "score": 0.397,
+              "strategy": "graph-native",
+              "reason": "terms: fen, abbe, caeli"
+            }
+          ]
+        }
+      }
+    },
+    "Duskport.md": {
+      "hash": "f28e2156d553",
+      "sections": {
+        "duskport": {
+          "hash": "8059e0499eeb",
+          "links": [
+            {
+              "to": "Rumors and Hooks.md",
+              "score": 0.557,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: The Rust Wastes.md, Whispering Pines.md)"
+            },
+            {
+              "to": "factions/The Silver Lanterns.md",
+              "score": 0.446,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: The Glass Syndicate.md, Whispering Pines.md)"
+            }
+          ]
+        },
+        "duskport/dangers-rumors": {
+          "hash": "ade212f301ff",
+          "links": [
+            {
+              "to": "locations/Abbey of Saint Caelia.md#abbey-of-saint-caelia/dangers-rumors",
+              "score": 0.672,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dangers & Rumors'; terms: dang, rumor, unseen"
+            },
+            {
+              "to": "locations/Khaz-Durel.md#khaz-durel/dangers-rumors",
+              "score": 0.665,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dangers & Rumors'; terms: dang, rumor, frequentl"
+            },
+            {
+              "to": "locations/Highcrown.md#highcrown/dangers-rumors",
+              "score": 0.658,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dangers & Rumors'; terms: dang, rumor, beneath"
+            },
+            {
+              "to": "locations/Sunken Library of Vaeloria.md#sunken-library-of-vaeloria/dangers-rumors",
+              "score": 0.654,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dangers & Rumors'; terms: dang, rumor, still"
+            },
+            {
+              "to": "locations/The Rust Wastes.md#the-rust-wastes/dangers-rumors",
+              "score": 0.652,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dangers & Rumors'; terms: dang, rumor, still"
+            }
+          ]
+        },
+        "duskport/gm-notes": {
+          "hash": "38df762ada01",
+          "links": [
+            {
+              "to": "players/Kaelen Voss.md#kaelen-voss/secrets-gm-notes",
+              "score": 0.295,
+              "strategy": "graph-native",
+              "reason": "terms: gm, note, artifact"
+            },
+            {
+              "to": "npcs/minor/Dockmaster Hrolf.md#dockmaster-hrolf/overview",
+              "score": 0.218,
+              "strategy": "graph-native",
+              "reason": "terms: creak, timber, creak timber"
+            }
+          ]
+        },
+        "duskport/key-residents-factions": {
+          "hash": "3d71c8a64e91",
+          "links": [
+            {
+              "to": "locations/Khaz-Durel.md#khaz-durel/key-residents-factions",
+              "score": 0.742,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Residents & Factions'; terms: resident, faction, key"
+            },
+            {
+              "to": "locations/Highcrown.md#highcrown/key-residents-factions",
+              "score": 0.718,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Residents & Factions'; terms: resident, faction, key"
+            },
+            {
+              "to": "locations/Whispering Pines.md#whispering-pines/key-residents-factions",
+              "score": 0.715,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Residents & Factions'; terms: resident, faction, key"
+            },
+            {
+              "to": "locations/Ironspire.md#ironspire/key-residents-factions",
+              "score": 0.71,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Residents & Factions'; terms: resident, faction, key"
+            },
+            {
+              "to": "locations/Sunken Library of Vaeloria.md#sunken-library-of-vaeloria/key-residents-factions",
+              "score": 0.709,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Residents & Factions'; terms: resident, faction, key"
+            }
+          ]
+        },
+        "duskport/notable-landmarks": {
+          "hash": "bb65a2282463",
+          "links": [
+            {
+              "to": "npcs/minor/Garrick the Bellfounder.md#garrick-the-bellfounder",
+              "score": 0.676,
+              "strategy": "graph-native",
+              "reason": "mentions 'Garrick the Bellfounder'; terms: garrick, bellfounder, garrick bellfounder"
+            },
+            {
+              "to": "npcs/minor/Alchemist Zephyr.md#alchemist-zephyr",
+              "score": 0.616,
+              "strategy": "graph-native",
+              "reason": "mentions 'Alchemist Zephyr'; terms: zephyr, alchemist, alchemist zephyr"
+            },
+            {
+              "to": "locations/Sunken Library of Vaeloria.md#sunken-library-of-vaeloria/notable-landmarks",
+              "score": 0.609,
+              "strategy": "graph-native",
+              "reason": "mentions 'Notable Landmarks'; terms: landmark, notabl, bubbl"
+            },
+            {
+              "to": "locations/The Saltmarsh.md#the-saltmarsh/notable-landmarks",
+              "score": 0.608,
+              "strategy": "graph-native",
+              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, maritim"
+            },
+            {
+              "to": "locations/Whispering Pines.md#whispering-pines/notable-landmarks",
+              "score": 0.605,
+              "strategy": "graph-native",
+              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, notoriou"
+            }
+          ]
+        },
+        "duskport/overview": {
+          "hash": "a8acf4f49357",
+          "links": [
+            {
+              "to": "history/Founding of Duskport.md#founding-of-duskport/overview",
+              "score": 0.31,
+              "strategy": "graph-native",
+              "reason": "terms: city, haven, crust"
+            },
+            {
+              "to": "npcs/major/Lady Evelina Ashford.md#lady-evelina-ashford/overview",
+              "score": 0.224,
+              "strategy": "graph-native",
+              "reason": "terms: bustl, overview, coastal trad"
+            }
+          ]
+        }
+      }
+    },
+    "Highcrown.md": {
+      "hash": "355c4968a07f",
+      "sections": {
+        "highcrown": {
+          "hash": "b2a8f68d5d8d",
+          "links": [
+            {
+              "to": "locations/The Rust Wastes.md",
+              "score": 0.833,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Abbey of Saint Caelia.md, Duskport.md)"
+            },
+            {
+              "to": "Campaign Bible.md",
+              "score": 0.331,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Khaz-Durel.md, Sunken Library of Vaeloria.md)"
+            }
+          ]
+        },
+        "highcrown/dangers-rumors": {
+          "hash": "731a1dc169a8",
+          "links": [
+            {
+              "to": "locations/Khaz-Durel.md#khaz-durel/dangers-rumors",
+              "score": 0.674,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dangers & Rumors'; terms: dang, rumor, tunnel"
+            },
+            {
+              "to": "locations/Whispering Pines.md#whispering-pines/dangers-rumors",
+              "score": 0.663,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dangers & Rumors'; terms: dang, rumor, lead"
+            },
+            {
+              "to": "locations/Duskport.md#duskport/dangers-rumors",
+              "score": 0.658,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dangers & Rumors'; terms: dang, rumor, beneath"
+            },
+            {
+              "to": "locations/Abbey of Saint Caelia.md#abbey-of-saint-caelia/dangers-rumors",
+              "score": 0.642,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dangers & Rumors'; terms: dang, rumor, dang rumor"
+            },
+            {
+              "to": "locations/Ironspire.md#ironspire/dangers-rumors",
+              "score": 0.641,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dangers & Rumors'; terms: dang, rumor, dang rumor"
+            }
+          ]
+        },
+        "highcrown/gm-notes": {
+          "hash": "dbd1bccc974a",
+          "links": [
+            {
+              "to": "npcs/minor/Lord Cassian Vane.md#lord-cassian-vane/connections-hooks",
+              "score": 0.269,
+              "strategy": "graph-native",
+              "reason": "terms: ball, masquerad, masquerad ball"
+            },
+            {
+              "to": "missions/Main Quest - The Sunken Crown.md#main-quest-the-sunken-crown/secrets-gm-notes",
+              "score": 0.225,
+              "strategy": "graph-native",
+              "reason": "terms: negoti, note, gm"
+            }
+          ]
+        },
+        "highcrown/key-residents-factions": {
+          "hash": "fe4b60c9f793",
+          "links": [
+            {
+              "to": "locations/Khaz-Durel.md#khaz-durel/key-residents-factions",
+              "score": 0.871,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Residents & Factions'; terms: resident, faction, key"
+            },
+            {
+              "to": "locations/Whispering Pines.md#whispering-pines/key-residents-factions",
+              "score": 0.86,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Residents & Factions'; terms: resident, faction, key"
+            },
+            {
+              "to": "locations/Ironspire.md#ironspire/key-residents-factions",
+              "score": 0.832,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Residents & Factions'; terms: resident, faction, key"
+            },
+            {
+              "to": "npcs/minor/Lord Cassian Vane.md#lord-cassian-vane",
+              "score": 0.829,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lord Cassian Vane'; terms: cassian, lord, vane"
+            },
+            {
+              "to": "locations/Abbey of Saint Caelia.md#abbey-of-saint-caelia/key-residents-factions",
+              "score": 0.816,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Residents & Factions'; terms: resident, faction, key"
+            }
+          ]
+        },
+        "highcrown/notable-landmarks": {
+          "hash": "1d9737f54bb2",
+          "links": [
+            {
+              "to": "locations/Abbey of Saint Caelia.md#abbey-of-saint-caelia/notable-landmarks",
+              "score": 0.659,
+              "strategy": "graph-native",
+              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, terrac"
+            },
+            {
+              "to": "locations/Ironspire.md#ironspire/notable-landmarks",
+              "score": 0.658,
+              "strategy": "graph-native",
+              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, elit"
+            },
+            {
+              "to": "locations/Sunken Library of Vaeloria.md#sunken-library-of-vaeloria/notable-landmarks",
+              "score": 0.651,
+              "strategy": "graph-native",
+              "reason": "mentions 'Notable Landmarks'; terms: landmark, notabl, contain"
+            },
+            {
+              "to": "locations/The Saltmarsh.md#the-saltmarsh/notable-landmarks",
+              "score": 0.642,
+              "strategy": "graph-native",
+              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, land"
+            },
+            {
+              "to": "locations/Khaz-Durel.md#khaz-durel/notable-landmarks",
+              "score": 0.621,
+              "strategy": "graph-native",
+              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, gate"
+            }
+          ]
+        },
+        "highcrown/overview": {
+          "hash": "dead91d84e03",
+          "links": [
+            {
+              "to": "npcs/minor/Lord Cassian Vane.md#lord-cassian-vane/overview",
+              "score": 0.295,
+              "strategy": "graph-native",
+              "reason": "terms: opulent, aristocratic, nobl"
+            },
+            {
+              "to": "locations/Abbey of Saint Caelia.md#abbey-of-saint-caelia/overview",
+              "score": 0.222,
+              "strategy": "graph-native",
+              "reason": "terms: whit, overview, ston"
+            }
+          ]
+        }
+      }
+    },
+    "Ironspire.md": {
+      "hash": "309a4b116f0c",
+      "sections": {
+        "ironspire": {
+          "hash": "aea1a5ba9f27",
+          "links": [
+            {
+              "to": "npcs/major/Archon Malakor.md",
+              "score": 0.453,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Obsidian Golem.md, Ironspire Garrison.md)"
+            },
+            {
+              "to": "Campaign Bible.md",
+              "score": 0.451,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Obsidian Golem.md, Ironspire Garrison.md)"
+            }
+          ]
+        },
+        "ironspire/dangers-rumors": {
+          "hash": "c935f70913a0",
+          "links": [
+            {
+              "to": "locations/Khaz-Durel.md#khaz-durel/dangers-rumors",
+              "score": 0.68,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dangers & Rumors'; terms: dang, rumor, lower"
+            },
+            {
+              "to": "locations/Whispering Pines.md#whispering-pines/dangers-rumors",
+              "score": 0.667,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dangers & Rumors'; terms: dang, rumor, travel"
+            },
+            {
+              "to": "locations/The Rust Wastes.md#the-rust-wastes/dangers-rumors",
+              "score": 0.656,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dangers & Rumors'; terms: dang, rumor, travel"
+            },
+            {
+              "to": "locations/Weeping Fen.md#weeping-fen/dangers-rumors",
+              "score": 0.656,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dangers & Rumors'; terms: dang, rumor, travel"
+            },
+            {
+              "to": "locations/The Saltmarsh.md#the-saltmarsh/dangers-rumors",
+              "score": 0.65,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dangers & Rumors'; terms: dang, rumor, dang rumor"
+            }
+          ]
+        },
+        "ironspire/gm-notes": {
+          "hash": "5b812df6fa57",
+          "links": [
+            {
+              "to": "locations/Khaz-Durel.md#khaz-durel/gm-notes",
+              "score": 0.234,
+              "strategy": "graph-native",
+              "reason": "terms: contrast, gm, note"
+            },
+            {
+              "to": "sessions/Session 20 - The Sunken Crown.md#session-20-the-sunken-crown/secrets-gm-notes",
+              "score": 0.205,
+              "strategy": "graph-native",
+              "reason": "terms: oppressiv, gm, note"
+            }
+          ]
+        },
+        "ironspire/key-residents-factions": {
+          "hash": "ed749a431619",
+          "links": [
+            {
+              "to": "locations/Khaz-Durel.md#khaz-durel/key-residents-factions",
+              "score": 0.849,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Residents & Factions'; terms: resident, faction, key"
+            },
+            {
+              "to": "locations/Highcrown.md#highcrown/key-residents-factions",
+              "score": 0.828,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Residents & Factions'; terms: resident, faction, key"
+            },
+            {
+              "to": "locations/Whispering Pines.md#whispering-pines/key-residents-factions",
+              "score": 0.823,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Residents & Factions'; terms: resident, faction, key"
+            },
+            {
+              "to": "locations/Sunken Library of Vaeloria.md#sunken-library-of-vaeloria/key-residents-factions",
+              "score": 0.745,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Residents & Factions'; terms: resident, faction, key"
+            },
+            {
+              "to": "locations/Abbey of Saint Caelia.md#abbey-of-saint-caelia/key-residents-factions",
+              "score": 0.74,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Residents & Factions'; terms: resident, faction, key"
+            }
+          ]
+        },
+        "ironspire/notable-landmarks": {
+          "hash": "da243766edc1",
+          "links": [
+            {
+              "to": "locations/Highcrown.md#highcrown/notable-landmarks",
+              "score": 0.658,
+              "strategy": "graph-native",
+              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, elit"
+            },
+            {
+              "to": "locations/Sunken Library of Vaeloria.md#sunken-library-of-vaeloria/notable-landmarks",
+              "score": 0.642,
+              "strategy": "graph-native",
+              "reason": "mentions 'Notable Landmarks'; terms: landmark, notabl, massiv"
+            },
+            {
+              "to": "locations/Abbey of Saint Caelia.md#abbey-of-saint-caelia/notable-landmarks",
+              "score": 0.631,
+              "strategy": "graph-native",
+              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, hous"
+            },
+            {
+              "to": "locations/Khaz-Durel.md#khaz-durel/notable-landmarks",
+              "score": 0.622,
+              "strategy": "graph-native",
+              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, massiv"
+            },
+            {
+              "to": "locations/Whispering Pines.md#whispering-pines/notable-landmarks",
+              "score": 0.613,
+              "strategy": "graph-native",
+              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, notabl landmark"
+            }
+          ]
+        },
+        "ironspire/overview": {
+          "hash": "1d14814fcc7b",
+          "links": [
+            {
+              "to": "items/Obsidian Signet.md#obsidian-signet/overview",
+              "score": 0.421,
+              "strategy": "graph-native",
+              "reason": "terms: fortres, jagg, volcanic"
+            },
+            {
+              "to": "factions/Ironspire Garrison.md#ironspire-garrison/overview",
+              "score": 0.415,
+              "strategy": "graph-native",
+              "reason": "terms: realm, overview, overview ironspir"
+            },
+            {
+              "to": "bestiary/Obsidian Golem.md#obsidian-golem/overview",
+              "score": 0.387,
+              "strategy": "graph-native",
+              "reason": "terms: jagg, volcanic, carv"
+            },
+            {
+              "to": "locations/Weeping Fen.md#weeping-fen/overview",
+              "score": 0.348,
+              "strategy": "graph-native",
+              "reason": "terms: chok, serv, overview"
+            },
+            {
+              "to": "history/Rise of the Obsidian Synod.md#rise-of-the-obsidian-synod",
+              "score": 0.223,
+              "strategy": "graph-native",
+              "reason": "terms: synod, obsidian, of obsidian"
+            }
+          ]
+        }
+      }
+    },
+    "Khaz-Durel.md": {
+      "hash": "4f53d8d32a09",
+      "sections": {
+        "khaz-durel": {
+          "hash": "005860b33639",
+          "links": [
+            {
+              "to": "missions/Secrets of Khaz-Durel.md#secrets-of-khaz-durel",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "terms: durel, khaz, khaz durel"
+            },
+            {
+              "to": "sessions/Session 01 - Rain Over Duskport.md",
+              "score": 0.794,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: README.md, Timeline.md)"
+            },
+            {
+              "to": "history/The Shattering of Vaeloria.md",
+              "score": 0.789,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Timeline.md, Calendar and Ages.md)"
+            },
+            {
+              "to": "history/The Dwarven Schism of Khaz-Durel.md#the-dwarven-schism-of-khaz-durel",
+              "score": 0.726,
+              "strategy": "graph-native",
+              "reason": "terms: khaz, durel, khaz durel"
+            },
+            {
+              "to": "sessions/Session 09 - Descent to Khaz-Durel.md#session-09-descent-to-khaz-durel",
+              "score": 0.613,
+              "strategy": "graph-native",
+              "reason": "terms: durel, khaz, khaz durel"
+            }
+          ]
+        },
+        "khaz-durel/dangers-rumors": {
+          "hash": "d5c724b9d9cd",
+          "links": [
+            {
+              "to": "locations/Whispering Pines.md#whispering-pines/dangers-rumors",
+              "score": 0.804,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dangers & Rumors'; terms: dang, rumor, shift"
+            },
+            {
+              "to": "locations/Abbey of Saint Caelia.md#abbey-of-saint-caelia/dangers-rumors",
+              "score": 0.705,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dangers & Rumors'; terms: dang, rumor, begun"
+            },
+            {
+              "to": "locations/Ironspire.md#ironspire/dangers-rumors",
+              "score": 0.683,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dangers & Rumors'; terms: dang, rumor, lower"
+            },
+            {
+              "to": "locations/Highcrown.md#highcrown/dangers-rumors",
+              "score": 0.676,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dangers & Rumors'; terms: dang, rumor, tunnel"
+            },
+            {
+              "to": "locations/The Saltmarsh.md#the-saltmarsh/dangers-rumors",
+              "score": 0.672,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dangers & Rumors'; terms: dang, rumor, dang rumor"
+            }
+          ]
+        },
+        "khaz-durel/gm-notes": {
+          "hash": "18779b692100",
+          "links": [
+            {
+              "to": "history/The Dwarven Schism of Khaz-Durel.md#the-dwarven-schism-of-khaz-durel/scholarly-disputes-gm-notes",
+              "score": 0.307,
+              "strategy": "graph-native",
+              "reason": "terms: surfac, gm, note"
+            },
+            {
+              "to": "players/Bramwell Ironfoot.md#bramwell-ironfoot/secrets-gm-notes",
+              "score": 0.3,
+              "strategy": "graph-native",
+              "reason": "terms: gm, note, dwarven"
+            },
+            {
+              "to": "history/The Dwarven Schism of Khaz-Durel.md#the-dwarven-schism-of-khaz-durel",
+              "score": 0.289,
+              "strategy": "graph-native",
+              "reason": "terms: dwarven, khaz, durel"
+            },
+            {
+              "to": "missions/Secrets of Khaz-Durel.md#secrets-of-khaz-durel",
+              "score": 0.261,
+              "strategy": "graph-native",
+              "reason": "terms: durel, khaz, khaz durel"
+            },
+            {
+              "to": "locations/Ironspire.md#ironspire/gm-notes",
+              "score": 0.239,
+              "strategy": "graph-native",
+              "reason": "terms: contrast, gm, note"
+            }
+          ]
+        },
+        "khaz-durel/key-residents-factions": {
+          "hash": "8f31bc40942f",
+          "links": [
+            {
+              "to": "locations/Highcrown.md#highcrown/key-residents-factions",
+              "score": 0.872,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Residents & Factions'; terms: resident, faction, key"
+            },
+            {
+              "to": "locations/Whispering Pines.md#whispering-pines/key-residents-factions",
+              "score": 0.865,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Residents & Factions'; terms: resident, faction, key"
+            },
+            {
+              "to": "locations/Ironspire.md#ironspire/key-residents-factions",
+              "score": 0.854,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Residents & Factions'; terms: resident, faction, key"
+            },
+            {
+              "to": "locations/Sunken Library of Vaeloria.md#sunken-library-of-vaeloria/key-residents-factions",
+              "score": 0.788,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Residents & Factions'; terms: resident, faction, key"
+            },
+            {
+              "to": "locations/Abbey of Saint Caelia.md#abbey-of-saint-caelia/key-residents-factions",
+              "score": 0.782,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Residents & Factions'; terms: resident, faction, key"
+            }
+          ]
+        },
+        "khaz-durel/notable-landmarks": {
+          "hash": "6176259fff44",
+          "links": [
+            {
+              "to": "locations/Sunken Library of Vaeloria.md#sunken-library-of-vaeloria/notable-landmarks",
+              "score": 0.685,
+              "strategy": "graph-native",
+              "reason": "mentions 'Notable Landmarks'; terms: landmark, notabl, chamber"
+            },
+            {
+              "to": "locations/Whispering Pines.md#whispering-pines/notable-landmarks",
+              "score": 0.623,
+              "strategy": "graph-native",
+              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, against"
+            },
+            {
+              "to": "locations/Ironspire.md#ironspire/notable-landmarks",
+              "score": 0.622,
+              "strategy": "graph-native",
+              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, massiv"
+            },
+            {
+              "to": "locations/Highcrown.md#highcrown/notable-landmarks",
+              "score": 0.621,
+              "strategy": "graph-native",
+              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, gate"
+            },
+            {
+              "to": "locations/Weeping Fen.md#weeping-fen/notable-landmarks",
+              "score": 0.618,
+              "strategy": "graph-native",
+              "reason": "mentions 'Notable Landmarks'; terms: landmark, notabl, notabl landmark"
+            }
+          ]
+        },
+        "khaz-durel/overview": {
+          "hash": "ebd35c86dbde",
+          "links": [
+            {
+              "to": "sessions/Session 08 - The Porcelain Mask.md#session-08-the-porcelain-mask/loot-clues",
+              "score": 0.494,
+              "strategy": "graph-native",
+              "reason": "terms: hall, subterranean, durel"
+            },
+            {
+              "to": "sessions/Session 09 - Descent to Khaz-Durel.md#session-09-descent-to-khaz-durel/overview",
+              "score": 0.454,
+              "strategy": "graph-native",
+              "reason": "terms: subterranean, overview, khaz"
+            },
+            {
+              "to": "README.md#the-sunken-crown-of-vaeloria/campaign-overview",
+              "score": 0.307,
+              "strategy": "graph-native",
+              "reason": "terms: overview, dwarven forg, dwarven"
+            },
+            {
+              "to": "sessions/Session 10 - The Forge Awakens.md#session-10-the-forge-awakens/overview",
+              "score": 0.306,
+              "strategy": "graph-native",
+              "reason": "terms: overview, forg, mountain"
+            },
+            {
+              "to": "history/The Dwarven Schism of Khaz-Durel.md#the-dwarven-schism-of-khaz-durel",
+              "score": 0.27,
+              "strategy": "graph-native",
+              "reason": "terms: dwarven, khaz, durel"
+            }
+          ]
+        }
+      }
+    },
+    "Sunken Library of Vaeloria.md": {
+      "hash": "883ddf27ed90",
+      "sections": {
+        "sunken-library-of-vaeloria": {
+          "hash": "74045525f984",
+          "links": [
+            {
+              "to": "sessions/Session 12 - The Sunken Library.md#session-12-the-sunken-library",
+              "score": 0.697,
+              "strategy": "graph-native",
+              "reason": "terms: librar, sunken, sunken librar"
+            },
+            {
+              "to": "sessions/Session 06 - Ruins of Old Vaeloria.md#session-06-ruins-of-old-vaeloria/overview",
+              "score": 0.684,
+              "strategy": "graph-native",
+              "reason": "terms: librar, vaelori, sunken"
+            },
+            {
+              "to": "sessions/Session 12 - The Sunken Library.md#session-12-the-sunken-library/overview",
+              "score": 0.603,
+              "strategy": "graph-native",
+              "reason": "terms: librar, vaelori, sunken"
+            },
+            {
+              "to": "sessions/Session 12 - The Sunken Library.md#session-12-the-sunken-library/secrets-gm-notes",
+              "score": 0.603,
+              "strategy": "graph-native",
+              "reason": "terms: librar, vaelori, sunken"
+            },
+            {
+              "to": "npcs/major/General Corvus Blackthorn.md",
+              "score": 0.552,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Ironspire.md, Khaz-Durel.md)"
+            }
+          ]
+        },
+        "sunken-library-of-vaeloria/dangers-rumors": {
+          "hash": "291785dce375",
+          "links": [
+            {
+              "to": "locations/The Rust Wastes.md#the-rust-wastes/dangers-rumors",
+              "score": 0.706,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dangers & Rumors'; terms: dang, rumor, disturb"
+            },
+            {
+              "to": "locations/Khaz-Durel.md#khaz-durel/dangers-rumors",
+              "score": 0.667,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dangers & Rumors'; terms: dang, rumor, dang rumor"
+            },
+            {
+              "to": "locations/Duskport.md#duskport/dangers-rumors",
+              "score": 0.656,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dangers & Rumors'; terms: dang, rumor, still"
+            },
+            {
+              "to": "locations/The Saltmarsh.md#the-saltmarsh/dangers-rumors",
+              "score": 0.656,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dangers & Rumors'; terms: dang, rumor, dang rumor"
+            },
+            {
+              "to": "locations/Ironspire.md#ironspire/dangers-rumors",
+              "score": 0.648,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dangers & Rumors'; terms: dang, rumor, dang rumor"
+            }
+          ]
+        },
+        "sunken-library-of-vaeloria/gm-notes": {
+          "hash": "0736a8dd2a1f",
+          "links": [
+            {
+              "to": "items/The Sunken Crown.md#the-sunken-crown/gm-secrets-campaign-notes",
+              "score": 0.339,
+              "strategy": "graph-native",
+              "reason": "terms: campaign, gm, note"
+            },
+            {
+              "to": "npcs/minor/Old Mags.md#old-mags/secrets-gm-notes",
+              "score": 0.284,
+              "strategy": "graph-native",
+              "reason": "terms: note, gm, serv"
+            },
+            {
+              "to": "sessions/Session 17 - Betrayal of the Lantern.md#session-17-betrayal-of-the-lantern/secrets-gm-notes",
+              "score": 0.255,
+              "strategy": "graph-native",
+              "reason": "terms: crucial, note, gm"
+            },
+            {
+              "to": "locations/Abbey of Saint Caelia.md#abbey-of-saint-caelia/gm-notes",
+              "score": 0.249,
+              "strategy": "graph-native",
+              "reason": "terms: uncover, note, gm"
+            },
+            {
+              "to": "sessions/Session 18 - The Drowned Sovereign's Bargain.md#session-18-the-drowned-sovereigns-bargain/secrets-gm-notes",
+              "score": 0.228,
+              "strategy": "graph-native",
+              "reason": "terms: charact, gm, note"
+            }
+          ]
+        },
+        "sunken-library-of-vaeloria/key-residents-factions": {
+          "hash": "549aee573059",
+          "links": [
+            {
+              "to": "locations/Whispering Pines.md#whispering-pines/key-residents-factions",
+              "score": 0.907,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Residents & Factions'; terms: resident, faction, key"
+            },
+            {
+              "to": "locations/Khaz-Durel.md#khaz-durel/key-residents-factions",
+              "score": 0.791,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Residents & Factions'; terms: resident, faction, key"
+            },
+            {
+              "to": "locations/Abbey of Saint Caelia.md#abbey-of-saint-caelia/key-residents-factions",
+              "score": 0.789,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Residents & Factions'; terms: resident, faction, key"
+            },
+            {
+              "to": "locations/Highcrown.md#highcrown/key-residents-factions",
+              "score": 0.787,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Residents & Factions'; terms: resident, faction, key"
+            },
+            {
+              "to": "locations/The Saltmarsh.md#the-saltmarsh/key-residents-factions",
+              "score": 0.782,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Residents & Factions'; terms: resident, faction, key"
+            }
+          ]
+        },
+        "sunken-library-of-vaeloria/notable-landmarks": {
+          "hash": "1e6941268aa5",
+          "links": [
+            {
+              "to": "locations/Khaz-Durel.md#khaz-durel/notable-landmarks",
+              "score": 0.686,
+              "strategy": "graph-native",
+              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, chamber"
+            },
+            {
+              "to": "locations/Highcrown.md#highcrown/notable-landmarks",
+              "score": 0.652,
+              "strategy": "graph-native",
+              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, contain"
+            },
+            {
+              "to": "locations/Ironspire.md#ironspire/notable-landmarks",
+              "score": 0.644,
+              "strategy": "graph-native",
+              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, massiv"
+            },
+            {
+              "to": "locations/Abbey of Saint Caelia.md#abbey-of-saint-caelia/notable-landmarks",
+              "score": 0.639,
+              "strategy": "graph-native",
+              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, hous"
+            },
+            {
+              "to": "locations/The Rust Wastes.md#the-rust-wastes/notable-landmarks",
+              "score": 0.637,
+              "strategy": "graph-native",
+              "reason": "mentions 'Notable Landmarks'; terms: landmark, notabl, giant"
+            }
+          ]
+        },
+        "sunken-library-of-vaeloria/overview": {
+          "hash": "536c46cc9ca8",
+          "links": [
+            {
+              "to": "sessions/Session 06 - Ruins of Old Vaeloria.md#session-06-ruins-of-old-vaeloria/summary",
+              "score": 0.491,
+              "strategy": "graph-native",
+              "reason": "terms: marbl, vaelori, wave"
+            },
+            {
+              "to": "sessions/Session 12 - The Sunken Library.md#session-12-the-sunken-library/overview",
+              "score": 0.455,
+              "strategy": "graph-native",
+              "reason": "terms: waterlogg, tome, librar"
+            },
+            {
+              "to": "sessions/Session 06 - Ruins of Old Vaeloria.md#session-06-ruins-of-old-vaeloria/overview",
+              "score": 0.433,
+              "strategy": "graph-native",
+              "reason": "terms: vaelori, librar, overview"
+            },
+            {
+              "to": "npcs/major/Mira Voss.md#mira-voss/overview",
+              "score": 0.41,
+              "strategy": "graph-native",
+              "reason": "terms: preserv, overview, histor"
+            },
+            {
+              "to": "Campaign Bible.md#campaign-bible/tone-and-themes",
+              "score": 0.392,
+              "strategy": "graph-native",
+              "reason": "terms: vaelori, histor, librar"
+            }
+          ]
+        }
+      }
+    },
+    "The Rust Wastes.md": {
+      "hash": "507f9f4eb7b8",
+      "sections": {
+        "the-rust-wastes": {
+          "hash": "c086541116f7",
+          "links": [
+            {
+              "to": "locations/Highcrown.md",
+              "score": 0.833,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Abbey of Saint Caelia.md, Duskport.md)"
+            },
+            {
+              "to": "sessions/Session 14 - Rust Wastes Crossing.md#session-14-rust-wastes-crossing",
+              "score": 0.667,
+              "strategy": "graph-native",
+              "reason": "terms: wast, rust, rust wast"
+            },
+            {
+              "to": "players/Bramwell Ironfoot.md",
+              "score": 0.572,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Khaz-Durel.md, Bounty on the Rust Hound.md)"
+            },
+            {
+              "to": "sessions/Session 14 - Rust Wastes Crossing.md#session-14-rust-wastes-crossing/timeline",
+              "score": 0.493,
+              "strategy": "graph-native",
+              "reason": "terms: rust, wast, rust wast"
+            },
+            {
+              "to": "sessions/Session 14 - Rust Wastes Crossing.md#session-14-rust-wastes-crossing/overview",
+              "score": 0.429,
+              "strategy": "graph-native",
+              "reason": "terms: wast, rust, rust wast"
+            }
+          ]
+        },
+        "the-rust-wastes/dangers-rumors": {
+          "hash": "dfbfd17e6d7f",
+          "links": [
+            {
+              "to": "locations/Sunken Library of Vaeloria.md#sunken-library-of-vaeloria/dangers-rumors",
+              "score": 0.706,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dangers & Rumors'; terms: dang, rumor, disturb"
+            },
+            {
+              "to": "locations/Whispering Pines.md#whispering-pines/dangers-rumors",
+              "score": 0.669,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dangers & Rumors'; terms: dang, rumor, travel"
+            },
+            {
+              "to": "locations/Khaz-Durel.md#khaz-durel/dangers-rumors",
+              "score": 0.66,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dangers & Rumors'; terms: dang, rumor, dang rumor"
+            },
+            {
+              "to": "locations/Ironspire.md#ironspire/dangers-rumors",
+              "score": 0.659,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dangers & Rumors'; terms: dang, rumor, travel"
+            },
+            {
+              "to": "locations/Duskport.md#duskport/dangers-rumors",
+              "score": 0.654,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dangers & Rumors'; terms: dang, rumor, still"
+            }
+          ]
+        },
+        "the-rust-wastes/gm-notes": {
+          "hash": "6ca988f7736c",
+          "links": [
+            {
+              "to": "sessions/Session 19 - March on Ironspire.md#session-19-march-on-ironspire/secrets-gm-notes",
+              "score": 0.343,
+              "strategy": "graph-native",
+              "reason": "terms: stak, gm, note"
+            },
+            {
+              "to": "locations/Whispering Pines.md#whispering-pines/gm-notes",
+              "score": 0.25,
+              "strategy": "graph-native",
+              "reason": "terms: encount, note, gm"
+            },
+            {
+              "to": "players/Lyra Thorne.md#lyra-thorne/overview",
+              "score": 0.214,
+              "strategy": "graph-native",
+              "reason": "terms: zone, zone high, high"
+            },
+            {
+              "to": "missions/Main Quest - The Sunken Crown.md#main-quest-the-sunken-crown/secrets-gm-notes",
+              "score": 0.21,
+              "strategy": "graph-native",
+              "reason": "terms: note, gm, combat"
+            }
+          ]
+        },
+        "the-rust-wastes/key-residents-factions": {
+          "hash": "57925e618769",
+          "links": [
+            {
+              "to": "locations/The Saltmarsh.md#the-saltmarsh/key-residents-factions",
+              "score": 0.789,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Residents & Factions'; terms: resident, faction, key"
+            },
+            {
+              "to": "locations/Sunken Library of Vaeloria.md#sunken-library-of-vaeloria/key-residents-factions",
+              "score": 0.775,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Residents & Factions'; terms: resident, faction, key"
+            },
+            {
+              "to": "locations/Whispering Pines.md#whispering-pines/key-residents-factions",
+              "score": 0.774,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Residents & Factions'; terms: resident, faction, key"
+            },
+            {
+              "to": "locations/Khaz-Durel.md#khaz-durel/key-residents-factions",
+              "score": 0.77,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Residents & Factions'; terms: resident, faction, key"
+            },
+            {
+              "to": "locations/Abbey of Saint Caelia.md#abbey-of-saint-caelia/key-residents-factions",
+              "score": 0.769,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Residents & Factions'; terms: resident, faction, key"
+            }
+          ]
+        },
+        "the-rust-wastes/notable-landmarks": {
+          "hash": "219c9fbbc371",
+          "links": [
+            {
+              "to": "locations/The Saltmarsh.md#the-saltmarsh/notable-landmarks",
+              "score": 0.743,
+              "strategy": "graph-native",
+              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, hull"
+            },
+            {
+              "to": "locations/Abbey of Saint Caelia.md#abbey-of-saint-caelia/notable-landmarks",
+              "score": 0.732,
+              "strategy": "graph-native",
+              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, remain"
+            },
+            {
+              "to": "locations/Sunken Library of Vaeloria.md#sunken-library-of-vaeloria/notable-landmarks",
+              "score": 0.637,
+              "strategy": "graph-native",
+              "reason": "mentions 'Notable Landmarks'; terms: landmark, notabl, giant"
+            },
+            {
+              "to": "locations/Whispering Pines.md#whispering-pines/notable-landmarks",
+              "score": 0.608,
+              "strategy": "graph-native",
+              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, notabl landmark"
+            },
+            {
+              "to": "locations/Weeping Fen.md#weeping-fen/notable-landmarks",
+              "score": 0.606,
+              "strategy": "graph-native",
+              "reason": "mentions 'Notable Landmarks'; terms: landmark, notabl, notabl landmark"
+            }
+          ]
+        },
+        "the-rust-wastes/overview": {
+          "hash": "e69b98f2e133",
+          "links": [
+            {
+              "to": "bestiary/Rust Hound.md#rust-hound/overview",
+              "score": 0.514,
+              "strategy": "graph-native",
+              "reason": "terms: relentles, pre, rust"
+            },
+            {
+              "to": "npcs/minor/Rattles.md#rattles/secrets-gm-notes",
+              "score": 0.352,
+              "strategy": "graph-native",
+              "reason": "terms: machin, pre, slag"
+            },
+            {
+              "to": "Rumors and Hooks.md#rumors-and-hooks/mountains-and-wastes",
+              "score": 0.308,
+              "strategy": "graph-native",
+              "reason": "terms: pre, wast, rust"
+            },
+            {
+              "to": "players/Orin Mossback.md#orin-mossback/secrets-gm-notes",
+              "score": 0.253,
+              "strategy": "graph-native",
+              "reason": "terms: wast is, wast, rust"
+            },
+            {
+              "to": "items/Cartographer's Astrolabe.md#cartographers-astrolabe/overview",
+              "score": 0.225,
+              "strategy": "graph-native",
+              "reason": "terms: pre, overview, pre shatter"
+            }
+          ]
+        }
+      }
+    },
+    "The Saltmarsh.md": {
+      "hash": "c9f1aa37d19b",
+      "sections": {
+        "the-saltmarsh": {
+          "hash": "aec9090532e1",
+          "links": [
+            {
+              "to": "npcs/major/General Corvus Blackthorn.md",
+              "score": 0.449,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Ironspire.md, Khaz-Durel.md)"
+            },
+            {
+              "to": "bestiary/Obsidian Golem.md",
+              "score": 0.383,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Drowned Leviathan.md, Saltmarsh Wraith.md)"
+            }
+          ]
+        },
+        "the-saltmarsh/dangers-rumors": {
+          "hash": "b1c64c105873",
+          "links": [
+            {
+              "to": "bestiary/Drowned Leviathan.md#drowned-leviathan",
+              "score": 0.684,
+              "strategy": "graph-native",
+              "reason": "mentions 'Drowned Leviathan'; terms: leviathan, drown, drown leviathan"
+            },
+            {
+              "to": "locations/Khaz-Durel.md#khaz-durel/dangers-rumors",
+              "score": 0.67,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dangers & Rumors'; terms: dang, rumor, dang rumor"
+            },
+            {
+              "to": "locations/Sunken Library of Vaeloria.md#sunken-library-of-vaeloria/dangers-rumors",
+              "score": 0.66,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dangers & Rumors'; terms: dang, rumor, dang rumor"
+            },
+            {
+              "to": "locations/Ironspire.md#ironspire/dangers-rumors",
+              "score": 0.65,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dangers & Rumors'; terms: dang, rumor, dang rumor"
+            },
+            {
+              "to": "locations/Whispering Pines.md#whispering-pines/dangers-rumors",
+              "score": 0.645,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dangers & Rumors'; terms: dang, rumor, dang rumor"
+            }
+          ]
+        },
+        "the-saltmarsh/gm-notes": {
+          "hash": "aac2dfcbc36a",
+          "links": [
+            {
+              "to": "missions/Tides of the Drowned Sovereign.md#tides-of-the-drowned-sovereign/secrets-gm-notes",
+              "score": 0.216,
+              "strategy": "graph-native",
+              "reason": "terms: gm, note, ever"
+            },
+            {
+              "to": "items/Ward-Bell of Saint Caelia.md#ward-bell-of-saint-caelia/history-provenance",
+              "score": 0.215,
+              "strategy": "graph-native",
+              "reason": "terms: restles, spirit, restles spirit"
+            },
+            {
+              "to": "sessions/Session 12 - The Sunken Library.md#session-12-the-sunken-library/secrets-gm-notes",
+              "score": 0.201,
+              "strategy": "graph-native",
+              "reason": "terms: eeri, gm, note"
+            }
+          ]
+        },
+        "the-saltmarsh/key-residents-factions": {
+          "hash": "5ac3966fb20f",
+          "links": [
+            {
+              "to": "locations/The Rust Wastes.md#the-rust-wastes/key-residents-factions",
+              "score": 0.787,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Residents & Factions'; terms: resident, faction, key"
+            },
+            {
+              "to": "locations/Whispering Pines.md#whispering-pines/key-residents-factions",
+              "score": 0.784,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Residents & Factions'; terms: resident, faction, key"
+            },
+            {
+              "to": "locations/Sunken Library of Vaeloria.md#sunken-library-of-vaeloria/key-residents-factions",
+              "score": 0.778,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Residents & Factions'; terms: resident, faction, key"
+            },
+            {
+              "to": "locations/Khaz-Durel.md#khaz-durel/key-residents-factions",
+              "score": 0.774,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Residents & Factions'; terms: resident, faction, key"
+            },
+            {
+              "to": "locations/Abbey of Saint Caelia.md#abbey-of-saint-caelia/key-residents-factions",
+              "score": 0.772,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Residents & Factions'; terms: resident, faction, key"
+            }
+          ]
+        },
+        "the-saltmarsh/notable-landmarks": {
+          "hash": "3733eaca4e2e",
+          "links": [
+            {
+              "to": "locations/The Rust Wastes.md#the-rust-wastes/notable-landmarks",
+              "score": 0.742,
+              "strategy": "graph-native",
+              "reason": "mentions 'Notable Landmarks'; terms: landmark, notabl, hull"
+            },
+            {
+              "to": "locations/Abbey of Saint Caelia.md#abbey-of-saint-caelia/notable-landmarks",
+              "score": 0.642,
+              "strategy": "graph-native",
+              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, spect"
+            },
+            {
+              "to": "locations/Highcrown.md#highcrown/notable-landmarks",
+              "score": 0.642,
+              "strategy": "graph-native",
+              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, land"
+            },
+            {
+              "to": "locations/Sunken Library of Vaeloria.md#sunken-library-of-vaeloria/notable-landmarks",
+              "score": 0.623,
+              "strategy": "graph-native",
+              "reason": "mentions 'Notable Landmarks'; terms: landmark, notabl, tide"
+            },
+            {
+              "to": "locations/Weeping Fen.md#weeping-fen/notable-landmarks",
+              "score": 0.62,
+              "strategy": "graph-native",
+              "reason": "mentions 'Notable Landmarks'; terms: landmark, notabl, notabl landmark"
+            }
+          ]
+        },
+        "the-saltmarsh/overview": {
+          "hash": "15c1f7a5e2ca",
+          "links": [
+            {
+              "to": "history/The Shattering of Vaeloria.md#the-shattering-of-vaeloria/key-events",
+              "score": 0.241,
+              "strategy": "graph-native",
+              "reason": "terms: vast, swallow, desolat"
+            },
+            {
+              "to": "bestiary/Saltmarsh Wraith.md#saltmarsh-wraith/overview",
+              "score": 0.222,
+              "strategy": "graph-native",
+              "reason": "terms: tidal, overview, saltmarsh"
+            },
+            {
+              "to": "locations/The Rust Wastes.md#the-rust-wastes/overview",
+              "score": 0.204,
+              "strategy": "graph-native",
+              "reason": "terms: vast, overview, is vast"
+            },
+            {
+              "to": "history/Founding of Duskport.md#founding-of-duskport/key-events",
+              "score": 0.203,
+              "strategy": "graph-native",
+              "reason": "terms: hundred, desolat, hundred of"
+            }
+          ]
+        }
+      }
+    },
+    "Weeping Fen.md": {
+      "hash": "d3a5969ac571",
+      "sections": {
+        "weeping-fen": {
+          "hash": "3eb0d5e5e0c6",
+          "links": [
+            {
+              "to": "players/Party Roster.md",
+              "score": 0.74,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: README.md, Circle of the Fen.md)"
+            },
+            {
+              "to": "sessions/Session 03 - Into the Weeping Fen.md#session-03-into-the-weeping-fen",
+              "score": 0.699,
+              "strategy": "graph-native",
+              "reason": "terms: weep, fen, weep fen"
+            },
+            {
+              "to": "npcs/major/General Corvus Blackthorn.md",
+              "score": 0.677,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: The Obsidian Synod.md, Ironspire.md)"
+            },
+            {
+              "to": "sessions/Session 03 - Into the Weeping Fen.md#session-03-into-the-weeping-fen/overview",
+              "score": 0.494,
+              "strategy": "graph-native",
+              "reason": "terms: weep, fen, weep fen"
+            },
+            {
+              "to": "missions/The Ashen Blight.md#the-ashen-blight/details",
+              "score": 0.343,
+              "strategy": "graph-native",
+              "reason": "terms: fen, weep, weep fen"
+            }
+          ]
+        },
+        "weeping-fen/dangers-rumors": {
+          "hash": "aee1daf17ef3",
+          "links": [
+            {
+              "to": "locations/Whispering Pines.md#whispering-pines/dangers-rumors",
+              "score": 0.682,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dangers & Rumors'; terms: dang, rumor, stalk"
+            },
+            {
+              "to": "locations/Ironspire.md#ironspire/dangers-rumors",
+              "score": 0.657,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dangers & Rumors'; terms: dang, rumor, travel"
+            },
+            {
+              "to": "locations/Khaz-Durel.md#khaz-durel/dangers-rumors",
+              "score": 0.646,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dangers & Rumors'; terms: dang, rumor, dang rumor"
+            },
+            {
+              "to": "locations/The Rust Wastes.md#the-rust-wastes/dangers-rumors",
+              "score": 0.643,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dangers & Rumors'; terms: dang, rumor, travel"
+            },
+            {
+              "to": "locations/Duskport.md#duskport/dangers-rumors",
+              "score": 0.642,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dangers & Rumors'; terms: dang, rumor, beneath"
+            }
+          ]
+        },
+        "weeping-fen/gm-notes": {
+          "hash": "49e40ee856cf",
+          "links": [
+            {
+              "to": "locations/Whispering Pines.md#whispering-pines/gm-notes",
+              "score": 0.285,
+              "strategy": "graph-native",
+              "reason": "terms: wilder, note, gm"
+            },
+            {
+              "to": "missions/Main Quest - The Sunken Crown.md#main-quest-the-sunken-crown/secrets-gm-notes",
+              "score": 0.227,
+              "strategy": "graph-native",
+              "reason": "terms: note, gm, wear"
+            },
+            {
+              "to": "sessions/Session 16 - The Obsidian Banquet.md#session-16-the-obsidian-banquet/secrets-gm-notes",
+              "score": 0.216,
+              "strategy": "graph-native",
+              "reason": "terms: gm, note, wear"
+            }
+          ]
+        },
+        "weeping-fen/key-residents-factions": {
+          "hash": "42db76f75940",
+          "links": [
+            {
+              "to": "locations/Sunken Library of Vaeloria.md#sunken-library-of-vaeloria/key-residents-factions",
+              "score": 0.78,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Residents & Factions'; terms: resident, faction, key"
+            },
+            {
+              "to": "locations/Khaz-Durel.md#khaz-durel/key-residents-factions",
+              "score": 0.775,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Residents & Factions'; terms: resident, faction, key"
+            },
+            {
+              "to": "locations/Abbey of Saint Caelia.md#abbey-of-saint-caelia/key-residents-factions",
+              "score": 0.774,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Residents & Factions'; terms: resident, faction, key"
+            },
+            {
+              "to": "locations/Highcrown.md#highcrown/key-residents-factions",
+              "score": 0.774,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Residents & Factions'; terms: resident, faction, key"
+            },
+            {
+              "to": "locations/The Saltmarsh.md#the-saltmarsh/key-residents-factions",
+              "score": 0.769,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Residents & Factions'; terms: resident, faction, key"
+            }
+          ]
+        },
+        "weeping-fen/notable-landmarks": {
+          "hash": "124c0aa63cbf",
+          "links": [
+            {
+              "to": "locations/Whispering Pines.md#whispering-pines/notable-landmarks",
+              "score": 0.735,
+              "strategy": "graph-native",
+              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, ring"
+            },
+            {
+              "to": "locations/Sunken Library of Vaeloria.md#sunken-library-of-vaeloria/notable-landmarks",
+              "score": 0.621,
+              "strategy": "graph-native",
+              "reason": "mentions 'Notable Landmarks'; terms: landmark, notabl, notabl landmark"
+            },
+            {
+              "to": "locations/The Saltmarsh.md#the-saltmarsh/notable-landmarks",
+              "score": 0.621,
+              "strategy": "graph-native",
+              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, notabl landmark"
+            },
+            {
+              "to": "locations/Khaz-Durel.md#khaz-durel/notable-landmarks",
+              "score": 0.618,
+              "strategy": "graph-native",
+              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, notabl landmark"
+            },
+            {
+              "to": "npcs/minor/Old Mags.md#old-mags",
+              "score": 0.617,
+              "strategy": "graph-native",
+              "reason": "mentions 'Old Mags'; terms: mags, old, old mags"
+            }
+          ]
+        },
+        "weeping-fen/overview": {
+          "hash": "94a5256f70d9",
+          "links": [
+            {
+              "to": "factions/Circle of the Fen.md#circle-of-the-fen/overview",
+              "score": 0.482,
+              "strategy": "graph-native",
+              "reason": "terms: fen, circl, overview"
+            },
+            {
+              "to": "factions/Circle of the Fen.md#circle-of-the-fen",
+              "score": 0.437,
+              "strategy": "graph-native",
+              "reason": "terms: circl, fen, circl of"
+            },
+            {
+              "to": "players/Orin Mossback.md#orin-mossback/overview",
+              "score": 0.436,
+              "strategy": "graph-native",
+              "reason": "terms: willow, overview, circl"
+            },
+            {
+              "to": "npcs/minor/Old Mags.md#old-mags/connections-hooks",
+              "score": 0.382,
+              "strategy": "graph-native",
+              "reason": "terms: fen, fen is, circl"
+            },
+            {
+              "to": "sessions/Session 19 - March on Ironspire.md#session-19-march-on-ironspire/overview",
+              "score": 0.358,
+              "strategy": "graph-native",
+              "reason": "terms: overview, circl, of circl"
+            }
+          ]
+        }
+      }
+    },
+    "Whispering Pines.md": {
+      "hash": "b56e211ca061",
+      "sections": {
+        "whispering-pines": {
+          "hash": "e7eb16a03d7e",
+          "links": [
+            {
+              "to": "sessions/Session 07 - Ambush at Whispering Pines.md#session-07-ambush-at-whispering-pines",
+              "score": 0.702,
+              "strategy": "graph-native",
+              "reason": "terms: pine, whisper, whisper pine"
+            },
+            {
+              "to": "sessions/Session 07 - Ambush at Whispering Pines.md#session-07-ambush-at-whispering-pines/overview",
+              "score": 0.576,
+              "strategy": "graph-native",
+              "reason": "terms: pine, whisper, whisper pine"
+            },
+            {
+              "to": "factions/Ironspire Garrison.md",
+              "score": 0.567,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: The Silver Lanterns.md, Ironspire.md)"
+            },
+            {
+              "to": "npcs/major/General Corvus Blackthorn.md",
+              "score": 0.444,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: The Silver Lanterns.md, Ironspire.md)"
+            },
+            {
+              "to": "sessions/Session 07 - Ambush at Whispering Pines.md#session-07-ambush-at-whispering-pines/summary",
+              "score": 0.365,
+              "strategy": "graph-native",
+              "reason": "terms: pine, whisper, whisper pine"
+            }
+          ]
+        },
+        "whispering-pines/dangers-rumors": {
+          "hash": "c2a1f82a83b5",
+          "links": [
+            {
+              "to": "locations/Khaz-Durel.md#khaz-durel/dangers-rumors",
+              "score": 0.805,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dangers & Rumors'; terms: dang, rumor, shift"
+            },
+            {
+              "to": "locations/The Rust Wastes.md#the-rust-wastes/dangers-rumors",
+              "score": 0.689,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dangers & Rumors'; terms: dang, rumor, rust"
+            },
+            {
+              "to": "locations/Weeping Fen.md#weeping-fen/dangers-rumors",
+              "score": 0.683,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dangers & Rumors'; terms: dang, rumor, stalk"
+            },
+            {
+              "to": "locations/Ironspire.md#ironspire/dangers-rumors",
+              "score": 0.67,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dangers & Rumors'; terms: dang, rumor, travel"
+            },
+            {
+              "to": "locations/Highcrown.md#highcrown/dangers-rumors",
+              "score": 0.654,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dangers & Rumors'; terms: dang, rumor, lead"
+            }
+          ]
+        },
+        "whispering-pines/gm-notes": {
+          "hash": "a06f6d9c594c",
+          "links": [
+            {
+              "to": "locations/Weeping Fen.md#weeping-fen/gm-notes",
+              "score": 0.294,
+              "strategy": "graph-native",
+              "reason": "terms: wilder, gm, note"
+            },
+            {
+              "to": "npcs/major/Whisper the Crow.md#whisper-the-crow/secrets-gm-notes",
+              "score": 0.282,
+              "strategy": "graph-native",
+              "reason": "terms: note, gm, whisper"
+            },
+            {
+              "to": "locations/The Rust Wastes.md#the-rust-wastes/gm-notes",
+              "score": 0.256,
+              "strategy": "graph-native",
+              "reason": "terms: encount, gm, note"
+            },
+            {
+              "to": "sessions/Session 07 - Ambush at Whispering Pines.md#session-07-ambush-at-whispering-pines",
+              "score": 0.249,
+              "strategy": "graph-native",
+              "reason": "terms: pine, whisper, whisper pine"
+            },
+            {
+              "to": "sessions/Session 07 - Ambush at Whispering Pines.md#session-07-ambush-at-whispering-pines/overview",
+              "score": 0.217,
+              "strategy": "graph-native",
+              "reason": "terms: pine, whisper, whisper pine"
+            }
+          ]
+        },
+        "whispering-pines/key-residents-factions": {
+          "hash": "5218f315ef9b",
+          "links": [
+            {
+              "to": "locations/Sunken Library of Vaeloria.md#sunken-library-of-vaeloria/key-residents-factions",
+              "score": 0.905,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Residents & Factions'; terms: resident, faction, key"
+            },
+            {
+              "to": "locations/Khaz-Durel.md#khaz-durel/key-residents-factions",
+              "score": 0.865,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Residents & Factions'; terms: resident, faction, key"
+            },
+            {
+              "to": "locations/Highcrown.md#highcrown/key-residents-factions",
+              "score": 0.862,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Residents & Factions'; terms: resident, faction, key"
+            },
+            {
+              "to": "locations/Ironspire.md#ironspire/key-residents-factions",
+              "score": 0.828,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Residents & Factions'; terms: resident, faction, key"
+            },
+            {
+              "to": "locations/The Saltmarsh.md#the-saltmarsh/key-residents-factions",
+              "score": 0.786,
+              "strategy": "graph-native",
+              "reason": "mentions 'Key Residents & Factions'; terms: resident, faction, key"
+            }
+          ]
+        },
+        "whispering-pines/notable-landmarks": {
+          "hash": "ed03ca248ed7",
+          "links": [
+            {
+              "to": "locations/Weeping Fen.md#weeping-fen/notable-landmarks",
+              "score": 0.736,
+              "strategy": "graph-native",
+              "reason": "mentions 'Notable Landmarks'; terms: landmark, notabl, ring"
+            },
+            {
+              "to": "locations/Khaz-Durel.md#khaz-durel/notable-landmarks",
+              "score": 0.623,
+              "strategy": "graph-native",
+              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, against"
+            },
+            {
+              "to": "locations/Sunken Library of Vaeloria.md#sunken-library-of-vaeloria/notable-landmarks",
+              "score": 0.62,
+              "strategy": "graph-native",
+              "reason": "mentions 'Notable Landmarks'; terms: landmark, notabl, notabl landmark"
+            },
+            {
+              "to": "locations/Ironspire.md#ironspire/notable-landmarks",
+              "score": 0.615,
+              "strategy": "graph-native",
+              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, notabl landmark"
+            },
+            {
+              "to": "locations/Abbey of Saint Caelia.md#abbey-of-saint-caelia/notable-landmarks",
+              "score": 0.614,
+              "strategy": "graph-native",
+              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, notabl landmark"
+            }
+          ]
+        },
+        "whispering-pines/overview": {
+          "hash": "65f63629b04a",
+          "links": [
+            {
+              "to": "sessions/Session 07 - Ambush at Whispering Pines.md#session-07-ambush-at-whispering-pines/summary",
+              "score": 0.308,
+              "strategy": "graph-native",
+              "reason": "terms: evergreen, wind, pine"
+            },
+            {
+              "to": "sessions/Session 07 - Ambush at Whispering Pines.md#session-07-ambush-at-whispering-pines/overview",
+              "score": 0.247,
+              "strategy": "graph-native",
+              "reason": "terms: pine, overview, whisper"
+            },
+            {
+              "to": "locations/Weeping Fen.md#weeping-fen/overview",
+              "score": 0.225,
+              "strategy": "graph-native",
+              "reason": "terms: characteriz, overview, characteriz by"
+            },
+            {
+              "to": "npcs/major/Whisper the Crow.md#whisper-the-crow/overview",
+              "score": 0.223,
+              "strategy": "graph-native",
+              "reason": "terms: whisper, overview, overview whisper"
+            },
+            {
+              "to": "sessions/Session 07 - Ambush at Whispering Pines.md#session-07-ambush-at-whispering-pines",
+              "score": 0.223,
+              "strategy": "graph-native",
+              "reason": "terms: pine, whisper, whisper pine"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

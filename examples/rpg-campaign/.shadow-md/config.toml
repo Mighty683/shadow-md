@@ -1,0 +1,12 @@
+strategy = "lexical"
+embeddings = false
+embedding_model = "paraphrase-ml-minilm-q"
+max_links_per_section = 5
+min_link_score = 0.2
+cross_folder_bonus = 1.25
+ignore_dirs = [
+    ".git",
+    ".shadow-md",
+    "node_modules",
+    "target",
+]

@@ -1,0 +1,1990 @@
+{
+  "version": 1,
+  "files": {
+    "Alchemical Blight Vial.md": {
+      "hash": "ce1b372a8cd1",
+      "sections": {
+        "alchemical-blight-vial": {
+          "hash": "ef85a224a98e",
+          "links": [
+            {
+              "to": "items/The Sunken Crown.md",
+              "score": 0.818,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Ashbrand.md, Cartographer's Astrolabe.md)"
+            },
+            {
+              "to": "npcs/major/Archon Malakor.md",
+              "score": 0.797,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Ashbrand.md, Obsidian Signet.md)"
+            },
+            {
+              "to": "sessions/Session 04 - The Abbey of Saint Caelia.md#session-04-the-abbey-of-saint-caelia/overview",
+              "score": 0.479,
+              "strategy": "graph-native",
+              "reason": "terms: vial, alchemical, blight"
+            },
+            {
+              "to": "sessions/Session 04 - The Abbey of Saint Caelia.md#session-04-the-abbey-of-saint-caelia/loot-clues",
+              "score": 0.406,
+              "strategy": "graph-native",
+              "reason": "terms: vial, alchemical, blight"
+            },
+            {
+              "to": "Campaign Bible.md#campaign-bible/gm-running-notes",
+              "score": 0.405,
+              "strategy": "graph-native",
+              "reason": "terms: vial, alchemical, blight"
+            }
+          ]
+        },
+        "alchemical-blight-vial/current-owner-location": {
+          "hash": "ac19be128f79",
+          "links": [
+            {
+              "to": "items/Ashbrand.md#ashbrand/current-owner-location",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Current Owner & Location'; terms: owner, current, location"
+            },
+            {
+              "to": "items/Cartographer's Astrolabe.md#cartographers-astrolabe/current-owner-location",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Current Owner & Location'; terms: owner, current, location"
+            },
+            {
+              "to": "items/Obsidian Signet.md#obsidian-signet/current-owner-location",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Current Owner & Location'; terms: owner, current, location"
+            },
+            {
+              "to": "items/Porcelain Mask of Vespera.md#porcelain-mask-of-vespera/current-owner-location",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Current Owner & Location'; terms: owner, current, location"
+            },
+            {
+              "to": "items/Staff of the Weeping Willow.md#staff-of-the-weeping-willow/current-owner-location",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Current Owner & Location'; terms: owner, current, location"
+            }
+          ]
+        },
+        "alchemical-blight-vial/gm-secrets-notes": {
+          "hash": "7590fff06888",
+          "links": [
+            {
+              "to": "items/Staff of the Weeping Willow.md#staff-of-the-weeping-willow/gm-secrets-notes",
+              "score": 0.309,
+              "strategy": "graph-native",
+              "reason": "terms: note, gm, secret"
+            },
+            {
+              "to": "items/Sunstone Shard.md#sunstone-shard/gm-secrets-notes",
+              "score": 0.298,
+              "strategy": "graph-native",
+              "reason": "terms: gm, note, secret"
+            },
+            {
+              "to": "items/Cartographer's Astrolabe.md#cartographers-astrolabe/gm-secrets-notes",
+              "score": 0.29,
+              "strategy": "graph-native",
+              "reason": "terms: note, gm, secret"
+            },
+            {
+              "to": "items/Ward-Bell of Saint Caelia.md#ward-bell-of-saint-caelia/gm-secrets-notes",
+              "score": 0.29,
+              "strategy": "graph-native",
+              "reason": "terms: note, gm, secret"
+            },
+            {
+              "to": "items/Ashbrand.md#ashbrand/gm-secrets-notes",
+              "score": 0.286,
+              "strategy": "graph-native",
+              "reason": "terms: gm, note, secret"
+            }
+          ]
+        },
+        "alchemical-blight-vial/history-provenance": {
+          "hash": "4af8c7a46a1b",
+          "links": [
+            {
+              "to": "items/Porcelain Mask of Vespera.md#porcelain-mask-of-vespera/history-provenance",
+              "score": 0.776,
+              "strategy": "graph-native",
+              "reason": "mentions 'History & Provenance'; terms: provenanc, histor, histor provenanc"
+            },
+            {
+              "to": "items/Sunstone Shard.md#sunstone-shard/history-provenance",
+              "score": 0.739,
+              "strategy": "graph-native",
+              "reason": "mentions 'History & Provenance'; terms: provenanc, histor, against"
+            },
+            {
+              "to": "npcs/minor/Alchemist Zephyr.md#alchemist-zephyr",
+              "score": 0.735,
+              "strategy": "graph-native",
+              "reason": "mentions 'Alchemist Zephyr'; terms: zephyr, alchemist, alchemist zephyr"
+            },
+            {
+              "to": "items/Obsidian Signet.md#obsidian-signet/history-provenance",
+              "score": 0.73,
+              "strategy": "graph-native",
+              "reason": "mentions 'History & Provenance'; terms: provenanc, histor, histor provenanc"
+            },
+            {
+              "to": "items/Ward-Bell of Saint Caelia.md#ward-bell-of-saint-caelia/history-provenance",
+              "score": 0.716,
+              "strategy": "graph-native",
+              "reason": "mentions 'History & Provenance'; terms: provenanc, histor, histor provenanc"
+            }
+          ]
+        },
+        "alchemical-blight-vial/mechanical-properties": {
+          "hash": "bd1f395f5a9a",
+          "links": [
+            {
+              "to": "items/Ashbrand.md#ashbrand/mechanical-properties",
+              "score": 0.748,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mechanical Properties'; terms: propert, mechanical, corruption"
+            },
+            {
+              "to": "items/Obsidian Signet.md#obsidian-signet/mechanical-properties",
+              "score": 0.623,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mechanical Properties'; terms: propert, mechanical, mechanical propert"
+            },
+            {
+              "to": "items/Sunstone Shard.md#sunstone-shard/mechanical-properties",
+              "score": 0.62,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mechanical Properties'; terms: propert, mechanical, be"
+            },
+            {
+              "to": "items/Cartographer's Astrolabe.md#cartographers-astrolabe/mechanical-properties",
+              "score": 0.608,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mechanical Properties'; terms: propert, mechanical, it"
+            },
+            {
+              "to": "items/Ward-Bell of Saint Caelia.md#ward-bell-of-saint-caelia/mechanical-properties",
+              "score": 0.608,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mechanical Properties'; terms: propert, mechanical, blight"
+            }
+          ]
+        },
+        "alchemical-blight-vial/overview": {
+          "hash": "f4b9e4a9a081"
+        }
+      }
+    },
+    "Ashbrand.md": {
+      "hash": "1b108a442db3",
+      "sections": {
+        "ashbrand": {
+          "hash": "9adbcfa8a23f",
+          "links": [
+            {
+              "to": "Rumors and Hooks.md",
+              "score": 0.433,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Cartographer's Astrolabe.md, Sunstone Shard.md)"
+            },
+            {
+              "to": "npcs/major/Vespera Noctis.md",
+              "score": 0.349,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Cartographer's Astrolabe.md, Porcelain Mask of Vespera.md)"
+            }
+          ]
+        },
+        "ashbrand/current-owner-location": {
+          "hash": "b03baedf0c18",
+          "links": [
+            {
+              "to": "items/Alchemical Blight Vial.md#alchemical-blight-vial/current-owner-location",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Current Owner & Location'; terms: owner, current, location"
+            },
+            {
+              "to": "items/Cartographer's Astrolabe.md#cartographers-astrolabe/current-owner-location",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Current Owner & Location'; terms: owner, current, location"
+            },
+            {
+              "to": "items/Obsidian Signet.md#obsidian-signet/current-owner-location",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Current Owner & Location'; terms: owner, current, location"
+            },
+            {
+              "to": "items/Porcelain Mask of Vespera.md#porcelain-mask-of-vespera/current-owner-location",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Current Owner & Location'; terms: owner, current, location"
+            },
+            {
+              "to": "items/Staff of the Weeping Willow.md#staff-of-the-weeping-willow/current-owner-location",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Current Owner & Location'; terms: owner, current, location"
+            }
+          ]
+        },
+        "ashbrand/gm-secrets-notes": {
+          "hash": "afe510e15148",
+          "links": [
+            {
+              "to": "npcs/major/Archon Malakor.md#archon-malakor",
+              "score": 0.596,
+              "strategy": "graph-native",
+              "reason": "mentions 'Archon Malakor'; terms: malakor, archon, archon malakor"
+            },
+            {
+              "to": "items/Staff of the Weeping Willow.md#staff-of-the-weeping-willow/gm-secrets-notes",
+              "score": 0.416,
+              "strategy": "graph-native",
+              "reason": "terms: brought, note, gm"
+            },
+            {
+              "to": "sessions/Session 07 - Ambush at Whispering Pines.md#session-07-ambush-at-whispering-pines/key-events",
+              "score": 0.408,
+              "strategy": "graph-native",
+              "reason": "terms: inner, near, malakor inner"
+            },
+            {
+              "to": "items/Sunstone Shard.md#sunstone-shard/gm-secrets-notes",
+              "score": 0.388,
+              "strategy": "graph-native",
+              "reason": "terms: gm, note, secret"
+            },
+            {
+              "to": "missions/Relics of Saint Caelia.md#relics-of-saint-caelia/secrets-gm-notes",
+              "score": 0.368,
+              "strategy": "graph-native",
+              "reason": "terms: brought, gm, note"
+            }
+          ]
+        },
+        "ashbrand/history-provenance": {
+          "hash": "39c099b41078",
+          "links": [
+            {
+              "to": "items/Porcelain Mask of Vespera.md#porcelain-mask-of-vespera/history-provenance",
+              "score": 0.748,
+              "strategy": "graph-native",
+              "reason": "mentions 'History & Provenance'; terms: provenanc, histor, histor provenanc"
+            },
+            {
+              "to": "items/Sunstone Shard.md#sunstone-shard/history-provenance",
+              "score": 0.715,
+              "strategy": "graph-native",
+              "reason": "mentions 'History & Provenance'; terms: provenanc, histor, befor"
+            },
+            {
+              "to": "items/Obsidian Signet.md#obsidian-signet/history-provenance",
+              "score": 0.713,
+              "strategy": "graph-native",
+              "reason": "mentions 'History & Provenance'; terms: provenanc, histor, histor provenanc"
+            },
+            {
+              "to": "items/Staff of the Weeping Willow.md#staff-of-the-weeping-willow/history-provenance",
+              "score": 0.695,
+              "strategy": "graph-native",
+              "reason": "mentions 'History & Provenance'; terms: provenanc, histor, warden"
+            },
+            {
+              "to": "items/Alchemical Blight Vial.md#alchemical-blight-vial/history-provenance",
+              "score": 0.692,
+              "strategy": "graph-native",
+              "reason": "mentions 'History & Provenance'; terms: provenanc, histor, histor provenanc"
+            }
+          ]
+        },
+        "ashbrand/mechanical-properties": {
+          "hash": "c8b8641850d7",
+          "links": [
+            {
+              "to": "items/Ward-Bell of Saint Caelia.md#ward-bell-of-saint-caelia/mechanical-properties",
+              "score": 0.855,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mechanical Properties'; terms: propert, mechanical, feet"
+            },
+            {
+              "to": "items/Alchemical Blight Vial.md#alchemical-blight-vial/mechanical-properties",
+              "score": 0.751,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mechanical Properties'; terms: propert, mechanical, corruption"
+            },
+            {
+              "to": "items/Sunstone Shard.md#sunstone-shard/mechanical-properties",
+              "score": 0.616,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mechanical Properties'; terms: propert, mechanical, creatur"
+            },
+            {
+              "to": "items/The Sunken Crown.md#the-sunken-crown/mechanical-properties",
+              "score": 0.613,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mechanical Properties'; terms: propert, mechanical, radiant"
+            },
+            {
+              "to": "items/Obsidian Signet.md#obsidian-signet/mechanical-properties",
+              "score": 0.595,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mechanical Properties'; terms: propert, mechanical, mechanical propert"
+            }
+          ]
+        },
+        "ashbrand/overview": {
+          "hash": "de3864fcaa98",
+          "links": [
+            {
+              "to": "locations/The Rust Wastes.md#the-rust-wastes",
+              "score": 0.651,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Rust Wastes'; terms: wast, rust, rust wast"
+            },
+            {
+              "to": "missions/The Ashen Blight.md#the-ashen-blight",
+              "score": 0.624,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Ashen Blight'; terms: ashen, blight, ashen blight"
+            },
+            {
+              "to": "players/Kaelen Voss.md#kaelen-voss",
+              "score": 0.617,
+              "strategy": "graph-native",
+              "reason": "mentions 'Kaelen Voss'; terms: kaelen, voss, kaelen voss"
+            },
+            {
+              "to": "npcs/minor/Garrick the Bellfounder.md#garrick-the-bellfounder/secrets-gm-notes",
+              "score": 0.246,
+              "strategy": "graph-native",
+              "reason": "terms: by kaelen, kaelen, kaelen voss"
+            },
+            {
+              "to": "players/House Rules.md#house-rules/ashen-blight-corruption-clock",
+              "score": 0.228,
+              "strategy": "graph-native",
+              "reason": "terms: ashen, blight, wast"
+            }
+          ]
+        }
+      }
+    },
+    "Cartographer's Astrolabe.md": {
+      "hash": "dc99cb818c53",
+      "sections": {
+        "cartographers-astrolabe": {
+          "hash": "1fb0993b9f84",
+          "links": [
+            {
+              "to": "history/Treaty of the Saltmarsh.md",
+              "score": 0.819,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Timeline.md, Myth of the Three Moons.md)"
+            },
+            {
+              "to": "npcs/major/Archon Malakor.md",
+              "score": 0.697,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Ashbrand.md, Obsidian Signet.md)"
+            },
+            {
+              "to": "sessions/Session 06 - Ruins of Old Vaeloria.md#session-06-ruins-of-old-vaeloria/overview",
+              "score": 0.506,
+              "strategy": "graph-native",
+              "reason": "terms: astrolab, cartographer, cartographer astrolab"
+            },
+            {
+              "to": "sessions/Session 06 - Ruins of Old Vaeloria.md#session-06-ruins-of-old-vaeloria/summary",
+              "score": 0.401,
+              "strategy": "graph-native",
+              "reason": "terms: astrolab, cartographer, cartographer astrolab"
+            },
+            {
+              "to": "sessions/Session 06 - Ruins of Old Vaeloria.md#session-06-ruins-of-old-vaeloria/key-events",
+              "score": 0.395,
+              "strategy": "graph-native",
+              "reason": "terms: astrolab, cartographer, cartographer astrolab"
+            }
+          ]
+        },
+        "cartographers-astrolabe/current-owner-location": {
+          "hash": "d7a9a79c50aa",
+          "links": [
+            {
+              "to": "items/Alchemical Blight Vial.md#alchemical-blight-vial/current-owner-location",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Current Owner & Location'; terms: owner, current, location"
+            },
+            {
+              "to": "items/Ashbrand.md#ashbrand/current-owner-location",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Current Owner & Location'; terms: owner, current, location"
+            },
+            {
+              "to": "items/Obsidian Signet.md#obsidian-signet/current-owner-location",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Current Owner & Location'; terms: owner, current, location"
+            },
+            {
+              "to": "items/Porcelain Mask of Vespera.md#porcelain-mask-of-vespera/current-owner-location",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Current Owner & Location'; terms: owner, current, location"
+            },
+            {
+              "to": "items/Staff of the Weeping Willow.md#staff-of-the-weeping-willow/current-owner-location",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Current Owner & Location'; terms: owner, current, location"
+            }
+          ]
+        },
+        "cartographers-astrolabe/gm-secrets-notes": {
+          "hash": "fa1cbae92a33",
+          "links": [
+            {
+              "to": "history/Reign of King Aurelius IV.md#reign-of-king-aurelius-iv",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Reign of King Aurelius IV'; terms: reign, king, aureliu"
+            },
+            {
+              "to": "sessions/Session 13 - Echoes of the Shattering.md#session-13-echoes-of-the-shattering/secrets-gm-notes",
+              "score": 0.469,
+              "strategy": "graph-native",
+              "reason": "terms: note, gm, secret"
+            },
+            {
+              "to": "Campaign Bible.md#campaign-bible/central-conflict",
+              "score": 0.444,
+              "strategy": "graph-native",
+              "reason": "terms: begun, king, aureliu"
+            },
+            {
+              "to": "items/The Sunken Crown.md#the-sunken-crown/overview",
+              "score": 0.408,
+              "strategy": "graph-native",
+              "reason": "terms: reign, king, aureliu"
+            },
+            {
+              "to": "Timeline.md#timeline-of-vaeloria/before-the-eclipse-be",
+              "score": 0.38,
+              "strategy": "graph-native",
+              "reason": "terms: aureliu, king, iv"
+            }
+          ]
+        },
+        "cartographers-astrolabe/history-provenance": {
+          "hash": "76173ac6c6cb",
+          "links": [
+            {
+              "to": "items/Porcelain Mask of Vespera.md#porcelain-mask-of-vespera/history-provenance",
+              "score": 0.936,
+              "strategy": "graph-native",
+              "reason": "mentions 'History & Provenance'; terms: provenanc, histor, rank"
+            },
+            {
+              "to": "items/Obsidian Signet.md#obsidian-signet/history-provenance",
+              "score": 0.718,
+              "strategy": "graph-native",
+              "reason": "mentions 'History & Provenance'; terms: provenanc, histor, histor provenanc"
+            },
+            {
+              "to": "items/Alchemical Blight Vial.md#alchemical-blight-vial/history-provenance",
+              "score": 0.709,
+              "strategy": "graph-native",
+              "reason": "mentions 'History & Provenance'; terms: provenanc, histor, histor provenanc"
+            },
+            {
+              "to": "items/Sunstone Shard.md#sunstone-shard/history-provenance",
+              "score": 0.707,
+              "strategy": "graph-native",
+              "reason": "mentions 'History & Provenance'; terms: provenanc, histor, histor provenanc"
+            },
+            {
+              "to": "items/Ward-Bell of Saint Caelia.md#ward-bell-of-saint-caelia/history-provenance",
+              "score": 0.702,
+              "strategy": "graph-native",
+              "reason": "mentions 'History & Provenance'; terms: provenanc, histor, histor provenanc"
+            }
+          ]
+        },
+        "cartographers-astrolabe/mechanical-properties": {
+          "hash": "0b1b2bf7f5fa",
+          "links": [
+            {
+              "to": "items/Tidecaller Grimoire.md#tidecaller-grimoire/mechanical-properties",
+              "score": 0.666,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mechanical Properties'; terms: propert, mechanical, squall"
+            },
+            {
+              "to": "items/Obsidian Signet.md#obsidian-signet/mechanical-properties",
+              "score": 0.654,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mechanical Properties'; terms: propert, mechanical, grant"
+            },
+            {
+              "to": "items/The Sunken Crown.md#the-sunken-crown/mechanical-properties",
+              "score": 0.647,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mechanical Properties'; terms: propert, mechanical, check"
+            },
+            {
+              "to": "items/Porcelain Mask of Vespera.md#porcelain-mask-of-vespera/mechanical-properties",
+              "score": 0.621,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mechanical Properties'; terms: propert, mechanical, faint"
+            },
+            {
+              "to": "items/Sunstone Shard.md#sunstone-shard/mechanical-properties",
+              "score": 0.61,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mechanical Properties'; terms: propert, mechanical, grant"
+            }
+          ]
+        },
+        "cartographers-astrolabe/overview": {
+          "hash": "a1c29cead3e3",
+          "links": [
+            {
+              "to": "npcs/major/Vespera Noctis.md#vespera-noctis/personality-and-motivations",
+              "score": 0.336,
+              "strategy": "graph-native",
+              "reason": "terms: submerg, vaelorian, submerg vaelorian"
+            },
+            {
+              "to": "Rumors and Hooks.md#rumors-and-hooks/mountains-and-wastes",
+              "score": 0.316,
+              "strategy": "graph-native",
+              "reason": "terms: pre, bras, shatter bras"
+            },
+            {
+              "to": "players/Lyra Thorne.md#lyra-thorne/overview",
+              "score": 0.294,
+              "strategy": "graph-native",
+              "reason": "terms: intricat, bras, overview"
+            },
+            {
+              "to": "bestiary/Rust Hound.md#rust-hound/overview",
+              "score": 0.242,
+              "strategy": "graph-native",
+              "reason": "terms: pre, bras, overview"
+            },
+            {
+              "to": "locations/The Rust Wastes.md#the-rust-wastes/overview",
+              "score": 0.226,
+              "strategy": "graph-native",
+              "reason": "terms: pre, overview, pre shatter"
+            }
+          ]
+        }
+      }
+    },
+    "Obsidian Signet.md": {
+      "hash": "d321ec380b76",
+      "sections": {
+        "obsidian-signet": {
+          "hash": "b492425ac1ef",
+          "links": [
+            {
+              "to": "Campaign Bible.md",
+              "score": 0.558,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Obsidian Golem.md, Ironspire Garrison.md)"
+            },
+            {
+              "to": "locations/Weeping Fen.md",
+              "score": 0.381,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: The Obsidian Synod.md, Staff of the Weeping Willow.md)"
+            },
+            {
+              "to": "sessions/Session 07 - Ambush at Whispering Pines.md#session-07-ambush-at-whispering-pines/key-events",
+              "score": 0.348,
+              "strategy": "graph-native",
+              "reason": "terms: signet, obsidian, obsidian signet"
+            },
+            {
+              "to": "sessions/Session 07 - Ambush at Whispering Pines.md#session-07-ambush-at-whispering-pines/overview",
+              "score": 0.333,
+              "strategy": "graph-native",
+              "reason": "terms: signet, obsidian signet, obsidian"
+            },
+            {
+              "to": "npcs/major/Archon Malakor.md#archon-malakor/overview",
+              "score": 0.325,
+              "strategy": "graph-native",
+              "reason": "terms: signet, obsidian, obsidian signet"
+            }
+          ]
+        },
+        "obsidian-signet/current-owner-location": {
+          "hash": "c7f4d57ec85f",
+          "links": [
+            {
+              "to": "items/Alchemical Blight Vial.md#alchemical-blight-vial/current-owner-location",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Current Owner & Location'; terms: owner, current, location"
+            },
+            {
+              "to": "items/Ashbrand.md#ashbrand/current-owner-location",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Current Owner & Location'; terms: owner, current, location"
+            },
+            {
+              "to": "items/Cartographer's Astrolabe.md#cartographers-astrolabe/current-owner-location",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Current Owner & Location'; terms: owner, current, location"
+            },
+            {
+              "to": "items/Porcelain Mask of Vespera.md#porcelain-mask-of-vespera/current-owner-location",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Current Owner & Location'; terms: owner, current, location"
+            },
+            {
+              "to": "items/Staff of the Weeping Willow.md#staff-of-the-weeping-willow/current-owner-location",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Current Owner & Location'; terms: owner, current, location"
+            }
+          ]
+        },
+        "obsidian-signet/gm-secrets-notes": {
+          "hash": "e79d5ae497b4",
+          "links": [
+            {
+              "to": "items/Sunstone Shard.md#sunstone-shard/gm-secrets-notes",
+              "score": 0.394,
+              "strategy": "graph-native",
+              "reason": "terms: specific, gm, note"
+            },
+            {
+              "to": "items/Ward-Bell of Saint Caelia.md#ward-bell-of-saint-caelia/gm-secrets-notes",
+              "score": 0.297,
+              "strategy": "graph-native",
+              "reason": "terms: note, gm, secret"
+            },
+            {
+              "to": "items/Porcelain Mask of Vespera.md#porcelain-mask-of-vespera/gm-secrets-notes",
+              "score": 0.293,
+              "strategy": "graph-native",
+              "reason": "terms: note, gm, secret"
+            },
+            {
+              "to": "items/Cartographer's Astrolabe.md#cartographers-astrolabe/gm-secrets-notes",
+              "score": 0.289,
+              "strategy": "graph-native",
+              "reason": "terms: note, gm, secret"
+            },
+            {
+              "to": "items/Ashbrand.md#ashbrand/gm-secrets-notes",
+              "score": 0.286,
+              "strategy": "graph-native",
+              "reason": "terms: gm, note, secret"
+            }
+          ]
+        },
+        "obsidian-signet/history-provenance": {
+          "hash": "e939711fd0c2",
+          "links": [
+            {
+              "to": "items/Ward-Bell of Saint Caelia.md#ward-bell-of-saint-caelia/history-provenance",
+              "score": 0.8,
+              "strategy": "graph-native",
+              "reason": "mentions 'History & Provenance'; terms: provenanc, histor, direct"
+            },
+            {
+              "to": "items/Porcelain Mask of Vespera.md#porcelain-mask-of-vespera/history-provenance",
+              "score": 0.793,
+              "strategy": "graph-native",
+              "reason": "mentions 'History & Provenance'; terms: provenanc, histor, histor provenanc"
+            },
+            {
+              "to": "items/Sunstone Shard.md#sunstone-shard/history-provenance",
+              "score": 0.768,
+              "strategy": "graph-native",
+              "reason": "mentions 'History & Provenance'; terms: provenanc, histor, serv"
+            },
+            {
+              "to": "items/Alchemical Blight Vial.md#alchemical-blight-vial/history-provenance",
+              "score": 0.727,
+              "strategy": "graph-native",
+              "reason": "mentions 'History & Provenance'; terms: provenanc, histor, histor provenanc"
+            },
+            {
+              "to": "items/Staff of the Weeping Willow.md#staff-of-the-weeping-willow/history-provenance",
+              "score": 0.727,
+              "strategy": "graph-native",
+              "reason": "mentions 'History & Provenance'; terms: provenanc, histor, histor provenanc"
+            }
+          ]
+        },
+        "obsidian-signet/mechanical-properties": {
+          "hash": "57d1a9a7ef41",
+          "links": [
+            {
+              "to": "items/The Sunken Crown.md#the-sunken-crown/mechanical-properties",
+              "score": 0.708,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mechanical Properties'; terms: propert, mechanical, grant"
+            },
+            {
+              "to": "items/Porcelain Mask of Vespera.md#porcelain-mask-of-vespera/mechanical-properties",
+              "score": 0.684,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mechanical Properties'; terms: propert, mechanical, wearer"
+            },
+            {
+              "to": "items/Sunstone Shard.md#sunstone-shard/mechanical-properties",
+              "score": 0.655,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mechanical Properties'; terms: propert, mechanical, grant"
+            },
+            {
+              "to": "items/Cartographer's Astrolabe.md#cartographers-astrolabe/mechanical-properties",
+              "score": 0.654,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mechanical Properties'; terms: propert, mechanical, grant"
+            },
+            {
+              "to": "items/Ward-Bell of Saint Caelia.md#ward-bell-of-saint-caelia/mechanical-properties",
+              "score": 0.654,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mechanical Properties'; terms: propert, mechanical, minor"
+            }
+          ]
+        },
+        "obsidian-signet/overview": {
+          "hash": "1e40b7670e74",
+          "links": [
+            {
+              "to": "factions/Ironspire Garrison.md#ironspire-garrison",
+              "score": 0.683,
+              "strategy": "graph-native",
+              "reason": "mentions 'Ironspire Garrison'; terms: garrison, ironspir, ironspir garrison"
+            },
+            {
+              "to": "bestiary/Obsidian Golem.md#obsidian-golem/overview",
+              "score": 0.465,
+              "strategy": "graph-native",
+              "reason": "terms: jagg, volcanic, carv"
+            },
+            {
+              "to": "locations/Ironspire.md#ironspire/overview",
+              "score": 0.435,
+              "strategy": "graph-native",
+              "reason": "terms: fortres, jagg, volcanic"
+            },
+            {
+              "to": "npcs/major/General Corvus Blackthorn.md#general-corvus-blackthorn/appearance-demeanor",
+              "score": 0.309,
+              "strategy": "graph-native",
+              "reason": "terms: insigni, carv, insigni of"
+            },
+            {
+              "to": "history/Rise of the Obsidian Synod.md#rise-of-the-obsidian-synod/overview",
+              "score": 0.293,
+              "strategy": "graph-native",
+              "reason": "terms: volcanic, overview, heav"
+            }
+          ]
+        }
+      }
+    },
+    "Porcelain Mask of Vespera.md": {
+      "hash": "8608f9b1bb67",
+      "sections": {
+        "porcelain-mask-of-vespera": {
+          "hash": "bd984375af23",
+          "links": [
+            {
+              "to": "npcs/major/Archon Malakor.md",
+              "score": 0.829,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: The Obsidian Synod.md, Ashbrand.md)"
+            },
+            {
+              "to": "sessions/Session 08 - The Porcelain Mask.md#session-08-the-porcelain-mask/overview",
+              "score": 0.828,
+              "strategy": "graph-native",
+              "reason": "terms: porcelain, mask, vesper"
+            },
+            {
+              "to": "sessions/Session 08 - The Porcelain Mask.md#session-08-the-porcelain-mask",
+              "score": 0.809,
+              "strategy": "graph-native",
+              "reason": "terms: porcelain, mask, porcelain mask"
+            },
+            {
+              "to": "sessions/Session 08 - The Porcelain Mask.md#session-08-the-porcelain-mask/summary",
+              "score": 0.64,
+              "strategy": "graph-native",
+              "reason": "terms: porcelain, mask, vesper"
+            },
+            {
+              "to": "npcs/major/Vespera Noctis.md#vespera-noctis/role-and-appearance",
+              "score": 0.613,
+              "strategy": "graph-native",
+              "reason": "terms: mask, vesper, porcelain"
+            }
+          ]
+        },
+        "porcelain-mask-of-vespera/current-owner-location": {
+          "hash": "7aa37b1e522f",
+          "links": [
+            {
+              "to": "items/Alchemical Blight Vial.md#alchemical-blight-vial/current-owner-location",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Current Owner & Location'; terms: owner, current, location"
+            },
+            {
+              "to": "items/Ashbrand.md#ashbrand/current-owner-location",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Current Owner & Location'; terms: owner, current, location"
+            },
+            {
+              "to": "items/Cartographer's Astrolabe.md#cartographers-astrolabe/current-owner-location",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Current Owner & Location'; terms: owner, current, location"
+            },
+            {
+              "to": "items/Obsidian Signet.md#obsidian-signet/current-owner-location",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Current Owner & Location'; terms: owner, current, location"
+            },
+            {
+              "to": "items/Staff of the Weeping Willow.md#staff-of-the-weeping-willow/current-owner-location",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Current Owner & Location'; terms: owner, current, location"
+            }
+          ]
+        },
+        "porcelain-mask-of-vespera/gm-secrets-notes": {
+          "hash": "840f56494770",
+          "links": [
+            {
+              "to": "items/Staff of the Weeping Willow.md#staff-of-the-weeping-willow/gm-secrets-notes",
+              "score": 0.363,
+              "strategy": "graph-native",
+              "reason": "terms: brittl, note, gm"
+            },
+            {
+              "to": "factions/The Obsidian Synod.md#the-obsidian-synod/secrets-gm-notes",
+              "score": 0.337,
+              "strategy": "graph-native",
+              "reason": "terms: slowl, note, gm"
+            },
+            {
+              "to": "items/Obsidian Signet.md#obsidian-signet/gm-secrets-notes",
+              "score": 0.298,
+              "strategy": "graph-native",
+              "reason": "terms: gm, note, secret"
+            },
+            {
+              "to": "items/Sunstone Shard.md#sunstone-shard/gm-secrets-notes",
+              "score": 0.298,
+              "strategy": "graph-native",
+              "reason": "terms: gm, note, secret"
+            },
+            {
+              "to": "items/Cartographer's Astrolabe.md#cartographers-astrolabe/gm-secrets-notes",
+              "score": 0.29,
+              "strategy": "graph-native",
+              "reason": "terms: note, gm, secret"
+            }
+          ]
+        },
+        "porcelain-mask-of-vespera/history-provenance": {
+          "hash": "f5d65c8380d4",
+          "links": [
+            {
+              "to": "items/Cartographer's Astrolabe.md#cartographers-astrolabe/history-provenance",
+              "score": 0.95,
+              "strategy": "graph-native",
+              "reason": "mentions 'History & Provenance'; terms: provenanc, histor, rank"
+            },
+            {
+              "to": "items/Obsidian Signet.md#obsidian-signet/history-provenance",
+              "score": 0.808,
+              "strategy": "graph-native",
+              "reason": "mentions 'History & Provenance'; terms: provenanc, histor, histor provenanc"
+            },
+            {
+              "to": "items/Alchemical Blight Vial.md#alchemical-blight-vial/history-provenance",
+              "score": 0.787,
+              "strategy": "graph-native",
+              "reason": "mentions 'History & Provenance'; terms: provenanc, histor, histor provenanc"
+            },
+            {
+              "to": "items/Sunstone Shard.md#sunstone-shard/history-provenance",
+              "score": 0.784,
+              "strategy": "graph-native",
+              "reason": "mentions 'History & Provenance'; terms: provenanc, histor, histor provenanc"
+            },
+            {
+              "to": "items/Ward-Bell of Saint Caelia.md#ward-bell-of-saint-caelia/history-provenance",
+              "score": 0.777,
+              "strategy": "graph-native",
+              "reason": "mentions 'History & Provenance'; terms: provenanc, histor, histor provenanc"
+            }
+          ]
+        },
+        "porcelain-mask-of-vespera/mechanical-properties": {
+          "hash": "8ceedf614c04",
+          "links": [
+            {
+              "to": "items/The Sunken Crown.md#the-sunken-crown/mechanical-properties",
+              "score": 0.784,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mechanical Properties'; terms: propert, mechanical, wearer"
+            },
+            {
+              "to": "items/Obsidian Signet.md#obsidian-signet/mechanical-properties",
+              "score": 0.686,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mechanical Properties'; terms: propert, mechanical, wearer"
+            },
+            {
+              "to": "items/Cartographer's Astrolabe.md#cartographers-astrolabe/mechanical-properties",
+              "score": 0.622,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mechanical Properties'; terms: propert, mechanical, faint"
+            },
+            {
+              "to": "items/Sunstone Shard.md#sunstone-shard/mechanical-properties",
+              "score": 0.592,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mechanical Properties'; terms: propert, mechanical, grant"
+            },
+            {
+              "to": "items/Alchemical Blight Vial.md#alchemical-blight-vial/mechanical-properties",
+              "score": 0.579,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mechanical Properties'; terms: propert, mechanical, mechanical propert"
+            }
+          ]
+        },
+        "porcelain-mask-of-vespera/overview": {
+          "hash": "868638ea857b",
+          "links": [
+            {
+              "to": "npcs/major/Vespera Noctis.md#vespera-noctis/role-and-appearance",
+              "score": 0.372,
+              "strategy": "graph-native",
+              "reason": "terms: mask, whit, crack"
+            }
+          ]
+        }
+      }
+    },
+    "Staff of the Weeping Willow.md": {
+      "hash": "9aceccd12bc7",
+      "sections": {
+        "staff-of-the-weeping-willow": {
+          "hash": "fa7bf206827d",
+          "links": [
+            {
+              "to": "items/The Sunken Crown.md",
+              "score": 0.818,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Ashbrand.md, Cartographer's Astrolabe.md)"
+            },
+            {
+              "to": "players/Orin Mossback.md#orin-mossback/overview",
+              "score": 0.672,
+              "strategy": "graph-native",
+              "reason": "terms: willow, staff, weep"
+            },
+            {
+              "to": "missions/The Ashen Blight.md",
+              "score": 0.351,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Alchemical Blight Vial.md, Ashbrand.md)"
+            },
+            {
+              "to": "sessions/Session 03 - Into the Weeping Fen.md#session-03-into-the-weeping-fen/key-events",
+              "score": 0.253,
+              "strategy": "graph-native",
+              "reason": "terms: willow, weep, weep willow"
+            },
+            {
+              "to": "npcs/minor/Old Mags.md#old-mags/secrets-gm-notes",
+              "score": 0.241,
+              "strategy": "graph-native",
+              "reason": "terms: willow, weep, weep willow"
+            }
+          ]
+        },
+        "staff-of-the-weeping-willow/current-owner-location": {
+          "hash": "20f4c82c00ff",
+          "links": [
+            {
+              "to": "items/Alchemical Blight Vial.md#alchemical-blight-vial/current-owner-location",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Current Owner & Location'; terms: owner, current, location"
+            },
+            {
+              "to": "items/Ashbrand.md#ashbrand/current-owner-location",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Current Owner & Location'; terms: owner, current, location"
+            },
+            {
+              "to": "items/Cartographer's Astrolabe.md#cartographers-astrolabe/current-owner-location",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Current Owner & Location'; terms: owner, current, location"
+            },
+            {
+              "to": "items/Obsidian Signet.md#obsidian-signet/current-owner-location",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Current Owner & Location'; terms: owner, current, location"
+            },
+            {
+              "to": "items/Porcelain Mask of Vespera.md#porcelain-mask-of-vespera/current-owner-location",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Current Owner & Location'; terms: owner, current, location"
+            }
+          ]
+        },
+        "staff-of-the-weeping-willow/gm-secrets-notes": {
+          "hash": "4d4c4647d219",
+          "links": [
+            {
+              "to": "npcs/major/Archon Malakor.md#archon-malakor",
+              "score": 0.589,
+              "strategy": "graph-native",
+              "reason": "mentions 'Archon Malakor'; terms: malakor, archon, archon malakor"
+            },
+            {
+              "to": "items/Ashbrand.md#ashbrand/gm-secrets-notes",
+              "score": 0.424,
+              "strategy": "graph-native",
+              "reason": "terms: brought, gm, note"
+            },
+            {
+              "to": "items/Sunstone Shard.md#sunstone-shard/gm-secrets-notes",
+              "score": 0.383,
+              "strategy": "graph-native",
+              "reason": "terms: gm, note, secret"
+            },
+            {
+              "to": "items/Porcelain Mask of Vespera.md#porcelain-mask-of-vespera/gm-secrets-notes",
+              "score": 0.363,
+              "strategy": "graph-native",
+              "reason": "terms: brittl, note, gm"
+            },
+            {
+              "to": "items/Alchemical Blight Vial.md#alchemical-blight-vial/gm-secrets-notes",
+              "score": 0.324,
+              "strategy": "graph-native",
+              "reason": "terms: gm, note, secret"
+            }
+          ]
+        },
+        "staff-of-the-weeping-willow/history-provenance": {
+          "hash": "bedb1316b044",
+          "links": [
+            {
+              "to": "items/Porcelain Mask of Vespera.md#porcelain-mask-of-vespera/history-provenance",
+              "score": 0.756,
+              "strategy": "graph-native",
+              "reason": "mentions 'History & Provenance'; terms: provenanc, histor, histor provenanc"
+            },
+            {
+              "to": "items/Ward-Bell of Saint Caelia.md#ward-bell-of-saint-caelia/history-provenance",
+              "score": 0.743,
+              "strategy": "graph-native",
+              "reason": "mentions 'History & Provenance'; terms: provenanc, histor, swamp"
+            },
+            {
+              "to": "items/Obsidian Signet.md#obsidian-signet/history-provenance",
+              "score": 0.736,
+              "strategy": "graph-native",
+              "reason": "mentions 'History & Provenance'; terms: provenanc, histor, histor provenanc"
+            },
+            {
+              "to": "items/Sunstone Shard.md#sunstone-shard/history-provenance",
+              "score": 0.709,
+              "strategy": "graph-native",
+              "reason": "mentions 'History & Provenance'; terms: provenanc, histor, histor provenanc"
+            },
+            {
+              "to": "items/Alchemical Blight Vial.md#alchemical-blight-vial/history-provenance",
+              "score": 0.706,
+              "strategy": "graph-native",
+              "reason": "mentions 'History & Provenance'; terms: provenanc, histor, histor provenanc"
+            }
+          ]
+        },
+        "staff-of-the-weeping-willow/mechanical-properties": {
+          "hash": "e7c3872b47c7",
+          "links": [
+            {
+              "to": "items/Tidecaller Grimoire.md#tidecaller-grimoire/mechanical-properties",
+              "score": 0.643,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mechanical Properties'; terms: propert, mechanical, bearer"
+            },
+            {
+              "to": "items/Obsidian Signet.md#obsidian-signet/mechanical-properties",
+              "score": 0.634,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mechanical Properties'; terms: propert, mechanical, minor"
+            },
+            {
+              "to": "items/Ward-Bell of Saint Caelia.md#ward-bell-of-saint-caelia/mechanical-properties",
+              "score": 0.607,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mechanical Properties'; terms: propert, mechanical, minor"
+            },
+            {
+              "to": "items/Alchemical Blight Vial.md#alchemical-blight-vial/mechanical-properties",
+              "score": 0.597,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mechanical Properties'; terms: propert, mechanical, mechanical propert"
+            },
+            {
+              "to": "items/Sunstone Shard.md#sunstone-shard/mechanical-properties",
+              "score": 0.595,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mechanical Properties'; terms: propert, mechanical, mechanical propert"
+            }
+          ]
+        },
+        "staff-of-the-weeping-willow/overview": {
+          "hash": "5d6de07caf55",
+          "links": [
+            {
+              "to": "locations/Weeping Fen.md#weeping-fen",
+              "score": 0.637,
+              "strategy": "graph-native",
+              "reason": "mentions 'Weeping Fen'; terms: weep, fen, weep fen"
+            },
+            {
+              "to": "npcs/minor/Old Mags.md#old-mags/overview",
+              "score": 0.244,
+              "strategy": "graph-native",
+              "reason": "terms: timber, overview, weep"
+            },
+            {
+              "to": "missions/The Ashen Blight.md#the-ashen-blight/overview",
+              "score": 0.24,
+              "strategy": "graph-native",
+              "reason": "terms: overview, weep, of weep"
+            },
+            {
+              "to": "factions/Circle of the Fen.md#circle-of-the-fen/overview",
+              "score": 0.233,
+              "strategy": "graph-native",
+              "reason": "terms: overview, fen, weep"
+            },
+            {
+              "to": "locations/Weeping Fen.md#weeping-fen/overview",
+              "score": 0.23,
+              "strategy": "graph-native",
+              "reason": "terms: gnarl, weep, overview"
+            }
+          ]
+        }
+      }
+    },
+    "Sunstone Shard.md": {
+      "hash": "30124a961d39",
+      "sections": {
+        "sunstone-shard": {
+          "hash": "ec4273fd5232",
+          "links": [
+            {
+              "to": "npcs/major/General Corvus Blackthorn.md",
+              "score": 0.797,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Obsidian Golem.md, The Obsidian Synod.md)"
+            },
+            {
+              "to": "missions/The Ashen Blight.md",
+              "score": 0.683,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Calendar and Ages.md, Alchemical Blight Vial.md)"
+            },
+            {
+              "to": "sessions/Session 10 - The Forge Awakens.md#session-10-the-forge-awakens/overview",
+              "score": 0.528,
+              "strategy": "graph-native",
+              "reason": "terms: shard, sunston, sunston shard"
+            },
+            {
+              "to": "sessions/Session 10 - The Forge Awakens.md#session-10-the-forge-awakens/key-events",
+              "score": 0.302,
+              "strategy": "graph-native",
+              "reason": "terms: shard, sunston, sunston shard"
+            },
+            {
+              "to": "sessions/Session 09 - Descent to Khaz-Durel.md#session-09-descent-to-khaz-durel/next-session-hooks",
+              "score": 0.3,
+              "strategy": "graph-native",
+              "reason": "terms: shard, sunston, sunston shard"
+            }
+          ]
+        },
+        "sunstone-shard/current-owner-location": {
+          "hash": "a86ae60113d8",
+          "links": [
+            {
+              "to": "items/Alchemical Blight Vial.md#alchemical-blight-vial/current-owner-location",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Current Owner & Location'; terms: owner, current, location"
+            },
+            {
+              "to": "items/Ashbrand.md#ashbrand/current-owner-location",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Current Owner & Location'; terms: owner, current, location"
+            },
+            {
+              "to": "items/Cartographer's Astrolabe.md#cartographers-astrolabe/current-owner-location",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Current Owner & Location'; terms: owner, current, location"
+            },
+            {
+              "to": "items/Obsidian Signet.md#obsidian-signet/current-owner-location",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Current Owner & Location'; terms: owner, current, location"
+            },
+            {
+              "to": "items/Porcelain Mask of Vespera.md#porcelain-mask-of-vespera/current-owner-location",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Current Owner & Location'; terms: owner, current, location"
+            }
+          ]
+        },
+        "sunstone-shard/gm-secrets-notes": {
+          "hash": "67e581030a7c",
+          "links": [
+            {
+              "to": "bestiary/Obsidian Golem.md#obsidian-golem",
+              "score": 0.685,
+              "strategy": "graph-native",
+              "reason": "mentions 'Obsidian Golem'; terms: golem, obsidian, obsidian golem"
+            },
+            {
+              "to": "npcs/major/Archon Malakor.md#archon-malakor",
+              "score": 0.616,
+              "strategy": "graph-native",
+              "reason": "mentions 'Archon Malakor'; terms: malakor, archon, archon malakor"
+            },
+            {
+              "to": "items/Obsidian Signet.md#obsidian-signet/gm-secrets-notes",
+              "score": 0.403,
+              "strategy": "graph-native",
+              "reason": "terms: specific, gm, note"
+            },
+            {
+              "to": "factions/The Obsidian Synod.md#the-obsidian-synod/secrets-gm-notes",
+              "score": 0.39,
+              "strategy": "graph-native",
+              "reason": "terms: note, gm, secret"
+            },
+            {
+              "to": "items/Ashbrand.md#ashbrand/gm-secrets-notes",
+              "score": 0.39,
+              "strategy": "graph-native",
+              "reason": "terms: gm, note, secret"
+            }
+          ]
+        },
+        "sunstone-shard/history-provenance": {
+          "hash": "155afe905e37",
+          "links": [
+            {
+              "to": "items/Ward-Bell of Saint Caelia.md#ward-bell-of-saint-caelia/history-provenance",
+              "score": 0.897,
+              "strategy": "graph-native",
+              "reason": "mentions 'History & Provenance'; terms: provenanc, histor, ago"
+            },
+            {
+              "to": "items/Porcelain Mask of Vespera.md#porcelain-mask-of-vespera/history-provenance",
+              "score": 0.772,
+              "strategy": "graph-native",
+              "reason": "mentions 'History & Provenance'; terms: provenanc, histor, histor provenanc"
+            },
+            {
+              "to": "items/Obsidian Signet.md#obsidian-signet/history-provenance",
+              "score": 0.769,
+              "strategy": "graph-native",
+              "reason": "mentions 'History & Provenance'; terms: provenanc, histor, serv"
+            },
+            {
+              "to": "items/Alchemical Blight Vial.md#alchemical-blight-vial/history-provenance",
+              "score": 0.737,
+              "strategy": "graph-native",
+              "reason": "mentions 'History & Provenance'; terms: provenanc, histor, against"
+            },
+            {
+              "to": "items/Ashbrand.md#ashbrand/history-provenance",
+              "score": 0.716,
+              "strategy": "graph-native",
+              "reason": "mentions 'History & Provenance'; terms: provenanc, histor, befor"
+            }
+          ]
+        },
+        "sunstone-shard/mechanical-properties": {
+          "hash": "7c723cccd38b",
+          "links": [
+            {
+              "to": "items/Obsidian Signet.md#obsidian-signet/mechanical-properties",
+              "score": 0.654,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mechanical Properties'; terms: propert, mechanical, grant"
+            },
+            {
+              "to": "items/The Sunken Crown.md#the-sunken-crown/mechanical-properties",
+              "score": 0.626,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mechanical Properties'; terms: propert, mechanical, grant"
+            },
+            {
+              "to": "items/Ward-Bell of Saint Caelia.md#ward-bell-of-saint-caelia/mechanical-properties",
+              "score": 0.624,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mechanical Properties'; terms: propert, mechanical, foot"
+            },
+            {
+              "to": "items/Tidecaller Grimoire.md#tidecaller-grimoire/mechanical-properties",
+              "score": 0.619,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mechanical Properties'; terms: propert, mechanical, resonanc"
+            },
+            {
+              "to": "items/Alchemical Blight Vial.md#alchemical-blight-vial/mechanical-properties",
+              "score": 0.618,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mechanical Properties'; terms: propert, mechanical, be"
+            }
+          ]
+        },
+        "sunstone-shard/overview": {
+          "hash": "bdf511959820",
+          "links": [
+            {
+              "to": "locations/Khaz-Durel.md#khaz-durel",
+              "score": 0.617,
+              "strategy": "graph-native",
+              "reason": "mentions 'Khaz-Durel'; terms: khaz, durel, khaz durel"
+            },
+            {
+              "to": "history/The Dwarven Schism of Khaz-Durel.md#the-dwarven-schism-of-khaz-durel",
+              "score": 0.343,
+              "strategy": "graph-native",
+              "reason": "terms: dwarven, khaz, durel"
+            },
+            {
+              "to": "missions/Secrets of Khaz-Durel.md#secrets-of-khaz-durel",
+              "score": 0.319,
+              "strategy": "graph-native",
+              "reason": "terms: durel, khaz, of khaz"
+            },
+            {
+              "to": "missions/Secrets of Khaz-Durel.md#secrets-of-khaz-durel/quest-overview",
+              "score": 0.251,
+              "strategy": "graph-native",
+              "reason": "terms: durel, khaz, dwarven"
+            },
+            {
+              "to": "history/Rise of the Obsidian Synod.md#rise-of-the-obsidian-synod/legacy-in-412-ae",
+              "score": 0.245,
+              "strategy": "graph-native",
+              "reason": "terms: long, cast, shadow"
+            }
+          ]
+        }
+      }
+    },
+    "The Sunken Crown.md": {
+      "hash": "2fa0b7e11e58",
+      "sections": {
+        "the-sunken-crown": {
+          "hash": "10e39fbb8290",
+          "links": [
+            {
+              "to": "items/Alchemical Blight Vial.md",
+              "score": 0.818,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Ashbrand.md, Cartographer's Astrolabe.md)"
+            },
+            {
+              "to": "items/Staff of the Weeping Willow.md",
+              "score": 0.818,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Ashbrand.md, Cartographer's Astrolabe.md)"
+            },
+            {
+              "to": "sessions/Session 20 - The Sunken Crown.md#session-20-the-sunken-crown",
+              "score": 0.673,
+              "strategy": "graph-native",
+              "reason": "terms: crown, sunken, sunken crown"
+            },
+            {
+              "to": "missions/Main Quest - The Sunken Crown.md#main-quest-the-sunken-crown",
+              "score": 0.633,
+              "strategy": "graph-native",
+              "reason": "terms: crown, sunken, sunken crown"
+            },
+            {
+              "to": "README.md#the-sunken-crown-of-vaeloria",
+              "score": 0.507,
+              "strategy": "graph-native",
+              "reason": "terms: crown, sunken, sunken crown"
+            }
+          ]
+        },
+        "the-sunken-crown/fragments": {
+          "hash": "4f03fdf5eee5",
+          "links": [
+            {
+              "to": "history/The Shattering of Vaeloria.md#the-shattering-of-vaeloria/key-events",
+              "score": 0.342,
+              "strategy": "graph-native",
+              "reason": "terms: central, ston, of ston"
+            },
+            {
+              "to": "history/Treaty of the Saltmarsh.md#treaty-of-the-saltmarsh/terms-of-the-compact",
+              "score": 0.319,
+              "strategy": "graph-native",
+              "reason": "terms: tide, band, band of"
+            },
+            {
+              "to": "sessions/Session 11 - Siege of the Lower Docks.md#session-11-siege-of-the-lower-docks",
+              "score": 0.272,
+              "strategy": "graph-native",
+              "reason": "terms: sieg, lower, sieg of"
+            },
+            {
+              "to": "history/The Dwarven Schism of Khaz-Durel.md#the-dwarven-schism-of-khaz-durel/key-events",
+              "score": 0.203,
+              "strategy": "graph-native",
+              "reason": "terms: lower, seal, forg"
+            },
+            {
+              "to": "sessions/Session 19 - March on Ironspire.md#session-19-march-on-ironspire/connections",
+              "score": 0.202,
+              "strategy": "graph-native",
+              "reason": "terms: base, ash, of ash"
+            }
+          ]
+        },
+        "the-sunken-crown/gm-secrets-campaign-notes": {
+          "hash": "02f34573f571",
+          "links": [
+            {
+              "to": "history/Reign of King Aurelius IV.md#reign-of-king-aurelius-iv/scholarly-disputes-gm-notes",
+              "score": 0.544,
+              "strategy": "graph-native",
+              "reason": "terms: aureliu, thron, gm"
+            },
+            {
+              "to": "npcs/major/Captain Redrick Hale.md#captain-redrick-hale/secrets-gm-notes",
+              "score": 0.422,
+              "strategy": "graph-native",
+              "reason": "terms: note, gm, secret"
+            },
+            {
+              "to": "locations/Sunken Library of Vaeloria.md#sunken-library-of-vaeloria/gm-notes",
+              "score": 0.395,
+              "strategy": "graph-native",
+              "reason": "terms: campaign, gm, note"
+            },
+            {
+              "to": "history/Treaty of the Saltmarsh.md#treaty-of-the-saltmarsh/overview",
+              "score": 0.387,
+              "strategy": "graph-native",
+              "reason": "terms: aureliu, thre, iv"
+            },
+            {
+              "to": "locations/Sunken Library of Vaeloria.md#sunken-library-of-vaeloria",
+              "score": 0.387,
+              "strategy": "graph-native",
+              "reason": "terms: librar, vaelori, sunken"
+            }
+          ]
+        },
+        "the-sunken-crown/mechanical-properties": {
+          "hash": "0a0971ac007f",
+          "links": [
+            {
+              "to": "items/Tidecaller Grimoire.md#tidecaller-grimoire/mechanical-properties",
+              "score": 0.856,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mechanical Properties'; terms: propert, mechanical, per"
+            },
+            {
+              "to": "items/Porcelain Mask of Vespera.md#porcelain-mask-of-vespera/mechanical-properties",
+              "score": 0.78,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mechanical Properties'; terms: propert, mechanical, wearer"
+            },
+            {
+              "to": "items/Ward-Bell of Saint Caelia.md#ward-bell-of-saint-caelia/mechanical-properties",
+              "score": 0.72,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mechanical Properties'; terms: propert, mechanical, wraith"
+            },
+            {
+              "to": "items/Obsidian Signet.md#obsidian-signet/mechanical-properties",
+              "score": 0.71,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mechanical Properties'; terms: propert, mechanical, grant"
+            },
+            {
+              "to": "bestiary/Saltmarsh Wraith.md#saltmarsh-wraith",
+              "score": 0.645,
+              "strategy": "graph-native",
+              "reason": "mentions 'Saltmarsh Wraith'; terms: wraith, saltmarsh, saltmarsh wraith"
+            }
+          ]
+        },
+        "the-sunken-crown/overview": {
+          "hash": "985da9bc3aa0",
+          "links": [
+            {
+              "to": "history/Reign of King Aurelius IV.md#reign-of-king-aurelius-iv",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Reign of King Aurelius IV'; terms: reign, king, aureliu"
+            },
+            {
+              "to": "npcs/major/Archon Malakor.md#archon-malakor",
+              "score": 0.589,
+              "strategy": "graph-native",
+              "reason": "mentions 'Archon Malakor'; terms: malakor, archon, archon malakor"
+            },
+            {
+              "to": "sessions/Session 06 - Ruins of Old Vaeloria.md#session-06-ruins-of-old-vaeloria/overview",
+              "score": 0.589,
+              "strategy": "graph-native",
+              "reason": "terms: md, vaelori, shatter"
+            },
+            {
+              "to": "sessions/Session 06 - Ruins of Old Vaeloria.md#session-06-ruins-of-old-vaeloria/summary",
+              "score": 0.507,
+              "strategy": "graph-native",
+              "reason": "terms: md, shatter, vaelori"
+            },
+            {
+              "to": "history/The Shattering of Vaeloria.md#the-shattering-of-vaeloria/overview",
+              "score": 0.5,
+              "strategy": "graph-native",
+              "reason": "terms: shatter, vaelori, overview"
+            }
+          ]
+        }
+      }
+    },
+    "Tidecaller Grimoire.md": {
+      "hash": "b406e82b0c3e",
+      "sections": {
+        "tidecaller-grimoire": {
+          "hash": "670b21c52b9f",
+          "links": [
+            {
+              "to": "npcs/major/Archon Malakor.md",
+              "score": 0.805,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Treaty of the Saltmarsh.md, Ashbrand.md)"
+            },
+            {
+              "to": "npcs/major/Mira Voss.md",
+              "score": 0.468,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Treaty of the Saltmarsh.md, Alchemical Blight Vial.md)"
+            },
+            {
+              "to": "players/Sera Vane.md#sera-vane/overview",
+              "score": 0.359,
+              "strategy": "graph-native",
+              "reason": "terms: tidecaller, grimoir, tidecaller grimoir"
+            },
+            {
+              "to": "npcs/major/The Pale Ferryman.md#the-pale-ferryman/secrets-gm-notes",
+              "score": 0.329,
+              "strategy": "graph-native",
+              "reason": "terms: grimoir, tidecaller, tidecaller grimoir"
+            },
+            {
+              "to": "players/Downtime Log.md#downtime-log/research-lore-investigation",
+              "score": 0.308,
+              "strategy": "graph-native",
+              "reason": "terms: tidecaller, grimoir, tidecaller grimoir"
+            }
+          ]
+        },
+        "tidecaller-grimoire/current-owner-location": {
+          "hash": "939e9aabe9ea",
+          "links": [
+            {
+              "to": "items/Alchemical Blight Vial.md#alchemical-blight-vial/current-owner-location",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Current Owner & Location'; terms: owner, current, location"
+            },
+            {
+              "to": "items/Ashbrand.md#ashbrand/current-owner-location",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Current Owner & Location'; terms: owner, current, location"
+            },
+            {
+              "to": "items/Cartographer's Astrolabe.md#cartographers-astrolabe/current-owner-location",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Current Owner & Location'; terms: owner, current, location"
+            },
+            {
+              "to": "items/Obsidian Signet.md#obsidian-signet/current-owner-location",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Current Owner & Location'; terms: owner, current, location"
+            },
+            {
+              "to": "items/Porcelain Mask of Vespera.md#porcelain-mask-of-vespera/current-owner-location",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Current Owner & Location'; terms: owner, current, location"
+            }
+          ]
+        },
+        "tidecaller-grimoire/gm-secrets-notes": {
+          "hash": "0d29e961f811",
+          "links": [
+            {
+              "to": "items/Sunstone Shard.md#sunstone-shard/gm-secrets-notes",
+              "score": 0.306,
+              "strategy": "graph-native",
+              "reason": "terms: gm, note, secret"
+            },
+            {
+              "to": "items/Cartographer's Astrolabe.md#cartographers-astrolabe/gm-secrets-notes",
+              "score": 0.301,
+              "strategy": "graph-native",
+              "reason": "terms: note, gm, secret"
+            },
+            {
+              "to": "items/Ward-Bell of Saint Caelia.md#ward-bell-of-saint-caelia/gm-secrets-notes",
+              "score": 0.301,
+              "strategy": "graph-native",
+              "reason": "terms: note, gm, secret"
+            },
+            {
+              "to": "history/The Dwarven Schism of Khaz-Durel.md#the-dwarven-schism-of-khaz-durel/scholarly-disputes-gm-notes",
+              "score": 0.298,
+              "strategy": "graph-native",
+              "reason": "terms: gm, note, an ancient"
+            },
+            {
+              "to": "items/Ashbrand.md#ashbrand/gm-secrets-notes",
+              "score": 0.298,
+              "strategy": "graph-native",
+              "reason": "terms: gm, note, secret"
+            }
+          ]
+        },
+        "tidecaller-grimoire/history-provenance": {
+          "hash": "e794f3f4d088",
+          "links": [
+            {
+              "to": "items/Porcelain Mask of Vespera.md#porcelain-mask-of-vespera/history-provenance",
+              "score": 0.765,
+              "strategy": "graph-native",
+              "reason": "mentions 'History & Provenance'; terms: provenanc, histor, histor provenanc"
+            },
+            {
+              "to": "items/Obsidian Signet.md#obsidian-signet/history-provenance",
+              "score": 0.714,
+              "strategy": "graph-native",
+              "reason": "mentions 'History & Provenance'; terms: provenanc, histor, histor provenanc"
+            },
+            {
+              "to": "items/Sunstone Shard.md#sunstone-shard/history-provenance",
+              "score": 0.711,
+              "strategy": "graph-native",
+              "reason": "mentions 'History & Provenance'; terms: provenanc, histor, histor provenanc"
+            },
+            {
+              "to": "items/Cartographer's Astrolabe.md#cartographers-astrolabe/history-provenance",
+              "score": 0.702,
+              "strategy": "graph-native",
+              "reason": "mentions 'History & Provenance'; terms: provenanc, histor, histor provenanc"
+            },
+            {
+              "to": "items/Alchemical Blight Vial.md#alchemical-blight-vial/history-provenance",
+              "score": 0.7,
+              "strategy": "graph-native",
+              "reason": "mentions 'History & Provenance'; terms: provenanc, histor, histor provenanc"
+            }
+          ]
+        },
+        "tidecaller-grimoire/mechanical-properties": {
+          "hash": "fb2b5ac8f643",
+          "links": [
+            {
+              "to": "items/The Sunken Crown.md#the-sunken-crown/mechanical-properties",
+              "score": 0.862,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mechanical Properties'; terms: propert, mechanical, per"
+            },
+            {
+              "to": "items/Cartographer's Astrolabe.md#cartographers-astrolabe/mechanical-properties",
+              "score": 0.67,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mechanical Properties'; terms: propert, mechanical, squall"
+            },
+            {
+              "to": "items/Obsidian Signet.md#obsidian-signet/mechanical-properties",
+              "score": 0.646,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mechanical Properties'; terms: propert, mechanical, minor"
+            },
+            {
+              "to": "items/Staff of the Weeping Willow.md#staff-of-the-weeping-willow/mechanical-properties",
+              "score": 0.644,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mechanical Properties'; terms: propert, mechanical, bearer"
+            },
+            {
+              "to": "items/Sunstone Shard.md#sunstone-shard/mechanical-properties",
+              "score": 0.623,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mechanical Properties'; terms: propert, mechanical, resonanc"
+            }
+          ]
+        },
+        "tidecaller-grimoire/overview": {
+          "hash": "23b84528cac1",
+          "links": [
+            {
+              "to": "sessions/Session 06 - Ruins of Old Vaeloria.md#session-06-ruins-of-old-vaeloria/summary",
+              "score": 0.24,
+              "strategy": "graph-native",
+              "reason": "terms: logg, wave, water logg"
+            }
+          ]
+        }
+      }
+    },
+    "Ward-Bell of Saint Caelia.md": {
+      "hash": "8d5745a27a65",
+      "sections": {
+        "ward-bell-of-saint-caelia": {
+          "hash": "99f7fb05c49f",
+          "links": [
+            {
+              "to": "missions/Relics of Saint Caelia.md#relics-of-saint-caelia/overview",
+              "score": 0.778,
+              "strategy": "graph-native",
+              "reason": "terms: saint, caeli, bell"
+            },
+            {
+              "to": "sessions/Session 04 - The Abbey of Saint Caelia.md#session-04-the-abbey-of-saint-caelia/overview",
+              "score": 0.768,
+              "strategy": "graph-native",
+              "reason": "terms: caeli, saint, bell"
+            },
+            {
+              "to": "locations/Abbey of Saint Caelia.md#abbey-of-saint-caelia",
+              "score": 0.76,
+              "strategy": "graph-native",
+              "reason": "terms: saint, caeli, of saint"
+            },
+            {
+              "to": "missions/Relics of Saint Caelia.md#relics-of-saint-caelia",
+              "score": 0.72,
+              "strategy": "graph-native",
+              "reason": "terms: saint, caeli, of saint"
+            },
+            {
+              "to": "factions/The Silver Lanterns.md#the-silver-lanterns/secrets-gm-notes",
+              "score": 0.611,
+              "strategy": "graph-native",
+              "reason": "terms: ward, bell, caeli"
+            }
+          ]
+        },
+        "ward-bell-of-saint-caelia/current-owner-location": {
+          "hash": "74f82dc1a142",
+          "links": [
+            {
+              "to": "items/Alchemical Blight Vial.md#alchemical-blight-vial/current-owner-location",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Current Owner & Location'; terms: owner, current, location"
+            },
+            {
+              "to": "items/Ashbrand.md#ashbrand/current-owner-location",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Current Owner & Location'; terms: owner, current, location"
+            },
+            {
+              "to": "items/Cartographer's Astrolabe.md#cartographers-astrolabe/current-owner-location",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Current Owner & Location'; terms: owner, current, location"
+            },
+            {
+              "to": "items/Obsidian Signet.md#obsidian-signet/current-owner-location",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Current Owner & Location'; terms: owner, current, location"
+            },
+            {
+              "to": "items/Porcelain Mask of Vespera.md#porcelain-mask-of-vespera/current-owner-location",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Current Owner & Location'; terms: owner, current, location"
+            }
+          ]
+        },
+        "ward-bell-of-saint-caelia/gm-secrets-notes": {
+          "hash": "bddc4f2284e9",
+          "links": [
+            {
+              "to": "items/Cartographer's Astrolabe.md#cartographers-astrolabe/gm-secrets-notes",
+              "score": 0.35,
+              "strategy": "graph-native",
+              "reason": "terms: note, gm, contain"
+            },
+            {
+              "to": "items/Ashbrand.md#ashbrand/gm-secrets-notes",
+              "score": 0.329,
+              "strategy": "graph-native",
+              "reason": "terms: gm, note, secret"
+            },
+            {
+              "to": "items/Sunstone Shard.md#sunstone-shard/gm-secrets-notes",
+              "score": 0.321,
+              "strategy": "graph-native",
+              "reason": "terms: gm, note, secret"
+            },
+            {
+              "to": "items/Staff of the Weeping Willow.md#staff-of-the-weeping-willow/gm-secrets-notes",
+              "score": 0.311,
+              "strategy": "graph-native",
+              "reason": "terms: note, gm, secret"
+            },
+            {
+              "to": "items/Obsidian Signet.md#obsidian-signet/gm-secrets-notes",
+              "score": 0.307,
+              "strategy": "graph-native",
+              "reason": "terms: gm, note, secret"
+            }
+          ]
+        },
+        "ward-bell-of-saint-caelia/history-provenance": {
+          "hash": "88fc51b7571f",
+          "links": [
+            {
+              "to": "items/Sunstone Shard.md#sunstone-shard/history-provenance",
+              "score": 0.904,
+              "strategy": "graph-native",
+              "reason": "mentions 'History & Provenance'; terms: provenanc, histor, ago"
+            },
+            {
+              "to": "items/Obsidian Signet.md#obsidian-signet/history-provenance",
+              "score": 0.81,
+              "strategy": "graph-native",
+              "reason": "mentions 'History & Provenance'; terms: provenanc, histor, direct"
+            },
+            {
+              "to": "items/Porcelain Mask of Vespera.md#porcelain-mask-of-vespera/history-provenance",
+              "score": 0.772,
+              "strategy": "graph-native",
+              "reason": "mentions 'History & Provenance'; terms: provenanc, histor, histor provenanc"
+            },
+            {
+              "to": "npcs/minor/Garrick the Bellfounder.md#garrick-the-bellfounder",
+              "score": 0.757,
+              "strategy": "graph-native",
+              "reason": "mentions 'Garrick the Bellfounder'; terms: bellfounder, garrick, garrick bellfounder"
+            },
+            {
+              "to": "items/Staff of the Weeping Willow.md#staff-of-the-weeping-willow/history-provenance",
+              "score": 0.742,
+              "strategy": "graph-native",
+              "reason": "mentions 'History & Provenance'; terms: provenanc, histor, swamp"
+            }
+          ]
+        },
+        "ward-bell-of-saint-caelia/mechanical-properties": {
+          "hash": "c183ff73e9a0",
+          "links": [
+            {
+              "to": "items/Ashbrand.md#ashbrand/mechanical-properties",
+              "score": 0.858,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mechanical Properties'; terms: propert, mechanical, feet"
+            },
+            {
+              "to": "items/The Sunken Crown.md#the-sunken-crown/mechanical-properties",
+              "score": 0.723,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mechanical Properties'; terms: propert, mechanical, wraith"
+            },
+            {
+              "to": "items/Obsidian Signet.md#obsidian-signet/mechanical-properties",
+              "score": 0.655,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mechanical Properties'; terms: propert, mechanical, minor"
+            },
+            {
+              "to": "bestiary/Saltmarsh Wraith.md#saltmarsh-wraith",
+              "score": 0.65,
+              "strategy": "graph-native",
+              "reason": "mentions 'Saltmarsh Wraith'; terms: wraith, saltmarsh, saltmarsh wraith"
+            },
+            {
+              "to": "items/Sunstone Shard.md#sunstone-shard/mechanical-properties",
+              "score": 0.626,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mechanical Properties'; terms: propert, mechanical, foot"
+            }
+          ]
+        },
+        "ward-bell-of-saint-caelia/overview": {
+          "hash": "8ba52d1bd616"
+        }
+      }
+    }
+  }
+}

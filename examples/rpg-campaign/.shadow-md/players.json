@@ -1,0 +1,1654 @@
+{
+  "version": 1,
+  "files": {
+    "Bramwell Ironfoot.md": {
+      "hash": "4cc534bfe8da",
+      "sections": {
+        "bramwell-ironfoot": {
+          "hash": "26bd545ee530",
+          "links": [
+            {
+              "to": "sessions/Session 10 - The Forge Awakens.md",
+              "score": 0.85,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Sunstone Shard.md, Khaz-Durel.md)"
+            },
+            {
+              "to": "npcs/major/Archon Malakor.md",
+              "score": 0.661,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Sunstone Shard.md, Khaz-Durel.md)"
+            },
+            {
+              "to": "missions/Secrets of Khaz-Durel.md#secrets-of-khaz-durel/quest-overview",
+              "score": 0.338,
+              "strategy": "graph-native",
+              "reason": "terms: bramwell, ironfoot, bramwell ironfoot"
+            },
+            {
+              "to": "items/Sunstone Shard.md#sunstone-shard/current-owner-location",
+              "score": 0.323,
+              "strategy": "graph-native",
+              "reason": "terms: bramwell, ironfoot, bramwell ironfoot"
+            },
+            {
+              "to": "sessions/Session 09 - Descent to Khaz-Durel.md#session-09-descent-to-khaz-durel/overview",
+              "score": 0.305,
+              "strategy": "graph-native",
+              "reason": "terms: ironfoot, bramwell, bramwell ironfoot"
+            }
+          ]
+        },
+        "bramwell-ironfoot/connections": {
+          "hash": "1d8a39a64b46",
+          "links": [
+            {
+              "to": "npcs/major/Captain Redrick Hale.md#captain-redrick-hale",
+              "score": 0.797,
+              "strategy": "graph-native",
+              "reason": "mentions 'Captain Redrick Hale'; terms: redrick, hale, captain"
+            },
+            {
+              "to": "players/Sera Vane.md#sera-vane",
+              "score": 0.572,
+              "strategy": "graph-native",
+              "reason": "mentions 'Sera Vane'; terms: sera, vane, sera vane"
+            },
+            {
+              "to": "npcs/major/Captain Redrick Hale.md#captain-redrick-hale/overview",
+              "score": 0.413,
+              "strategy": "graph-native",
+              "reason": "terms: hale, queen, barnacl"
+            },
+            {
+              "to": "npcs/major/Lady Evelina Ashford.md#lady-evelina-ashford/relationships",
+              "score": 0.367,
+              "strategy": "graph-native",
+              "reason": "terms: queen, barnacl, hale"
+            },
+            {
+              "to": "sessions/Session 11 - Siege of the Lower Docks.md#session-11-siege-of-the-lower-docks/details",
+              "score": 0.364,
+              "strategy": "graph-native",
+              "reason": "terms: queen, barnacl, redrick"
+            }
+          ]
+        },
+        "bramwell-ironfoot/details-personality": {
+          "hash": "cbba524e8859",
+          "links": [
+            {
+              "to": "players/Sera Vane.md#sera-vane/details-personality",
+              "score": 0.769,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Personality'; terms: personalit, detail, prov"
+            },
+            {
+              "to": "players/Kaelen Voss.md#kaelen-voss/details-personality",
+              "score": 0.694,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Personality'; terms: personalit, detail, quirk"
+            },
+            {
+              "to": "players/Orin Mossback.md#orin-mossback/details-personality",
+              "score": 0.677,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Personality'; terms: personalit, detail, quirk"
+            },
+            {
+              "to": "players/Lyra Thorne.md#lyra-thorne/details-personality",
+              "score": 0.673,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Personality'; terms: personalit, detail, quirk"
+            },
+            {
+              "to": "items/Sunstone Shard.md#sunstone-shard",
+              "score": 0.586,
+              "strategy": "graph-native",
+              "reason": "mentions 'Sunstone Shard'; terms: shard, sunston, sunston shard"
+            }
+          ]
+        },
+        "bramwell-ironfoot/overview": {
+          "hash": "aa5e7ed1deec",
+          "links": [
+            {
+              "to": "npcs/major/High Forgemaster Torin.md#high-forgemaster-torin",
+              "score": 0.751,
+              "strategy": "graph-native",
+              "reason": "mentions 'High Forgemaster Torin'; terms: forgemaster, torin, high"
+            },
+            {
+              "to": "locations/Khaz-Durel.md#khaz-durel",
+              "score": 0.585,
+              "strategy": "graph-native",
+              "reason": "mentions 'Khaz-Durel'; terms: khaz, durel, khaz durel"
+            },
+            {
+              "to": "npcs/major/High Forgemaster Torin.md#high-forgemaster-torin/overview",
+              "score": 0.506,
+              "strategy": "graph-native",
+              "reason": "terms: torin, dwarf, forgemaster"
+            },
+            {
+              "to": "Campaign Bible.md#campaign-bible/the-party",
+              "score": 0.497,
+              "strategy": "graph-native",
+              "reason": "terms: piotr, artificer, runesmith"
+            },
+            {
+              "to": "missions/Secrets of Khaz-Durel.md#secrets-of-khaz-durel/quest-overview",
+              "score": 0.477,
+              "strategy": "graph-native",
+              "reason": "terms: tool, forgemaster, torin"
+            }
+          ]
+        },
+        "bramwell-ironfoot/secrets-gm-notes": {
+          "hash": "8ee0e0b37fa7",
+          "links": [
+            {
+              "to": "npcs/major/High Forgemaster Torin.md#high-forgemaster-torin",
+              "score": 0.798,
+              "strategy": "graph-native",
+              "reason": "mentions 'High Forgemaster Torin'; terms: forgemaster, torin, high"
+            },
+            {
+              "to": "locations/Khaz-Durel.md#khaz-durel",
+              "score": 0.619,
+              "strategy": "graph-native",
+              "reason": "mentions 'Khaz-Durel'; terms: khaz, durel, khaz durel"
+            },
+            {
+              "to": "missions/Secrets of Khaz-Durel.md#secrets-of-khaz-durel/quest-overview",
+              "score": 0.553,
+              "strategy": "graph-native",
+              "reason": "terms: bramwell, forgemaster, return"
+            },
+            {
+              "to": "sessions/Session 09 - Descent to Khaz-Durel.md#session-09-descent-to-khaz-durel/overview",
+              "score": 0.528,
+              "strategy": "graph-native",
+              "reason": "terms: khaz, durel, bramwell"
+            },
+            {
+              "to": "npcs/major/High Forgemaster Torin.md#high-forgemaster-torin/overview",
+              "score": 0.387,
+              "strategy": "graph-native",
+              "reason": "terms: torin, forgemaster, bramwell"
+            }
+          ]
+        }
+      }
+    },
+    "Character Bonds.md": {
+      "hash": "22a87eb343fa",
+      "sections": {
+        "character-bonds": {
+          "hash": "61dff162bf85"
+        },
+        "character-bonds/established-bonds": {
+          "hash": "111c79828d92",
+          "links": [
+            {
+              "to": "players/Lyra Thorne.md#lyra-thorne",
+              "score": 0.577,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lyra Thorne'; terms: thorn, lyra, lyra thorn"
+            },
+            {
+              "to": "locations/Weeping Fen.md#weeping-fen",
+              "score": 0.525,
+              "strategy": "graph-native",
+              "reason": "mentions 'Weeping Fen'; terms: weep, fen, weep fen"
+            },
+            {
+              "to": "players/Orin Mossback.md#orin-mossback",
+              "score": 0.514,
+              "strategy": "graph-native",
+              "reason": "mentions 'Orin Mossback'; terms: mossback, orin, orin mossback"
+            },
+            {
+              "to": "players/Bramwell Ironfoot.md#bramwell-ironfoot",
+              "score": 0.512,
+              "strategy": "graph-native",
+              "reason": "mentions 'Bramwell Ironfoot'; terms: ironfoot, bramwell, bramwell ironfoot"
+            },
+            {
+              "to": "players/Sera Vane.md#sera-vane",
+              "score": 0.493,
+              "strategy": "graph-native",
+              "reason": "mentions 'Sera Vane'; terms: sera, vane, sera vane"
+            }
+          ]
+        },
+        "character-bonds/overview": {
+          "hash": "5554817005c8",
+          "links": [
+            {
+              "to": "players/Party Roster.md#party-roster/members",
+              "score": 0.4,
+              "strategy": "graph-native",
+              "reason": "mentions 'Members'; terms: memb, part"
+            },
+            {
+              "to": "players/Downtime Log.md#downtime-log/overview",
+              "score": 0.236,
+              "strategy": "graph-native",
+              "reason": "terms: memb, overview, part memb"
+            }
+          ]
+        },
+        "character-bonds/tensions-secrets": {
+          "hash": "58a3fdc26157",
+          "links": [
+            {
+              "to": "players/Sera Vane.md#sera-vane",
+              "score": 0.551,
+              "strategy": "graph-native",
+              "reason": "mentions 'Sera Vane'; terms: sera, vane, sera vane"
+            },
+            {
+              "to": "players/Kaelen Voss.md#kaelen-voss",
+              "score": 0.545,
+              "strategy": "graph-native",
+              "reason": "mentions 'Kaelen Voss'; terms: kaelen, voss, kaelen voss"
+            },
+            {
+              "to": "npcs/major/Brother Aldous.md#brother-aldous/relationships",
+              "score": 0.338,
+              "strategy": "graph-native",
+              "reason": "terms: her, sera, to drown"
+            },
+            {
+              "to": "players/Sera Vane.md#sera-vane/details-personality",
+              "score": 0.336,
+              "strategy": "graph-native",
+              "reason": "terms: her, famil, patron"
+            },
+            {
+              "to": "history/Treaty of the Saltmarsh.md#treaty-of-the-saltmarsh/legacy-in-412-ae",
+              "score": 0.331,
+              "strategy": "graph-native",
+              "reason": "terms: pact, her, sera"
+            }
+          ]
+        }
+      }
+    },
+    "Downtime Log.md": {
+      "hash": "4d272d244745",
+      "sections": {
+        "downtime-log": {
+          "hash": "509250eb86ec",
+          "links": [
+            {
+              "to": "npcs/major/Captain Redrick Hale.md",
+              "score": 0.443,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Mira Voss.md, Barkeep Borin.md)"
+            },
+            {
+              "to": "npcs/major/Lady Evelina Ashford.md",
+              "score": 0.435,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Mira Voss.md, Bramwell Ironfoot.md)"
+            },
+            {
+              "to": "players/House Rules.md#house-rules/critical-injuries-downtime",
+              "score": 0.232,
+              "strategy": "graph-native",
+              "reason": "terms: downtim"
+            }
+          ]
+        },
+        "downtime-log/carousing-socializing": {
+          "hash": "873584e49a5d",
+          "links": [
+            {
+              "to": "npcs/minor/Barkeep Borin.md#barkeep-borin",
+              "score": 0.694,
+              "strategy": "graph-native",
+              "reason": "mentions 'Barkeep Borin'; terms: barkeep, borin, barkeep borin"
+            },
+            {
+              "to": "sessions/Session 01 - Rain Over Duskport.md#session-01-rain-over-duskport/summary",
+              "score": 0.396,
+              "strategy": "graph-native",
+              "reason": "terms: gath, barkeep, borin"
+            },
+            {
+              "to": "players/Party Treasury.md#party-treasury/debts-financial-obligations",
+              "score": 0.348,
+              "strategy": "graph-native",
+              "reason": "terms: borin, barkeep, lantern"
+            },
+            {
+              "to": "npcs/minor/Barkeep Borin.md#barkeep-borin/overview",
+              "score": 0.292,
+              "strategy": "graph-native",
+              "reason": "terms: borin, barkeep, lantern"
+            },
+            {
+              "to": "players/Party Roster.md#party-roster/key-assets-connections",
+              "score": 0.261,
+              "strategy": "graph-native",
+              "reason": "terms: lantern, borin, barkeep"
+            }
+          ]
+        },
+        "downtime-log/crafting-engineering": {
+          "hash": "5d9bb9967b3f",
+          "links": [
+            {
+              "to": "players/Bramwell Ironfoot.md#bramwell-ironfoot",
+              "score": 0.533,
+              "strategy": "graph-native",
+              "reason": "mentions 'Bramwell Ironfoot'; terms: ironfoot, bramwell, bramwell ironfoot"
+            },
+            {
+              "to": "players/Lyra Thorne.md#lyra-thorne",
+              "score": 0.522,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lyra Thorne'; terms: thorn, lyra, lyra thorn"
+            },
+            {
+              "to": "players/Character Bonds.md#character-bonds/established-bonds",
+              "score": 0.213,
+              "strategy": "graph-native",
+              "reason": "terms: engineer, thorn, lyra"
+            },
+            {
+              "to": "missions/The Missing Inquisitor.md#the-missing-inquisitor/objectives",
+              "score": 0.211,
+              "strategy": "graph-native",
+              "reason": "terms: duskport to, in duskport, duskport"
+            },
+            {
+              "to": "history/Calendar and Ages.md#calendar-and-ages/festivals-and-omens",
+              "score": 0.21,
+              "strategy": "graph-native",
+              "reason": "terms: duskport to, in duskport, duskport"
+            }
+          ]
+        },
+        "downtime-log/overview": {
+          "hash": "d775e56f6b9e",
+          "links": [
+            {
+              "to": "players/Party Roster.md#party-roster/members",
+              "score": 0.396,
+              "strategy": "graph-native",
+              "reason": "mentions 'Members'; terms: memb, part"
+            },
+            {
+              "to": "players/Character Bonds.md#character-bonds/overview",
+              "score": 0.236,
+              "strategy": "graph-native",
+              "reason": "terms: memb, overview, part memb"
+            }
+          ]
+        },
+        "downtime-log/research-lore-investigation": {
+          "hash": "a2d704112ad8",
+          "links": [
+            {
+              "to": "items/Tidecaller Grimoire.md#tidecaller-grimoire",
+              "score": 0.71,
+              "strategy": "graph-native",
+              "reason": "mentions 'Tidecaller Grimoire'; terms: grimoir, tidecaller, tidecaller grimoir"
+            },
+            {
+              "to": "npcs/minor/Scribe Fenwick.md#scribe-fenwick",
+              "score": 0.627,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scribe Fenwick'; terms: fenwick, scrib, scrib fenwick"
+            },
+            {
+              "to": "npcs/major/Mira Voss.md#mira-voss",
+              "score": 0.601,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mira Voss'; terms: voss, mira, mira voss"
+            },
+            {
+              "to": "players/Kaelen Voss.md#kaelen-voss",
+              "score": 0.534,
+              "strategy": "graph-native",
+              "reason": "mentions 'Kaelen Voss'; terms: voss, kaelen, kaelen voss"
+            },
+            {
+              "to": "players/Sera Vane.md#sera-vane",
+              "score": 0.504,
+              "strategy": "graph-native",
+              "reason": "mentions 'Sera Vane'; terms: sera, vane, sera vane"
+            }
+          ]
+        }
+      }
+    },
+    "House Rules.md": {
+      "hash": "f90f64ddd914",
+      "sections": {
+        "house-rules": {
+          "hash": "74eaa1b45221",
+          "links": [
+            {
+              "to": "missions/Relics of Saint Caelia.md",
+              "score": 0.428,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Abbey of Saint Caelia.md, Main Quest - The Sunken Crown.md)"
+            },
+            {
+              "to": "locations/Khaz-Durel.md",
+              "score": 0.351,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: README.md, Abbey of Saint Caelia.md)"
+            },
+            {
+              "to": "README.md#the-sunken-crown-of-vaeloria/vault-structure",
+              "score": 0.287,
+              "strategy": "graph-native",
+              "reason": "terms: rule, hous, hous rule"
+            }
+          ]
+        },
+        "house-rules/ashen-blight-corruption-clock": {
+          "hash": "5f926dc3b9ee",
+          "links": [
+            {
+              "to": "missions/The Ashen Blight.md#the-ashen-blight",
+              "score": 0.705,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Ashen Blight'; terms: ashen, blight, ashen blight"
+            },
+            {
+              "to": "locations/The Rust Wastes.md#the-rust-wastes",
+              "score": 0.56,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Rust Wastes'; terms: wast, rust, rust wast"
+            },
+            {
+              "to": "locations/Weeping Fen.md#weeping-fen",
+              "score": 0.521,
+              "strategy": "graph-native",
+              "reason": "mentions 'Weeping Fen'; terms: weep, fen, weep fen"
+            },
+            {
+              "to": "sessions/Session 03 - Into the Weeping Fen.md#session-03-into-the-weeping-fen/overview",
+              "score": 0.389,
+              "strategy": "graph-native",
+              "reason": "terms: ashen, weep, fen"
+            },
+            {
+              "to": "Campaign Bible.md#campaign-bible/gm-running-notes",
+              "score": 0.343,
+              "strategy": "graph-native",
+              "reason": "terms: clock, npc, blight"
+            }
+          ]
+        },
+        "house-rules/critical-injuries-downtime": {
+          "hash": "83087b365747",
+          "links": [
+            {
+              "to": "npcs/minor/Scribe Fenwick.md#scribe-fenwick",
+              "score": 0.609,
+              "strategy": "graph-native",
+              "reason": "mentions 'Scribe Fenwick'; terms: fenwick, scrib, scrib fenwick"
+            },
+            {
+              "to": "players/Downtime Log.md#downtime-log",
+              "score": 0.235,
+              "strategy": "graph-native",
+              "reason": "terms: downtim"
+            },
+            {
+              "to": "npcs/minor/Scribe Fenwick.md#scribe-fenwick/overview",
+              "score": 0.222,
+              "strategy": "graph-native",
+              "reason": "terms: spend, roll, scrib"
+            },
+            {
+              "to": "players/Downtime Log.md#downtime-log/crafting-engineering",
+              "score": 0.22,
+              "strategy": "graph-native",
+              "reason": "terms: downtim, work, days"
+            }
+          ]
+        },
+        "house-rules/overview": {
+          "hash": "40a6c765d094",
+          "links": [
+            {
+              "to": "missions/Main Quest - The Sunken Crown.md#main-quest-the-sunken-crown/overview",
+              "score": 0.561,
+              "strategy": "graph-native",
+              "reason": "terms: campaign, overview, crown"
+            },
+            {
+              "to": "README.md#the-sunken-crown-of-vaeloria",
+              "score": 0.505,
+              "strategy": "graph-native",
+              "reason": "terms: campaign, crown, vaelori"
+            },
+            {
+              "to": "players/Party Treasury.md#party-treasury/overview",
+              "score": 0.455,
+              "strategy": "graph-native",
+              "reason": "terms: campaign, overview, vaelori campaign"
+            },
+            {
+              "to": "README.md#the-sunken-crown-of-vaeloria/vault-structure",
+              "score": 0.447,
+              "strategy": "graph-native",
+              "reason": "terms: play, rule, hous"
+            },
+            {
+              "to": "players/Party Roster.md#party-roster/overview",
+              "score": 0.433,
+              "strategy": "graph-native",
+              "reason": "terms: campaign, overview, vaelori campaign"
+            }
+          ]
+        },
+        "house-rules/rest-recovery-rules": {
+          "hash": "5f7fc222d42f",
+          "links": [
+            {
+              "to": "locations/Abbey of Saint Caelia.md#abbey-of-saint-caelia",
+              "score": 0.384,
+              "strategy": "graph-native",
+              "reason": "terms: abbe, saint, caeli"
+            },
+            {
+              "to": "sessions/Session 04 - The Abbey of Saint Caelia.md#session-04-the-abbey-of-saint-caelia",
+              "score": 0.334,
+              "strategy": "graph-native",
+              "reason": "terms: abbe, saint, caeli"
+            },
+            {
+              "to": "sessions/Session 04 - The Abbey of Saint Caelia.md#session-04-the-abbey-of-saint-caelia/overview",
+              "score": 0.297,
+              "strategy": "graph-native",
+              "reason": "terms: caeli, saint, abbe"
+            },
+            {
+              "to": "missions/Relics of Saint Caelia.md#relics-of-saint-caelia/overview",
+              "score": 0.288,
+              "strategy": "graph-native",
+              "reason": "terms: saint, caeli, abbe"
+            },
+            {
+              "to": "locations/Abbey of Saint Caelia.md#abbey-of-saint-caelia/overview",
+              "score": 0.279,
+              "strategy": "graph-native",
+              "reason": "terms: abbe, saint, caeli"
+            }
+          ]
+        }
+      }
+    },
+    "Kaelen Voss.md": {
+      "hash": "d1b7cdd12328",
+      "sections": {
+        "kaelen-voss": {
+          "hash": "c98802e9ebb1",
+          "links": [
+            {
+              "to": "missions/Relics of Saint Caelia.md",
+              "score": 0.777,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Ashbrand.md, Main Quest - The Sunken Crown.md)"
+            },
+            {
+              "to": "sessions/Session 05 - Bells of the Saltmarsh.md",
+              "score": 0.703,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Tides of the Drowned Sovereign.md, The Pale Ferryman.md)"
+            },
+            {
+              "to": "items/Ashbrand.md#ashbrand/current-owner-location",
+              "score": 0.336,
+              "strategy": "graph-native",
+              "reason": "terms: kaelen, voss, kaelen voss"
+            },
+            {
+              "to": "missions/The Missing Inquisitor.md#the-missing-inquisitor/details",
+              "score": 0.335,
+              "strategy": "graph-native",
+              "reason": "terms: voss, kaelen, kaelen voss"
+            },
+            {
+              "to": "missions/The Missing Inquisitor.md#the-missing-inquisitor/overview",
+              "score": 0.33,
+              "strategy": "graph-native",
+              "reason": "terms: voss, kaelen, kaelen voss"
+            }
+          ]
+        },
+        "kaelen-voss/connections": {
+          "hash": "3c538463cda8",
+          "links": [
+            {
+              "to": "players/Bramwell Ironfoot.md#bramwell-ironfoot",
+              "score": 0.613,
+              "strategy": "graph-native",
+              "reason": "mentions 'Bramwell Ironfoot'; terms: ironfoot, bramwell, bramwell ironfoot"
+            },
+            {
+              "to": "players/Sera Vane.md#sera-vane",
+              "score": 0.586,
+              "strategy": "graph-native",
+              "reason": "mentions 'Sera Vane'; terms: sera, vane, sera vane"
+            },
+            {
+              "to": "players/Bramwell Ironfoot.md#bramwell-ironfoot/connections",
+              "score": 0.246,
+              "strategy": "graph-native",
+              "reason": "terms: connection, ironfoot, bramwell"
+            },
+            {
+              "to": "sessions/Session 01 - Rain Over Duskport.md#session-01-rain-over-duskport/overview",
+              "score": 0.225,
+              "strategy": "graph-native",
+              "reason": "terms: ironfoot, bramwell, sera"
+            },
+            {
+              "to": "sessions/Session 20 - The Sunken Crown.md#session-20-the-sunken-crown/details",
+              "score": 0.221,
+              "strategy": "graph-native",
+              "reason": "terms: guard, ironfoot, bramwell"
+            }
+          ]
+        },
+        "kaelen-voss/details-personality": {
+          "hash": "f32786650de9",
+          "links": [
+            {
+              "to": "players/Orin Mossback.md#orin-mossback/details-personality",
+              "score": 0.704,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Personality'; terms: personalit, detail, quirk"
+            },
+            {
+              "to": "players/Bramwell Ironfoot.md#bramwell-ironfoot/details-personality",
+              "score": 0.695,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Personality'; terms: personalit, detail, quirk"
+            },
+            {
+              "to": "players/Lyra Thorne.md#lyra-thorne/details-personality",
+              "score": 0.666,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Personality'; terms: personalit, detail, quirk"
+            },
+            {
+              "to": "players/Sera Vane.md#sera-vane/details-personality",
+              "score": 0.665,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Personality'; terms: personalit, detail, quirk"
+            },
+            {
+              "to": "locations/The Rust Wastes.md#the-rust-wastes",
+              "score": 0.588,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Rust Wastes'; terms: wast, rust, rust wast"
+            }
+          ]
+        },
+        "kaelen-voss/overview": {
+          "hash": "859d8c563f27",
+          "links": [
+            {
+              "to": "Campaign Bible.md#campaign-bible/the-party",
+              "score": 0.491,
+              "strategy": "graph-native",
+              "reason": "terms: paladin, marek, ex"
+            },
+            {
+              "to": "players/Party Roster.md#party-roster/members",
+              "score": 0.427,
+              "strategy": "graph-native",
+              "reason": "terms: paladin, ex, human"
+            },
+            {
+              "to": "players/Sera Vane.md#sera-vane/overview",
+              "score": 0.41,
+              "strategy": "graph-native",
+              "reason": "terms: race, player, signatur"
+            },
+            {
+              "to": "players/Orin Mossback.md#orin-mossback/overview",
+              "score": 0.393,
+              "strategy": "graph-native",
+              "reason": "terms: race, player, signatur"
+            },
+            {
+              "to": "players/Bramwell Ironfoot.md#bramwell-ironfoot/overview",
+              "score": 0.388,
+              "strategy": "graph-native",
+              "reason": "terms: race, player, signatur"
+            }
+          ]
+        },
+        "kaelen-voss/secrets-gm-notes": {
+          "hash": "6e7e33d2acf3",
+          "links": [
+            {
+              "to": "missions/The Ashen Blight.md#the-ashen-blight",
+              "score": 0.615,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Ashen Blight'; terms: ashen, blight, ashen blight"
+            },
+            {
+              "to": "npcs/major/The Pale Ferryman.md#the-pale-ferryman/secrets-gm-notes",
+              "score": 0.447,
+              "strategy": "graph-native",
+              "reason": "terms: gm, note, secret"
+            },
+            {
+              "to": "items/Ashbrand.md#ashbrand/mechanical-properties",
+              "score": 0.389,
+              "strategy": "graph-native",
+              "reason": "terms: taint, creatur, ashbrand"
+            },
+            {
+              "to": "sessions/Session 18 - The Drowned Sovereign's Bargain.md#session-18-the-drowned-sovereigns-bargain/secrets-gm-notes",
+              "score": 0.378,
+              "strategy": "graph-native",
+              "reason": "terms: gm, note, secret"
+            },
+            {
+              "to": "Campaign Bible.md#campaign-bible/the-party",
+              "score": 0.341,
+              "strategy": "graph-native",
+              "reason": "terms: ashbrand, mira, sovereign"
+            }
+          ]
+        }
+      }
+    },
+    "Lyra Thorne.md": {
+      "hash": "22a8a5f98a66",
+      "sections": {
+        "lyra-thorne": {
+          "hash": "057f1e786c07",
+          "links": [
+            {
+              "to": "Rumors and Hooks.md",
+              "score": 0.85,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: The Silver Lanterns.md, Cartographer's Astrolabe.md)"
+            },
+            {
+              "to": "npcs/minor/Barkeep Borin.md",
+              "score": 0.85,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Debt to the Glass Syndicate.md, Whisper the Crow.md)"
+            },
+            {
+              "to": "items/Cartographer's Astrolabe.md#cartographers-astrolabe/current-owner-location",
+              "score": 0.335,
+              "strategy": "graph-native",
+              "reason": "terms: lyra, thorn, lyra thorn"
+            },
+            {
+              "to": "missions/Debt to the Glass Syndicate.md#debt-to-the-glass-syndicate/overview",
+              "score": 0.289,
+              "strategy": "graph-native",
+              "reason": "terms: thorn, lyra, lyra thorn"
+            },
+            {
+              "to": "sessions/Session 17 - Betrayal of the Lantern.md#session-17-betrayal-of-the-lantern/connections",
+              "score": 0.286,
+              "strategy": "graph-native",
+              "reason": "terms: thorn, lyra, lyra thorn"
+            }
+          ]
+        },
+        "lyra-thorne/connections": {
+          "hash": "0c0ab3df51f1",
+          "links": [
+            {
+              "to": "locations/Weeping Fen.md#weeping-fen",
+              "score": 0.591,
+              "strategy": "graph-native",
+              "reason": "mentions 'Weeping Fen'; terms: weep, fen, weep fen"
+            },
+            {
+              "to": "players/Orin Mossback.md#orin-mossback",
+              "score": 0.587,
+              "strategy": "graph-native",
+              "reason": "mentions 'Orin Mossback'; terms: mossback, orin, orin mossback"
+            },
+            {
+              "to": "players/Kaelen Voss.md#kaelen-voss",
+              "score": 0.552,
+              "strategy": "graph-native",
+              "reason": "mentions 'Kaelen Voss'; terms: kaelen, voss, kaelen voss"
+            },
+            {
+              "to": "players/Character Bonds.md#character-bonds/established-bonds",
+              "score": 0.401,
+              "strategy": "graph-native",
+              "reason": "terms: eye, keep, eye on"
+            },
+            {
+              "to": "npcs/major/Mira Voss.md#mira-voss/relationships",
+              "score": 0.297,
+              "strategy": "graph-native",
+              "reason": "terms: connection, her, former"
+            }
+          ]
+        },
+        "lyra-thorne/details-personality": {
+          "hash": "c015855c5d82",
+          "links": [
+            {
+              "to": "players/Bramwell Ironfoot.md#bramwell-ironfoot/details-personality",
+              "score": 0.672,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Personality'; terms: personalit, detail, quirk"
+            },
+            {
+              "to": "players/Orin Mossback.md#orin-mossback/details-personality",
+              "score": 0.669,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Personality'; terms: personalit, detail, quirk"
+            },
+            {
+              "to": "players/Sera Vane.md#sera-vane/details-personality",
+              "score": 0.669,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Personality'; terms: personalit, detail, quirk"
+            },
+            {
+              "to": "players/Kaelen Voss.md#kaelen-voss/details-personality",
+              "score": 0.666,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Personality'; terms: personalit, detail, quirk"
+            },
+            {
+              "to": "npcs/major/Vespera Noctis.md#vespera-noctis",
+              "score": 0.583,
+              "strategy": "graph-native",
+              "reason": "mentions 'Vespera Noctis'; terms: nocti, vesper, vesper nocti"
+            }
+          ]
+        },
+        "lyra-thorne/overview": {
+          "hash": "18db7037215c",
+          "links": [
+            {
+              "to": "items/Cartographer's Astrolabe.md#cartographers-astrolabe",
+              "score": 0.78,
+              "strategy": "graph-native",
+              "reason": "mentions 'Cartographer's Astrolabe'; terms: cartographer, astrolab, cartographer astrolab"
+            },
+            {
+              "to": "Campaign Bible.md#campaign-bible/the-party",
+              "score": 0.49,
+              "strategy": "graph-native",
+              "reason": "terms: cartographer, anna, elf"
+            },
+            {
+              "to": "players/Party Roster.md#party-roster/members",
+              "score": 0.424,
+              "strategy": "graph-native",
+              "reason": "terms: elf, cartographer, rogu"
+            },
+            {
+              "to": "sessions/Session 06 - Ruins of Old Vaeloria.md#session-06-ruins-of-old-vaeloria/overview",
+              "score": 0.403,
+              "strategy": "graph-native",
+              "reason": "terms: cartographer, item, astrolab"
+            },
+            {
+              "to": "players/Bramwell Ironfoot.md#bramwell-ironfoot/overview",
+              "score": 0.374,
+              "strategy": "graph-native",
+              "reason": "terms: race, player, signatur"
+            }
+          ]
+        },
+        "lyra-thorne/secrets-gm-notes": {
+          "hash": "41c8e2428dfd",
+          "links": [
+            {
+              "to": "items/Cartographer's Astrolabe.md#cartographers-astrolabe",
+              "score": 0.776,
+              "strategy": "graph-native",
+              "reason": "mentions 'Cartographer's Astrolabe'; terms: astrolab, cartographer, cartographer astrolab"
+            },
+            {
+              "to": "npcs/major/Vespera Noctis.md#vespera-noctis",
+              "score": 0.681,
+              "strategy": "graph-native",
+              "reason": "mentions 'Vespera Noctis'; terms: nocti, vesper, vesper nocti"
+            },
+            {
+              "to": "factions/The Silver Lanterns.md#the-silver-lanterns/secrets-gm-notes",
+              "score": 0.422,
+              "strategy": "graph-native",
+              "reason": "terms: gm, note, secret"
+            },
+            {
+              "to": "factions/The Glass Syndicate.md#the-glass-syndicate/secrets-gm-notes",
+              "score": 0.394,
+              "strategy": "graph-native",
+              "reason": "terms: gm, note, secret"
+            },
+            {
+              "to": "npcs/minor/Warden Petra.md#warden-petra/secrets-gm-notes",
+              "score": 0.389,
+              "strategy": "graph-native",
+              "reason": "terms: note, gm, secret"
+            }
+          ]
+        }
+      }
+    },
+    "Orin Mossback.md": {
+      "hash": "1c15b48f2565",
+      "sections": {
+        "orin-mossback": {
+          "hash": "3e8c8ded3fe9",
+          "links": [
+            {
+              "to": "sessions/Session 05 - Bells of the Saltmarsh.md",
+              "score": 0.673,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: The Dwarven Schism of Khaz-Durel.md, Session 01 - Rain Over Duskport.md)"
+            },
+            {
+              "to": "Rumors and Hooks.md",
+              "score": 0.562,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: The Rust Wastes.md, Old Mags.md)"
+            },
+            {
+              "to": "items/Staff of the Weeping Willow.md#staff-of-the-weeping-willow/current-owner-location",
+              "score": 0.353,
+              "strategy": "graph-native",
+              "reason": "terms: orin, mossback, orin mossback"
+            },
+            {
+              "to": "missions/The Ashen Blight.md#the-ashen-blight/overview",
+              "score": 0.337,
+              "strategy": "graph-native",
+              "reason": "terms: mossback, orin, orin mossback"
+            },
+            {
+              "to": "missions/The Ashen Blight.md#the-ashen-blight/details",
+              "score": 0.325,
+              "strategy": "graph-native",
+              "reason": "terms: mossback, orin, orin mossback"
+            }
+          ]
+        },
+        "orin-mossback/connections": {
+          "hash": "6c475d916906",
+          "links": [
+            {
+              "to": "npcs/major/Archon Malakor.md#archon-malakor",
+              "score": 0.621,
+              "strategy": "graph-native",
+              "reason": "mentions 'Archon Malakor'; terms: malakor, archon, archon malakor"
+            },
+            {
+              "to": "players/Lyra Thorne.md#lyra-thorne",
+              "score": 0.607,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lyra Thorne'; terms: thorn, lyra, lyra thorn"
+            },
+            {
+              "to": "npcs/major/Vespera Noctis.md#vespera-noctis/personality-and-motivations",
+              "score": 0.376,
+              "strategy": "graph-native",
+              "reason": "terms: thorn to, thorn, lyra"
+            },
+            {
+              "to": "sessions/Session 17 - Betrayal of the Lantern.md#session-17-betrayal-of-the-lantern/connections",
+              "score": 0.246,
+              "strategy": "graph-native",
+              "reason": "terms: connection, thorn, lyra"
+            },
+            {
+              "to": "sessions/Session 14 - Rust Wastes Crossing.md#session-14-rust-wastes-crossing/details",
+              "score": 0.244,
+              "strategy": "graph-native",
+              "reason": "terms: thorn to, magical, thorn"
+            }
+          ]
+        },
+        "orin-mossback/details-personality": {
+          "hash": "d40cd22ac3ae",
+          "links": [
+            {
+              "to": "players/Kaelen Voss.md#kaelen-voss/details-personality",
+              "score": 0.704,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Personality'; terms: personalit, detail, quirk"
+            },
+            {
+              "to": "players/Bramwell Ironfoot.md#bramwell-ironfoot/details-personality",
+              "score": 0.677,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Personality'; terms: personalit, detail, quirk"
+            },
+            {
+              "to": "players/Lyra Thorne.md#lyra-thorne/details-personality",
+              "score": 0.669,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Personality'; terms: personalit, detail, quirk"
+            },
+            {
+              "to": "players/Sera Vane.md#sera-vane/details-personality",
+              "score": 0.666,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Personality'; terms: personalit, detail, quirk"
+            },
+            {
+              "to": "missions/The Ashen Blight.md#the-ashen-blight",
+              "score": 0.567,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Ashen Blight'; terms: ashen, blight, ashen blight"
+            }
+          ]
+        },
+        "orin-mossback/overview": {
+          "hash": "42862ebcc568",
+          "links": [
+            {
+              "to": "items/Staff of the Weeping Willow.md#staff-of-the-weeping-willow",
+              "score": 1.0,
+              "strategy": "graph-native",
+              "reason": "mentions 'Staff of the Weeping Willow'; terms: willow, staff, weep"
+            },
+            {
+              "to": "missions/The Ashen Blight.md#the-ashen-blight",
+              "score": 0.593,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Ashen Blight'; terms: ashen, blight, ashen blight"
+            },
+            {
+              "to": "Campaign Bible.md#campaign-bible/the-party",
+              "score": 0.492,
+              "strategy": "graph-native",
+              "reason": "terms: tomek, firbolg, spor"
+            },
+            {
+              "to": "locations/Weeping Fen.md#weeping-fen/overview",
+              "score": 0.448,
+              "strategy": "graph-native",
+              "reason": "terms: willow, overview, fen"
+            },
+            {
+              "to": "players/Party Roster.md#party-roster/members",
+              "score": 0.416,
+              "strategy": "graph-native",
+              "reason": "terms: firbolg, spor, druid"
+            }
+          ]
+        },
+        "orin-mossback/secrets-gm-notes": {
+          "hash": "c62ec211f8d4",
+          "links": [
+            {
+              "to": "locations/The Rust Wastes.md#the-rust-wastes",
+              "score": 0.63,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Rust Wastes'; terms: wast, rust, rust wast"
+            },
+            {
+              "to": "npcs/minor/Rattles.md#rattles/secrets-gm-notes",
+              "score": 0.37,
+              "strategy": "graph-native",
+              "reason": "terms: he, note, gm"
+            },
+            {
+              "to": "sessions/Session 20 - The Sunken Crown.md#session-20-the-sunken-crown/secrets-gm-notes",
+              "score": 0.323,
+              "strategy": "graph-native",
+              "reason": "terms: gm, note, secret"
+            },
+            {
+              "to": "history/The Dwarven Schism of Khaz-Durel.md#the-dwarven-schism-of-khaz-durel/scholarly-disputes-gm-notes",
+              "score": 0.31,
+              "strategy": "graph-native",
+              "reason": "terms: gm, note, entit"
+            },
+            {
+              "to": "players/Lyra Thorne.md#lyra-thorne/secrets-gm-notes",
+              "score": 0.308,
+              "strategy": "graph-native",
+              "reason": "terms: detect, gm, note"
+            }
+          ]
+        }
+      }
+    },
+    "Party Roster.md": {
+      "hash": "a642444e5abc",
+      "sections": {
+        "party-roster": {
+          "hash": "5d50a30fbe49",
+          "links": [
+            {
+              "to": "sessions/Session 20 - The Sunken Crown.md",
+              "score": 0.779,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: README.md, The Rust Wastes.md)"
+            },
+            {
+              "to": "npcs/major/Captain Redrick Hale.md",
+              "score": 0.767,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: The Glass Syndicate.md, Lady Evelina Ashford.md)"
+            },
+            {
+              "to": "sessions/Session 01 - Rain Over Duskport.md#session-01-rain-over-duskport/overview",
+              "score": 0.377,
+              "strategy": "graph-native",
+              "reason": "terms: roster, part roster, part"
+            },
+            {
+              "to": "README.md#the-sunken-crown-of-vaeloria/vault-structure",
+              "score": 0.297,
+              "strategy": "graph-native",
+              "reason": "terms: roster, part, part roster"
+            }
+          ]
+        },
+        "party-roster/campaign-goals": {
+          "hash": "e63e6a05dd1a",
+          "links": [
+            {
+              "to": "items/Cartographer's Astrolabe.md#cartographers-astrolabe",
+              "score": 0.752,
+              "strategy": "graph-native",
+              "reason": "mentions 'Cartographer's Astrolabe'; terms: astrolab, cartographer, cartographer astrolab"
+            },
+            {
+              "to": "items/Sunstone Shard.md#sunstone-shard",
+              "score": 0.659,
+              "strategy": "graph-native",
+              "reason": "mentions 'Sunstone Shard'; terms: shard, sunston, sunston shard"
+            },
+            {
+              "to": "factions/Circle of the Fen.md#circle-of-the-fen/goals",
+              "score": 0.638,
+              "strategy": "graph-native",
+              "reason": "mentions 'Goals'; terms: goal, fen, weep"
+            },
+            {
+              "to": "npcs/major/Mira Voss.md#mira-voss",
+              "score": 0.635,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mira Voss'; terms: mira, voss, mira voss"
+            },
+            {
+              "to": "missions/The Ashen Blight.md#the-ashen-blight",
+              "score": 0.622,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Ashen Blight'; terms: ashen, blight, ashen blight"
+            }
+          ]
+        },
+        "party-roster/key-assets-connections": {
+          "hash": "c25304100948",
+          "links": [
+            {
+              "to": "npcs/major/Lady Evelina Ashford.md#lady-evelina-ashford",
+              "score": 0.748,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lady Evelina Ashford'; terms: evelin, ashford, lady"
+            },
+            {
+              "to": "npcs/minor/Barkeep Borin.md#barkeep-borin",
+              "score": 0.72,
+              "strategy": "graph-native",
+              "reason": "mentions 'Barkeep Borin'; terms: barkeep, borin, barkeep borin"
+            },
+            {
+              "to": "players/Party Treasury.md#party-treasury",
+              "score": 0.652,
+              "strategy": "graph-native",
+              "reason": "mentions 'Party Treasury'; terms: treasur, part, part treasur"
+            },
+            {
+              "to": "factions/The Silver Lanterns.md#the-silver-lanterns",
+              "score": 0.616,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Silver Lanterns'; terms: lantern, silver, silver lantern"
+            },
+            {
+              "to": "npcs/major/Vespera Noctis.md#vespera-noctis",
+              "score": 0.61,
+              "strategy": "graph-native",
+              "reason": "mentions 'Vespera Noctis'; terms: nocti, vesper, vesper nocti"
+            }
+          ]
+        },
+        "party-roster/members": {
+          "hash": "c5bfcf867115",
+          "links": [
+            {
+              "to": "Campaign Bible.md#campaign-bible/the-party",
+              "score": 0.928,
+              "strategy": "graph-native",
+              "reason": "terms: paladin, elf, ex"
+            },
+            {
+              "to": "players/Orin Mossback.md#orin-mossback",
+              "score": 0.573,
+              "strategy": "graph-native",
+              "reason": "mentions 'Orin Mossback'; terms: mossback, orin, orin mossback"
+            },
+            {
+              "to": "players/Bramwell Ironfoot.md#bramwell-ironfoot",
+              "score": 0.57,
+              "strategy": "graph-native",
+              "reason": "mentions 'Bramwell Ironfoot'; terms: ironfoot, bramwell, bramwell ironfoot"
+            },
+            {
+              "to": "players/Lyra Thorne.md#lyra-thorne",
+              "score": 0.557,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lyra Thorne'; terms: thorn, lyra, lyra thorn"
+            },
+            {
+              "to": "players/Sera Vane.md#sera-vane",
+              "score": 0.547,
+              "strategy": "graph-native",
+              "reason": "mentions 'Sera Vane'; terms: sera, vane, sera vane"
+            }
+          ]
+        },
+        "party-roster/overview": {
+          "hash": "97a878abbaf6",
+          "links": [
+            {
+              "to": "locations/The Rust Wastes.md#the-rust-wastes",
+              "score": 0.642,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Rust Wastes'; terms: wast, rust, rust wast"
+            },
+            {
+              "to": "missions/Main Quest - The Sunken Crown.md#main-quest-the-sunken-crown/overview",
+              "score": 0.506,
+              "strategy": "graph-native",
+              "reason": "terms: campaign, overview, within sunken"
+            },
+            {
+              "to": "sessions/Session 06 - Ruins of Old Vaeloria.md#session-06-ruins-of-old-vaeloria/overview",
+              "score": 0.443,
+              "strategy": "graph-native",
+              "reason": "terms: overview, vaelori, sunken"
+            },
+            {
+              "to": "sessions/Session 13 - Echoes of the Shattering.md#session-13-echoes-of-the-shattering/overview",
+              "score": 0.443,
+              "strategy": "graph-native",
+              "reason": "terms: overview, tide, year"
+            },
+            {
+              "to": "sessions/Session 18 - The Drowned Sovereign's Bargain.md#session-18-the-drowned-sovereigns-bargain/overview",
+              "score": 0.443,
+              "strategy": "graph-native",
+              "reason": "terms: overview, water of, year"
+            }
+          ]
+        }
+      }
+    },
+    "Party Treasury.md": {
+      "hash": "33a6129f4e6c",
+      "sections": {
+        "party-treasury": {
+          "hash": "e826f3240426",
+          "links": [
+            {
+              "to": "sessions/Session 01 - Rain Over Duskport.md",
+              "score": 0.584,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: README.md, Lady Evelina Ashford.md)"
+            },
+            {
+              "to": "missions/The Missing Inquisitor.md",
+              "score": 0.457,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: README.md, The Glass Syndicate.md)"
+            },
+            {
+              "to": "players/Party Roster.md#party-roster/key-assets-connections",
+              "score": 0.327,
+              "strategy": "graph-native",
+              "reason": "terms: treasur, part, part treasur"
+            }
+          ]
+        },
+        "party-treasury/debts-financial-obligations": {
+          "hash": "be9fa59675b8",
+          "links": [
+            {
+              "to": "npcs/minor/Barkeep Borin.md#barkeep-borin",
+              "score": 0.683,
+              "strategy": "graph-native",
+              "reason": "mentions 'Barkeep Borin'; terms: barkeep, borin, barkeep borin"
+            },
+            {
+              "to": "npcs/major/Vespera Noctis.md#vespera-noctis",
+              "score": 0.583,
+              "strategy": "graph-native",
+              "reason": "mentions 'Vespera Noctis'; terms: nocti, vesper, vesper nocti"
+            },
+            {
+              "to": "factions/The Glass Syndicate.md#the-glass-syndicate",
+              "score": 0.54,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Glass Syndicate'; terms: glas, syndicat, glas syndicat"
+            },
+            {
+              "to": "players/Lyra Thorne.md#lyra-thorne",
+              "score": 0.51,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lyra Thorne'; terms: thorn, lyra, lyra thorn"
+            },
+            {
+              "to": "missions/Debt to the Glass Syndicate.md#debt-to-the-glass-syndicate/details",
+              "score": 0.437,
+              "strategy": "graph-native",
+              "reason": "terms: debt, nocti, barkeep"
+            }
+          ]
+        },
+        "party-treasury/outstanding-favors-owed-services": {
+          "hash": "3fa8510fccdd",
+          "links": [
+            {
+              "to": "npcs/major/Lady Evelina Ashford.md#lady-evelina-ashford",
+              "score": 0.72,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lady Evelina Ashford'; terms: evelin, ashford, lady"
+            },
+            {
+              "to": "npcs/major/Captain Redrick Hale.md#captain-redrick-hale",
+              "score": 0.698,
+              "strategy": "graph-native",
+              "reason": "mentions 'Captain Redrick Hale'; terms: redrick, hale, captain"
+            },
+            {
+              "to": "factions/The Silver Lanterns.md#the-silver-lanterns",
+              "score": 0.547,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Silver Lanterns'; terms: lantern, silver, silver lantern"
+            },
+            {
+              "to": "npcs/major/Lady Evelina Ashford.md#lady-evelina-ashford/relationships",
+              "score": 0.444,
+              "strategy": "graph-native",
+              "reason": "terms: queen, barnacl, evelin"
+            },
+            {
+              "to": "npcs/major/Vespera Noctis.md#vespera-noctis/relationships",
+              "score": 0.427,
+              "strategy": "graph-native",
+              "reason": "terms: queen, barnacl, lantern"
+            }
+          ]
+        },
+        "party-treasury/overview": {
+          "hash": "7437e1572b24",
+          "links": [
+            {
+              "to": "missions/Main Quest - The Sunken Crown.md#main-quest-the-sunken-crown/overview",
+              "score": 0.499,
+              "strategy": "graph-native",
+              "reason": "terms: campaign, overview, crown"
+            },
+            {
+              "to": "players/House Rules.md#house-rules/overview",
+              "score": 0.444,
+              "strategy": "graph-native",
+              "reason": "terms: campaign, overview, vaelori campaign"
+            },
+            {
+              "to": "players/Party Roster.md#party-roster/overview",
+              "score": 0.441,
+              "strategy": "graph-native",
+              "reason": "terms: overview, shar, campaign"
+            },
+            {
+              "to": "README.md#the-sunken-crown-of-vaeloria",
+              "score": 0.421,
+              "strategy": "graph-native",
+              "reason": "terms: campaign, crown, vaelori"
+            },
+            {
+              "to": "missions/Main Quest - The Sunken Crown.md#main-quest-the-sunken-crown/details",
+              "score": 0.309,
+              "strategy": "graph-native",
+              "reason": "terms: crown of, crown, vaelori"
+            }
+          ]
+        },
+        "party-treasury/shared-funds-valuables": {
+          "hash": "a9f3ddee54a7",
+          "links": [
+            {
+              "to": "players/Bramwell Ironfoot.md#bramwell-ironfoot",
+              "score": 0.502,
+              "strategy": "graph-native",
+              "reason": "mentions 'Bramwell Ironfoot'; terms: ironfoot, bramwell, bramwell ironfoot"
+            },
+            {
+              "to": "sessions/Session 01 - Rain Over Duskport.md#session-01-rain-over-duskport/key-events",
+              "score": 0.277,
+              "strategy": "graph-native",
+              "reason": "terms: piec, gold, gold piec"
+            },
+            {
+              "to": "players/Party Roster.md#party-roster/key-assets-connections",
+              "score": 0.256,
+              "strategy": "graph-native",
+              "reason": "terms: manag, manag by, lantern"
+            },
+            {
+              "to": "items/Alchemical Blight Vial.md#alchemical-blight-vial/current-owner-location",
+              "score": 0.247,
+              "strategy": "graph-native",
+              "reason": "terms: lockbox, stor, current"
+            },
+            {
+              "to": "missions/Bounty on the Rust Hound.md#bounty-on-the-rust-hound/secrets-gm-notes",
+              "score": 0.231,
+              "strategy": "graph-native",
+              "reason": "terms: by bramwell, ironfoot, bramwell"
+            }
+          ]
+        }
+      }
+    },
+    "Sera Vane.md": {
+      "hash": "dc288156719f",
+      "sections": {
+        "sera-vane": {
+          "hash": "b5a4292a2f08",
+          "links": [
+            {
+              "to": "history/Treaty of the Saltmarsh.md",
+              "score": 0.85,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Drowned Leviathan.md, Tidecaller Grimoire.md)"
+            },
+            {
+              "to": "missions/Relics of Saint Caelia.md",
+              "score": 0.797,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Drowned Leviathan.md, The Silver Lantern Cipher.md)"
+            },
+            {
+              "to": "items/Tidecaller Grimoire.md#tidecaller-grimoire/current-owner-location",
+              "score": 0.3,
+              "strategy": "graph-native",
+              "reason": "terms: sera, vane, sera vane"
+            },
+            {
+              "to": "sessions/Session 05 - Bells of the Saltmarsh.md#session-05-bells-of-the-saltmarsh/overview",
+              "score": 0.294,
+              "strategy": "graph-native",
+              "reason": "terms: sera, vane, sera vane"
+            },
+            {
+              "to": "missions/Tides of the Drowned Sovereign.md#tides-of-the-drowned-sovereign/overview",
+              "score": 0.291,
+              "strategy": "graph-native",
+              "reason": "terms: sera, vane, sera vane"
+            }
+          ]
+        },
+        "sera-vane/connections": {
+          "hash": "c2488e7ac2a7",
+          "links": [
+            {
+              "to": "players/Orin Mossback.md#orin-mossback",
+              "score": 0.589,
+              "strategy": "graph-native",
+              "reason": "mentions 'Orin Mossback'; terms: mossback, orin, orin mossback"
+            },
+            {
+              "to": "players/Kaelen Voss.md#kaelen-voss",
+              "score": 0.554,
+              "strategy": "graph-native",
+              "reason": "mentions 'Kaelen Voss'; terms: kaelen, voss, kaelen voss"
+            },
+            {
+              "to": "bestiary/Drowned Leviathan.md#drowned-leviathan/ecology",
+              "score": 0.418,
+              "strategy": "graph-native",
+              "reason": "mentions 'Ecology'; terms: ecolog, abyssal, by"
+            },
+            {
+              "to": "bestiary/Rust Hound.md#rust-hound/ecology",
+              "score": 0.407,
+              "strategy": "graph-native",
+              "reason": "mentions 'Ecology'; terms: ecolog, maintain"
+            },
+            {
+              "to": "bestiary/Obsidian Golem.md#obsidian-golem/ecology",
+              "score": 0.403,
+              "strategy": "graph-native",
+              "reason": "mentions 'Ecology'; terms: ecolog, by"
+            }
+          ]
+        },
+        "sera-vane/details-personality": {
+          "hash": "ef6bd5e1b8c3",
+          "links": [
+            {
+              "to": "players/Bramwell Ironfoot.md#bramwell-ironfoot/details-personality",
+              "score": 0.769,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Personality'; terms: personalit, detail, prov"
+            },
+            {
+              "to": "players/Lyra Thorne.md#lyra-thorne/details-personality",
+              "score": 0.669,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Personality'; terms: personalit, detail, quirk"
+            },
+            {
+              "to": "players/Orin Mossback.md#orin-mossback/details-personality",
+              "score": 0.666,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Personality'; terms: personalit, detail, quirk"
+            },
+            {
+              "to": "players/Kaelen Voss.md#kaelen-voss/details-personality",
+              "score": 0.664,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Personality'; terms: personalit, detail, quirk"
+            },
+            {
+              "to": "players/Character Bonds.md#character-bonds/tensions-secrets",
+              "score": 0.317,
+              "strategy": "graph-native",
+              "reason": "terms: her, famil, patron"
+            }
+          ]
+        },
+        "sera-vane/overview": {
+          "hash": "1b9fb86b748c",
+          "links": [
+            {
+              "to": "npcs/minor/Lord Cassian Vane.md#lord-cassian-vane",
+              "score": 0.779,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lord Cassian Vane'; terms: cassian, lord, vane"
+            },
+            {
+              "to": "items/Tidecaller Grimoire.md#tidecaller-grimoire",
+              "score": 0.76,
+              "strategy": "graph-native",
+              "reason": "mentions 'Tidecaller Grimoire'; terms: grimoir, tidecaller, tidecaller grimoir"
+            },
+            {
+              "to": "Campaign Bible.md#campaign-bible/the-party",
+              "score": 0.485,
+              "strategy": "graph-native",
+              "reason": "terms: kasi, tiefl, warlock"
+            },
+            {
+              "to": "npcs/major/The Pale Ferryman.md#the-pale-ferryman/secrets-gm-notes",
+              "score": 0.465,
+              "strategy": "graph-native",
+              "reason": "terms: signatur, warlock, grimoir"
+            },
+            {
+              "to": "sessions/Session 18 - The Drowned Sovereign's Bargain.md#session-18-the-drowned-sovereigns-bargain/details",
+              "score": 0.424,
+              "strategy": "graph-native",
+              "reason": "terms: pact, sovereign, cassian"
+            }
+          ]
+        },
+        "sera-vane/secrets-gm-notes": {
+          "hash": "736b8514f005",
+          "links": [
+            {
+              "to": "npcs/minor/Lord Cassian Vane.md#lord-cassian-vane",
+              "score": 0.82,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lord Cassian Vane'; terms: cassian, lord, vane"
+            },
+            {
+              "to": "missions/The Silver Lantern Cipher.md#the-silver-lantern-cipher/secrets-gm-notes",
+              "score": 0.504,
+              "strategy": "graph-native",
+              "reason": "terms: gm, note, secret"
+            },
+            {
+              "to": "sessions/Session 15 - Blood at Highcrown.md#session-15-blood-at-highcrown/secrets-gm-notes",
+              "score": 0.492,
+              "strategy": "graph-native",
+              "reason": "terms: note, gm, secret"
+            },
+            {
+              "to": "sessions/Session 18 - The Drowned Sovereign's Bargain.md#session-18-the-drowned-sovereigns-bargain/secrets-gm-notes",
+              "score": 0.473,
+              "strategy": "graph-native",
+              "reason": "terms: gm, note, secret"
+            },
+            {
+              "to": "npcs/major/Vespera Noctis.md#vespera-noctis/secrets-and-gm-notes",
+              "score": 0.44,
+              "strategy": "graph-native",
+              "reason": "terms: note, gm, secret"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

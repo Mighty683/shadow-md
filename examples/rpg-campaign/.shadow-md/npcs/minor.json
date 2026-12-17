@@ -1,0 +1,2125 @@
+{
+  "version": 1,
+  "files": {
+    "Alchemist Zephyr.md": {
+      "hash": "1dc70c6be081",
+      "sections": {
+        "alchemist-zephyr": {
+          "hash": "74c77bfd0fb1",
+          "links": [
+            {
+              "to": "missions/Relics of Saint Caelia.md",
+              "score": 0.792,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Bounty on the Rust Hound.md, Debt to the Glass Syndicate.md)"
+            },
+            {
+              "to": "players/Lyra Thorne.md",
+              "score": 0.774,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: The Glass Syndicate.md, Debt to the Glass Syndicate.md)"
+            },
+            {
+              "to": "missions/The Ashen Blight.md#the-ashen-blight/details",
+              "score": 0.405,
+              "strategy": "graph-native",
+              "reason": "terms: zephyr, alchemist, alchemist zephyr"
+            },
+            {
+              "to": "missions/Bounty on the Rust Hound.md#bounty-on-the-rust-hound/details",
+              "score": 0.359,
+              "strategy": "graph-native",
+              "reason": "terms: zephyr, alchemist, alchemist zephyr"
+            },
+            {
+              "to": "items/Alchemical Blight Vial.md#alchemical-blight-vial/current-owner-location",
+              "score": 0.348,
+              "strategy": "graph-native",
+              "reason": "terms: zephyr, alchemist, alchemist zephyr"
+            }
+          ]
+        },
+        "alchemist-zephyr/connections-hooks": {
+          "hash": "af4b7a7f85f7",
+          "links": [
+            {
+              "to": "npcs/minor/Garrick the Bellfounder.md#garrick-the-bellfounder/connections-hooks",
+              "score": 0.819,
+              "strategy": "graph-native",
+              "reason": "mentions 'Connections & Hooks'; terms: hook, connection, specializ"
+            },
+            {
+              "to": "npcs/minor/Dockmaster Hrolf.md#dockmaster-hrolf/connections-hooks",
+              "score": 0.677,
+              "strategy": "graph-native",
+              "reason": "mentions 'Connections & Hooks'; terms: hook, connection, need"
+            },
+            {
+              "to": "npcs/minor/Barkeep Borin.md#barkeep-borin/connections-hooks",
+              "score": 0.668,
+              "strategy": "graph-native",
+              "reason": "mentions 'Connections & Hooks'; terms: hook, connection, quest"
+            },
+            {
+              "to": "npcs/minor/Old Mags.md#old-mags/connections-hooks",
+              "score": 0.665,
+              "strategy": "graph-native",
+              "reason": "mentions 'Connections & Hooks'; terms: hook, connection, quest"
+            },
+            {
+              "to": "npcs/minor/Warden Petra.md#warden-petra/connections-hooks",
+              "score": 0.664,
+              "strategy": "graph-native",
+              "reason": "mentions 'Connections & Hooks'; terms: hook, connection, quest"
+            }
+          ]
+        },
+        "alchemist-zephyr/details-background": {
+          "hash": "8bbbeadedc4a",
+          "links": [
+            {
+              "to": "npcs/minor/Barkeep Borin.md#barkeep-borin/details-background",
+              "score": 0.834,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Background'; terms: background, detail, easil"
+            },
+            {
+              "to": "npcs/minor/Scribe Fenwick.md#scribe-fenwick/details-background",
+              "score": 0.817,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Background'; terms: background, detail, spectacl"
+            },
+            {
+              "to": "npcs/minor/Sister Olenna.md#sister-olenna/details-background",
+              "score": 0.806,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Background'; terms: background, detail, easil"
+            },
+            {
+              "to": "npcs/minor/Dockmaster Hrolf.md#dockmaster-hrolf/details-background",
+              "score": 0.799,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Background'; terms: background, detail, role"
+            },
+            {
+              "to": "npcs/minor/Garrick the Bellfounder.md#garrick-the-bellfounder/details-background",
+              "score": 0.793,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Background'; terms: background, detail, bellfounder"
+            }
+          ]
+        },
+        "alchemist-zephyr/overview": {
+          "hash": "b5543a2d1223",
+          "links": [
+            {
+              "to": "bestiary/Obsidian Golem.md#obsidian-golem/overview",
+              "score": 0.322,
+              "strategy": "graph-native",
+              "reason": "terms: volatil, overview, by volatil"
+            },
+            {
+              "to": "factions/The Glass Syndicate.md#the-glass-syndicate/overview",
+              "score": 0.274,
+              "strategy": "graph-native",
+              "reason": "terms: operat, overview, operat of"
+            },
+            {
+              "to": "npcs/major/Whisper the Crow.md#whisper-the-crow/overview",
+              "score": 0.254,
+              "strategy": "graph-native",
+              "reason": "terms: operat, overview, is an"
+            },
+            {
+              "to": "npcs/minor/Old Mags.md#old-mags/overview",
+              "score": 0.215,
+              "strategy": "graph-native",
+              "reason": "terms: overview, is an, is"
+            },
+            {
+              "to": "Rumors and Hooks.md#rumors-and-hooks/mountains-and-wastes",
+              "score": 0.214,
+              "strategy": "graph-native",
+              "reason": "terms: workshop, zephyr, upper"
+            }
+          ]
+        },
+        "alchemist-zephyr/quotes": {
+          "hash": "4713a7508805",
+          "links": [
+            {
+              "to": "npcs/minor/Sister Olenna.md#sister-olenna/quotes",
+              "score": 0.468,
+              "strategy": "graph-native",
+              "reason": "mentions 'Quotes'; terms: quot, behind, it"
+            },
+            {
+              "to": "npcs/minor/Lord Cassian Vane.md#lord-cassian-vane/quotes",
+              "score": 0.449,
+              "strategy": "graph-native",
+              "reason": "mentions 'Quotes'; terms: quot"
+            },
+            {
+              "to": "npcs/minor/Scribe Fenwick.md#scribe-fenwick/quotes",
+              "score": 0.445,
+              "strategy": "graph-native",
+              "reason": "mentions 'Quotes'; terms: quot, if"
+            },
+            {
+              "to": "npcs/minor/Rattles.md#rattles/quotes",
+              "score": 0.433,
+              "strategy": "graph-native",
+              "reason": "mentions 'Quotes'; terms: quot, iron"
+            },
+            {
+              "to": "npcs/minor/Garrick the Bellfounder.md#garrick-the-bellfounder/quotes",
+              "score": 0.431,
+              "strategy": "graph-native",
+              "reason": "mentions 'Quotes'; terms: quot"
+            }
+          ]
+        },
+        "alchemist-zephyr/secrets-gm-notes": {
+          "hash": "4018b92fd576",
+          "links": [
+            {
+              "to": "missions/Debt to the Glass Syndicate.md#debt-to-the-glass-syndicate",
+              "score": 0.84,
+              "strategy": "graph-native",
+              "reason": "mentions 'Debt to the Glass Syndicate'; terms: debt, glas, syndicat"
+            },
+            {
+              "to": "items/Alchemical Blight Vial.md#alchemical-blight-vial",
+              "score": 0.733,
+              "strategy": "graph-native",
+              "reason": "mentions 'Alchemical Blight Vial'; terms: vial, alchemical, blight"
+            },
+            {
+              "to": "items/Sunstone Shard.md#sunstone-shard",
+              "score": 0.585,
+              "strategy": "graph-native",
+              "reason": "mentions 'Sunstone Shard'; terms: shard, sunston, sunston shard"
+            },
+            {
+              "to": "factions/The Glass Syndicate.md#the-glass-syndicate",
+              "score": 0.543,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Glass Syndicate'; terms: glas, syndicat, glas syndicat"
+            },
+            {
+              "to": "sessions/Session 11 - Siege of the Lower Docks.md#session-11-siege-of-the-lower-docks/secrets-gm-notes",
+              "score": 0.445,
+              "strategy": "graph-native",
+              "reason": "terms: pay, note, gm"
+            }
+          ]
+        }
+      }
+    },
+    "Barkeep Borin.md": {
+      "hash": "9dc7f4cc3cc7",
+      "sections": {
+        "barkeep-borin": {
+          "hash": "0da47cc00371",
+          "links": [
+            {
+              "to": "players/Lyra Thorne.md",
+              "score": 0.85,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Debt to the Glass Syndicate.md, Whisper the Crow.md)"
+            },
+            {
+              "to": "npcs/major/Vespera Noctis.md",
+              "score": 0.687,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Debt to the Glass Syndicate.md, Whisper the Crow.md)"
+            },
+            {
+              "to": "missions/Debt to the Glass Syndicate.md#debt-to-the-glass-syndicate/details",
+              "score": 0.399,
+              "strategy": "graph-native",
+              "reason": "terms: barkeep, borin, barkeep borin"
+            },
+            {
+              "to": "players/Party Roster.md#party-roster/key-assets-connections",
+              "score": 0.323,
+              "strategy": "graph-native",
+              "reason": "terms: borin, barkeep, barkeep borin"
+            },
+            {
+              "to": "players/Downtime Log.md#downtime-log/carousing-socializing",
+              "score": 0.297,
+              "strategy": "graph-native",
+              "reason": "terms: borin, barkeep, barkeep borin"
+            }
+          ]
+        },
+        "barkeep-borin/connections-hooks": {
+          "hash": "29390afa1d25",
+          "links": [
+            {
+              "to": "npcs/minor/Dockmaster Hrolf.md#dockmaster-hrolf/connections-hooks",
+              "score": 0.849,
+              "strategy": "graph-native",
+              "reason": "mentions 'Connections & Hooks'; terms: hook, connection, frequentl"
+            },
+            {
+              "to": "npcs/minor/Old Mags.md#old-mags/connections-hooks",
+              "score": 0.825,
+              "strategy": "graph-native",
+              "reason": "mentions 'Connections & Hooks'; terms: hook, connection, frequentl"
+            },
+            {
+              "to": "npcs/major/Captain Redrick Hale.md#captain-redrick-hale",
+              "score": 0.757,
+              "strategy": "graph-native",
+              "reason": "mentions 'Captain Redrick Hale'; terms: redrick, hale, captain"
+            },
+            {
+              "to": "npcs/minor/Warden Petra.md#warden-petra/connections-hooks",
+              "score": 0.702,
+              "strategy": "graph-native",
+              "reason": "mentions 'Connections & Hooks'; terms: hook, connection, quest"
+            },
+            {
+              "to": "npcs/minor/Rattles.md#rattles/connections-hooks",
+              "score": 0.701,
+              "strategy": "graph-native",
+              "reason": "mentions 'Connections & Hooks'; terms: hook, connection, quest"
+            }
+          ]
+        },
+        "barkeep-borin/details-background": {
+          "hash": "96d93e7cc745",
+          "links": [
+            {
+              "to": "npcs/minor/Dockmaster Hrolf.md#dockmaster-hrolf/details-background",
+              "score": 0.878,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Background'; terms: background, detail, man"
+            },
+            {
+              "to": "npcs/minor/Garrick the Bellfounder.md#garrick-the-bellfounder/details-background",
+              "score": 0.871,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Background'; terms: background, detail, man"
+            },
+            {
+              "to": "npcs/minor/Alchemist Zephyr.md#alchemist-zephyr/details-background",
+              "score": 0.834,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Background'; terms: background, detail, easil"
+            },
+            {
+              "to": "npcs/minor/Warden Petra.md#warden-petra/details-background",
+              "score": 0.824,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Background'; terms: background, detail, braid"
+            },
+            {
+              "to": "npcs/minor/Sister Olenna.md#sister-olenna/details-background",
+              "score": 0.807,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Background'; terms: background, detail, easil"
+            }
+          ]
+        },
+        "barkeep-borin/overview": {
+          "hash": "ab724b22bda5",
+          "links": [
+            {
+              "to": "sessions/Session 01 - Rain Over Duskport.md#session-01-rain-over-duskport/summary",
+              "score": 0.369,
+              "strategy": "graph-native",
+              "reason": "terms: salt, damp, sailor"
+            },
+            {
+              "to": "players/Party Roster.md#party-roster/key-assets-connections",
+              "score": 0.273,
+              "strategy": "graph-native",
+              "reason": "terms: borin, barkeep, lantern"
+            },
+            {
+              "to": "players/Downtime Log.md#downtime-log/carousing-socializing",
+              "score": 0.265,
+              "strategy": "graph-native",
+              "reason": "terms: borin, barkeep, lantern"
+            },
+            {
+              "to": "npcs/major/Captain Redrick Hale.md#captain-redrick-hale/overview",
+              "score": 0.264,
+              "strategy": "graph-native",
+              "reason": "terms: alik, salt, adventur"
+            },
+            {
+              "to": "history/Founding of Duskport.md#founding-of-duskport/historical-figures",
+              "score": 0.254,
+              "strategy": "graph-native",
+              "reason": "terms: neutral, retir, naval"
+            }
+          ]
+        },
+        "barkeep-borin/quotes": {
+          "hash": "2e432cf1a108",
+          "links": [
+            {
+              "to": "npcs/minor/Scribe Fenwick.md#scribe-fenwick/quotes",
+              "score": 0.527,
+              "strategy": "graph-native",
+              "reason": "mentions 'Quotes'; terms: quot, we, keep"
+            },
+            {
+              "to": "npcs/minor/Sister Olenna.md#sister-olenna/quotes",
+              "score": 0.509,
+              "strategy": "graph-native",
+              "reason": "mentions 'Quotes'; terms: quot, we"
+            },
+            {
+              "to": "npcs/minor/Rattles.md#rattles/quotes",
+              "score": 0.473,
+              "strategy": "graph-native",
+              "reason": "mentions 'Quotes'; terms: quot, boot, or"
+            },
+            {
+              "to": "npcs/minor/Garrick the Bellfounder.md#garrick-the-bellfounder/quotes",
+              "score": 0.467,
+              "strategy": "graph-native",
+              "reason": "mentions 'Quotes'; terms: quot, keep, by"
+            },
+            {
+              "to": "npcs/minor/Warden Petra.md#warden-petra/quotes",
+              "score": 0.467,
+              "strategy": "graph-native",
+              "reason": "mentions 'Quotes'; terms: quot, boot"
+            }
+          ]
+        },
+        "barkeep-borin/secrets-gm-notes": {
+          "hash": "b54ad49ba7ce",
+          "links": [
+            {
+              "to": "npcs/major/Captain Redrick Hale.md#captain-redrick-hale",
+              "score": 0.7,
+              "strategy": "graph-native",
+              "reason": "mentions 'Captain Redrick Hale'; terms: redrick, hale, captain"
+            },
+            {
+              "to": "sessions/Session 11 - Siege of the Lower Docks.md#session-11-siege-of-the-lower-docks/secrets-gm-notes",
+              "score": 0.418,
+              "strategy": "graph-native",
+              "reason": "terms: skirmish, note, gm"
+            },
+            {
+              "to": "missions/Debt to the Glass Syndicate.md#debt-to-the-glass-syndicate/secrets-gm-notes",
+              "score": 0.386,
+              "strategy": "graph-native",
+              "reason": "terms: note, gm, secret"
+            },
+            {
+              "to": "npcs/minor/Lord Cassian Vane.md#lord-cassian-vane/secrets-gm-notes",
+              "score": 0.379,
+              "strategy": "graph-native",
+              "reason": "terms: he, note, gm"
+            },
+            {
+              "to": "npcs/major/Whisper the Crow.md#whisper-the-crow/secrets-gm-notes",
+              "score": 0.374,
+              "strategy": "graph-native",
+              "reason": "terms: drainag, note, gm"
+            }
+          ]
+        }
+      }
+    },
+    "Dockmaster Hrolf.md": {
+      "hash": "1b1cbca104c2",
+      "sections": {
+        "dockmaster-hrolf": {
+          "hash": "2332c0ec1fe2",
+          "links": [
+            {
+              "to": "Rumors and Hooks.md",
+              "score": 0.85,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: The Smuggler's Run.md, Alchemist Zephyr.md)"
+            },
+            {
+              "to": "npcs/minor/Warden Petra.md",
+              "score": 0.85,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: The Smuggler's Run.md, Alchemist Zephyr.md)"
+            },
+            {
+              "to": "missions/The Smuggler's Run.md#the-smugglers-run/details",
+              "score": 0.372,
+              "strategy": "graph-native",
+              "reason": "terms: dockmaster, hrolf, dockmaster hrolf"
+            },
+            {
+              "to": "sessions/Session 02 - The Smuggler's Ledger.md#session-02-the-smugglers-ledger/overview",
+              "score": 0.355,
+              "strategy": "graph-native",
+              "reason": "terms: hrolf, dockmaster, dockmaster hrolf"
+            },
+            {
+              "to": "missions/The Smuggler's Run.md#the-smugglers-run/overview",
+              "score": 0.354,
+              "strategy": "graph-native",
+              "reason": "terms: hrolf, dockmaster, dockmaster hrolf"
+            }
+          ]
+        },
+        "dockmaster-hrolf/connections-hooks": {
+          "hash": "c3eb36cf41b6",
+          "links": [
+            {
+              "to": "npcs/minor/Barkeep Borin.md#barkeep-borin/connections-hooks",
+              "score": 0.844,
+              "strategy": "graph-native",
+              "reason": "mentions 'Connections & Hooks'; terms: hook, connection, frequentl"
+            },
+            {
+              "to": "npcs/minor/Lord Cassian Vane.md#lord-cassian-vane/connections-hooks",
+              "score": 0.762,
+              "strategy": "graph-native",
+              "reason": "mentions 'Connections & Hooks'; terms: hook, connection, hook part"
+            },
+            {
+              "to": "npcs/minor/Garrick the Bellfounder.md#garrick-the-bellfounder/connections-hooks",
+              "score": 0.725,
+              "strategy": "graph-native",
+              "reason": "mentions 'Connections & Hooks'; terms: hook, connection, need"
+            },
+            {
+              "to": "npcs/major/Captain Redrick Hale.md#captain-redrick-hale",
+              "score": 0.722,
+              "strategy": "graph-native",
+              "reason": "mentions 'Captain Redrick Hale'; terms: redrick, hale, captain"
+            },
+            {
+              "to": "npcs/minor/Old Mags.md#old-mags/connections-hooks",
+              "score": 0.698,
+              "strategy": "graph-native",
+              "reason": "mentions 'Connections & Hooks'; terms: hook, connection, frequentl"
+            }
+          ]
+        },
+        "dockmaster-hrolf/details-background": {
+          "hash": "92d6e60ced23",
+          "links": [
+            {
+              "to": "npcs/minor/Garrick the Bellfounder.md#garrick-the-bellfounder/details-background",
+              "score": 0.862,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Background'; terms: background, detail, man"
+            },
+            {
+              "to": "npcs/minor/Barkeep Borin.md#barkeep-borin/details-background",
+              "score": 0.853,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Background'; terms: background, detail, man"
+            },
+            {
+              "to": "npcs/minor/Sister Olenna.md#sister-olenna/details-background",
+              "score": 0.827,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Background'; terms: background, detail, faced"
+            },
+            {
+              "to": "npcs/minor/Alchemist Zephyr.md#alchemist-zephyr/details-background",
+              "score": 0.798,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Background'; terms: background, detail, role"
+            },
+            {
+              "to": "npcs/minor/Lord Cassian Vane.md#lord-cassian-vane/details-background",
+              "score": 0.794,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Background'; terms: background, detail, anyon"
+            }
+          ]
+        },
+        "dockmaster-hrolf/overview": {
+          "hash": "92ec11683317",
+          "links": [
+            {
+              "to": "sessions/Session 02 - The Smuggler's Ledger.md#session-02-the-smugglers-ledger/overview",
+              "score": 0.264,
+              "strategy": "graph-native",
+              "reason": "terms: overview, hrolf, dockmaster"
+            },
+            {
+              "to": "locations/Duskport.md#duskport/gm-notes",
+              "score": 0.224,
+              "strategy": "graph-native",
+              "reason": "terms: creak, timber, creak timber"
+            },
+            {
+              "to": "factions/The Obsidian Synod.md#the-obsidian-synod/overview",
+              "score": 0.201,
+              "strategy": "graph-native",
+              "reason": "terms: fist, overview, iron fist"
+            }
+          ]
+        },
+        "dockmaster-hrolf/quotes": {
+          "hash": "5bdb098c535c",
+          "links": [
+            {
+              "to": "npcs/minor/Lord Cassian Vane.md#lord-cassian-vane/quotes",
+              "score": 0.459,
+              "strategy": "graph-native",
+              "reason": "mentions 'Quotes'; terms: quot"
+            },
+            {
+              "to": "npcs/minor/Rattles.md#rattles/quotes",
+              "score": 0.459,
+              "strategy": "graph-native",
+              "reason": "mentions 'Quotes'; terms: quot, now"
+            },
+            {
+              "to": "npcs/minor/Garrick the Bellfounder.md#garrick-the-bellfounder/quotes",
+              "score": 0.441,
+              "strategy": "graph-native",
+              "reason": "mentions 'Quotes'; terms: quot"
+            },
+            {
+              "to": "npcs/minor/Barkeep Borin.md#barkeep-borin/quotes",
+              "score": 0.43,
+              "strategy": "graph-native",
+              "reason": "mentions 'Quotes'; terms: quot"
+            },
+            {
+              "to": "npcs/minor/Alchemist Zephyr.md#alchemist-zephyr/quotes",
+              "score": 0.429,
+              "strategy": "graph-native",
+              "reason": "mentions 'Quotes'; terms: quot"
+            }
+          ]
+        },
+        "dockmaster-hrolf/secrets-gm-notes": {
+          "hash": "c927cba26239",
+          "links": [
+            {
+              "to": "players/Lyra Thorne.md#lyra-thorne",
+              "score": 0.569,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lyra Thorne'; terms: thorn, lyra, lyra thorn"
+            },
+            {
+              "to": "players/Sera Vane.md#sera-vane",
+              "score": 0.56,
+              "strategy": "graph-native",
+              "reason": "mentions 'Sera Vane'; terms: sera, vane, sera vane"
+            },
+            {
+              "to": "factions/The Glass Syndicate.md#the-glass-syndicate",
+              "score": 0.547,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Glass Syndicate'; terms: glas, syndicat, glas syndicat"
+            },
+            {
+              "to": "missions/The Smuggler's Run.md#the-smugglers-run/secrets-gm-notes",
+              "score": 0.499,
+              "strategy": "graph-native",
+              "reason": "terms: brib, gm, note"
+            },
+            {
+              "to": "missions/Relics of Saint Caelia.md#relics-of-saint-caelia/secrets-gm-notes",
+              "score": 0.445,
+              "strategy": "graph-native",
+              "reason": "terms: gm, note, agent"
+            }
+          ]
+        }
+      }
+    },
+    "Garrick the Bellfounder.md": {
+      "hash": "9248ff986c22",
+      "sections": {
+        "garrick-the-bellfounder": {
+          "hash": "78a62aa7fe65",
+          "links": [
+            {
+              "to": "missions/The Ashen Blight.md",
+              "score": 0.683,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Ward-Bell of Saint Caelia.md, Alchemist Zephyr.md)"
+            },
+            {
+              "to": "locations/Abbey of Saint Caelia.md",
+              "score": 0.461,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Ward-Bell of Saint Caelia.md, Duskport.md)"
+            },
+            {
+              "to": "items/Ward-Bell of Saint Caelia.md#ward-bell-of-saint-caelia/history-provenance",
+              "score": 0.357,
+              "strategy": "graph-native",
+              "reason": "terms: bellfounder, garrick, garrick bellfounder"
+            },
+            {
+              "to": "locations/Duskport.md#duskport/notable-landmarks",
+              "score": 0.289,
+              "strategy": "graph-native",
+              "reason": "terms: garrick, bellfounder, garrick bellfounder"
+            },
+            {
+              "to": "Rumors and Hooks.md#rumors-and-hooks/duskport-docks",
+              "score": 0.276,
+              "strategy": "graph-native",
+              "reason": "terms: bellfounder, garrick, garrick bellfounder"
+            }
+          ]
+        },
+        "garrick-the-bellfounder/connections-hooks": {
+          "hash": "9e79372e0f1c",
+          "links": [
+            {
+              "to": "npcs/minor/Alchemist Zephyr.md#alchemist-zephyr/connections-hooks",
+              "score": 0.821,
+              "strategy": "graph-native",
+              "reason": "mentions 'Connections & Hooks'; terms: hook, connection, specializ"
+            },
+            {
+              "to": "npcs/minor/Rattles.md#rattles/connections-hooks",
+              "score": 0.804,
+              "strategy": "graph-native",
+              "reason": "mentions 'Connections & Hooks'; terms: hook, connection, hook bramwell"
+            },
+            {
+              "to": "npcs/minor/Dockmaster Hrolf.md#dockmaster-hrolf/connections-hooks",
+              "score": 0.728,
+              "strategy": "graph-native",
+              "reason": "mentions 'Connections & Hooks'; terms: hook, connection, need"
+            },
+            {
+              "to": "npcs/minor/Warden Petra.md#warden-petra/connections-hooks",
+              "score": 0.721,
+              "strategy": "graph-native",
+              "reason": "mentions 'Connections & Hooks'; terms: hook, connection, often"
+            },
+            {
+              "to": "npcs/minor/Old Mags.md#old-mags/connections-hooks",
+              "score": 0.692,
+              "strategy": "graph-native",
+              "reason": "mentions 'Connections & Hooks'; terms: hook, connection, quest"
+            }
+          ]
+        },
+        "garrick-the-bellfounder/details-background": {
+          "hash": "ae70d5e202b1",
+          "links": [
+            {
+              "to": "npcs/minor/Barkeep Borin.md#barkeep-borin/details-background",
+              "score": 0.849,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Background'; terms: background, detail, man"
+            },
+            {
+              "to": "npcs/minor/Dockmaster Hrolf.md#dockmaster-hrolf/details-background",
+              "score": 0.841,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Background'; terms: background, detail, man"
+            },
+            {
+              "to": "npcs/minor/Scribe Fenwick.md#scribe-fenwick/details-background",
+              "score": 0.827,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Background'; terms: background, detail, perpetuall"
+            },
+            {
+              "to": "npcs/minor/Rattles.md#rattles/details-background",
+              "score": 0.825,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Background'; terms: background, detail, role"
+            },
+            {
+              "to": "npcs/minor/Sister Olenna.md#sister-olenna/details-background",
+              "score": 0.81,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Background'; terms: background, detail, role"
+            }
+          ]
+        },
+        "garrick-the-bellfounder/overview": {
+          "hash": "1e169071504e",
+          "links": [
+            {
+              "to": "items/Ward-Bell of Saint Caelia.md#ward-bell-of-saint-caelia",
+              "score": 0.533,
+              "strategy": "graph-native",
+              "reason": "terms: bell, saint, caeli"
+            },
+            {
+              "to": "missions/Relics of Saint Caelia.md#relics-of-saint-caelia/overview",
+              "score": 0.439,
+              "strategy": "graph-native",
+              "reason": "terms: overview, saint, caeli"
+            },
+            {
+              "to": "sessions/Session 04 - The Abbey of Saint Caelia.md#session-04-the-abbey-of-saint-caelia/overview",
+              "score": 0.434,
+              "strategy": "graph-native",
+              "reason": "terms: overview, caeli, saint"
+            },
+            {
+              "to": "factions/The Silver Lanterns.md#the-silver-lanterns/secrets-gm-notes",
+              "score": 0.402,
+              "strategy": "graph-native",
+              "reason": "terms: ward, silver, bell of"
+            },
+            {
+              "to": "sessions/Session 04 - The Abbey of Saint Caelia.md#session-04-the-abbey-of-saint-caelia/summary",
+              "score": 0.4,
+              "strategy": "graph-native",
+              "reason": "terms: sacr, caeli, saint"
+            }
+          ]
+        },
+        "garrick-the-bellfounder/quotes": {
+          "hash": "8f7c489f9fc6",
+          "links": [
+            {
+              "to": "npcs/minor/Barkeep Borin.md#barkeep-borin/quotes",
+              "score": 0.467,
+              "strategy": "graph-native",
+              "reason": "mentions 'Quotes'; terms: quot, keep, by"
+            },
+            {
+              "to": "npcs/minor/Lord Cassian Vane.md#lord-cassian-vane/quotes",
+              "score": 0.467,
+              "strategy": "graph-native",
+              "reason": "mentions 'Quotes'; terms: quot, in"
+            },
+            {
+              "to": "npcs/minor/Scribe Fenwick.md#scribe-fenwick/quotes",
+              "score": 0.452,
+              "strategy": "graph-native",
+              "reason": "mentions 'Quotes'; terms: quot, keep"
+            },
+            {
+              "to": "npcs/minor/Dockmaster Hrolf.md#dockmaster-hrolf/quotes",
+              "score": 0.442,
+              "strategy": "graph-native",
+              "reason": "mentions 'Quotes'; terms: quot"
+            },
+            {
+              "to": "npcs/minor/Alchemist Zephyr.md#alchemist-zephyr/quotes",
+              "score": 0.432,
+              "strategy": "graph-native",
+              "reason": "mentions 'Quotes'; terms: quot"
+            }
+          ]
+        },
+        "garrick-the-bellfounder/secrets-gm-notes": {
+          "hash": "d8c0297f2df2",
+          "links": [
+            {
+              "to": "npcs/minor/Dockmaster Hrolf.md#dockmaster-hrolf",
+              "score": 0.575,
+              "strategy": "graph-native",
+              "reason": "mentions 'Dockmaster Hrolf'; terms: dockmaster, hrolf, dockmaster hrolf"
+            },
+            {
+              "to": "players/Lyra Thorne.md#lyra-thorne",
+              "score": 0.563,
+              "strategy": "graph-native",
+              "reason": "mentions 'Lyra Thorne'; terms: thorn, lyra, lyra thorn"
+            },
+            {
+              "to": "players/Kaelen Voss.md#kaelen-voss",
+              "score": 0.548,
+              "strategy": "graph-native",
+              "reason": "mentions 'Kaelen Voss'; terms: kaelen, voss, kaelen voss"
+            },
+            {
+              "to": "npcs/minor/Dockmaster Hrolf.md#dockmaster-hrolf/secrets-gm-notes",
+              "score": 0.446,
+              "strategy": "graph-native",
+              "reason": "terms: he, hrolf, note"
+            },
+            {
+              "to": "factions/The Silver Lanterns.md#the-silver-lanterns/secrets-gm-notes",
+              "score": 0.386,
+              "strategy": "graph-native",
+              "reason": "terms: gm, note, secret"
+            }
+          ]
+        }
+      }
+    },
+    "Lord Cassian Vane.md": {
+      "hash": "6a68b00bfd26",
+      "sections": {
+        "lord-cassian-vane": {
+          "hash": "4e105793f0d9",
+          "links": [
+            {
+              "to": "missions/Relics of Saint Caelia.md",
+              "score": 0.699,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Bounty on the Rust Hound.md, The Silver Lantern Cipher.md)"
+            },
+            {
+              "to": "players/Lyra Thorne.md",
+              "score": 0.586,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Dockmaster Hrolf.md, Garrick the Bellfounder.md)"
+            },
+            {
+              "to": "players/Sera Vane.md#sera-vane/secrets-gm-notes",
+              "score": 0.483,
+              "strategy": "graph-native",
+              "reason": "terms: cassian, lord, vane"
+            },
+            {
+              "to": "missions/Bounty on the Rust Hound.md#bounty-on-the-rust-hound/details",
+              "score": 0.459,
+              "strategy": "graph-native",
+              "reason": "terms: cassian, lord, vane"
+            },
+            {
+              "to": "locations/Highcrown.md#highcrown/key-residents-factions",
+              "score": 0.456,
+              "strategy": "graph-native",
+              "reason": "terms: cassian, lord, vane"
+            }
+          ]
+        },
+        "lord-cassian-vane/connections-hooks": {
+          "hash": "33500b0720fb",
+          "links": [
+            {
+              "to": "npcs/minor/Dockmaster Hrolf.md#dockmaster-hrolf/connections-hooks",
+              "score": 0.765,
+              "strategy": "graph-native",
+              "reason": "mentions 'Connections & Hooks'; terms: hook, connection, hook part"
+            },
+            {
+              "to": "npcs/minor/Scribe Fenwick.md#scribe-fenwick/connections-hooks",
+              "score": 0.747,
+              "strategy": "graph-native",
+              "reason": "mentions 'Connections & Hooks'; terms: hook, connection, quest"
+            },
+            {
+              "to": "npcs/minor/Rattles.md#rattles/connections-hooks",
+              "score": 0.724,
+              "strategy": "graph-native",
+              "reason": "mentions 'Connections & Hooks'; terms: hook, connection, offer"
+            },
+            {
+              "to": "npcs/minor/Old Mags.md#old-mags/connections-hooks",
+              "score": 0.701,
+              "strategy": "graph-native",
+              "reason": "mentions 'Connections & Hooks'; terms: hook, connection, quest"
+            },
+            {
+              "to": "npcs/minor/Warden Petra.md#warden-petra/connections-hooks",
+              "score": 0.692,
+              "strategy": "graph-native",
+              "reason": "mentions 'Connections & Hooks'; terms: hook, connection, quest"
+            }
+          ]
+        },
+        "lord-cassian-vane/details-background": {
+          "hash": "8bb45cebb32a",
+          "links": [
+            {
+              "to": "npcs/minor/Warden Petra.md#warden-petra/details-background",
+              "score": 0.817,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Background'; terms: background, detail, hair"
+            },
+            {
+              "to": "npcs/minor/Dockmaster Hrolf.md#dockmaster-hrolf/details-background",
+              "score": 0.795,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Background'; terms: background, detail, anyon"
+            },
+            {
+              "to": "npcs/minor/Scribe Fenwick.md#scribe-fenwick/details-background",
+              "score": 0.774,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Background'; terms: background, detail, role"
+            },
+            {
+              "to": "npcs/minor/Barkeep Borin.md#barkeep-borin/details-background",
+              "score": 0.77,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Background'; terms: background, detail, role"
+            },
+            {
+              "to": "npcs/minor/Old Mags.md#old-mags/details-background",
+              "score": 0.768,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Background'; terms: background, detail, role"
+            }
+          ]
+        },
+        "lord-cassian-vane/overview": {
+          "hash": "4d7dd34f1b5d",
+          "links": [
+            {
+              "to": "sessions/Session 15 - Blood at Highcrown.md#session-15-blood-at-highcrown/overview",
+              "score": 0.5,
+              "strategy": "graph-native",
+              "reason": "terms: opulent, spir, overview"
+            },
+            {
+              "to": "missions/The Silver Lantern Cipher.md#the-silver-lantern-cipher/secrets-gm-notes",
+              "score": 0.433,
+              "strategy": "graph-native",
+              "reason": "terms: leverag, cassian, political"
+            },
+            {
+              "to": "players/Sera Vane.md#sera-vane/secrets-gm-notes",
+              "score": 0.387,
+              "strategy": "graph-native",
+              "reason": "terms: cassian, lord, vane"
+            },
+            {
+              "to": "players/Sera Vane.md#sera-vane/overview",
+              "score": 0.373,
+              "strategy": "graph-native",
+              "reason": "terms: overview, cassian, lord"
+            },
+            {
+              "to": "Campaign Bible.md#campaign-bible/the-party",
+              "score": 0.356,
+              "strategy": "graph-native",
+              "reason": "terms: nobl, cassian, lord"
+            }
+          ]
+        },
+        "lord-cassian-vane/quotes": {
+          "hash": "de8abc944dd2",
+          "links": [
+            {
+              "to": "npcs/minor/Garrick the Bellfounder.md#garrick-the-bellfounder/quotes",
+              "score": 0.469,
+              "strategy": "graph-native",
+              "reason": "mentions 'Quotes'; terms: quot, in"
+            },
+            {
+              "to": "npcs/minor/Dockmaster Hrolf.md#dockmaster-hrolf/quotes",
+              "score": 0.462,
+              "strategy": "graph-native",
+              "reason": "mentions 'Quotes'; terms: quot"
+            },
+            {
+              "to": "npcs/minor/Barkeep Borin.md#barkeep-borin/quotes",
+              "score": 0.458,
+              "strategy": "graph-native",
+              "reason": "mentions 'Quotes'; terms: quot, in"
+            },
+            {
+              "to": "npcs/minor/Alchemist Zephyr.md#alchemist-zephyr/quotes",
+              "score": 0.452,
+              "strategy": "graph-native",
+              "reason": "mentions 'Quotes'; terms: quot"
+            },
+            {
+              "to": "npcs/minor/Sister Olenna.md#sister-olenna/quotes",
+              "score": 0.451,
+              "strategy": "graph-native",
+              "reason": "mentions 'Quotes'; terms: quot"
+            }
+          ]
+        },
+        "lord-cassian-vane/secrets-gm-notes": {
+          "hash": "b96a83211770",
+          "links": [
+            {
+              "to": "players/Sera Vane.md#sera-vane",
+              "score": 0.562,
+              "strategy": "graph-native",
+              "reason": "mentions 'Sera Vane'; terms: sera, vane, sera vane"
+            },
+            {
+              "to": "missions/The Silver Lantern Cipher.md#the-silver-lantern-cipher/secrets-gm-notes",
+              "score": 0.497,
+              "strategy": "graph-native",
+              "reason": "terms: gm, note, secret"
+            },
+            {
+              "to": "sessions/Session 15 - Blood at Highcrown.md#session-15-blood-at-highcrown/secrets-gm-notes",
+              "score": 0.496,
+              "strategy": "graph-native",
+              "reason": "terms: note, gm, secret"
+            },
+            {
+              "to": "npcs/minor/Dockmaster Hrolf.md#dockmaster-hrolf/secrets-gm-notes",
+              "score": 0.437,
+              "strategy": "graph-native",
+              "reason": "terms: he, note, gm"
+            },
+            {
+              "to": "npcs/major/Vespera Noctis.md#vespera-noctis/secrets-and-gm-notes",
+              "score": 0.382,
+              "strategy": "graph-native",
+              "reason": "terms: note, gm, secret"
+            }
+          ]
+        }
+      }
+    },
+    "Old Mags.md": {
+      "hash": "63272fdc752a",
+      "sections": {
+        "old-mags": {
+          "hash": "8d5991f6c411",
+          "links": [
+            {
+              "to": "players/Lyra Thorne.md",
+              "score": 0.683,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Whisper the Crow.md, Dockmaster Hrolf.md)"
+            },
+            {
+              "to": "factions/The Silver Lanterns.md",
+              "score": 0.463,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Circle of the Fen.md, Whisper the Crow.md)"
+            },
+            {
+              "to": "missions/The Ashen Blight.md#the-ashen-blight/details",
+              "score": 0.358,
+              "strategy": "graph-native",
+              "reason": "terms: mags, old, old mags"
+            },
+            {
+              "to": "sessions/Session 03 - Into the Weeping Fen.md#session-03-into-the-weeping-fen/overview",
+              "score": 0.336,
+              "strategy": "graph-native",
+              "reason": "terms: mags, old, old mags"
+            },
+            {
+              "to": "missions/The Ashen Blight.md#the-ashen-blight/secrets-gm-notes",
+              "score": 0.309,
+              "strategy": "graph-native",
+              "reason": "terms: mags, old, old mags"
+            }
+          ]
+        },
+        "old-mags/connections-hooks": {
+          "hash": "54ebf401ddba",
+          "links": [
+            {
+              "to": "npcs/minor/Barkeep Borin.md#barkeep-borin/connections-hooks",
+              "score": 0.823,
+              "strategy": "graph-native",
+              "reason": "mentions 'Connections & Hooks'; terms: hook, connection, frequentl"
+            },
+            {
+              "to": "npcs/minor/Warden Petra.md#warden-petra/connections-hooks",
+              "score": 0.823,
+              "strategy": "graph-native",
+              "reason": "mentions 'Connections & Hooks'; terms: hook, connection, hook orin"
+            },
+            {
+              "to": "npcs/minor/Rattles.md#rattles/connections-hooks",
+              "score": 0.75,
+              "strategy": "graph-native",
+              "reason": "mentions 'Connections & Hooks'; terms: hook, connection, insid"
+            },
+            {
+              "to": "npcs/minor/Dockmaster Hrolf.md#dockmaster-hrolf/connections-hooks",
+              "score": 0.699,
+              "strategy": "graph-native",
+              "reason": "mentions 'Connections & Hooks'; terms: hook, connection, frequentl"
+            },
+            {
+              "to": "npcs/minor/Lord Cassian Vane.md#lord-cassian-vane/connections-hooks",
+              "score": 0.699,
+              "strategy": "graph-native",
+              "reason": "mentions 'Connections & Hooks'; terms: hook, connection, quest"
+            }
+          ]
+        },
+        "old-mags/details-background": {
+          "hash": "e6837fa5501d",
+          "links": [
+            {
+              "to": "npcs/minor/Warden Petra.md#warden-petra/details-background",
+              "score": 0.869,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Background'; terms: background, detail, lean"
+            },
+            {
+              "to": "npcs/minor/Sister Olenna.md#sister-olenna/details-background",
+              "score": 0.838,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Background'; terms: background, detail, woman"
+            },
+            {
+              "to": "npcs/minor/Garrick the Bellfounder.md#garrick-the-bellfounder/details-background",
+              "score": 0.803,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Background'; terms: background, detail, sharp"
+            },
+            {
+              "to": "npcs/minor/Scribe Fenwick.md#scribe-fenwick/details-background",
+              "score": 0.772,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Background'; terms: background, detail, role"
+            },
+            {
+              "to": "npcs/minor/Rattles.md#rattles/details-background",
+              "score": 0.771,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Background'; terms: background, detail, independent"
+            }
+          ]
+        },
+        "old-mags/overview": {
+          "hash": "63a877333e95",
+          "links": [
+            {
+              "to": "locations/Weeping Fen.md#weeping-fen",
+              "score": 0.561,
+              "strategy": "graph-native",
+              "reason": "mentions 'Weeping Fen'; terms: weep, fen, weep fen"
+            },
+            {
+              "to": "sessions/Session 03 - Into the Weeping Fen.md#session-03-into-the-weeping-fen/summary",
+              "score": 0.488,
+              "strategy": "graph-native",
+              "reason": "terms: reclusiv, herbalist, she"
+            },
+            {
+              "to": "locations/Weeping Fen.md#weeping-fen/key-residents-factions",
+              "score": 0.451,
+              "strategy": "graph-native",
+              "reason": "terms: hedg, witch, reclusiv"
+            },
+            {
+              "to": "npcs/major/Whisper the Crow.md#whisper-the-crow/overview",
+              "score": 0.402,
+              "strategy": "graph-native",
+              "reason": "terms: indispensabl, overview, an indispensabl"
+            },
+            {
+              "to": "factions/Circle of the Fen.md#circle-of-the-fen/overview",
+              "score": 0.356,
+              "strategy": "graph-native",
+              "reason": "terms: overview, fen, is an"
+            }
+          ]
+        },
+        "old-mags/quotes": {
+          "hash": "e0fea880717c",
+          "links": [
+            {
+              "to": "npcs/minor/Scribe Fenwick.md#scribe-fenwick/quotes",
+              "score": 0.442,
+              "strategy": "graph-native",
+              "reason": "mentions 'Quotes'; terms: quot, look"
+            },
+            {
+              "to": "npcs/minor/Sister Olenna.md#sister-olenna/quotes",
+              "score": 0.442,
+              "strategy": "graph-native",
+              "reason": "mentions 'Quotes'; terms: quot, it, through"
+            },
+            {
+              "to": "npcs/minor/Lord Cassian Vane.md#lord-cassian-vane/quotes",
+              "score": 0.44,
+              "strategy": "graph-native",
+              "reason": "mentions 'Quotes'; terms: quot"
+            },
+            {
+              "to": "npcs/minor/Warden Petra.md#warden-petra/quotes",
+              "score": 0.435,
+              "strategy": "graph-native",
+              "reason": "mentions 'Quotes'; terms: quot, off"
+            },
+            {
+              "to": "npcs/minor/Alchemist Zephyr.md#alchemist-zephyr/quotes",
+              "score": 0.43,
+              "strategy": "graph-native",
+              "reason": "mentions 'Quotes'; terms: quot, it"
+            }
+          ]
+        },
+        "old-mags/secrets-gm-notes": {
+          "hash": "68647c890727",
+          "links": [
+            {
+              "to": "history/The First Ashen Blight.md#the-first-ashen-blight",
+              "score": 0.748,
+              "strategy": "graph-native",
+              "reason": "mentions 'The First Ashen Blight'; terms: first, blight, ashen"
+            },
+            {
+              "to": "missions/The Ashen Blight.md#the-ashen-blight",
+              "score": 0.589,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Ashen Blight'; terms: blight, ashen, ashen blight"
+            },
+            {
+              "to": "players/Orin Mossback.md#orin-mossback",
+              "score": 0.577,
+              "strategy": "graph-native",
+              "reason": "mentions 'Orin Mossback'; terms: mossback, orin, orin mossback"
+            },
+            {
+              "to": "sessions/Session 12 - The Sunken Library.md#session-12-the-sunken-library/secrets-gm-notes",
+              "score": 0.424,
+              "strategy": "graph-native",
+              "reason": "terms: librar, gm, note"
+            },
+            {
+              "to": "sessions/Session 12 - The Sunken Library.md#session-12-the-sunken-library/overview",
+              "score": 0.402,
+              "strategy": "graph-native",
+              "reason": "terms: librar, submerg, submerg ruin"
+            }
+          ]
+        }
+      }
+    },
+    "Rattles.md": {
+      "hash": "7b72d2aca0c4",
+      "sections": {
+        "rattles": {
+          "hash": "0a2f4ae8e475",
+          "links": [
+            {
+              "to": "npcs/minor/Sister Olenna.md",
+              "score": 0.85,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Alchemist Zephyr.md, Barkeep Borin.md)"
+            },
+            {
+              "to": "players/Lyra Thorne.md",
+              "score": 0.678,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Dockmaster Hrolf.md, Garrick the Bellfounder.md)"
+            }
+          ]
+        },
+        "rattles/connections-hooks": {
+          "hash": "85ce4901f5f5",
+          "links": [
+            {
+              "to": "npcs/minor/Garrick the Bellfounder.md#garrick-the-bellfounder/connections-hooks",
+              "score": 0.801,
+              "strategy": "graph-native",
+              "reason": "mentions 'Connections & Hooks'; terms: hook, connection, hook bramwell"
+            },
+            {
+              "to": "npcs/minor/Old Mags.md#old-mags/connections-hooks",
+              "score": 0.747,
+              "strategy": "graph-native",
+              "reason": "mentions 'Connections & Hooks'; terms: hook, connection, insid"
+            },
+            {
+              "to": "npcs/minor/Warden Petra.md#warden-petra/connections-hooks",
+              "score": 0.72,
+              "strategy": "graph-native",
+              "reason": "mentions 'Connections & Hooks'; terms: hook, connection, exchang"
+            },
+            {
+              "to": "npcs/minor/Lord Cassian Vane.md#lord-cassian-vane/connections-hooks",
+              "score": 0.719,
+              "strategy": "graph-native",
+              "reason": "mentions 'Connections & Hooks'; terms: hook, connection, offer"
+            },
+            {
+              "to": "npcs/minor/Barkeep Borin.md#barkeep-borin/connections-hooks",
+              "score": 0.697,
+              "strategy": "graph-native",
+              "reason": "mentions 'Connections & Hooks'; terms: hook, connection, quest"
+            }
+          ]
+        },
+        "rattles/details-background": {
+          "hash": "4ddf235f9745",
+          "links": [
+            {
+              "to": "npcs/minor/Garrick the Bellfounder.md#garrick-the-bellfounder/details-background",
+              "score": 0.824,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Background'; terms: background, detail, role"
+            },
+            {
+              "to": "npcs/minor/Alchemist Zephyr.md#alchemist-zephyr/details-background",
+              "score": 0.804,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Background'; terms: background, detail, alchemist"
+            },
+            {
+              "to": "npcs/minor/Dockmaster Hrolf.md#dockmaster-hrolf/details-background",
+              "score": 0.785,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Background'; terms: background, detail, adorn"
+            },
+            {
+              "to": "npcs/minor/Scribe Fenwick.md#scribe-fenwick/details-background",
+              "score": 0.783,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Background'; terms: background, detail, role"
+            },
+            {
+              "to": "npcs/minor/Warden Petra.md#warden-petra/details-background",
+              "score": 0.781,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Background'; terms: background, detail, leather"
+            }
+          ]
+        },
+        "rattles/overview": {
+          "hash": "1cb812fa95bf",
+          "links": [
+            {
+              "to": "locations/The Rust Wastes.md#the-rust-wastes",
+              "score": 0.609,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Rust Wastes'; terms: wast, rust, rust wast"
+            },
+            {
+              "to": "Rumors and Hooks.md#rumors-and-hooks/mountains-and-wastes",
+              "score": 0.491,
+              "strategy": "graph-native",
+              "reason": "terms: goblin, salvager, wast"
+            },
+            {
+              "to": "missions/Bounty on the Rust Hound.md#bounty-on-the-rust-hound/overview",
+              "score": 0.484,
+              "strategy": "graph-native",
+              "reason": "terms: hazardou, expans, rust"
+            },
+            {
+              "to": "bestiary/Rust Hound.md#rust-hound/overview",
+              "score": 0.476,
+              "strategy": "graph-native",
+              "reason": "terms: expans, rust, bras"
+            },
+            {
+              "to": "sessions/Session 14 - Rust Wastes Crossing.md#session-14-rust-wastes-crossing/overview",
+              "score": 0.377,
+              "strategy": "graph-native",
+              "reason": "terms: goblin, salvager, wast"
+            }
+          ]
+        },
+        "rattles/quotes": {
+          "hash": "d76e3fc29b7d",
+          "links": [
+            {
+              "to": "bestiary/Rust Hound.md#rust-hound",
+              "score": 0.658,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rust Hound'; terms: hound, rust, rust hound"
+            },
+            {
+              "to": "npcs/minor/Barkeep Borin.md#barkeep-borin/quotes",
+              "score": 0.471,
+              "strategy": "graph-native",
+              "reason": "mentions 'Quotes'; terms: quot, boot, or"
+            },
+            {
+              "to": "npcs/minor/Dockmaster Hrolf.md#dockmaster-hrolf/quotes",
+              "score": 0.458,
+              "strategy": "graph-native",
+              "reason": "mentions 'Quotes'; terms: quot, now"
+            },
+            {
+              "to": "npcs/minor/Warden Petra.md#warden-petra/quotes",
+              "score": 0.458,
+              "strategy": "graph-native",
+              "reason": "mentions 'Quotes'; terms: quot, boot"
+            },
+            {
+              "to": "npcs/minor/Lord Cassian Vane.md#lord-cassian-vane/quotes",
+              "score": 0.443,
+              "strategy": "graph-native",
+              "reason": "mentions 'Quotes'; terms: quot"
+            }
+          ]
+        },
+        "rattles/secrets-gm-notes": {
+          "hash": "f1b863404a4c",
+          "links": [
+            {
+              "to": "bestiary/Rust Hound.md#rust-hound",
+              "score": 0.65,
+              "strategy": "graph-native",
+              "reason": "mentions 'Rust Hound'; terms: rust, hound, rust hound"
+            },
+            {
+              "to": "locations/The Rust Wastes.md#the-rust-wastes",
+              "score": 0.625,
+              "strategy": "graph-native",
+              "reason": "mentions 'The Rust Wastes'; terms: rust, wast, rust wast"
+            },
+            {
+              "to": "Rumors and Hooks.md#rumors-and-hooks/mountains-and-wastes",
+              "score": 0.491,
+              "strategy": "graph-native",
+              "reason": "terms: rust, pre, wast"
+            },
+            {
+              "to": "bestiary/Rust Hound.md#rust-hound/overview",
+              "score": 0.448,
+              "strategy": "graph-native",
+              "reason": "terms: rust, pre, hound"
+            },
+            {
+              "to": "sessions/Session 14 - Rust Wastes Crossing.md#session-14-rust-wastes-crossing/details",
+              "score": 0.436,
+              "strategy": "graph-native",
+              "reason": "terms: heap, rust, slag"
+            }
+          ]
+        }
+      }
+    },
+    "Scribe Fenwick.md": {
+      "hash": "b37ddc95281a",
+      "sections": {
+        "scribe-fenwick": {
+          "hash": "db95c3ac4879",
+          "links": [
+            {
+              "to": "missions/The Ashen Blight.md",
+              "score": 0.804,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Calendar and Ages.md, The Missing Inquisitor.md)"
+            },
+            {
+              "to": "npcs/minor/Dockmaster Hrolf.md",
+              "score": 0.801,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Alchemist Zephyr.md, Barkeep Borin.md)"
+            },
+            {
+              "to": "missions/The Missing Inquisitor.md#the-missing-inquisitor/details",
+              "score": 0.538,
+              "strategy": "graph-native",
+              "reason": "terms: scrib, fenwick, scrib fenwick"
+            },
+            {
+              "to": "missions/The Missing Inquisitor.md#the-missing-inquisitor/objectives",
+              "score": 0.352,
+              "strategy": "graph-native",
+              "reason": "terms: scrib, fenwick, scrib fenwick"
+            },
+            {
+              "to": "missions/The Missing Inquisitor.md#the-missing-inquisitor/secrets-gm-notes",
+              "score": 0.334,
+              "strategy": "graph-native",
+              "reason": "terms: fenwick, scrib, scrib fenwick"
+            }
+          ]
+        },
+        "scribe-fenwick/connections-hooks": {
+          "hash": "66d4f01045e0",
+          "links": [
+            {
+              "to": "npcs/minor/Warden Petra.md#warden-petra/connections-hooks",
+              "score": 0.821,
+              "strategy": "graph-native",
+              "reason": "mentions 'Connections & Hooks'; terms: hook, connection, adventur"
+            },
+            {
+              "to": "npcs/minor/Lord Cassian Vane.md#lord-cassian-vane/connections-hooks",
+              "score": 0.744,
+              "strategy": "graph-native",
+              "reason": "mentions 'Connections & Hooks'; terms: hook, connection, quest"
+            },
+            {
+              "to": "npcs/minor/Sister Olenna.md#sister-olenna/connections-hooks",
+              "score": 0.717,
+              "strategy": "graph-native",
+              "reason": "mentions 'Connections & Hooks'; terms: hook, connection, adventur"
+            },
+            {
+              "to": "npcs/minor/Barkeep Borin.md#barkeep-borin/connections-hooks",
+              "score": 0.687,
+              "strategy": "graph-native",
+              "reason": "mentions 'Connections & Hooks'; terms: hook, connection, quest"
+            },
+            {
+              "to": "npcs/minor/Old Mags.md#old-mags/connections-hooks",
+              "score": 0.683,
+              "strategy": "graph-native",
+              "reason": "mentions 'Connections & Hooks'; terms: hook, connection, quest"
+            }
+          ]
+        },
+        "scribe-fenwick/details-background": {
+          "hash": "84c0cd2be627",
+          "links": [
+            {
+              "to": "npcs/minor/Garrick the Bellfounder.md#garrick-the-bellfounder/details-background",
+              "score": 0.825,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Background'; terms: background, detail, perpetuall"
+            },
+            {
+              "to": "npcs/minor/Alchemist Zephyr.md#alchemist-zephyr/details-background",
+              "score": 0.816,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Background'; terms: background, detail, spectacl"
+            },
+            {
+              "to": "npcs/minor/Barkeep Borin.md#barkeep-borin/details-background",
+              "score": 0.793,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Background'; terms: background, detail, role"
+            },
+            {
+              "to": "npcs/minor/Rattles.md#rattles/details-background",
+              "score": 0.783,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Background'; terms: background, detail, role"
+            },
+            {
+              "to": "npcs/minor/Sister Olenna.md#sister-olenna/details-background",
+              "score": 0.779,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Background'; terms: background, detail, role"
+            }
+          ]
+        },
+        "scribe-fenwick/overview": {
+          "hash": "4afa23bbdb03",
+          "links": [
+            {
+              "to": "players/Lyra Thorne.md#lyra-thorne/details-personality",
+              "score": 0.339,
+              "strategy": "graph-native",
+              "reason": "terms: parch, ink, stain"
+            },
+            {
+              "to": "missions/The Missing Inquisitor.md#the-missing-inquisitor/secrets-gm-notes",
+              "score": 0.3,
+              "strategy": "graph-native",
+              "reason": "terms: archiv, fenwick, scrib"
+            },
+            {
+              "to": "sessions/Session 16 - The Obsidian Banquet.md#session-16-the-obsidian-banquet/details",
+              "score": 0.27,
+              "strategy": "graph-native",
+              "reason": "terms: surround, scrib, fenwick"
+            },
+            {
+              "to": "Rumors and Hooks.md#rumors-and-hooks/high-society-and-synod-whispers",
+              "score": 0.269,
+              "strategy": "graph-native",
+              "reason": "terms: athenaeum, fenwick, scrib"
+            },
+            {
+              "to": "sessions/Session 16 - The Obsidian Banquet.md#session-16-the-obsidian-banquet/secrets-gm-notes",
+              "score": 0.268,
+              "strategy": "graph-native",
+              "reason": "terms: fenwick, scrib, fenwick is"
+            }
+          ]
+        },
+        "scribe-fenwick/quotes": {
+          "hash": "c87278fef802",
+          "links": [
+            {
+              "to": "npcs/minor/Barkeep Borin.md#barkeep-borin/quotes",
+              "score": 0.525,
+              "strategy": "graph-native",
+              "reason": "mentions 'Quotes'; terms: quot, we, keep"
+            },
+            {
+              "to": "npcs/minor/Sister Olenna.md#sister-olenna/quotes",
+              "score": 0.468,
+              "strategy": "graph-native",
+              "reason": "mentions 'Quotes'; terms: quot, we"
+            },
+            {
+              "to": "npcs/minor/Garrick the Bellfounder.md#garrick-the-bellfounder/quotes",
+              "score": 0.451,
+              "strategy": "graph-native",
+              "reason": "mentions 'Quotes'; terms: quot, keep"
+            },
+            {
+              "to": "npcs/minor/Alchemist Zephyr.md#alchemist-zephyr/quotes",
+              "score": 0.445,
+              "strategy": "graph-native",
+              "reason": "mentions 'Quotes'; terms: quot, if"
+            },
+            {
+              "to": "npcs/minor/Lord Cassian Vane.md#lord-cassian-vane/quotes",
+              "score": 0.445,
+              "strategy": "graph-native",
+              "reason": "mentions 'Quotes'; terms: quot"
+            }
+          ]
+        },
+        "scribe-fenwick/secrets-gm-notes": {
+          "hash": "a7774b7d1234",
+          "links": [
+            {
+              "to": "npcs/major/General Corvus Blackthorn.md#general-corvus-blackthorn",
+              "score": 0.68,
+              "strategy": "graph-native",
+              "reason": "mentions 'General Corvus Blackthorn'; terms: corvu, general, blackthorn"
+            },
+            {
+              "to": "npcs/major/Mira Voss.md#mira-voss",
+              "score": 0.574,
+              "strategy": "graph-native",
+              "reason": "mentions 'Mira Voss'; terms: mira, voss, mira voss"
+            },
+            {
+              "to": "sessions/Session 16 - The Obsidian Banquet.md#session-16-the-obsidian-banquet/secrets-gm-notes",
+              "score": 0.457,
+              "strategy": "graph-native",
+              "reason": "terms: terrif, note, gm"
+            },
+            {
+              "to": "npcs/major/Brother Aldous.md#brother-aldous/secrets-gm-notes",
+              "score": 0.455,
+              "strategy": "graph-native",
+              "reason": "terms: note, he, exchang"
+            },
+            {
+              "to": "missions/Relics of Saint Caelia.md#relics-of-saint-caelia/secrets-gm-notes",
+              "score": 0.424,
+              "strategy": "graph-native",
+              "reason": "terms: note, gm, gear"
+            }
+          ]
+        }
+      }
+    },
+    "Sister Olenna.md": {
+      "hash": "9e427800c521",
+      "sections": {
+        "sister-olenna": {
+          "hash": "90f21a202628",
+          "links": [
+            {
+              "to": "Rumors and Hooks.md",
+              "score": 0.85,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Brother Aldous.md, Alchemist Zephyr.md)"
+            },
+            {
+              "to": "npcs/minor/Rattles.md",
+              "score": 0.85,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Alchemist Zephyr.md, Barkeep Borin.md)"
+            },
+            {
+              "to": "missions/Relics of Saint Caelia.md#relics-of-saint-caelia/details",
+              "score": 0.582,
+              "strategy": "graph-native",
+              "reason": "terms: olenn, sister, sister olenn"
+            },
+            {
+              "to": "missions/Tides of the Drowned Sovereign.md#tides-of-the-drowned-sovereign/details",
+              "score": 0.417,
+              "strategy": "graph-native",
+              "reason": "terms: olenn, sister, sister olenn"
+            },
+            {
+              "to": "missions/The Ashen Blight.md#the-ashen-blight/details",
+              "score": 0.411,
+              "strategy": "graph-native",
+              "reason": "terms: olenn, sister, sister olenn"
+            }
+          ]
+        },
+        "sister-olenna/connections-hooks": {
+          "hash": "367a391587d2",
+          "links": [
+            {
+              "to": "npcs/minor/Warden Petra.md#warden-petra/connections-hooks",
+              "score": 0.719,
+              "strategy": "graph-native",
+              "reason": "mentions 'Connections & Hooks'; terms: hook, connection, adventur"
+            },
+            {
+              "to": "npcs/minor/Scribe Fenwick.md#scribe-fenwick/connections-hooks",
+              "score": 0.717,
+              "strategy": "graph-native",
+              "reason": "mentions 'Connections & Hooks'; terms: hook, connection, adventur"
+            },
+            {
+              "to": "npcs/minor/Barkeep Borin.md#barkeep-borin/connections-hooks",
+              "score": 0.697,
+              "strategy": "graph-native",
+              "reason": "mentions 'Connections & Hooks'; terms: hook, connection, quest"
+            },
+            {
+              "to": "npcs/minor/Old Mags.md#old-mags/connections-hooks",
+              "score": 0.683,
+              "strategy": "graph-native",
+              "reason": "mentions 'Connections & Hooks'; terms: hook, connection, quest"
+            },
+            {
+              "to": "npcs/minor/Garrick the Bellfounder.md#garrick-the-bellfounder/connections-hooks",
+              "score": 0.679,
+              "strategy": "graph-native",
+              "reason": "mentions 'Connections & Hooks'; terms: hook, connection, quest"
+            }
+          ]
+        },
+        "sister-olenna/details-background": {
+          "hash": "43a65f52cf4e",
+          "links": [
+            {
+              "to": "npcs/minor/Old Mags.md#old-mags/details-background",
+              "score": 0.838,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Background'; terms: background, detail, wool"
+            },
+            {
+              "to": "npcs/minor/Garrick the Bellfounder.md#garrick-the-bellfounder/details-background",
+              "score": 0.829,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Background'; terms: background, detail, bellfounder"
+            },
+            {
+              "to": "npcs/minor/Dockmaster Hrolf.md#dockmaster-hrolf/details-background",
+              "score": 0.827,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Background'; terms: background, detail, faced"
+            },
+            {
+              "to": "npcs/minor/Barkeep Borin.md#barkeep-borin/details-background",
+              "score": 0.806,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Background'; terms: background, detail, easil"
+            },
+            {
+              "to": "npcs/minor/Alchemist Zephyr.md#alchemist-zephyr/details-background",
+              "score": 0.805,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Background'; terms: background, detail, easil"
+            }
+          ]
+        },
+        "sister-olenna/overview": {
+          "hash": "58df85f2895b",
+          "links": [
+            {
+              "to": "missions/Relics of Saint Caelia.md#relics-of-saint-caelia/overview",
+              "score": 0.552,
+              "strategy": "graph-native",
+              "reason": "terms: relic, overview, saint"
+            },
+            {
+              "to": "sessions/Session 04 - The Abbey of Saint Caelia.md#session-04-the-abbey-of-saint-caelia/overview",
+              "score": 0.523,
+              "strategy": "graph-native",
+              "reason": "terms: abbe, overview, caeli"
+            },
+            {
+              "to": "missions/Relics of Saint Caelia.md#relics-of-saint-caelia/details",
+              "score": 0.521,
+              "strategy": "graph-native",
+              "reason": "terms: olenn, sister, abbe"
+            },
+            {
+              "to": "locations/Abbey of Saint Caelia.md#abbey-of-saint-caelia",
+              "score": 0.486,
+              "strategy": "graph-native",
+              "reason": "terms: abbe, saint, caeli"
+            },
+            {
+              "to": "missions/The Ashen Blight.md#the-ashen-blight/details",
+              "score": 0.444,
+              "strategy": "graph-native",
+              "reason": "terms: olenn, abbe, sister"
+            }
+          ]
+        },
+        "sister-olenna/quotes": {
+          "hash": "b18463f3036b",
+          "links": [
+            {
+              "to": "npcs/minor/Barkeep Borin.md#barkeep-borin/quotes",
+              "score": 0.508,
+              "strategy": "graph-native",
+              "reason": "mentions 'Quotes'; terms: quot, we"
+            },
+            {
+              "to": "npcs/minor/Alchemist Zephyr.md#alchemist-zephyr/quotes",
+              "score": 0.468,
+              "strategy": "graph-native",
+              "reason": "mentions 'Quotes'; terms: quot, behind, it"
+            },
+            {
+              "to": "npcs/minor/Scribe Fenwick.md#scribe-fenwick/quotes",
+              "score": 0.468,
+              "strategy": "graph-native",
+              "reason": "mentions 'Quotes'; terms: quot, we"
+            },
+            {
+              "to": "npcs/minor/Lord Cassian Vane.md#lord-cassian-vane/quotes",
+              "score": 0.449,
+              "strategy": "graph-native",
+              "reason": "mentions 'Quotes'; terms: quot"
+            },
+            {
+              "to": "npcs/minor/Old Mags.md#old-mags/quotes",
+              "score": 0.444,
+              "strategy": "graph-native",
+              "reason": "mentions 'Quotes'; terms: quot, it, through"
+            }
+          ]
+        },
+        "sister-olenna/secrets-gm-notes": {
+          "hash": "f7414d5bebf7",
+          "links": [
+            {
+              "to": "npcs/major/Brother Aldous.md#brother-aldous",
+              "score": 0.632,
+              "strategy": "graph-native",
+              "reason": "mentions 'Brother Aldous'; terms: aldou, brother, brother aldou"
+            },
+            {
+              "to": "missions/Relics of Saint Caelia.md#relics-of-saint-caelia/secrets-gm-notes",
+              "score": 0.439,
+              "strategy": "graph-native",
+              "reason": "terms: gm, note, secret"
+            },
+            {
+              "to": "npcs/major/Vespera Noctis.md#vespera-noctis/secrets-and-gm-notes",
+              "score": 0.425,
+              "strategy": "graph-native",
+              "reason": "terms: proof, note, gm"
+            },
+            {
+              "to": "locations/Abbey of Saint Caelia.md#abbey-of-saint-caelia/dangers-rumors",
+              "score": 0.358,
+              "strategy": "graph-native",
+              "reason": "terms: silver ward, of obsidian, bell"
+            },
+            {
+              "to": "missions/The Ashen Blight.md#the-ashen-blight/secrets-gm-notes",
+              "score": 0.356,
+              "strategy": "graph-native",
+              "reason": "terms: gm, note, secret"
+            }
+          ]
+        }
+      }
+    },
+    "Warden Petra.md": {
+      "hash": "94fba52f6a06",
+      "sections": {
+        "warden-petra": {
+          "hash": "e2c2f8184354",
+          "links": [
+            {
+              "to": "npcs/minor/Dockmaster Hrolf.md",
+              "score": 0.85,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: The Smuggler's Run.md, Alchemist Zephyr.md)"
+            },
+            {
+              "to": "missions/Relics of Saint Caelia.md",
+              "score": 0.672,
+              "strategy": "graph-aa",
+              "reason": "2-hop graph (via: Ironspire Garrison.md, The Silver Lanterns.md)"
+            },
+            {
+              "to": "sessions/Session 07 - Ambush at Whispering Pines.md#session-07-ambush-at-whispering-pines/overview",
+              "score": 0.394,
+              "strategy": "graph-native",
+              "reason": "terms: petr, warden, warden petr"
+            },
+            {
+              "to": "locations/Whispering Pines.md#whispering-pines/key-residents-factions",
+              "score": 0.341,
+              "strategy": "graph-native",
+              "reason": "terms: petr, warden, warden petr"
+            },
+            {
+              "to": "sessions/Session 07 - Ambush at Whispering Pines.md#session-07-ambush-at-whispering-pines/summary",
+              "score": 0.291,
+              "strategy": "graph-native",
+              "reason": "terms: petr, warden, warden petr"
+            }
+          ]
+        },
+        "warden-petra/connections-hooks": {
+          "hash": "508f67667548",
+          "links": [
+            {
+              "to": "npcs/minor/Old Mags.md#old-mags/connections-hooks",
+              "score": 0.824,
+              "strategy": "graph-native",
+              "reason": "mentions 'Connections & Hooks'; terms: hook, connection, hook orin"
+            },
+            {
+              "to": "npcs/minor/Scribe Fenwick.md#scribe-fenwick/connections-hooks",
+              "score": 0.823,
+              "strategy": "graph-native",
+              "reason": "mentions 'Connections & Hooks'; terms: hook, connection, adventur"
+            },
+            {
+              "to": "npcs/minor/Rattles.md#rattles/connections-hooks",
+              "score": 0.723,
+              "strategy": "graph-native",
+              "reason": "mentions 'Connections & Hooks'; terms: hook, connection, exchang"
+            },
+            {
+              "to": "npcs/minor/Garrick the Bellfounder.md#garrick-the-bellfounder/connections-hooks",
+              "score": 0.721,
+              "strategy": "graph-native",
+              "reason": "mentions 'Connections & Hooks'; terms: hook, connection, often"
+            },
+            {
+              "to": "npcs/minor/Sister Olenna.md#sister-olenna/connections-hooks",
+              "score": 0.719,
+              "strategy": "graph-native",
+              "reason": "mentions 'Connections & Hooks'; terms: hook, connection, adventur"
+            }
+          ]
+        },
+        "warden-petra/details-background": {
+          "hash": "057eaad432ef",
+          "links": [
+            {
+              "to": "npcs/minor/Old Mags.md#old-mags/details-background",
+              "score": 0.888,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Background'; terms: background, detail, lean"
+            },
+            {
+              "to": "npcs/minor/Barkeep Borin.md#barkeep-borin/details-background",
+              "score": 0.825,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Background'; terms: background, detail, braid"
+            },
+            {
+              "to": "npcs/minor/Lord Cassian Vane.md#lord-cassian-vane/details-background",
+              "score": 0.818,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Background'; terms: background, detail, hair"
+            },
+            {
+              "to": "npcs/minor/Sister Olenna.md#sister-olenna/details-background",
+              "score": 0.788,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Background'; terms: background, detail, observant"
+            },
+            {
+              "to": "npcs/minor/Rattles.md#rattles/details-background",
+              "score": 0.783,
+              "strategy": "graph-native",
+              "reason": "mentions 'Details & Background'; terms: background, detail, role"
+            }
+          ]
+        },
+        "warden-petra/overview": {
+          "hash": "c1c81d7ab2c6",
+          "links": [
+            {
+              "to": "locations/Whispering Pines.md#whispering-pines",
+              "score": 0.656,
+              "strategy": "graph-native",
+              "reason": "mentions 'Whispering Pines'; terms: pine, whisper, whisper pine"
+            },
+            {
+              "to": "factions/Ironspire Garrison.md#ironspire-garrison",
+              "score": 0.587,
+              "strategy": "graph-native",
+              "reason": "mentions 'Ironspire Garrison'; terms: garrison, ironspir, ironspir garrison"
+            },
+            {
+              "to": "sessions/Session 07 - Ambush at Whispering Pines.md#session-07-ambush-at-whispering-pines/overview",
+              "score": 0.522,
+              "strategy": "graph-native",
+              "reason": "terms: pine, petr, scout"
+            },
+            {
+              "to": "sessions/Session 07 - Ambush at Whispering Pines.md#session-07-ambush-at-whispering-pines/summary",
+              "score": 0.483,
+              "strategy": "graph-native",
+              "reason": "terms: pine, forest, petr"
+            },
+            {
+              "to": "locations/Whispering Pines.md#whispering-pines/key-residents-factions",
+              "score": 0.444,
+              "strategy": "graph-native",
+              "reason": "terms: ranger, patrol, forest"
+            }
+          ]
+        },
+        "warden-petra/quotes": {
+          "hash": "11703a2ceec7",
+          "links": [
+            {
+              "to": "npcs/minor/Barkeep Borin.md#barkeep-borin/quotes",
+              "score": 0.466,
+              "strategy": "graph-native",
+              "reason": "mentions 'Quotes'; terms: quot, boot"
+            },
+            {
+              "to": "npcs/minor/Rattles.md#rattles/quotes",
+              "score": 0.46,
+              "strategy": "graph-native",
+              "reason": "mentions 'Quotes'; terms: quot, boot"
+            },
+            {
+              "to": "npcs/minor/Lord Cassian Vane.md#lord-cassian-vane/quotes",
+              "score": 0.447,
+              "strategy": "graph-native",
+              "reason": "mentions 'Quotes'; terms: quot"
+            },
+            {
+              "to": "npcs/minor/Old Mags.md#old-mags/quotes",
+              "score": 0.437,
+              "strategy": "graph-native",
+              "reason": "mentions 'Quotes'; terms: quot, off"
+            },
+            {
+              "to": "npcs/minor/Garrick the Bellfounder.md#garrick-the-bellfounder/quotes",
+              "score": 0.43,
+              "strategy": "graph-native",
+              "reason": "mentions 'Quotes'; terms: quot"
+            }
+          ]
+        },
+        "warden-petra/secrets-gm-notes": {
+          "hash": "f3de5d48fe28",
+          "links": [
+            {
+              "to": "factions/Ironspire Garrison.md#ironspire-garrison",
+              "score": 0.56,
+              "strategy": "graph-native",
+              "reason": "mentions 'Ironspire Garrison'; terms: garrison, ironspir, ironspir garrison"
+            },
+            {
+              "to": "missions/The Smuggler's Run.md#the-smugglers-run/secrets-gm-notes",
+              "score": 0.452,
+              "strategy": "graph-native",
+              "reason": "terms: secret, gm, note"
+            },
+            {
+              "to": "factions/The Silver Lanterns.md#the-silver-lanterns/secrets-gm-notes",
+              "score": 0.4,
+              "strategy": "graph-native",
+              "reason": "terms: plan, gm, note"
+            },
+            {
+              "to": "players/Lyra Thorne.md#lyra-thorne/secrets-gm-notes",
+              "score": 0.388,
+              "strategy": "graph-native",
+              "reason": "terms: gm, note, secret"
+            },
+            {
+              "to": "factions/Circle of the Fen.md#circle-of-the-fen/secrets-gm-notes",
+              "score": 0.353,
+              "strategy": "graph-native",
+              "reason": "terms: secret, note, gm"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
