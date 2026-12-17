@@ -25,6 +25,10 @@ pub struct Config {
     pub cross_folder_bonus: f64,
     /// Directory names to skip when scanning the vault
     pub ignore_dirs: Vec<String>,
+    /// Allow automatic shadow links across all sub-projects (default: false — isolated)
+    pub cross_project_links: bool,
+    /// Specific groups of projects allowed to cross-link with each other (use "." or "" for root files)
+    pub cross_project_groups: Vec<Vec<String>>,
 }
 
 impl Default for Config {
@@ -42,6 +46,8 @@ impl Default for Config {
                 "node_modules".to_string(),
                 "target".to_string(),
             ],
+            cross_project_links: false,
+            cross_project_groups: Vec::new(),
         }
     }
 }
@@ -85,5 +91,65 @@ impl Config {
         let toml_str = toml::to_string_pretty(self)?;
         fs::write(Self::config_path(vault_root), toml_str)?;
         Ok(())
+    }
+
+    /// Normalize a project selector from config ("." or "" -> "", trim leading/trailing slashes).
+    fn normalize_project_id(raw: &str) -> String {
+        let trimmed = raw.trim().trim_matches('/');
+        if trimmed == "." {
+            String::new()
+        } else {
+            trimmed.to_string()
+        }
+    }
+
+    /// Returns true if any cross-project linking is configured (either globally or via groups).
+    pub fn has_any_cross_project_linking(&self) -> bool {
+        self.cross_project_links || self.cross_project_groups.iter().any(|g| g.len() >= 2)
+    }
+
+    /// Check whether two projects ("" for parent root, or sub-project relative path like "Praca")
+    /// are allowed to create automatic shadow links with each other.
+    pub fn projects_can_cross_link(&self, proj_a: &str, proj_b: &str) -> bool {
+        let a = Self::normalize_project_id(proj_a);
+        let b = Self::normalize_project_id(proj_b);
+        if a == b {
+            return true;
+        }
+        if self.cross_project_links {
+            return true;
+        }
+        for group in &self.cross_project_groups {
+            let mut has_a = false;
+            let mut has_b = false;
+            for entry in group {
+                let norm = Self::normalize_project_id(entry);
+                if norm == a {
+                    has_a = true;
+                }
+                if norm == b {
+                    has_b = true;
+                }
+            }
+            if has_a && has_b {
+                return true;
+            }
+        }
+        false
+    }
+
+    /// Derive a fresh sub-project config inheriting linker settings from the parent.
+    pub fn for_child_subproject(&self) -> Self {
+        Self {
+            strategy: self.strategy.clone(),
+            embeddings: self.embeddings,
+            embedding_model: self.embedding_model.clone(),
+            max_links_per_section: self.max_links_per_section,
+            min_link_score: self.min_link_score,
+            cross_folder_bonus: self.cross_folder_bonus,
+            ignore_dirs: self.ignore_dirs.clone(),
+            cross_project_links: false,
+            cross_project_groups: Vec::new(),
+        }
     }
 }

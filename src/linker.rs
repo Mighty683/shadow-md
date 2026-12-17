@@ -2,12 +2,13 @@ use crate::config::Config;
 use crate::embeddings::{cosine_sim, ensure_section_embeddings, EmbeddingCache, ModelSpec};
 use crate::parser::{ParsedFile, ParsedSection};
 use crate::storage::{
-    load_folder_shadow, save_folder_shadow, split_folder_and_name, sync_vault_cache, FileShadow,
-    SectionShadow, ShadowLink, VaultCache,
+    discover_subprojects, load_folder_shadow, path_is_in_subproject, prune_subproject_shadow_files,
+    save_cross_shadow, save_folder_shadow, split_folder_and_name, sync_vault_cache,
+    CrossProjectShadow, FileShadow, SectionShadow, ShadowLink, VaultCache,
 };
 use anyhow::{bail, Result};
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 /// Pluggable linking strategy interface
 pub trait Linker {
@@ -241,6 +242,7 @@ fn compute_file_shadow_impl(
             cfg,
             emb_ctx,
             strategy_name,
+            None,
         );
         sections_map.insert(
             sec.anchor.clone(),
@@ -272,6 +274,7 @@ fn score_section_impl(
     cfg: &Config,
     emb_ctx: Option<(&EmbeddingCache, ModelSpec)>,
     strategy_name: &str,
+    target_filter: Option<&dyn Fn(&IndexedSection) -> bool>,
 ) -> Vec<ShadowLink> {
     let src_body_tokens = tokenize_stemmed(&sec.text);
     let src_title_tokens = tokenize_stemmed(&sec.title);
@@ -318,6 +321,11 @@ fn score_section_impl(
         // Skip same-file sections (already structurally connected)
         if target.rel_path == source.rel_path {
             continue;
+        }
+        if let Some(filter) = target_filter {
+            if !filter(target) {
+                continue;
+            }
         }
 
         // 1. Field-weighted unigram TF-IDF cosine similarity + separate rare bigram keyphrase boost
@@ -606,9 +614,137 @@ pub struct UpdateReport {
     pub updated_shadow_files: Vec<String>,
     pub removed_files: usize,
     pub total_shadow_links_written: usize,
+    pub discovered_subprojects: Vec<String>,
+}
+
+/// Determine which direct project owns `rel_path`: returns the sub-project path (e.g. "Praca")
+/// or "" if the file belongs directly to the parent vault root.
+pub fn project_for_path<'a>(rel_path: &str, subprojects: &'a [String]) -> &'a str {
+    for sp in subprojects {
+        if path_is_in_subproject(rel_path, sp) {
+            return sp.as_str();
+        }
+    }
+    ""
+}
+
+/// Recursively load parsed files from `vault_root` and all nested sub-projects,
+/// normalizing `rel_path` to be relative to `vault_root`.
+pub fn load_aggregated_files(
+    vault_root: &Path,
+    cfg: &Config,
+) -> Result<BTreeMap<String, ParsedFile>> {
+    let mut all_files = load_or_build_cache(vault_root, cfg)?.files;
+    let subprojects = discover_subprojects(vault_root, cfg)?;
+    for sp in subprojects {
+        let sp_root = vault_root.join(&sp);
+        let sp_cfg = Config::load_or_default(&sp_root)?;
+        let sp_files = load_aggregated_files(&sp_root, &sp_cfg)?;
+        for (rel, mut pf) in sp_files {
+            let prefixed = format!("{sp}/{rel}");
+            pf.rel_path = prefixed.clone();
+            all_files.insert(prefixed, pf);
+        }
+    }
+    Ok(all_files)
+}
+
+/// Compute cross-project shadow links allowed by `cfg` across `vault_root` and its direct `subprojects`.
+fn compute_cross_project_shadows(
+    vault_root: &Path,
+    cfg: &Config,
+    subprojects: &[String],
+) -> Result<(CrossProjectShadow, usize)> {
+    if subprojects.is_empty() || !cfg.has_any_cross_project_linking() {
+        return Ok((CrossProjectShadow::default(), 0));
+    }
+
+    let all_files = load_aggregated_files(vault_root, cfg)?;
+    if all_files.is_empty() {
+        return Ok((CrossProjectShadow::default(), 0));
+    }
+
+    let corpus = CorpusIndex::build(&all_files);
+    let emb_ctx = if cfg.embeddings {
+        let spec = ModelSpec::from_name(&cfg.embedding_model)?;
+        let ec = ensure_section_embeddings(vault_root, &all_files, spec)?;
+        Some((ec, spec))
+    } else {
+        None
+    };
+
+    let strategy_name = if emb_ctx.is_some() {
+        "hybrid"
+    } else {
+        "graph-native"
+    };
+
+    // Collect all project IDs present ("" for root + each direct subproject)
+    let mut all_projects: Vec<&str> = Vec::with_capacity(subprojects.len() + 1);
+    all_projects.push("");
+    for sp in subprojects {
+        all_projects.push(sp.as_str());
+    }
+
+    let mut cross_shadow = CrossProjectShadow::default();
+    let mut total_links = 0usize;
+
+    for (rel_path, parsed) in &all_files {
+        let src_proj = project_for_path(rel_path, subprojects);
+        let can_link_anywhere = all_projects
+            .iter()
+            .any(|&other| other != src_proj && cfg.projects_can_cross_link(src_proj, other));
+        if !can_link_anywhere {
+            continue;
+        }
+
+        let (src_folder, _) = split_folder_and_name(rel_path);
+        let filter = |target: &IndexedSection| -> bool {
+            let tgt_proj = project_for_path(&target.rel_path, subprojects);
+            tgt_proj != src_proj && cfg.projects_can_cross_link(src_proj, tgt_proj)
+        };
+
+        let mut sections_map = BTreeMap::new();
+        for sec in &parsed.sections {
+            let links = score_section_impl(
+                parsed,
+                src_folder,
+                sec,
+                &corpus,
+                cfg,
+                emb_ctx.as_ref().map(|(ec, spec)| (ec, *spec)),
+                strategy_name,
+                Some(&filter),
+            );
+            if !links.is_empty() {
+                total_links += links.len();
+                sections_map.insert(
+                    sec.anchor.clone(),
+                    SectionShadow {
+                        hash: sec.hash.clone(),
+                        links,
+                    },
+                );
+            }
+        }
+
+        if !sections_map.is_empty() {
+            cross_shadow.files.insert(
+                rel_path.clone(),
+                FileShadow {
+                    hash: parsed.hash.clone(),
+                    sections: sections_map,
+                },
+            );
+        }
+    }
+
+    Ok((cross_shadow, total_links))
 }
 
 /// Run an incremental or full update on `target_path` (None = whole vault, Some = file or folder).
+/// Automatically discovers child sub-projects (directories with their own `.shadow-md/`),
+/// isolates their shadow links by default, and optionally computes cross-project links per `cfg`.
 pub fn run_update(
     vault_root: &Path,
     cfg: &Config,
@@ -620,6 +756,9 @@ pub fn run_update(
              Run with default graph-native strategy or rebuild with `--features embeddings`."
         );
     }
+
+    let subprojects = discover_subprojects(vault_root, cfg)?;
+    let _pruned = prune_subproject_shadow_files(vault_root, &subprojects)?;
 
     let mut scope_rel_paths = BTreeSet::new();
     let mut scope_prefix: Option<String> = None;
@@ -634,6 +773,45 @@ pub fn run_update(
             bail!("target path does not exist: {}", abs.display());
         }
         let rel = crate::parser::normalize_rel_path(vault_root, &abs)?;
+
+        // If target lies inside a discovered sub-project, delegate directly to that sub-project
+        for sp in &subprojects {
+            if path_is_in_subproject(&rel, sp) {
+                let sub_root = vault_root.join(sp);
+                let sub_cfg = Config::load_or_default(&sub_root)?;
+                let sub_target: Option<PathBuf> = if rel == *sp {
+                    None
+                } else {
+                    Some(PathBuf::from(
+                        rel.strip_prefix(&format!("{sp}/")).unwrap_or(&rel),
+                    ))
+                };
+                let mut sub_report = run_update(&sub_root, &sub_cfg, sub_target.as_deref())?;
+                sub_report.updated_shadow_files = sub_report
+                    .updated_shadow_files
+                    .into_iter()
+                    .map(|f| format!("{sp}/{f}"))
+                    .collect();
+
+                if cfg.has_any_cross_project_linking() {
+                    let (cross, cross_links) =
+                        compute_cross_project_shadows(vault_root, cfg, &subprojects)?;
+                    save_cross_shadow(vault_root, &cross)?;
+                    if !cross.files.is_empty() {
+                        sub_report
+                            .updated_shadow_files
+                            .push(".shadow-md/_cross.json".to_string());
+                        sub_report.total_shadow_links_written += cross_links;
+                    }
+                } else {
+                    save_cross_shadow(vault_root, &CrossProjectShadow::default())?;
+                }
+
+                sub_report.discovered_subprojects = subprojects;
+                return Ok(sub_report);
+            }
+        }
+
         if abs.is_file() {
             scope_rel_paths.insert(rel);
         } else {
@@ -641,7 +819,38 @@ pub fn run_update(
         }
     }
 
+    // Update any direct sub-projects covered by this update pass
+    let mut total_reparsed = 0usize;
+    let mut total_removed = 0usize;
+    let mut total_links_written = 0usize;
+    let mut updated_shadow_files = Vec::new();
+
+    let subprojects_to_update: Vec<&String> = if target.is_none() {
+        subprojects.iter().collect()
+    } else if let Some(ref prefix) = scope_prefix {
+        subprojects
+            .iter()
+            .filter(|sp| prefix.is_empty() || path_is_in_subproject(sp, prefix))
+            .collect()
+    } else {
+        Vec::new()
+    };
+
+    for sp in subprojects_to_update {
+        let sub_root = vault_root.join(sp);
+        let sub_cfg = Config::load_or_default(&sub_root)?;
+        let sub_report = run_update(&sub_root, &sub_cfg, None)?;
+        total_reparsed += sub_report.reparsed_files;
+        total_removed += sub_report.removed_files;
+        total_links_written += sub_report.total_shadow_links_written;
+        for f in sub_report.updated_shadow_files {
+            updated_shadow_files.push(format!("{sp}/{f}"));
+        }
+    }
+
     let (cache, reparsed, removed) = sync_vault_cache(vault_root, cfg, &scope_rel_paths)?;
+    total_reparsed += reparsed.len();
+    total_removed += removed.len();
 
     let files_to_link: BTreeSet<String> = if target.is_none() {
         cache.files.keys().cloned().collect()
@@ -659,7 +868,7 @@ pub fn run_update(
     };
 
     let corpus = CorpusIndex::build(&cache.files);
-    let emb_ctx = if cfg.embeddings {
+    let emb_ctx = if cfg.embeddings && !files_to_link.is_empty() {
         let spec = ModelSpec::from_name(&cfg.embedding_model)?;
         let ec = ensure_section_embeddings(vault_root, &cache.files, spec)?;
         Some((ec, spec))
@@ -700,11 +909,14 @@ pub fn run_update(
     }
     for rem in &removed {
         let (folder, _) = split_folder_and_name(rem);
-        folders_to_touch.entry(folder.to_string()).or_default();
+        // Only touch folders not owned by a sub-project (sub-project shadows were already pruned)
+        if !subprojects
+            .iter()
+            .any(|sp| path_is_in_subproject(folder, sp))
+        {
+            folders_to_touch.entry(folder.to_string()).or_default();
+        }
     }
-
-    let mut updated_shadow_files = Vec::new();
-    let mut total_links_written = 0;
 
     for (folder, rel_paths) in folders_to_touch {
         let mut folder_shadow = load_folder_shadow(vault_root, &folder)?;
@@ -735,11 +947,25 @@ pub fn run_update(
         updated_shadow_files.push(display_folder);
     }
 
+    // Cross-project linking pass (only when sub-projects exist and cross-linking is enabled in config)
+    if !subprojects.is_empty() && cfg.has_any_cross_project_linking() {
+        let (cross_shadow, cross_links) =
+            compute_cross_project_shadows(vault_root, cfg, &subprojects)?;
+        save_cross_shadow(vault_root, &cross_shadow)?;
+        if !cross_shadow.files.is_empty() {
+            updated_shadow_files.push(".shadow-md/_cross.json".to_string());
+            total_links_written += cross_links;
+        }
+    } else {
+        save_cross_shadow(vault_root, &CrossProjectShadow::default())?;
+    }
+
     Ok(UpdateReport {
-        reparsed_files: reparsed.len(),
+        reparsed_files: total_reparsed,
         updated_shadow_files,
-        removed_files: removed.len(),
+        removed_files: total_removed,
         total_shadow_links_written: total_links_written,
+        discovered_subprojects: subprojects,
     })
 }
 

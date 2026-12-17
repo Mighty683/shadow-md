@@ -1,4 +1,4 @@
-use crate::config::{Config, CACHE_DIR, CONFIG_FILE};
+use crate::config::{Config, CACHE_DIR, CONFIG_FILE, SHADOW_DIR};
 use crate::parser::{normalize_rel_path, parse_markdown_file, ParsedFile};
 use anyhow::{Context, Result};
 use serde::{Deserialize, Serialize};
@@ -8,6 +8,7 @@ use std::path::{Path, PathBuf};
 use walkdir::WalkDir;
 
 pub const SHADOW_SCHEMA_VERSION: u32 = 1;
+pub const CROSS_SHADOW_FILE: &str = "_cross.json";
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ShadowLink {
@@ -43,6 +44,24 @@ pub struct FolderShadow {
 }
 
 impl Default for FolderShadow {
+    fn default() -> Self {
+        Self {
+            version: SHADOW_SCHEMA_VERSION,
+            files: BTreeMap::new(),
+        }
+    }
+}
+
+/// Cross-project shadow links stored in parent `.shadow-md/_cross.json`.
+/// Keys are parent-vault-relative file paths; link targets are parent-vault-relative node IDs.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct CrossProjectShadow {
+    pub version: u32,
+    #[serde(default)]
+    pub files: BTreeMap<String, FileShadow>,
+}
+
+impl Default for CrossProjectShadow {
     fn default() -> Self {
         Self {
             version: SHADOW_SCHEMA_VERSION,
@@ -151,7 +170,11 @@ pub fn load_all_folder_shadows(vault_root: &Path) -> Result<BTreeMap<String, Fol
             continue;
         }
         let name = entry.file_name().to_string_lossy();
-        if name == CONFIG_FILE || name == ".gitignore" || !name.ends_with(".json") {
+        if name == CONFIG_FILE
+            || name == ".gitignore"
+            || name == CROSS_SHADOW_FILE
+            || !name.ends_with(".json")
+        {
             continue;
         }
         let rel_folder = shadow_path_to_rel_folder(vault_root, entry.path())?;
@@ -161,6 +184,138 @@ pub fn load_all_folder_shadows(vault_root: &Path) -> Result<BTreeMap<String, Fol
         map.insert(rel_folder, shadow);
     }
     Ok(map)
+}
+
+pub fn cross_shadow_path(vault_root: &Path) -> PathBuf {
+    Config::shadow_root(vault_root).join(CROSS_SHADOW_FILE)
+}
+
+pub fn load_cross_shadow(vault_root: &Path) -> Result<CrossProjectShadow> {
+    let path = cross_shadow_path(vault_root);
+    if !path.exists() {
+        return Ok(CrossProjectShadow::default());
+    }
+    let raw = fs::read_to_string(&path)
+        .with_context(|| format!("failed to read cross-project shadow {}", path.display()))?;
+    let shadow: CrossProjectShadow = serde_json::from_str(&raw)
+        .with_context(|| format!("failed to parse cross-project shadow {}", path.display()))?;
+    Ok(shadow)
+}
+
+pub fn save_cross_shadow(vault_root: &Path, shadow: &CrossProjectShadow) -> Result<()> {
+    let path = cross_shadow_path(vault_root);
+    if shadow.files.is_empty() {
+        if path.exists() {
+            let _ = fs::remove_file(&path);
+        }
+        return Ok(());
+    }
+    if let Some(parent) = path.parent() {
+        fs::create_dir_all(parent)?;
+    }
+    let json = serde_json::to_string_pretty(shadow)?;
+    fs::write(&path, format!("{json}\n"))?;
+    Ok(())
+}
+
+/// Returns true if `dir` is itself a shadow-md project (contains a `.shadow-md/` directory).
+pub fn is_subproject_dir(dir: &Path) -> bool {
+    dir.join(SHADOW_DIR).is_dir()
+}
+
+/// Returns true if `rel_path` equals `subproject` or lies inside `subproject/`.
+pub fn path_is_in_subproject(rel_path: &str, subproject: &str) -> bool {
+    rel_path == subproject || rel_path.starts_with(&format!("{subproject}/"))
+}
+
+/// Discover direct sub-projects under `vault_root` (any descendant directory containing `.shadow-md/`).
+/// Stops descending into discovered sub-projects so nested sub-projects are owned recursively by their parent.
+pub fn discover_subprojects(vault_root: &Path, cfg: &Config) -> Result<Vec<String>> {
+    let ignore: BTreeSet<&str> = cfg.ignore_dirs.iter().map(|s| s.as_str()).collect();
+    let mut subprojects = Vec::new();
+    let mut it = WalkDir::new(vault_root).into_iter();
+    while let Some(entry) = it.next() {
+        let entry = entry?;
+        if entry.depth() == 0 {
+            continue;
+        }
+        if !entry.file_type().is_dir() {
+            continue;
+        }
+        let name = entry.file_name().to_string_lossy();
+        if ignore.contains(name.as_ref()) {
+            it.skip_current_dir();
+            continue;
+        }
+        if is_subproject_dir(entry.path()) {
+            let rel = normalize_rel_path(vault_root, entry.path())?;
+            subprojects.push(rel);
+            it.skip_current_dir();
+        }
+    }
+    subprojects.sort();
+    Ok(subprojects)
+}
+
+/// Remove any mirrored shadow `.json` files in `vault_root/.shadow-md/` that belong to
+/// folders now owned by a discovered sub-project.
+pub fn prune_subproject_shadow_files(
+    vault_root: &Path,
+    subprojects: &[String],
+) -> Result<Vec<String>> {
+    if subprojects.is_empty() {
+        return Ok(Vec::new());
+    }
+    let shadow_root = Config::shadow_root(vault_root);
+    if !shadow_root.exists() {
+        return Ok(Vec::new());
+    }
+    let mut pruned = Vec::new();
+    let mut to_remove = Vec::new();
+
+    for entry in WalkDir::new(&shadow_root).into_iter().filter_entry(|e| {
+        let name = e.file_name().to_string_lossy();
+        name != CACHE_DIR
+    }) {
+        let entry = entry?;
+        if !entry.file_type().is_file() {
+            continue;
+        }
+        let name = entry.file_name().to_string_lossy();
+        if name == CONFIG_FILE
+            || name == ".gitignore"
+            || name == CROSS_SHADOW_FILE
+            || !name.ends_with(".json")
+        {
+            continue;
+        }
+        let rel_folder = shadow_path_to_rel_folder(vault_root, entry.path())?;
+        if subprojects
+            .iter()
+            .any(|sp| path_is_in_subproject(&rel_folder, sp))
+        {
+            to_remove.push((entry.into_path(), rel_folder));
+        }
+    }
+
+    for (path, rel_folder) in to_remove {
+        if fs::remove_file(&path).is_ok() {
+            pruned.push(format!(".shadow-md/{rel_folder}.json"));
+            // Clean up any empty intermediate directories inside .shadow-md/
+            let mut cur = path.parent();
+            while let Some(dir) = cur {
+                if dir == shadow_root {
+                    break;
+                }
+                if fs::remove_dir(dir).is_err() {
+                    break;
+                }
+                cur = dir.parent();
+            }
+        }
+    }
+
+    Ok(pruned)
 }
 
 pub fn load_cache(vault_root: &Path) -> VaultCache {
@@ -183,7 +338,8 @@ pub fn save_cache(vault_root: &Path, cache: &VaultCache) -> Result<()> {
     Ok(())
 }
 
-/// Discover all `.md` files in the vault (respecting `cfg.ignore_dirs`).
+/// Discover all `.md` files owned directly by `vault_root`
+/// (respecting `cfg.ignore_dirs` and skipping child sub-projects that have their own `.shadow-md/`).
 pub fn discover_markdown_files(vault_root: &Path, cfg: &Config) -> Result<Vec<PathBuf>> {
     let ignore: BTreeSet<&str> = cfg.ignore_dirs.iter().map(|s| s.as_str()).collect();
     let mut files = Vec::new();
@@ -192,7 +348,8 @@ pub fn discover_markdown_files(vault_root: &Path, cfg: &Config) -> Result<Vec<Pa
             return true;
         }
         let name = e.file_name().to_string_lossy();
-        if e.file_type().is_dir() && ignore.contains(name.as_ref()) {
+        if e.file_type().is_dir() && (ignore.contains(name.as_ref()) || is_subproject_dir(e.path()))
+        {
             return false;
         }
         true

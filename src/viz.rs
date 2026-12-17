@@ -79,6 +79,9 @@ pub fn render_html(graph: &KnowledgeGraph, _include_structural: bool) -> String 
     let edges_json = serde_json::to_string(&graph.edges)
         .unwrap_or_else(|_| "[]".to_string());
 
+    let subprojects_json = serde_json::to_string(&graph.subprojects)
+        .unwrap_or_else(|_| "[]".to_string());
+
     format!(
         r#"<!DOCTYPE html>
 <html lang="en">
@@ -243,6 +246,149 @@ pub fn render_html(graph: &KnowledgeGraph, _include_structural: bool) -> String 
 
   #headerDepthWrap {{ display: none; align-items: center; }}
 
+  /* Searchable Folder Dropdown Trigger & Popover */
+  .folder-trigger {{
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--md-surface-container-high);
+    color: var(--md-on-surface);
+    border: 1px solid var(--md-outline-variant);
+    padding: 6px 12px; border-radius: 999px;
+    font-size: 12px; font-weight: 500; cursor: pointer;
+    max-width: 210px; white-space: nowrap; flex-shrink: 0;
+    transition: border-color 180ms var(--md-spring-effects), background-color 180ms var(--md-spring-effects);
+  }}
+  .folder-trigger:hover {{ border-color: var(--md-outline); background-color: var(--md-surface-container-highest); }}
+  .folder-trigger.is-project {{
+    border-color: rgba(245, 194, 107, 0.55);
+    color: #ffe3a8;
+    background: rgba(245, 194, 107, 0.12);
+  }}
+  .folder-trigger-label {{
+    overflow: hidden; text-overflow: ellipsis; max-width: 155px;
+  }}
+  .folder-trigger svg {{ flex-shrink: 0; color: var(--md-on-surface-variant); transition: transform 180ms ease; }}
+  .folder-trigger.open svg {{ transform: rotate(180deg); }}
+
+  #folderDropdown {{
+    display: none;
+    position: fixed; z-index: 50;
+    width: 290px; max-height: 340px;
+    background: rgba(27, 30, 39, 0.97);
+    backdrop-filter: blur(20px) saturate(140%);
+    border: 1px solid var(--md-outline);
+    border-radius: 16px;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.62);
+    padding: 8px;
+    flex-direction: column; gap: 6px;
+  }}
+  #folderDropdown.open {{ display: flex; }}
+  .folder-search-box {{
+    position: relative; display: flex; align-items: center;
+  }}
+  .folder-search-box svg {{
+    position: absolute; left: 10px; color: var(--md-on-surface-variant); pointer-events: none;
+  }}
+  #folderSearchInput {{
+    width: 100%;
+    background: var(--md-surface-container-low);
+    border: 1px solid var(--md-outline-variant);
+    color: var(--md-on-surface);
+    padding: 7px 10px 7px 30px;
+    border-radius: 10px; font-size: 12px;
+  }}
+  #folderSearchInput:focus {{ outline: none; border-color: var(--md-primary); }}
+  #folderOptions {{
+    overflow-y: auto; max-height: 270px;
+    display: flex; flex-direction: column; gap: 2px;
+  }}
+  .folder-opt {{
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 7px 10px; border-radius: 10px;
+    font-size: 12px; color: var(--md-on-surface);
+    cursor: pointer; border: 1px solid transparent;
+    transition: background-color 140ms ease, border-color 140ms ease;
+  }}
+  .folder-opt:hover {{ background: rgba(255, 255, 255, 0.06); }}
+  .folder-opt.selected {{
+    background: var(--md-primary-container);
+    color: var(--md-on-primary-container);
+    font-weight: 600;
+  }}
+  .folder-opt.is-project {{
+    border-color: rgba(245, 194, 107, 0.22);
+    background: rgba(245, 194, 107, 0.06);
+  }}
+  .folder-opt.is-project:hover {{ background: rgba(245, 194, 107, 0.14); }}
+  .folder-opt.is-project.selected {{
+    background: rgba(245, 194, 107, 0.24);
+    border-color: rgba(245, 194, 107, 0.65);
+    color: #ffebc2;
+  }}
+  .folder-opt-name {{
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }}
+  .proj-badge {{
+    font-size: 9.5px; font-weight: 700; letter-spacing: 0.04em;
+    padding: 2px 6px; border-radius: 999px; flex-shrink: 0;
+    background: rgba(245, 194, 107, 0.18);
+    color: #ffd584;
+    border: 1px solid rgba(245, 194, 107, 0.45);
+  }}
+  .folder-empty {{
+    padding: 12px 10px; font-size: 12px; color: var(--md-on-surface-variant); text-align: center;
+  }}
+
+  /* Floating Quick Project Selector Bar */
+  #projectBar {{
+    display: none;
+    position: fixed; top: 68px; left: 50%; transform: translateX(-50%); z-index: 9;
+    background: rgba(25, 28, 35, 0.88);
+    backdrop-filter: blur(16px) saturate(135%);
+    padding: 5px 10px; border-radius: 999px;
+    border: 1px solid rgba(245, 194, 107, 0.28);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.42);
+    align-items: center; gap: 6px;
+    max-width: calc(100vw - 32px);
+    overflow-x: auto;
+  }}
+  #projectBar.visible {{ display: flex; }}
+  .proj-bar-label {{
+    font-size: 11px; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase;
+    color: #f5c26b; padding: 0 4px 0 6px; white-space: nowrap;
+  }}
+  .proj-chip {{
+    display: inline-flex; align-items: center; gap: 5px;
+    border: 1px solid rgba(245, 194, 107, 0.28);
+    background: rgba(245, 194, 107, 0.07);
+    color: #e6d5b3;
+    padding: 4px 11px; border-radius: 999px;
+    font-size: 11.5px; font-weight: 600; cursor: pointer; white-space: nowrap;
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 240ms var(--md-spring-spatial);
+  }}
+  .proj-chip:hover {{
+    background: rgba(245, 194, 107, 0.16);
+    border-color: rgba(245, 194, 107, 0.55);
+    color: #fff2d6;
+  }}
+  .proj-chip:active {{ transform: scale(0.95); }}
+  .proj-chip.active {{
+    background: rgba(245, 194, 107, 0.28);
+    border-color: #f5c26b;
+    color: #fff5e0;
+    box-shadow: 0 2px 10px rgba(245, 194, 107, 0.28);
+  }}
+  .proj-chip.all-chip {{
+    border-color: var(--md-outline-variant);
+    background: var(--md-surface-container-low);
+    color: var(--md-on-surface-variant);
+  }}
+  .proj-chip.all-chip.active {{
+    background: var(--md-primary-container);
+    border-color: rgba(173, 198, 255, 0.55);
+    color: var(--md-on-primary-container);
+    box-shadow: 0 2px 8px rgba(16, 43, 92, 0.45);
+  }}
+
   /* Floating Bottom-Left M3 Expressive Inspector Card */
   #infoCard {{
     position: fixed; bottom: 18px; left: 18px; z-index: 10;
@@ -297,14 +443,25 @@ pub fn render_html(graph: &KnowledgeGraph, _include_structural: bool) -> String 
     <button data-val="columns">Columns</button>
   </div>
   <button id="groupFoldersBtn" class="chip-btn active" title="Group nodes inside visible folder boundaries">✓ Group by folder</button>
-  <select id="folderFilter" class="pill-select" title="Filter connections by folder">
-    <option value="">All folders</option>
-  </select>
+  <button id="folderTrigger" class="folder-trigger" type="button" title="Filter connections by folder">
+    <span class="folder-trigger-label" id="folderTriggerLabel">All folders</span>
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+  </button>
   <div class="search-wrap">
     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
     <input id="search" placeholder="Search nodes..." />
   </div>
   <button id="resetView" class="tonal-btn" title="Fit graph to screen">Reset</button>
+</div>
+
+<div id="projectBar" role="group" aria-label="Quick project selector"></div>
+
+<div id="folderDropdown" role="listbox" aria-label="Folder filter">
+  <div class="folder-search-box">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input id="folderSearchInput" type="text" placeholder="Search folders &amp; projects..." autocomplete="off" />
+  </div>
+  <div id="folderOptions"></div>
 </div>
 
 <div id="infoCard">
@@ -321,6 +478,8 @@ pub fn render_html(graph: &KnowledgeGraph, _include_structural: bool) -> String 
 <script>
 const rawNodes = {nodes_json};
 const rawEdges = {edges_json};
+const subprojects = {subprojects_json};
+const subprojectSet = new Set(subprojects);
 
 const canvas = document.getElementById('c');
 const ctx = canvas.getContext('2d');
@@ -336,7 +495,12 @@ const layoutSeg = document.getElementById('layoutSeg');
 const groupFoldersBtn = document.getElementById('groupFoldersBtn');
 const headerDepthWrap = document.getElementById('headerDepthWrap');
 const headerDepthSelect = document.getElementById('headerDepth');
-const folderFilter = document.getElementById('folderFilter');
+const folderTrigger = document.getElementById('folderTrigger');
+const folderTriggerLabel = document.getElementById('folderTriggerLabel');
+const folderDropdown = document.getElementById('folderDropdown');
+const folderSearchInput = document.getElementById('folderSearchInput');
+const folderOptions = document.getElementById('folderOptions');
+const projectBar = document.getElementById('projectBar');
 const searchInput = document.getElementById('search');
 const resetBtn = document.getElementById('resetView');
 
@@ -344,6 +508,7 @@ let currentLevel = 'file';
 let currentStyle = 'box';
 let currentLayout = 'clustered';
 let groupByFolder = true;
+let selectedFolder = '';
 
 function resize() {{
   const dpr = window.devicePixelRatio || 1;
@@ -369,12 +534,122 @@ for (const n of rawNodes) {{
     folderSet.add('(root)');
   }}
 }}
-for (const f of Array.from(folderSet).sort((a, b) => a.localeCompare(b))) {{
-  const opt = document.createElement('option');
-  opt.value = f;
-  opt.textContent = f;
-  folderFilter.appendChild(opt);
+const allFolderNames = Array.from(folderSet).sort((a, b) => a.localeCompare(b));
+
+function renderFolderOptions(filterText = '') {{
+  const q = filterText.trim().toLowerCase();
+  folderOptions.innerHTML = '';
+
+  const items = [];
+  if (!q || 'all folders'.includes(q)) {{
+    items.push({{ value: '', label: 'All folders', isProject: false }});
+  }}
+  for (const f of allFolderNames) {{
+    const isProj = subprojectSet.has(f);
+    if (!q || f.toLowerCase().includes(q) || (isProj && 'project'.includes(q))) {{
+      items.push({{ value: f, label: f, isProject: isProj }});
+    }}
+  }}
+
+  if (items.length === 0) {{
+    const empty = document.createElement('div');
+    empty.className = 'folder-empty';
+    empty.textContent = 'No matching folders';
+    folderOptions.appendChild(empty);
+    return;
+  }}
+
+  for (const item of items) {{
+    const el = document.createElement('div');
+    el.className = 'folder-opt' + (item.isProject ? ' is-project' : '') + (selectedFolder === item.value ? ' selected' : '');
+    el.dataset.val = item.value;
+    const nameSpan = document.createElement('span');
+    nameSpan.className = 'folder-opt-name';
+    nameSpan.textContent = (item.isProject ? '◆ ' : '') + item.label;
+    el.appendChild(nameSpan);
+    if (item.isProject) {{
+      const badge = document.createElement('span');
+      badge.className = 'proj-badge';
+      badge.textContent = 'PROJECT';
+      el.appendChild(badge);
+    }}
+    el.addEventListener('click', () => {{
+      setSelectedFolder(item.value, true);
+      closeFolderDropdown();
+    }});
+    folderOptions.appendChild(el);
+  }}
 }}
+
+function positionFolderDropdown() {{
+  const rect = folderTrigger.getBoundingClientRect();
+  const dropW = 290;
+  let left = rect.left;
+  if (left + dropW > window.innerWidth - 12) {{
+    left = Math.max(12, window.innerWidth - dropW - 12);
+  }}
+  folderDropdown.style.left = left + 'px';
+  folderDropdown.style.top = (rect.bottom + 8) + 'px';
+}}
+
+function openFolderDropdown() {{
+  positionFolderDropdown();
+  folderDropdown.classList.add('open');
+  folderTrigger.classList.add('open');
+  folderSearchInput.value = '';
+  renderFolderOptions('');
+  setTimeout(() => folderSearchInput.focus(), 10);
+}}
+
+function closeFolderDropdown() {{
+  folderDropdown.classList.remove('open');
+  folderTrigger.classList.remove('open');
+}}
+
+function updateFolderControlsUI() {{
+  const isProj = selectedFolder && subprojectSet.has(selectedFolder);
+  folderTriggerLabel.textContent = selectedFolder ? (isProj ? '◆ ' + selectedFolder : selectedFolder) : 'All folders';
+  folderTrigger.classList.toggle('is-project', Boolean(isProj));
+  for (const chip of projectBar.querySelectorAll('.proj-chip')) {{
+    const val = chip.dataset.val || '';
+    chip.classList.toggle('active', selectedFolder === val);
+  }}
+}}
+
+function setSelectedFolder(val, animate = true) {{
+  selectedFolder = val || '';
+  updateFolderControlsUI();
+  rebuildView(animate);
+}}
+
+// Build Quick Project Selector bar when sub-projects exist
+if (subprojects.length > 0) {{
+  projectBar.classList.add('visible');
+  const lbl = document.createElement('span');
+  lbl.className = 'proj-bar-label';
+  lbl.textContent = 'Projects';
+  projectBar.appendChild(lbl);
+
+  const allBtn = document.createElement('button');
+  allBtn.className = 'proj-chip all-chip active';
+  allBtn.dataset.val = '';
+  allBtn.textContent = 'All';
+  allBtn.addEventListener('click', () => setSelectedFolder('', true));
+  projectBar.appendChild(allBtn);
+
+  for (const sp of subprojects) {{
+    const btn = document.createElement('button');
+    btn.className = 'proj-chip';
+    btn.dataset.val = sp;
+    btn.textContent = '◆ ' + sp;
+    btn.title = `Focus sub-project: ${{sp}}`;
+    btn.addEventListener('click', () => {{
+      setSelectedFolder(selectedFolder === sp ? '' : sp, true);
+    }});
+    projectBar.appendChild(btn);
+  }}
+}}
+updateFolderControlsUI();
 
 const structuralParent = new Map();
 for (const e of rawEdges) {{
@@ -462,7 +737,7 @@ function updateInspector() {{
   infoMeta.textContent = `${{active.title}} · ${{relCount}} connection(s)${{active.inSelectedFolder ? '' : ' · outside selected folder'}}`;
   if (pinned) {{
     infoActions.style.display = 'flex';
-    focusFolderBtn.textContent = folderFilter.value === active.folder ? 'Show all folders' : `Filter: ${{active.folder}}`;
+    focusFolderBtn.textContent = selectedFolder === active.folder ? 'Show all folders' : `Filter: ${{active.folder}}`;
   }} else {{
     infoActions.style.display = 'none';
   }}
@@ -471,7 +746,6 @@ function updateInspector() {{
 function rebuildView(animateCamera = true) {{
   const level = currentLevel;
   const maxDepth = parseInt(headerDepthSelect.value, 10);
-  const selectedFolder = folderFilter.value;
   headerDepthWrap.style.display = level === 'header' ? 'flex' : 'none';
   pinned = null;
   hovered = null;
@@ -705,7 +979,8 @@ function layoutGroupedByFolder() {{
     const directBox = packItems(directItems, nodeGapX, nodeGapY, singleCol);
     const childBox = packItems(childItems, childGapX, childGapY, singleCol && fNode.depth >= 1);
 
-    const headerW = Math.ceil(ctx.measureText(fNode.name).width) + 28;
+    const isProj = subprojectSet.has(fNode.path);
+    const headerW = Math.ceil(ctx.measureText((isProj ? '◆ ' : '') + fNode.name).width) + (isProj ? 90 : 28);
     const gapBetween = (directItems.length > 0 && childItems.length > 0) ? 18 : 0;
 
     let innerW, innerH;
@@ -1145,7 +1420,8 @@ function draw() {{
       if (!isFinite(minX)) {{ fNode._bounds = null; return null; }}
 
       const padX = 16, padTop = 30, padBottom = 14;
-      const labelW = ctx.measureText(fNode.name).width + 26;
+      const isProj = subprojectSet.has(fNode.path);
+      const labelW = ctx.measureText((isProj ? '◆ ' : '') + fNode.name).width + (isProj ? 88 : 26);
       const bw = Math.max(labelW, (maxX - minX) + padX * 2);
       const bh = (maxY - minY) + padTop + padBottom;
       const bx = (minX + maxX) / 2 - bw / 2;
@@ -1167,28 +1443,78 @@ function draw() {{
       const b = fNode._bounds;
       if (!b) return;
       const d = Math.min(3, fNode.depth);
-      roundRectPath(ctx, b.x, b.y, b.w, b.h, depthRadii[d]);
-      ctx.fillStyle = b.anyFocused
-        ? `rgba(43, 68, 120, ${{0.16 + d * 0.05}})`
-        : b.anyInSelected
-          ? depthFills[d]
-          : 'rgba(20, 23, 30, 0.45)';
-      ctx.fill();
+      const isProj = subprojectSet.has(fNode.path);
 
       ctx.save();
+      roundRectPath(ctx, b.x, b.y, b.w, b.h, depthRadii[d]);
+      if (isProj) {{
+        if (b.anyInSelected) {{
+          ctx.shadowColor = b.anyFocused ? 'rgba(245, 194, 107, 0.34)' : 'rgba(245, 194, 107, 0.18)';
+          ctx.shadowBlur = b.anyFocused ? 20 : 12;
+        }}
+        ctx.fillStyle = b.anyFocused
+          ? 'rgba(245, 194, 107, 0.14)'
+          : b.anyInSelected
+            ? 'rgba(245, 194, 107, 0.075)'
+            : 'rgba(28, 26, 22, 0.45)';
+      }} else {{
+        ctx.fillStyle = b.anyFocused
+          ? `rgba(43, 68, 120, ${{0.16 + d * 0.05}})`
+          : b.anyInSelected
+            ? depthFills[d]
+            : 'rgba(20, 23, 30, 0.45)';
+      }}
+      ctx.fill();
+      ctx.restore();
+
+      ctx.save();
+      roundRectPath(ctx, b.x, b.y, b.w, b.h, depthRadii[d]);
       if (!b.anyInSelected) ctx.setLineDash([6, 4]);
-      ctx.strokeStyle = b.anyFocused
-        ? 'rgba(173, 198, 255, 0.55)'
-        : b.anyInSelected
-          ? `rgba(138, 174, 248, ${{0.20 + d * 0.06}})`
-          : 'rgba(68, 73, 90, 0.30)';
-      ctx.lineWidth = (fNode.depth === 0 ? 1.6 : 1.2) / Math.max(0.5, camScale);
+      if (isProj) {{
+        ctx.strokeStyle = b.anyFocused
+          ? 'rgba(255, 224, 150, 0.92)'
+          : b.anyInSelected
+            ? 'rgba(245, 194, 107, 0.68)'
+            : 'rgba(180, 145, 85, 0.32)';
+        ctx.lineWidth = (b.anyFocused ? 2.6 : 2.1) / Math.max(0.5, camScale);
+      }} else {{
+        ctx.strokeStyle = b.anyFocused
+          ? 'rgba(173, 198, 255, 0.55)'
+          : b.anyInSelected
+            ? `rgba(138, 174, 248, ${{0.20 + d * 0.06}})`
+            : 'rgba(68, 73, 90, 0.30)';
+        ctx.lineWidth = (fNode.depth === 0 ? 1.6 : 1.2) / Math.max(0.5, camScale);
+      }}
       ctx.stroke();
       ctx.restore();
 
       if (camScale >= 0.18) {{
-        ctx.fillStyle = b.anyFocused ? '#d8e2ff' : b.anyInSelected ? '#a9c2fa' : '#6c7287';
-        ctx.fillText(fNode.name, b.x + 14, b.y + 15);
+        if (isProj) {{
+          const titleStr = '◆ ' + fNode.name;
+          ctx.fillStyle = b.anyFocused ? '#fff2d1' : b.anyInSelected ? '#ffd584' : '#9c865b';
+          ctx.fillText(titleStr, b.x + 14, b.y + 15);
+          const tw = ctx.measureText(titleStr).width;
+          // Draw compact PROJECT pill badge next to highlighted project folder title
+          const badgeX = b.x + 14 + tw + 8;
+          const badgeY = b.y + 7;
+          const badgeW = 54;
+          const badgeH = 16;
+          roundRectPath(ctx, badgeX, badgeY, badgeW, badgeH, 8);
+          ctx.fillStyle = b.anyInSelected ? 'rgba(245, 194, 107, 0.22)' : 'rgba(180, 145, 85, 0.12)';
+          ctx.fill();
+          ctx.strokeStyle = b.anyInSelected ? 'rgba(245, 194, 107, 0.55)' : 'rgba(180, 145, 85, 0.25)';
+          ctx.lineWidth = 1 / Math.max(0.5, camScale);
+          ctx.stroke();
+          ctx.save();
+          ctx.font = '700 9px "Inter", "Roboto", system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = b.anyInSelected ? '#ffe09e' : '#8f7b55';
+          ctx.fillText('PROJECT', badgeX + badgeW / 2, b.y + 15.5);
+          ctx.restore();
+        }} else {{
+          ctx.fillStyle = b.anyFocused ? '#d8e2ff' : b.anyInSelected ? '#a9c2fa' : '#6c7287';
+          ctx.fillText(fNode.name, b.x + 14, b.y + 15);
+        }}
       }}
 
       for (const ch of fNode.childList) drawFolderBox(ch);
@@ -1459,14 +1785,42 @@ groupFoldersBtn.addEventListener('click', () => {{
 }});
 
 headerDepthSelect.addEventListener('change', () => rebuildView(true));
-folderFilter.addEventListener('change', () => rebuildView(true));
+
+folderTrigger.addEventListener('click', e => {{
+  e.stopPropagation();
+  if (folderDropdown.classList.contains('open')) {{
+    closeFolderDropdown();
+  }} else {{
+    openFolderDropdown();
+  }}
+}});
+folderSearchInput.addEventListener('input', e => renderFolderOptions(e.target.value));
+folderSearchInput.addEventListener('keydown', e => {{
+  if (e.key === 'Escape') {{
+    closeFolderDropdown();
+  }} else if (e.key === 'Enter') {{
+    const first = folderOptions.querySelector('.folder-opt');
+    if (first) {{
+      setSelectedFolder(first.dataset.val || '', true);
+      closeFolderDropdown();
+    }}
+  }}
+}});
+document.addEventListener('click', e => {{
+  if (!folderDropdown.contains(e.target) && !folderTrigger.contains(e.target)) {{
+    closeFolderDropdown();
+  }}
+}});
+window.addEventListener('resize', () => {{
+  if (folderDropdown.classList.contains('open')) positionFolderDropdown();
+}});
+
 searchInput.addEventListener('input', e => {{ query = e.target.value.trim().toLowerCase(); draw(); }});
 resetBtn.addEventListener('click', () => fitToScreen(true));
 
 focusFolderBtn.addEventListener('click', () => {{
   if (!pinned) return;
-  folderFilter.value = folderFilter.value === pinned.folder ? '' : pinned.folder;
-  rebuildView(true);
+  setSelectedFolder(selectedFolder === pinned.folder ? '' : pinned.folder, true);
 }});
 clearPinBtn.addEventListener('click', () => {{
   pinned = null;

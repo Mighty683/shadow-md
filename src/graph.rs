@@ -1,7 +1,10 @@
 use crate::config::Config;
 use crate::linker::{load_or_build_cache, CorpusIndex};
 use crate::parser::{slugify, ExplicitLinkKind, ParsedFile};
-use crate::storage::{load_all_folder_shadows, split_folder_and_name};
+use crate::storage::{
+    discover_subprojects, load_all_folder_shadows, load_cross_shadow, path_is_in_subproject,
+    split_folder_and_name, FileShadow,
+};
 use anyhow::{bail, Result};
 use serde::Serialize;
 use std::collections::{BTreeMap, HashMap, HashSet, VecDeque};
@@ -49,6 +52,7 @@ pub struct KnowledgeGraph {
     pub outgoing: HashMap<String, Vec<usize>>,
     pub incoming: HashMap<String, Vec<usize>>,
     pub files: BTreeMap<String, ParsedFile>,
+    pub subprojects: Vec<String>,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -72,10 +76,9 @@ impl KnowledgeGraph {
     /// Build the unified in-memory graph by merging:
     /// 1. Structural edges (folder + file/heading hierarchy)
     /// 2. Explicit user links parsed from `.md`
-    /// 3. Shadow links loaded from `.shadow-md/**/*.json` (with staleness checks)
+    /// 3. Shadow links loaded from `.shadow-md/**/*.json` (including nested sub-projects and `_cross.json`)
     pub fn build(vault_root: &Path, cfg: &Config) -> Result<Self> {
-        let cache = load_or_build_cache(vault_root, cfg)?;
-        let shadows = load_all_folder_shadows(vault_root)?;
+        let (all_files, all_shadows, all_subprojects) = load_aggregated_vault(vault_root, cfg)?;
 
         let mut nodes: BTreeMap<String, GraphNode> = BTreeMap::new();
         let mut edges: Vec<GraphEdge> = Vec::new();
@@ -86,7 +89,7 @@ impl KnowledgeGraph {
         let mut folder_files: HashMap<String, Vec<String>> = HashMap::new();
 
         // 1. Register file + section nodes and structural containment edges
-        for (rel_path, file) in &cache.files {
+        for (rel_path, file) in &all_files {
             let (folder, file_name) = split_folder_and_name(rel_path);
             let stem = Path::new(file_name)
                 .file_stem()
@@ -182,7 +185,7 @@ impl KnowledgeGraph {
         }
 
         // 2. Explicit user links parsed from .md files
-        for (rel_path, file) in &cache.files {
+        for (rel_path, file) in &all_files {
             let (src_folder, _) = split_folder_and_name(rel_path);
             for sec in &file.sections {
                 let from_id = ParsedFile::node_id(rel_path, &sec.anchor);
@@ -211,40 +214,32 @@ impl KnowledgeGraph {
             }
         }
 
-        // 3. Shadow links loaded from mirrored .shadow-md/**/*.json files
-        for (folder, folder_shadow) in shadows {
-            for (file_name, file_shadow) in folder_shadow.files {
-                let rel_path = if folder.is_empty() {
-                    file_name.clone()
-                } else {
-                    format!("{folder}/{file_name}")
+        // 3. Shadow links loaded from mirrored .shadow-md/**/*.json, nested sub-projects, and _cross.json
+        for (rel_path, file_shadow) in all_shadows {
+            let current_file = all_files.get(&rel_path);
+            for (anchor, sec_shadow) in file_shadow.sections {
+                let from_id = ParsedFile::node_id(&rel_path, &anchor);
+                let src_drifted = match current_file {
+                    None => true,
+                    Some(pf) => pf
+                        .sections
+                        .iter()
+                        .find(|s| s.anchor == anchor)
+                        .map(|s| s.hash != sec_shadow.hash)
+                        .unwrap_or(true),
                 };
 
-                let current_file = cache.files.get(&rel_path);
-                for (anchor, sec_shadow) in file_shadow.sections {
-                    let from_id = ParsedFile::node_id(&rel_path, &anchor);
-                    let src_drifted = match current_file {
-                        None => true,
-                        Some(pf) => pf
-                            .sections
-                            .iter()
-                            .find(|s| s.anchor == anchor)
-                            .map(|s| s.hash != sec_shadow.hash)
-                            .unwrap_or(true),
-                    };
-
-                    for slink in sec_shadow.links {
-                        let target_missing = !nodes.contains_key(&slink.to);
-                        let stale = src_drifted || target_missing;
-                        edges.push(GraphEdge {
-                            from: from_id.clone(),
-                            to: slink.to,
-                            kind: EdgeKind::Shadow,
-                            weight: (slink.score * 0.75).max(0.05),
-                            reason: slink.reason,
-                            stale,
-                        });
-                    }
+                for slink in sec_shadow.links {
+                    let target_missing = !nodes.contains_key(&slink.to);
+                    let stale = src_drifted || target_missing;
+                    edges.push(GraphEdge {
+                        from: from_id.clone(),
+                        to: slink.to,
+                        kind: EdgeKind::Shadow,
+                        weight: (slink.score * 0.75).max(0.05),
+                        reason: slink.reason,
+                        stale,
+                    });
                 }
             }
         }
@@ -261,7 +256,8 @@ impl KnowledgeGraph {
             edges,
             outgoing,
             incoming,
-            files: cache.files,
+            files: all_files,
+            subprojects: all_subprojects,
         })
     }
 
@@ -671,4 +667,77 @@ fn percent_decode(input: &str) -> String {
         i += 1;
     }
     String::from_utf8(out).unwrap_or_else(|_| input.to_string())
+}
+
+/// Recursively load all parsed files and shadow link entries across `vault_root`,
+/// its discovered nested sub-projects, and any parent-level `_cross.json` links.
+/// All returned file paths and shadow link targets are normalized relative to `vault_root`.
+fn load_aggregated_vault(
+    vault_root: &Path,
+    cfg: &Config,
+) -> Result<(
+    BTreeMap<String, ParsedFile>,
+    Vec<(String, FileShadow)>,
+    Vec<String>,
+)> {
+    let subprojects = discover_subprojects(vault_root, cfg)?;
+    let mut files = load_or_build_cache(vault_root, cfg)?.files;
+    let mut shadows: Vec<(String, FileShadow)> = Vec::new();
+    let mut all_subprojects: Vec<String> = Vec::new();
+
+    // 1. Own mirrored folder shadows (excluding any stale files from folders now owned by sub-projects)
+    for (folder, folder_shadow) in load_all_folder_shadows(vault_root)? {
+        if subprojects
+            .iter()
+            .any(|sp| path_is_in_subproject(&folder, sp))
+        {
+            continue;
+        }
+        for (file_name, file_shadow) in folder_shadow.files {
+            let rel_path = if folder.is_empty() {
+                file_name
+            } else {
+                format!("{folder}/{file_name}")
+            };
+            shadows.push((rel_path, file_shadow));
+        }
+    }
+
+    // 2. Parent-level cross-project shadow links (_cross.json)
+    let cross_shadow = load_cross_shadow(vault_root)?;
+    for (rel_path, file_shadow) in cross_shadow.files {
+        shadows.push((rel_path, file_shadow));
+    }
+
+    // 3. Recursively aggregate each direct sub-project, prefixing its paths with "<sp>/"
+    for sp in subprojects {
+        all_subprojects.push(sp.clone());
+        let sp_root = vault_root.join(&sp);
+        let sp_cfg = Config::load_or_default(&sp_root)?;
+        let (sp_files, sp_shadows, nested_subprojects) = load_aggregated_vault(&sp_root, &sp_cfg)?;
+
+        for nested in nested_subprojects {
+            all_subprojects.push(format!("{sp}/{nested}"));
+        }
+
+        for (rel, mut pf) in sp_files {
+            let prefixed = format!("{sp}/{rel}");
+            pf.rel_path = prefixed.clone();
+            files.insert(prefixed, pf);
+        }
+
+        for (rel, mut fshadow) in sp_shadows {
+            let prefixed_src = format!("{sp}/{rel}");
+            for sec_shadow in fshadow.sections.values_mut() {
+                for slink in &mut sec_shadow.links {
+                    slink.to = format!("{sp}/{}", slink.to);
+                }
+            }
+            shadows.push((prefixed_src, fshadow));
+        }
+    }
+
+    all_subprojects.sort();
+    all_subprojects.dedup();
+    Ok((files, shadows, all_subprojects))
 }

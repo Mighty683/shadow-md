@@ -1,10 +1,11 @@
 use shadow_md::config::Config;
 use shadow_md::graph::{EdgeKind, KnowledgeGraph};
 use shadow_md::linker::run_update;
-use shadow_md::storage::folder_shadow_path;
+use shadow_md::storage::{cross_shadow_path, folder_shadow_path, is_subproject_dir};
+use shadow_md::subproject::{create_subprojects, remove_subprojects};
 use shadow_md::viz::{render_dot, render_html, render_mermaid};
 use std::fs;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use tempfile::TempDir;
 
 fn write_note(root: &Path, rel: &str, content: &str) {
@@ -147,5 +148,246 @@ fn detects_stale_shadow_links_when_target_heading_is_removed() {
     assert!(
         has_stale,
         "expected stale shadow edge after target heading was deleted"
+    );
+}
+
+#[test]
+fn parent_discovers_child_subprojects_and_isolates_shadow_links_by_default() {
+    let tmp = TempDir::new().unwrap();
+    let root = tmp.path();
+
+    // Two sub-projects + root file all discussing the same strong keywords
+    write_note(
+        root,
+        "Praca/k8s.md",
+        "# Kubernetes Cluster\n\n## Deployment Pipeline\n\nAutomated kubernetes deployment pipeline using terraform modules and helm charts.\n",
+    );
+    write_note(
+        root,
+        "Praca/helm.md",
+        "# Helm Charts\n\n## Release Flow\n\nOur kubernetes deployment pipeline packages helm charts and terraform modules for staging.\n",
+    );
+    write_note(
+        root,
+        "Private/homelab.md",
+        "# Homelab Kubernetes\n\n## Deployment Pipeline\n\nPersonal kubernetes deployment pipeline with terraform modules and helm charts on raspberry pi.\n",
+    );
+    write_note(
+        root,
+        "Private/pi.md",
+        "# Raspberry Pi\n\n## Cluster Setup\n\nRunning kubernetes deployment pipeline with helm charts on personal homelab hardware.\n",
+    );
+    write_note(
+        root,
+        "overview.md",
+        "# Root Overview\n\n## Infra Notes\n\nSummary of kubernetes deployment pipeline, helm charts, and terraform modules.\n",
+    );
+
+    // 1. Initialize child B directories FIRST (standalone)
+    let praca_root = root.join("Praca");
+    let private_root = root.join("Private");
+    let child_cfg = Config::default();
+    child_cfg.save(&praca_root).unwrap();
+    run_update(&praca_root, &child_cfg, None).unwrap();
+    child_cfg.save(&private_root).unwrap();
+    run_update(&private_root, &child_cfg, None).unwrap();
+
+    // 2. Now initialize parent A directory
+    let parent_cfg = Config::default();
+    parent_cfg.save(root).unwrap();
+    let report = run_update(root, &parent_cfg, None).unwrap();
+
+    assert_eq!(report.discovered_subprojects, vec!["Praca", "Private"]);
+    // Parent must NOT duplicate sub-project shadow files in its own .shadow-md/
+    assert!(!folder_shadow_path(root, "Praca").exists());
+    assert!(!folder_shadow_path(root, "Private").exists());
+    assert!(!cross_shadow_path(root).exists());
+
+    // 3. Build aggregated graph from parent A
+    let graph = KnowledgeGraph::build(root, &parent_cfg).unwrap();
+    assert!(graph.files.contains_key("overview.md"));
+    assert!(graph.files.contains_key("Praca/k8s.md"));
+    assert!(graph.files.contains_key("Private/homelab.md"));
+
+    // Verify intra-project shadow links exist, and ZERO cross-project shadow links exist
+    let project_of = |node_id: &str| -> &str {
+        if node_id.starts_with("Praca/") {
+            "Praca"
+        } else if node_id.starts_with("Private/") {
+            "Private"
+        } else {
+            ""
+        }
+    };
+
+    let mut intra_praca = 0;
+    let mut intra_private = 0;
+    let mut cross_edges = 0;
+    for e in &graph.edges {
+        if e.kind == EdgeKind::Shadow && !e.stale {
+            let p_from = project_of(&e.from);
+            let p_to = project_of(&e.to);
+            if p_from != p_to {
+                cross_edges += 1;
+            } else if p_from == "Praca" {
+                intra_praca += 1;
+            } else if p_from == "Private" {
+                intra_private += 1;
+            }
+        }
+    }
+    assert!(intra_praca > 0, "expected intra-project shadow links inside Praca");
+    assert!(intra_private > 0, "expected intra-project shadow links inside Private");
+    assert_eq!(cross_edges, 0, "expected zero cross-project shadow links by default");
+
+    // Parent locate still searches across all sub-projects
+    let hits = graph.locate("raspberry pi homelab", 5);
+    assert!(
+        hits.iter().any(|h| h.node_id.starts_with("Private/")),
+        "expected parent locate to find notes inside Private sub-project"
+    );
+}
+
+#[test]
+fn cross_project_linking_respects_groups_and_global_flag() {
+    let tmp = TempDir::new().unwrap();
+    let root = tmp.path();
+
+    let shared_text = "Quantum cryptography lattice signatures and post-quantum key exchange protocols.";
+    write_note(root, "Praca/crypto.md", &format!("# Work Crypto\n\n## Protocol\n\n{shared_text}\n"));
+    write_note(root, "Shared/spec.md", &format!("# Shared Spec\n\n## Protocol\n\n{shared_text}\n"));
+    write_note(root, "Private/diary.md", &format!("# Personal Crypto\n\n## Protocol\n\n{shared_text}\n"));
+
+    // Initialize all three as sub-projects
+    let child_cfg = Config::default();
+    for sp in ["Praca", "Shared", "Private"] {
+        let sp_root = root.join(sp);
+        child_cfg.save(&sp_root).unwrap();
+        run_update(&sp_root, &child_cfg, None).unwrap();
+    }
+
+    // 1. Selective cross-project group: only Praca <-> Shared may cross-link
+    let mut parent_cfg = Config::default();
+    parent_cfg.cross_project_groups = vec![vec!["Praca".to_string(), "Shared".to_string()]];
+    parent_cfg.save(root).unwrap();
+    run_update(root, &parent_cfg, None).unwrap();
+
+    assert!(cross_shadow_path(root).exists());
+    let graph = KnowledgeGraph::build(root, &parent_cfg).unwrap();
+
+    let has_praca_shared = graph.edges.iter().any(|e| {
+        e.kind == EdgeKind::Shadow
+            && !e.stale
+            && ((e.from.starts_with("Praca/") && e.to.starts_with("Shared/"))
+                || (e.from.starts_with("Shared/") && e.to.starts_with("Praca/")))
+    });
+    let has_private_cross = graph.edges.iter().any(|e| {
+        e.kind == EdgeKind::Shadow
+            && !e.stale
+            && ((e.from.starts_with("Private/") && !e.to.starts_with("Private/"))
+                || (!e.from.starts_with("Private/") && e.to.starts_with("Private/")))
+    });
+    assert!(has_praca_shared, "expected cross-project link between Praca and Shared");
+    assert!(!has_private_cross, "Private must remain isolated when not in cross_project_groups");
+
+    // Standalone sub-project graph inside Praca must remain clean with zero stale links
+    let praca_graph = KnowledgeGraph::build(&root.join("Praca"), &child_cfg).unwrap();
+    assert!(
+        !praca_graph.edges.iter().any(|e| e.stale),
+        "standalone sub-project should have no stale edges from parent cross-links"
+    );
+
+    // 2. Global cross_project_links = true enables Private to link too
+    parent_cfg.cross_project_links = true;
+    parent_cfg.cross_project_groups.clear();
+    parent_cfg.save(root).unwrap();
+    run_update(root, &parent_cfg, None).unwrap();
+
+    let graph_all = KnowledgeGraph::build(root, &parent_cfg).unwrap();
+    let has_private_cross_now = graph_all.edges.iter().any(|e| {
+        e.kind == EdgeKind::Shadow
+            && !e.stale
+            && ((e.from.starts_with("Private/") && !e.to.starts_with("Private/"))
+                || (!e.from.starts_with("Private/") && e.to.starts_with("Private/")))
+    });
+    assert!(has_private_cross_now, "expected Private to cross-link when cross_project_links = true");
+
+    // 3. Disabling cross-project linking removes _cross.json
+    parent_cfg.cross_project_links = false;
+    parent_cfg.save(root).unwrap();
+    run_update(root, &parent_cfg, None).unwrap();
+    assert!(!cross_shadow_path(root).exists());
+}
+
+#[test]
+fn split_existing_project_via_subproject_create_and_merge_via_remove() {
+    let tmp = TempDir::new().unwrap();
+    let root = tmp.path();
+
+    let shared_text = "Distributed consensus raft replication logs and leader election timeouts.";
+    write_note(root, "Praca/raft.md", &format!("# Work Raft\n\n## Consensus\n\n{shared_text}\n"));
+    write_note(root, "Private/study.md", &format!("# Study Raft\n\n## Consensus\n\n{shared_text}\n"));
+
+    // 1. Start as a single unified project
+    let cfg = Config::default();
+    cfg.save(root).unwrap();
+    run_update(root, &cfg, None).unwrap();
+
+    assert!(folder_shadow_path(root, "Praca").exists());
+    assert!(folder_shadow_path(root, "Private").exists());
+    let unified_graph = KnowledgeGraph::build(root, &cfg).unwrap();
+    assert!(
+        unified_graph.edges.iter().any(|e| {
+            e.kind == EdgeKind::Shadow
+                && !e.stale
+                && ((e.from.starts_with("Praca/") && e.to.starts_with("Private/"))
+                    || (e.from.starts_with("Private/") && e.to.starts_with("Praca/")))
+        }),
+        "expected cross-folder shadow link before splitting"
+    );
+
+    // 2. Split all top-level folders into sub-projects
+    let create_report = create_subprojects(root, &cfg, &[], true).unwrap();
+    assert_eq!(create_report.created, vec!["Praca", "Private"]);
+    assert!(create_report.parent_updated);
+    assert!(is_subproject_dir(&root.join("Praca")));
+    assert!(is_subproject_dir(&root.join("Private")));
+    // Parent shadow files for Praca and Private must be pruned
+    assert!(!folder_shadow_path(root, "Praca").exists());
+    assert!(!folder_shadow_path(root, "Private").exists());
+
+    let split_graph = KnowledgeGraph::build(root, &cfg).unwrap();
+    assert!(
+        !split_graph.edges.iter().any(|e| {
+            e.kind == EdgeKind::Shadow
+                && ((e.from.starts_with("Praca/") && e.to.starts_with("Private/"))
+                    || (e.from.starts_with("Private/") && e.to.starts_with("Praca/")))
+        }),
+        "expected zero cross-project shadow links after splitting"
+    );
+
+    // 3. Remove sub-project status from both to merge back into unified parent
+    let remove_report = remove_subprojects(
+        root,
+        &cfg,
+        &[PathBuf::from("Praca"), PathBuf::from("Private")],
+    )
+    .unwrap();
+    assert_eq!(remove_report.removed, vec!["Praca", "Private"]);
+    assert!(remove_report.parent_updated);
+    assert!(!is_subproject_dir(&root.join("Praca")));
+    assert!(!is_subproject_dir(&root.join("Private")));
+    assert!(folder_shadow_path(root, "Praca").exists());
+    assert!(folder_shadow_path(root, "Private").exists());
+
+    let merged_graph = KnowledgeGraph::build(root, &cfg).unwrap();
+    assert!(
+        merged_graph.edges.iter().any(|e| {
+            e.kind == EdgeKind::Shadow
+                && !e.stale
+                && ((e.from.starts_with("Praca/") && e.to.starts_with("Private/"))
+                    || (e.from.starts_with("Private/") && e.to.starts_with("Praca/")))
+        }),
+        "expected cross-folder shadow links to return after removing sub-projects"
     );
 }

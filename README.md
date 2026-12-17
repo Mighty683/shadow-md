@@ -24,6 +24,17 @@ A fast, lightweight CLI for navigating and connecting plain Markdown (`.md`) not
 | `shadow-md map [scope]` | Output a compact, ranked overview of the vault or a subfolder within a size budget (`--budget`). |
 | `shadow-md neighbors <node>` | Show incoming and outgoing connections for a file or `#heading` (`--depth`, `--json`). |
 | `shadow-md viz` | Export the graph as an interactive HTML viewer (`--format html`), Mermaid (`mermaid`), or Graphviz (`dot`). |
+| `shadow-md subproject create <paths...>` | Turn folder(s) (or `--all` top-level folders) into isolated sub-projects with their own `.shadow-md/`. |
+| `shadow-md subproject remove <paths...>` | Remove sub-project status and merge folder(s) back into the parent project. |
+| `shadow-md subproject list` | List discovered sub-projects and cross-project linking rules. |
+
+### Sub-Projects & Isolation
+
+- Any child directory with its own `.shadow-md/` is automatically discovered as a **sub-project** when running commands from a parent directory.
+- By default, automatic shadow links are **isolated per sub-project** (no cross-links between sub-projects or parent root files), while parent-level `locate`, `map`, `neighbors`, and `viz` aggregate all sub-projects.
+- To enable cross-project shadow links in the parent's `.shadow-md/config.toml`:
+  - `cross_project_links = true` — allow all projects to cross-link with each other.
+  - `cross_project_groups = [["Praca", "Shared"], [".", "Shared"]]` — allow only specific project groups to cross-link (use `"."` for parent root files).
 
 **Global flags:**
 - `--vault <path>` — target notes directory (defaults to current directory)

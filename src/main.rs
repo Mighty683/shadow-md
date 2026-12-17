@@ -3,6 +3,8 @@ use clap::{Parser, Subcommand, ValueEnum};
 use shadow_md::config::Config;
 use shadow_md::graph::{EdgeKind, KnowledgeGraph};
 use shadow_md::linker::run_update;
+use shadow_md::storage::discover_subprojects;
+use shadow_md::subproject::{create_subprojects, remove_subprojects};
 use shadow_md::viz::{render_dot, render_html, render_mermaid};
 use std::fs;
 use std::path::PathBuf;
@@ -35,6 +37,28 @@ enum VizFormat {
     Mermaid,
     Dot,
     Html,
+}
+
+#[derive(Subcommand)]
+enum SubprojectAction {
+    /// Create sub-project(s) from existing folder(s), splitting them into isolated sub-divisions
+    Create {
+        /// Folder path(s) relative to the vault to turn into sub-projects
+        paths: Vec<PathBuf>,
+
+        /// Turn all top-level subfolders into sub-projects
+        #[arg(long)]
+        all: bool,
+    },
+
+    /// Remove sub-project status from folder(s) and merge them back into the parent project
+    Remove {
+        /// Sub-project folder path(s) relative to the vault
+        paths: Vec<PathBuf>,
+    },
+
+    /// List discovered sub-projects and current cross-project linking rules
+    List,
 }
 
 #[derive(Subcommand)]
@@ -100,6 +124,12 @@ enum Commands {
         #[arg(short, long)]
         out: Option<PathBuf>,
     },
+
+    /// Manage nested sub-projects (create/split, remove/merge, or list)
+    Subproject {
+        #[command(subcommand)]
+        action: SubprojectAction,
+    },
 }
 
 fn main() -> Result<()> {
@@ -125,6 +155,12 @@ fn main() -> Result<()> {
                 report.updated_shadow_files.len(),
                 report.total_shadow_links_written
             );
+            if !report.discovered_subprojects.is_empty() {
+                println!(
+                    "  sub-projects discovered: {}",
+                    report.discovered_subprojects.join(", ")
+                );
+            }
         }
         Commands::Update { path } => {
             if !Config::config_path(&vault_root).exists() {
@@ -142,6 +178,12 @@ fn main() -> Result<()> {
                     report.updated_shadow_files.join(", ")
                 }
             );
+            if !report.discovered_subprojects.is_empty() {
+                println!(
+                    "  sub-projects discovered: {}",
+                    report.discovered_subprojects.join(", ")
+                );
+            }
         }
         Commands::Locate { query, top_k, json } => {
             let graph = KnowledgeGraph::build(&vault_root, &cfg)?;
@@ -208,6 +250,51 @@ fn main() -> Result<()> {
                 print!("{rendered}");
             }
         }
+        Commands::Subproject { action } => match action {
+            SubprojectAction::Create { paths, all } => {
+                let report = create_subprojects(&vault_root, &cfg, &paths, all)?;
+                if !report.created.is_empty() {
+                    println!("Created sub-projects: {}", report.created.join(", "));
+                }
+                if !report.already_subprojects.is_empty() {
+                    println!(
+                        "Already sub-projects (skipped): {}",
+                        report.already_subprojects.join(", ")
+                    );
+                }
+                if report.parent_updated {
+                    println!("Adjusted parent shadow graph in {}", vault_root.display());
+                }
+            }
+            SubprojectAction::Remove { paths } => {
+                let report = remove_subprojects(&vault_root, &cfg, &paths)?;
+                println!("Removed sub-projects: {}", report.removed.join(", "));
+                if report.parent_updated {
+                    println!("Merged back into parent shadow graph in {}", vault_root.display());
+                }
+            }
+            SubprojectAction::List => {
+                let subs = discover_subprojects(&vault_root, &cfg)?;
+                if subs.is_empty() {
+                    println!("No sub-projects found under {}", vault_root.display());
+                } else {
+                    println!("Sub-projects under {}:", vault_root.display());
+                    for sp in &subs {
+                        println!("  - {sp}");
+                    }
+                }
+                if cfg.cross_project_links {
+                    println!("Cross-project linking: all projects enabled");
+                } else if !cfg.cross_project_groups.is_empty() {
+                    println!("Cross-project linking groups:");
+                    for g in &cfg.cross_project_groups {
+                        println!("  - [{}]", g.join(", "));
+                    }
+                } else {
+                    println!("Cross-project linking: disabled (isolated by default)");
+                }
+            }
+        },
     }
 
     Ok(())
