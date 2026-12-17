@@ -1,52 +1,43 @@
 # `shadow-md`
 
-A fast, lightweight, zero-daemon CLI that builds a non-invasive **"Shadow DOM" knowledge graph** over plain Markdown (`.md`) notes—without ever modifying your `.md` files.
+A fast, lightweight CLI for navigating and connecting plain Markdown (`.md`) notes—built for both **humans** and **AI agents**, without a GUI and without ever editing your notes.
 
 ## Inspiration
 
-`shadow-md` is directly inspired by **[Ripwire](https://github.com/redhat-et/ripwire)** (*"the ripgrep of AI context"*). Just as Ripwire parses codebases deterministically on the fly, ranks structure with Personalized PageRank, and gives both humans and AI agents compact, honest maps of where things live without background daemons or bloated databases, `shadow-md` brings that same philosophy to Markdown knowledge bases.
+`shadow-md` is inspired by **[Ripwire](https://github.com/redhat-et/ripwire)**. Just as Ripwire maps codebases on the fly so humans and AI agents can find the right context instantly without burning tokens on blind searches, `shadow-md` brings that same model to folders of Markdown notes.
 
-## Key Ideas
+## Core Ideas
 
-- **Strictly Read-Only `.md` Files:** Your notes are never edited—no injected `[[wikilinks]]`, frontmatter, or hashes.
-- **Mirrored Per-Folder Shadow Storage (`.shadow-md/`):** Tool-generated links and BLAKE3 content hashes live in a mirrored folder tree with outgoing edge ownership, keeping git diffs small and your note folders clean.
-- **File & Any-Depth `#heading` Granularity:** Nodes address both files (`notes/auth.md`) and nested heading breadcrumbs (`notes/auth.md#token-flow/refresh-rotation`).
-- **Incremental Updates:** Reparse and relink a single edited file or subfolder in milliseconds (`shadow-md update path/to/note.md`).
-- **Standalone Answer Locator (No LLM Required):** `shadow-md locate "<question>"` combines lexical scoring with Personalized PageRank over explicit, structural, and shadow edges to pinpoint exact `file.md#heading` sections.
-- **Interactive & Text Visualizations:** Export the graph to a self-contained Material Design 3 HTML viewer (with nested folder boundaries, File/Header levels, and folder filtering), Mermaid, or Graphviz DOT.
-- **Pluggable Linking Strategies:** Ships with **Strategy A** (zero-ML lexical + structural) by default; **Strategy C** (opt-in local embeddings via `--embeddings`) is designed as a feature-flagged extension for A/B comparison.
+- **Your notes stay untouched:** `shadow-md` never edits your `.md` files. All discovered links live separately in a mirrored `.shadow-md/` folder—like a "Shadow DOM" for your notes.
+- **Automatic connections, zero manual upkeep:** The tool discovers relationships across folders, files, and `#headings` automatically—no need to maintain `[[wikilinks]]` by hand, while still respecting any links you already wrote.
+- **Fast, partial updates:** Edit a single note or folder and update only that part of the graph in milliseconds.
+- **Find answers without an LLM:** Ask a question directly from the terminal to pinpoint the exact file and `#heading` where the answer lives.
+- **Built for agents, visual for humans:** AI agents can query compact, structured maps and JSON outputs; humans can generate an interactive graph view on demand to explore how folders, files, and sections connect.
+
+## CLI Surface
+
+| Command | Description |
+| :--- | :--- |
+| `shadow-md init` | Initialize `.shadow-md/` for a notes folder and build the initial graph. |
+| `shadow-md update [path]` | Incrementally update the graph for a single edited file, a folder, or the entire vault. |
+| `shadow-md locate "<query>"` | Pinpoint the exact `file.md#heading` locations where an answer lives (`--top-k`, `--json`). |
+| `shadow-md map [scope]` | Output a compact, ranked overview of the vault or a subfolder within a size budget (`--budget`). |
+| `shadow-md neighbors <node>` | Show incoming and outgoing connections for a file or `#heading` (`--depth`, `--json`). |
+| `shadow-md viz` | Export the graph as an interactive HTML viewer (`--format html`), Mermaid (`mermaid`), or Graphviz (`dot`). |
+
+**Global flags:**
+- `--vault <path>` — target notes directory (defaults to current directory)
+- `--embeddings` — opt-in flag for local semantic embeddings
 
 ## Quick Start
 
 ```bash
-# Build release binary
 cargo build --release
 
-# Initialize .shadow-md/ in a folder of Markdown notes
 ./target/release/shadow-md --vault /path/to/notes init
-
-# Incrementally update after editing a file or folder
-./target/release/shadow-md --vault /path/to/notes update path/to/note.md
-
-# Find exact file#heading locations for a question (human-readable or --json for agents)
-./target/release/shadow-md --vault /path/to/notes locate "how do we handle refresh tokens?"
-
-# Print a Ripwire-style compact, PageRank-ordered map within a character budget
+./target/release/shadow-md --vault /path/to/notes locate "your question"
 ./target/release/shadow-md --vault /path/to/notes map --budget 3000
-
-# Inspect incoming and outgoing connections for a node
-./target/release/shadow-md --vault /path/to/notes neighbors "path/to/note.md#section"
-
-# Generate an interactive HTML graph (or --format mermaid / dot)
-./target/release/shadow-md --vault /path/to/notes viz --format html --out /tmp/shadow-graph.html
+./target/release/shadow-md --vault /path/to/notes viz --format html --out graph.html
 ```
 
-Or install globally via Cargo:
-
-```bash
-cargo install --path .
-```
-
-## Architecture
-
-See [docs/DESIGN.md](docs/DESIGN.md) for the full architecture and design specification.
+For full architecture details, see [docs/DESIGN.md](docs/DESIGN.md).
