@@ -401,12 +401,13 @@ fn score_section_impl(
         }
 
         // 3. Shared tags boost
-        let shared_tags: Vec<&str> = target
+        let mut shared_tags: Vec<&str> = target
             .tags
             .iter()
             .filter(|t| src_tags.contains(t.as_str()))
             .map(|s| s.as_str())
             .collect();
+        shared_tags.sort_unstable();
         let tag_boost = (shared_tags.len() as f64 * 0.12).min(0.30);
 
         // Suppress weak 1-word accidental overlap only when that single word is generic (low rel_idf)
@@ -453,7 +454,7 @@ fn score_section_impl(
         }
 
         // Build concise provenance reason
-        shared_terms.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap_or(std::cmp::Ordering::Equal));
+        shared_terms.sort_by(|a, b| b.1.total_cmp(&a.1).then_with(|| a.0.cmp(b.0)));
         let top_terms: Vec<String> = shared_terms
             .iter()
             .take(3)
@@ -510,7 +511,7 @@ fn add_adamic_adar_predictions(
     for (src_rel, fshadow) in all_shadows.iter() {
         for sec in fshadow.sections.values() {
             for link in &sec.links {
-                if link.score < 0.30 {
+                if link.strategy == "graph-aa" || link.score < 0.30 {
                     continue;
                 }
                 let tgt_file = link.to.split('#').next().unwrap_or(&link.to).to_string();
@@ -568,44 +569,54 @@ fn add_adamic_adar_predictions(
         });
         predicted.truncate(2);
 
-        if predicted.is_empty() {
+        let Some(section) = all_shadows
+            .get_mut(src_rel)
+            .and_then(|shadow| shadow.sections.values_mut().next())
+        else {
+            continue;
+        };
+        append_predictions(section, predicted, cfg);
+    }
+}
+
+fn append_predictions(
+    sec_shadow: &mut SectionShadow,
+    predicted: Vec<(String, f64, Vec<String>)>,
+    cfg: &Config,
+) {
+    for (tgt_file, score, mut vias) in predicted {
+        // Predictions may fill unused slots, never evict direct matches.
+        if sec_shadow.links.len() >= cfg.max_links_per_section {
+            break;
+        }
+        if score < cfg.min_link_score {
             continue;
         }
-
-        if let Some(fshadow) = all_shadows.get_mut(src_rel) {
-            // Attach file-level 2-hop predictions to the primary section (first section or preamble)
-            let primary_anchor = fshadow.sections.keys().next().cloned().unwrap_or_default();
-            if let Some(sec_shadow) = fshadow.sections.get_mut(&primary_anchor) {
-                for (tgt_file, score, mut vias) in predicted {
-                    let already_linked = sec_shadow
-                        .links
-                        .iter()
-                        .any(|l| l.to.split('#').next().unwrap_or(&l.to) == tgt_file);
-                    if already_linked {
-                        continue;
-                    }
-                    vias.sort();
-                    vias.truncate(2);
-                    let via_names: Vec<&str> = vias
-                        .iter()
-                        .map(|v| v.rsplit('/').next().unwrap_or(v.as_str()))
-                        .collect();
-                    sec_shadow.links.push(ShadowLink {
-                        to: tgt_file,
-                        score: (score * 1000.0).round() / 1000.0,
-                        strategy: "graph-aa".to_string(),
-                        reason: format!("2-hop graph (via: {})", via_names.join(", ")),
-                    });
-                }
-                sec_shadow.links.sort_by(|a, b| {
-                    b.score
-                        .partial_cmp(&a.score)
-                        .unwrap_or(std::cmp::Ordering::Equal)
-                });
-                sec_shadow.links.truncate(cfg.max_links_per_section);
-            }
+        let already_linked = sec_shadow
+            .links
+            .iter()
+            .any(|l| l.to.split('#').next().unwrap_or(&l.to) == tgt_file);
+        if already_linked {
+            continue;
         }
+        vias.sort();
+        vias.truncate(2);
+        let via_names: Vec<&str> = vias
+            .iter()
+            .map(|v| v.rsplit('/').next().unwrap_or(v.as_str()))
+            .collect();
+        sec_shadow.links.push(ShadowLink {
+            to: tgt_file,
+            score: (score * 1000.0).round() / 1000.0,
+            strategy: "graph-aa".to_string(),
+            reason: format!("2-hop graph (via: {})", via_names.join(", ")),
+        });
     }
+    sec_shadow.links.sort_by(|a, b| {
+        b.score
+            .partial_cmp(&a.score)
+            .unwrap_or(std::cmp::Ordering::Equal)
+    });
 }
 
 #[derive(Debug, Clone)]
@@ -740,6 +751,37 @@ fn compute_cross_project_shadows(
     }
 
     Ok((cross_shadow, total_links))
+}
+
+fn load_unscoped_shadows(
+    vault_root: &Path,
+    cache: &VaultCache,
+    files_to_link: &BTreeSet<String>,
+    computed_shadows: &mut BTreeMap<String, FileShadow>,
+) -> Result<()> {
+    let folders: BTreeSet<_> = cache
+        .files
+        .keys()
+        .filter(|path| !files_to_link.contains(*path))
+        .map(|path| split_folder_and_name(path).0)
+        .collect();
+    for folder in folders {
+        for (name, shadow) in load_folder_shadow(vault_root, folder)?.files {
+            let path = if folder.is_empty() {
+                name
+            } else {
+                format!("{folder}/{name}")
+            };
+            if cache
+                .files
+                .get(&path)
+                .is_some_and(|file| file.hash == shadow.hash)
+            {
+                computed_shadows.entry(path).or_insert(shadow);
+            }
+        }
+    }
+    Ok(())
 }
 
 /// Run an incremental or full update on `target_path` (None = whole vault, Some = file or folder).
@@ -893,8 +935,9 @@ pub fn run_update(
         }
     }
 
-    // Pass 2: Adamic-Adar 2-hop graph link prediction (when running vault/folder pass)
-    if computed_shadows.len() >= 3 {
+    // Scoped updates need incoming links from outside the scope as well.
+    if !computed_shadows.is_empty() && cache.files.len() >= 4 {
+        load_unscoped_shadows(vault_root, &cache, &files_to_link, &mut computed_shadows)?;
         add_adamic_adar_predictions(&mut computed_shadows, &cache, &files_to_link, cfg);
     }
 

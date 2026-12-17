@@ -391,3 +391,42 @@ fn split_existing_project_via_subproject_create_and_merge_via_remove() {
         "expected cross-folder shadow links to return after removing sub-projects"
     );
 }
+
+#[test]
+fn scoped_updates_preserve_two_hop_predictions() {
+    let tmp = TempDir::new().unwrap();
+    let root = tmp.path();
+    let cfg = Config::default();
+    cfg.save(root).unwrap();
+    let west = "quartz garnet ruby sapphire";
+    let east = "falcon eagle raven hawk";
+    let north = "piano violin trumpet flute";
+    let south = "lemon mango peach apple";
+    for (path, a, b) in [
+        ("source/a.md", west, north),
+        ("other/b.md", east, south),
+        ("other/c.md", west, south),
+        ("other/d.md", east, north),
+    ] {
+        write_note(root, path, &format!("{a} {b}"));
+    }
+
+    run_update(root, &cfg, None).unwrap();
+    let shadow = folder_shadow_path(root, "source");
+    let expected = fs::read_to_string(&shadow).unwrap();
+    assert!(expected.contains("graph-aa"), "{expected}");
+    for target in ["source/a.md", "source"] {
+        run_update(root, &cfg, Some(&root.join(target))).unwrap();
+        assert_eq!(fs::read_to_string(&shadow).unwrap(), expected);
+    }
+
+    for limited in [
+        Config { max_links_per_section: 2, ..cfg.clone() },
+        Config { min_link_score: 0.70, ..cfg.clone() },
+    ] {
+        run_update(root, &limited, None).unwrap();
+        let result = fs::read_to_string(&shadow).unwrap();
+        assert!(!result.contains("graph-aa"));
+        assert!(result.contains("other/c.md") && result.contains("other/d.md"));
+    }
+}
