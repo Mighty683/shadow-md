@@ -109,11 +109,10 @@ pub fn shadow_path_to_rel_folder(vault_root: &Path, shadow_file: &Path) -> Resul
         .components()
         .map(|c| c.as_os_str().to_string_lossy().to_string())
         .collect();
-    if let Some(last) = parts.last_mut() {
-        if let Some(stripped) = last.strip_suffix(".json") {
+    if let Some(last) = parts.last_mut()
+        && let Some(stripped) = last.strip_suffix(".json") {
             *last = stripped.to_string();
         }
-    }
     let joined = parts.join("/");
     if joined == "_root" {
         Ok(String::new())
@@ -355,13 +354,11 @@ pub fn discover_markdown_files(vault_root: &Path, cfg: &Config) -> Result<Vec<Pa
         true
     }) {
         let entry = entry?;
-        if entry.file_type().is_file() {
-            if let Some(ext) = entry.path().extension() {
-                if ext.eq_ignore_ascii_case("md") {
+        if entry.file_type().is_file()
+            && let Some(ext) = entry.path().extension()
+                && ext.eq_ignore_ascii_case("md") {
                     files.push(entry.into_path());
                 }
-            }
-        }
     }
     files.sort();
     Ok(files)

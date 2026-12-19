@@ -411,6 +411,9 @@ fn contains_token_phrase(haystack: &[String], needle: &[String]) -> bool {
     haystack.windows(needle.len()).any(|w| w == needle)
 }
 
+// `emb_ctx` and `target_filter` are optional concerns threaded through from the
+// two call sites; bundling them would obscure the scoring pipeline's data flow.
+#[allow(clippy::too_many_arguments)]
 fn score_section_impl(
     source: &ParsedFile,
     src_folder: &str,
@@ -470,11 +473,10 @@ fn score_section_impl(
         if target.rel_path == source.rel_path {
             continue;
         }
-        if let Some(filter) = target_filter {
-            if !filter(target) {
+        if let Some(filter) = target_filter
+            && !filter(target) {
                 continue;
             }
-        }
 
         let mut shared_terms = overlap.terms;
         let max_shared_rel_idf = overlap.max_idf / max_idf;
@@ -551,12 +553,11 @@ fn score_section_impl(
         // 4. Optional local embedding semantic similarity (Strategy C)
         let mut emb_cos = 0.0;
         let mut emb_score = 0.0;
-        if let (Some(se), Some((c, spec))) = (src_emb, emb_ctx) {
-            if let Some(te) = c.vectors.get(&target.hash) {
+        if let (Some(se), Some((c, spec))) = (src_emb, emb_ctx)
+            && let Some(te) = c.vectors.get(&target.hash) {
                 emb_cos = cosine_sim(se, te);
                 emb_score = spec.normalize_cosine(emb_cos);
             }
-        }
 
         let mut raw_score = if emb_ctx.is_some() {
             lex_raw.max(emb_score * 0.85) + 0.25 * lex_raw.min(emb_score)
@@ -620,12 +621,11 @@ fn score_section_impl(
             .unwrap_or(std::cmp::Ordering::Equal)
             .then_with(|| a.to.cmp(&b.to))
     });
-    if let Some(top_score) = candidates.first().map(|c| c.score) {
-        if cfg.min_relative_score > 0.0 {
+    if let Some(top_score) = candidates.first().map(|c| c.score)
+        && cfg.min_relative_score > 0.0 {
             let rel_floor = (top_score * cfg.min_relative_score).max(cfg.min_link_score);
             candidates.retain(|c| c.score >= rel_floor);
         }
-    }
     candidates.truncate(cfg.max_links_per_section);
     candidates
 }
@@ -673,7 +673,7 @@ fn add_adamic_adar_predictions(
                 continue;
             };
             let deg = mid_nbrs.len();
-            if deg < 2 || deg > 25 {
+            if !(2..=25).contains(&deg) {
                 // Skip giant generic hubs to prevent noisy 2-hop triangles
                 continue;
             }
@@ -1195,11 +1195,10 @@ pub fn stem_token(word: &str) -> String {
     ];
 
     for suf in SUFFIXES {
-        if let Some(stem) = word.strip_suffix(suf) {
-            if stem.chars().count() >= 4 {
+        if let Some(stem) = word.strip_suffix(suf)
+            && stem.chars().count() >= 4 {
                 return stem.to_string();
             }
-        }
     }
     word.to_string()
 }

@@ -9,13 +9,13 @@
           "links": [
             {
               "to": "Rumors and Hooks.md",
-              "score": 0.75,
+              "score": 0.752,
               "strategy": "graph-aa",
               "reason": "2-hop graph (via: The Silver Lanterns.md, Cartographer's Astrolabe.md)"
             },
             {
               "to": "npcs/major/Lady Evelina Ashford.md",
-              "score": 0.75,
+              "score": 0.752,
               "strategy": "graph-aa",
               "reason": "2-hop graph (via: The Silver Lanterns.md, Alchemical Blight Vial.md)"
             }
@@ -28,7 +28,7 @@
               "to": "npcs/major/General Corvus Blackthorn.md#general-corvus-blackthorn",
               "score": 0.697,
               "strategy": "graph-native",
-              "reason": "mentions 'General Corvus Blackthorn'; terms: corvu, general, blackthorn"
+              "reason": "mentions 'General Corvus Blackthorn'; terms: corvu, blackthorn, general"
             },
             {
               "to": "bestiary/Obsidian Golem.md#obsidian-golem",
@@ -52,7 +52,7 @@
               "to": "npcs/major/Archon Malakor.md#archon-malakor",
               "score": 0.549,
               "strategy": "graph-native",
-              "reason": "mentions 'Archon Malakor'; terms: malakor, archon, archon malakor"
+              "reason": "mentions 'Archon Malakor'; terms: archon, malakor, archon malakor"
             }
           ]
         },
@@ -98,7 +98,7 @@
               "to": "players/Party Roster.md#party-roster/members",
               "score": 0.936,
               "strategy": "graph-native",
-              "reason": "terms: paladin, artificer, firbolg"
+              "reason": "terms: artificer, elf, ex"
             },
             {
               "to": "npcs/minor/Lord Cassian Vane.md#lord-cassian-vane",
@@ -122,7 +122,7 @@
               "to": "sessions/Session 01 - Rain Over Duskport.md#session-01-rain-over-duskport/overview",
               "score": 0.644,
               "strategy": "graph-native",
-              "reason": "terms: piotr, marek, tomek"
+              "reason": "terms: anna, kasi, marek"
             }
           ]
         },
@@ -133,7 +133,7 @@
               "to": "npcs/major/Captain Redrick Hale.md#captain-redrick-hale",
               "score": 0.656,
               "strategy": "graph-native",
-              "reason": "mentions 'Captain Redrick Hale'; terms: redrick, hale, captain"
+              "reason": "mentions 'Captain Redrick Hale'; terms: hale, redrick, captain"
             },
             {
               "to": "missions/The Ashen Blight.md#the-ashen-blight",
@@ -151,7 +151,7 @@
               "to": "locations/Khaz-Durel.md#khaz-durel",
               "score": 0.524,
               "strategy": "graph-native",
-              "reason": "mentions 'Khaz-Durel'; terms: khaz, durel, khaz durel"
+              "reason": "mentions 'Khaz-Durel'; terms: durel, khaz, khaz durel"
             },
             {
               "to": "factions/The Silver Lanterns.md#the-silver-lanterns",
@@ -170,18 +170,6 @@
           "hash": "3983e81674cb",
           "links": [
             {
-              "to": "npcs/major/Archon Malakor.md",
-              "score": 0.664,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: Obsidian Golem.md, The Sunken Crown.md)"
-            },
-            {
-              "to": "Campaign Bible.md",
-              "score": 0.561,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: Obsidian Golem.md, Khaz-Durel.md)"
-            },
-            {
               "to": "missions/Main Quest - The Sunken Crown.md#main-quest-the-sunken-crown/overview",
               "score": 0.491,
               "strategy": "graph-native",
@@ -198,6 +186,18 @@
               "score": 0.473,
               "strategy": "graph-native",
               "reason": "terms: campaign, crown, vaelori"
+            },
+            {
+              "to": "players/Party Roster.md#party-roster/overview",
+              "score": 0.423,
+              "strategy": "graph-native",
+              "reason": "terms: campaign, crown, vaelori"
+            },
+            {
+              "to": "sessions/Session 06 - Ruins of Old Vaeloria.md#session-06-ruins-of-old-vaeloria/overview",
+              "score": 0.419,
+              "strategy": "graph-native",
+              "reason": "terms: vaelori, sunken, crown"
             }
           ]
         },
@@ -208,7 +208,7 @@
               "to": "locations/Khaz-Durel.md#khaz-durel",
               "score": 0.605,
               "strategy": "graph-native",
-              "reason": "mentions 'Khaz-Durel'; terms: khaz, durel, khaz durel"
+              "reason": "mentions 'Khaz-Durel'; terms: durel, khaz, khaz durel"
             },
             {
               "to": "locations/Weeping Fen.md#weeping-fen",
@@ -226,7 +226,7 @@
               "to": "bestiary/Obsidian Golem.md#obsidian-golem/overview",
               "score": 0.415,
               "strategy": "graph-native",
-              "reason": "terms: volcanic, overview, synod to"
+              "reason": "terms: volcanic, overview, by obsidian"
             },
             {
               "to": "missions/Main Quest - The Sunken Crown.md#main-quest-the-sunken-crown/overview",
@@ -266,7 +266,7 @@
               "to": "sessions/Session 01 - Rain Over Duskport.md#session-01-rain-over-duskport",
               "score": 0.899,
               "strategy": "graph-native",
-              "reason": "mentions 'Session 01 - Rain Over Duskport'; terms: rain, 01, duskport"
+              "reason": "mentions 'Session 01 - Rain Over Duskport'; terms: 01, rain, duskport"
             },
             {
               "to": "sessions/Session 20 - The Sunken Crown.md#session-20-the-sunken-crown",
@@ -323,7 +323,7 @@
               "to": "npcs/major/Captain Redrick Hale.md#captain-redrick-hale",
               "score": 0.693,
               "strategy": "graph-native",
-              "reason": "mentions 'Captain Redrick Hale'; terms: redrick, hale, captain"
+              "reason": "mentions 'Captain Redrick Hale'; terms: hale, redrick, captain"
             },
             {
               "to": "npcs/minor/Barkeep Borin.md#barkeep-borin",
@@ -364,7 +364,7 @@
               "to": "npcs/major/Lady Evelina Ashford.md#lady-evelina-ashford",
               "score": 0.724,
               "strategy": "graph-native",
-              "reason": "mentions 'Lady Evelina Ashford'; terms: evelin, ashford, lady"
+              "reason": "mentions 'Lady Evelina Ashford'; terms: ashford, evelin, lady"
             },
             {
               "to": "npcs/minor/Scribe Fenwick.md#scribe-fenwick",
@@ -465,18 +465,6 @@
           "hash": "b26f627e2a6a",
           "links": [
             {
-              "to": "history/Founding of Duskport.md",
-              "score": 0.85,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: Calendar and Ages.md, Myth of the Three Moons.md)"
-            },
-            {
-              "to": "sessions/Session 08 - The Porcelain Mask.md",
-              "score": 0.785,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: Rise of the Obsidian Synod.md, The Dwarven Schism of Khaz-Durel.md)"
-            },
-            {
               "to": "history/Calendar and Ages.md#calendar-and-ages/overview",
               "score": 0.754,
               "strategy": "graph-native",
@@ -493,6 +481,18 @@
               "score": 0.517,
               "strategy": "graph-native",
               "reason": "terms: vaelori, eclips, trigger"
+            },
+            {
+              "to": "history/Myth of the Three Moons.md#myth-of-the-three-moons",
+              "score": 0.378,
+              "strategy": "graph-native",
+              "reason": "terms: moon, thre, thre moon"
+            },
+            {
+              "to": "history/Myth of the Three Moons.md#myth-of-the-three-moons/omens-and-the-shattering",
+              "score": 0.351,
+              "strategy": "graph-native",
+              "reason": "terms: moon, eclips, thre"
             }
           ]
         },
@@ -515,7 +515,7 @@
               "to": "locations/Khaz-Durel.md#khaz-durel",
               "score": 0.594,
               "strategy": "graph-native",
-              "reason": "mentions 'Khaz-Durel'; terms: khaz, durel, khaz durel"
+              "reason": "mentions 'Khaz-Durel'; terms: durel, khaz, khaz durel"
             },
             {
               "to": "history/Calendar and Ages.md#calendar-and-ages/overview",
@@ -538,13 +538,13 @@
               "to": "sessions/Session 01 - Rain Over Duskport.md#session-01-rain-over-duskport",
               "score": 0.873,
               "strategy": "graph-native",
-              "reason": "mentions 'Session 01 - Rain Over Duskport'; terms: rain, 01, duskport"
+              "reason": "mentions 'Session 01 - Rain Over Duskport'; terms: 01, rain, duskport"
             },
             {
               "to": "npcs/major/Lady Evelina Ashford.md#lady-evelina-ashford",
               "score": 0.69,
               "strategy": "graph-native",
-              "reason": "mentions 'Lady Evelina Ashford'; terms: evelin, ashford, lady"
+              "reason": "mentions 'Lady Evelina Ashford'; terms: ashford, evelin, lady"
             },
             {
               "to": "history/The Smuggler Wars.md#the-smuggler-wars",
@@ -573,7 +573,7 @@
               "to": "history/The Dwarven Schism of Khaz-Durel.md#the-dwarven-schism-of-khaz-durel",
               "score": 0.86,
               "strategy": "graph-native",
-              "reason": "mentions 'The Dwarven Schism of Khaz-Durel'; terms: schism, dwarven, khaz"
+              "reason": "mentions 'The Dwarven Schism of Khaz-Durel'; terms: schism, dwarven, durel"
             },
             {
               "to": "history/The First Ashen Blight.md#the-first-ashen-blight",
@@ -585,7 +585,7 @@
               "to": "history/Calendar and Ages.md#calendar-and-ages/eras-of-vaeloria",
               "score": 0.581,
               "strategy": "graph-native",
-              "reason": "terms: ae, ages, 47"
+              "reason": "terms: ae, ages, 218"
             },
             {
               "to": "missions/The Ashen Blight.md#the-ashen-blight",
@@ -597,7 +597,7 @@
               "to": "locations/Khaz-Durel.md#khaz-durel",
               "score": 0.542,
               "strategy": "graph-native",
-              "reason": "mentions 'Khaz-Durel'; terms: khaz, durel, khaz durel"
+              "reason": "mentions 'Khaz-Durel'; terms: durel, khaz, khaz durel"
             }
           ]
         }

@@ -267,8 +267,10 @@ fn cross_project_linking_respects_groups_and_global_flag() {
     }
 
     // 1. Selective cross-project group: only Praca <-> Shared may cross-link
-    let mut parent_cfg = Config::default();
-    parent_cfg.cross_project_groups = vec![vec!["Praca".to_string(), "Shared".to_string()]];
+    let mut parent_cfg = Config {
+        cross_project_groups: vec![vec!["Praca".to_string(), "Shared".to_string()]],
+        ..Default::default()
+    };
     parent_cfg.save(root).unwrap();
     run_update(root, &parent_cfg, None).unwrap();
 

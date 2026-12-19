@@ -8,18 +8,6 @@
           "hash": "ef85a224a98e",
           "links": [
             {
-              "to": "items/The Sunken Crown.md",
-              "score": 0.818,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: Ashbrand.md, Cartographer's Astrolabe.md)"
-            },
-            {
-              "to": "npcs/major/Archon Malakor.md",
-              "score": 0.797,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: Ashbrand.md, Obsidian Signet.md)"
-            },
-            {
               "to": "sessions/Session 04 - The Abbey of Saint Caelia.md#session-04-the-abbey-of-saint-caelia/overview",
               "score": 0.479,
               "strategy": "graph-native",
@@ -34,6 +22,18 @@
             {
               "to": "Campaign Bible.md#campaign-bible/gm-running-notes",
               "score": 0.405,
+              "strategy": "graph-native",
+              "reason": "terms: vial, alchemical, blight"
+            },
+            {
+              "to": "sessions/Session 11 - Siege of the Lower Docks.md#session-11-siege-of-the-lower-docks/secrets-gm-notes",
+              "score": 0.391,
+              "strategy": "graph-native",
+              "reason": "terms: vial, alchemical, blight"
+            },
+            {
+              "to": "npcs/major/Mira Voss.md#mira-voss/secrets-gm-notes",
+              "score": 0.387,
               "strategy": "graph-native",
               "reason": "terms: vial, alchemical, blight"
             }
@@ -81,7 +81,7 @@
               "to": "items/Staff of the Weeping Willow.md#staff-of-the-weeping-willow/gm-secrets-notes",
               "score": 0.309,
               "strategy": "graph-native",
-              "reason": "terms: note, gm, secret"
+              "reason": "terms: gm, note, secret"
             },
             {
               "to": "items/Sunstone Shard.md#sunstone-shard/gm-secrets-notes",
@@ -93,13 +93,13 @@
               "to": "items/Cartographer's Astrolabe.md#cartographers-astrolabe/gm-secrets-notes",
               "score": 0.29,
               "strategy": "graph-native",
-              "reason": "terms: note, gm, secret"
+              "reason": "terms: gm, note, secret"
             },
             {
               "to": "items/Ward-Bell of Saint Caelia.md#ward-bell-of-saint-caelia/gm-secrets-notes",
               "score": 0.29,
               "strategy": "graph-native",
-              "reason": "terms: note, gm, secret"
+              "reason": "terms: gm, note, secret"
             },
             {
               "to": "items/Ashbrand.md#ashbrand/gm-secrets-notes",
@@ -192,13 +192,13 @@
           "links": [
             {
               "to": "Rumors and Hooks.md",
-              "score": 0.433,
+              "score": 0.435,
               "strategy": "graph-aa",
               "reason": "2-hop graph (via: Cartographer's Astrolabe.md, Sunstone Shard.md)"
             },
             {
               "to": "npcs/major/Vespera Noctis.md",
-              "score": 0.349,
+              "score": 0.351,
               "strategy": "graph-aa",
               "reason": "2-hop graph (via: Cartographer's Astrolabe.md, Porcelain Mask of Vespera.md)"
             }
@@ -246,19 +246,19 @@
               "to": "npcs/major/Archon Malakor.md#archon-malakor",
               "score": 0.596,
               "strategy": "graph-native",
-              "reason": "mentions 'Archon Malakor'; terms: malakor, archon, archon malakor"
+              "reason": "mentions 'Archon Malakor'; terms: archon, malakor, archon malakor"
             },
             {
               "to": "items/Staff of the Weeping Willow.md#staff-of-the-weeping-willow/gm-secrets-notes",
               "score": 0.416,
               "strategy": "graph-native",
-              "reason": "terms: brought, note, gm"
+              "reason": "terms: brought, gm, note"
             },
             {
               "to": "sessions/Session 07 - Ambush at Whispering Pines.md#session-07-ambush-at-whispering-pines/key-events",
               "score": 0.408,
               "strategy": "graph-native",
-              "reason": "terms: inner, near, malakor inner"
+              "reason": "terms: inner, near, inner circl"
             },
             {
               "to": "items/Sunstone Shard.md#sunstone-shard/gm-secrets-notes",
@@ -334,7 +334,7 @@
               "to": "items/The Sunken Crown.md#the-sunken-crown/mechanical-properties",
               "score": 0.613,
               "strategy": "graph-native",
-              "reason": "mentions 'Mechanical Properties'; terms: propert, mechanical, radiant"
+              "reason": "mentions 'Mechanical Properties'; terms: propert, mechanical, damag"
             },
             {
               "to": "items/Obsidian Signet.md#obsidian-signet/mechanical-properties",
@@ -364,18 +364,6 @@
               "score": 0.617,
               "strategy": "graph-native",
               "reason": "mentions 'Kaelen Voss'; terms: kaelen, voss, kaelen voss"
-            },
-            {
-              "to": "npcs/minor/Garrick the Bellfounder.md#garrick-the-bellfounder/secrets-gm-notes",
-              "score": 0.246,
-              "strategy": "graph-native",
-              "reason": "terms: by kaelen, kaelen, kaelen voss"
-            },
-            {
-              "to": "players/House Rules.md#house-rules/ashen-blight-corruption-clock",
-              "score": 0.228,
-              "strategy": "graph-native",
-              "reason": "terms: ashen, blight, wast"
             }
           ]
         }
@@ -387,18 +375,6 @@
         "cartographers-astrolabe": {
           "hash": "1fb0993b9f84",
           "links": [
-            {
-              "to": "history/Treaty of the Saltmarsh.md",
-              "score": 0.819,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: Timeline.md, Myth of the Three Moons.md)"
-            },
-            {
-              "to": "npcs/major/Archon Malakor.md",
-              "score": 0.697,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: Ashbrand.md, Obsidian Signet.md)"
-            },
             {
               "to": "sessions/Session 06 - Ruins of Old Vaeloria.md#session-06-ruins-of-old-vaeloria/overview",
               "score": 0.506,
@@ -414,6 +390,18 @@
             {
               "to": "sessions/Session 06 - Ruins of Old Vaeloria.md#session-06-ruins-of-old-vaeloria/key-events",
               "score": 0.395,
+              "strategy": "graph-native",
+              "reason": "terms: astrolab, cartographer, cartographer astrolab"
+            },
+            {
+              "to": "players/Lyra Thorne.md#lyra-thorne/overview",
+              "score": 0.392,
+              "strategy": "graph-native",
+              "reason": "terms: cartographer, astrolab, cartographer astrolab"
+            },
+            {
+              "to": "players/Lyra Thorne.md#lyra-thorne/secrets-gm-notes",
+              "score": 0.383,
               "strategy": "graph-native",
               "reason": "terms: astrolab, cartographer, cartographer astrolab"
             }
@@ -461,31 +449,13 @@
               "to": "history/Reign of King Aurelius IV.md#reign-of-king-aurelius-iv",
               "score": 1.0,
               "strategy": "graph-native",
-              "reason": "mentions 'Reign of King Aurelius IV'; terms: reign, king, aureliu"
+              "reason": "mentions 'Reign of King Aurelius IV'; terms: reign, aureliu, king"
             },
             {
               "to": "sessions/Session 13 - Echoes of the Shattering.md#session-13-echoes-of-the-shattering/secrets-gm-notes",
               "score": 0.469,
               "strategy": "graph-native",
-              "reason": "terms: note, gm, secret"
-            },
-            {
-              "to": "Campaign Bible.md#campaign-bible/central-conflict",
-              "score": 0.444,
-              "strategy": "graph-native",
-              "reason": "terms: begun, king, aureliu"
-            },
-            {
-              "to": "items/The Sunken Crown.md#the-sunken-crown/overview",
-              "score": 0.408,
-              "strategy": "graph-native",
-              "reason": "terms: reign, king, aureliu"
-            },
-            {
-              "to": "Timeline.md#timeline-of-vaeloria/before-the-eclipse-be",
-              "score": 0.38,
-              "strategy": "graph-native",
-              "reason": "terms: aureliu, king, iv"
+              "reason": "terms: gm, note, secret"
             }
           ]
         },
@@ -603,18 +573,6 @@
           "hash": "b492425ac1ef",
           "links": [
             {
-              "to": "Campaign Bible.md",
-              "score": 0.558,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: Obsidian Golem.md, Ironspire Garrison.md)"
-            },
-            {
-              "to": "locations/Weeping Fen.md",
-              "score": 0.381,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: The Obsidian Synod.md, Staff of the Weeping Willow.md)"
-            },
-            {
               "to": "sessions/Session 07 - Ambush at Whispering Pines.md#session-07-ambush-at-whispering-pines/key-events",
               "score": 0.348,
               "strategy": "graph-native",
@@ -631,6 +589,18 @@
               "score": 0.325,
               "strategy": "graph-native",
               "reason": "terms: signet, obsidian, obsidian signet"
+            },
+            {
+              "to": "sessions/Session 07 - Ambush at Whispering Pines.md#session-07-ambush-at-whispering-pines/loot-clues",
+              "score": 0.281,
+              "strategy": "graph-native",
+              "reason": "terms: signet, obsidian signet, obsidian"
+            },
+            {
+              "to": "Rumors and Hooks.md#rumors-and-hooks/duskport-docks",
+              "score": 0.249,
+              "strategy": "graph-native",
+              "reason": "terms: signet, obsidian signet, obsidian"
             }
           ]
         },
@@ -682,19 +652,19 @@
               "to": "items/Ward-Bell of Saint Caelia.md#ward-bell-of-saint-caelia/gm-secrets-notes",
               "score": 0.297,
               "strategy": "graph-native",
-              "reason": "terms: note, gm, secret"
+              "reason": "terms: gm, note, secret"
             },
             {
               "to": "items/Porcelain Mask of Vespera.md#porcelain-mask-of-vespera/gm-secrets-notes",
               "score": 0.293,
               "strategy": "graph-native",
-              "reason": "terms: note, gm, secret"
+              "reason": "terms: gm, note, secret"
             },
             {
               "to": "items/Cartographer's Astrolabe.md#cartographers-astrolabe/gm-secrets-notes",
               "score": 0.289,
               "strategy": "graph-native",
-              "reason": "terms: note, gm, secret"
+              "reason": "terms: gm, note, secret"
             },
             {
               "to": "items/Ashbrand.md#ashbrand/gm-secrets-notes",
@@ -800,12 +770,6 @@
               "score": 0.309,
               "strategy": "graph-native",
               "reason": "terms: insigni, carv, insigni of"
-            },
-            {
-              "to": "history/Rise of the Obsidian Synod.md#rise-of-the-obsidian-synod/overview",
-              "score": 0.293,
-              "strategy": "graph-native",
-              "reason": "terms: volcanic, overview, heav"
             }
           ]
         }
@@ -817,12 +781,6 @@
         "porcelain-mask-of-vespera": {
           "hash": "bd984375af23",
           "links": [
-            {
-              "to": "npcs/major/Archon Malakor.md",
-              "score": 0.829,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: The Obsidian Synod.md, Ashbrand.md)"
-            },
             {
               "to": "sessions/Session 08 - The Porcelain Mask.md#session-08-the-porcelain-mask/overview",
               "score": 0.828,
@@ -846,6 +804,12 @@
               "score": 0.613,
               "strategy": "graph-native",
               "reason": "terms: mask, vesper, porcelain"
+            },
+            {
+              "to": "sessions/Session 16 - The Obsidian Banquet.md#session-16-the-obsidian-banquet/secrets-gm-notes",
+              "score": 0.587,
+              "strategy": "graph-native",
+              "reason": "terms: porcelain, mask, vesper"
             }
           ]
         },
@@ -891,13 +855,13 @@
               "to": "items/Staff of the Weeping Willow.md#staff-of-the-weeping-willow/gm-secrets-notes",
               "score": 0.363,
               "strategy": "graph-native",
-              "reason": "terms: brittl, note, gm"
+              "reason": "terms: brittl, gm, note"
             },
             {
               "to": "factions/The Obsidian Synod.md#the-obsidian-synod/secrets-gm-notes",
               "score": 0.337,
               "strategy": "graph-native",
-              "reason": "terms: slowl, note, gm"
+              "reason": "terms: slowl, gm, note"
             },
             {
               "to": "items/Obsidian Signet.md#obsidian-signet/gm-secrets-notes",
@@ -915,7 +879,7 @@
               "to": "items/Cartographer's Astrolabe.md#cartographers-astrolabe/gm-secrets-notes",
               "score": 0.29,
               "strategy": "graph-native",
-              "reason": "terms: note, gm, secret"
+              "reason": "terms: gm, note, secret"
             }
           ]
         },
@@ -996,7 +960,7 @@
               "to": "npcs/major/Vespera Noctis.md#vespera-noctis/role-and-appearance",
               "score": 0.372,
               "strategy": "graph-native",
-              "reason": "terms: mask, whit, crack"
+              "reason": "terms: mask, crack, whit"
             }
           ]
         }
@@ -1010,7 +974,7 @@
           "links": [
             {
               "to": "items/The Sunken Crown.md",
-              "score": 0.818,
+              "score": 0.819,
               "strategy": "graph-aa",
               "reason": "2-hop graph (via: Ashbrand.md, Cartographer's Astrolabe.md)"
             },
@@ -1021,22 +985,10 @@
               "reason": "terms: willow, staff, weep"
             },
             {
-              "to": "missions/The Ashen Blight.md",
-              "score": 0.351,
+              "to": "factions/The Obsidian Synod.md",
+              "score": 0.346,
               "strategy": "graph-aa",
-              "reason": "2-hop graph (via: Alchemical Blight Vial.md, Ashbrand.md)"
-            },
-            {
-              "to": "sessions/Session 03 - Into the Weeping Fen.md#session-03-into-the-weeping-fen/key-events",
-              "score": 0.253,
-              "strategy": "graph-native",
-              "reason": "terms: willow, weep, weep willow"
-            },
-            {
-              "to": "npcs/minor/Old Mags.md#old-mags/secrets-gm-notes",
-              "score": 0.241,
-              "strategy": "graph-native",
-              "reason": "terms: willow, weep, weep willow"
+              "reason": "2-hop graph (via: Obsidian Signet.md, Porcelain Mask of Vespera.md)"
             }
           ]
         },
@@ -1082,7 +1034,7 @@
               "to": "npcs/major/Archon Malakor.md#archon-malakor",
               "score": 0.589,
               "strategy": "graph-native",
-              "reason": "mentions 'Archon Malakor'; terms: malakor, archon, archon malakor"
+              "reason": "mentions 'Archon Malakor'; terms: archon, malakor, archon malakor"
             },
             {
               "to": "items/Ashbrand.md#ashbrand/gm-secrets-notes",
@@ -1100,7 +1052,7 @@
               "to": "items/Porcelain Mask of Vespera.md#porcelain-mask-of-vespera/gm-secrets-notes",
               "score": 0.363,
               "strategy": "graph-native",
-              "reason": "terms: brittl, note, gm"
+              "reason": "terms: brittl, gm, note"
             },
             {
               "to": "items/Alchemical Blight Vial.md#alchemical-blight-vial/gm-secrets-notes",
@@ -1188,30 +1140,6 @@
               "score": 0.637,
               "strategy": "graph-native",
               "reason": "mentions 'Weeping Fen'; terms: weep, fen, weep fen"
-            },
-            {
-              "to": "npcs/minor/Old Mags.md#old-mags/overview",
-              "score": 0.244,
-              "strategy": "graph-native",
-              "reason": "terms: timber, overview, weep"
-            },
-            {
-              "to": "missions/The Ashen Blight.md#the-ashen-blight/overview",
-              "score": 0.24,
-              "strategy": "graph-native",
-              "reason": "terms: overview, weep, of weep"
-            },
-            {
-              "to": "factions/Circle of the Fen.md#circle-of-the-fen/overview",
-              "score": 0.233,
-              "strategy": "graph-native",
-              "reason": "terms: overview, fen, weep"
-            },
-            {
-              "to": "locations/Weeping Fen.md#weeping-fen/overview",
-              "score": 0.23,
-              "strategy": "graph-native",
-              "reason": "terms: gnarl, weep, overview"
             }
           ]
         }
@@ -1223,18 +1151,6 @@
         "sunstone-shard": {
           "hash": "ec4273fd5232",
           "links": [
-            {
-              "to": "npcs/major/General Corvus Blackthorn.md",
-              "score": 0.797,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: Obsidian Golem.md, The Obsidian Synod.md)"
-            },
-            {
-              "to": "missions/The Ashen Blight.md",
-              "score": 0.683,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: Calendar and Ages.md, Alchemical Blight Vial.md)"
-            },
             {
               "to": "sessions/Session 10 - The Forge Awakens.md#session-10-the-forge-awakens/overview",
               "score": 0.528,
@@ -1250,6 +1166,18 @@
             {
               "to": "sessions/Session 09 - Descent to Khaz-Durel.md#session-09-descent-to-khaz-durel/next-session-hooks",
               "score": 0.3,
+              "strategy": "graph-native",
+              "reason": "terms: shard, sunston, sunston shard"
+            },
+            {
+              "to": "sessions/Session 10 - The Forge Awakens.md#session-10-the-forge-awakens/summary",
+              "score": 0.297,
+              "strategy": "graph-native",
+              "reason": "terms: shard, sunston, sunston shard"
+            },
+            {
+              "to": "players/Party Roster.md#party-roster/campaign-goals",
+              "score": 0.288,
               "strategy": "graph-native",
               "reason": "terms: shard, sunston, sunston shard"
             }
@@ -1303,7 +1231,7 @@
               "to": "npcs/major/Archon Malakor.md#archon-malakor",
               "score": 0.616,
               "strategy": "graph-native",
-              "reason": "mentions 'Archon Malakor'; terms: malakor, archon, archon malakor"
+              "reason": "mentions 'Archon Malakor'; terms: archon, malakor, archon malakor"
             },
             {
               "to": "items/Obsidian Signet.md#obsidian-signet/gm-secrets-notes",
@@ -1315,7 +1243,7 @@
               "to": "factions/The Obsidian Synod.md#the-obsidian-synod/secrets-gm-notes",
               "score": 0.39,
               "strategy": "graph-native",
-              "reason": "terms: note, gm, secret"
+              "reason": "terms: gm, note, secret"
             },
             {
               "to": "items/Ashbrand.md#ashbrand/gm-secrets-notes",
@@ -1402,31 +1330,19 @@
               "to": "locations/Khaz-Durel.md#khaz-durel",
               "score": 0.617,
               "strategy": "graph-native",
-              "reason": "mentions 'Khaz-Durel'; terms: khaz, durel, khaz durel"
+              "reason": "mentions 'Khaz-Durel'; terms: durel, khaz, khaz durel"
             },
             {
               "to": "history/The Dwarven Schism of Khaz-Durel.md#the-dwarven-schism-of-khaz-durel",
               "score": 0.343,
               "strategy": "graph-native",
-              "reason": "terms: dwarven, khaz, durel"
+              "reason": "terms: dwarven, durel, khaz"
             },
             {
               "to": "missions/Secrets of Khaz-Durel.md#secrets-of-khaz-durel",
               "score": 0.319,
               "strategy": "graph-native",
               "reason": "terms: durel, khaz, of khaz"
-            },
-            {
-              "to": "missions/Secrets of Khaz-Durel.md#secrets-of-khaz-durel/quest-overview",
-              "score": 0.251,
-              "strategy": "graph-native",
-              "reason": "terms: durel, khaz, dwarven"
-            },
-            {
-              "to": "history/Rise of the Obsidian Synod.md#rise-of-the-obsidian-synod/legacy-in-412-ae",
-              "score": 0.245,
-              "strategy": "graph-native",
-              "reason": "terms: long, cast, shadow"
             }
           ]
         }
@@ -1438,18 +1354,6 @@
         "the-sunken-crown": {
           "hash": "10e39fbb8290",
           "links": [
-            {
-              "to": "items/Alchemical Blight Vial.md",
-              "score": 0.818,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: Ashbrand.md, Cartographer's Astrolabe.md)"
-            },
-            {
-              "to": "items/Staff of the Weeping Willow.md",
-              "score": 0.818,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: Ashbrand.md, Cartographer's Astrolabe.md)"
-            },
             {
               "to": "sessions/Session 20 - The Sunken Crown.md#session-20-the-sunken-crown",
               "score": 0.673,
@@ -1464,7 +1368,19 @@
             },
             {
               "to": "README.md#the-sunken-crown-of-vaeloria",
-              "score": 0.507,
+              "score": 0.488,
+              "strategy": "graph-native",
+              "reason": "terms: crown, sunken, sunken crown"
+            },
+            {
+              "to": "missions/Main Quest - The Sunken Crown.md#main-quest-the-sunken-crown/overview",
+              "score": 0.406,
+              "strategy": "graph-native",
+              "reason": "terms: crown, sunken, sunken crown"
+            },
+            {
+              "to": "sessions/Session 20 - The Sunken Crown.md#session-20-the-sunken-crown/timeline",
+              "score": 0.382,
               "strategy": "graph-native",
               "reason": "terms: crown, sunken, sunken crown"
             }
@@ -1518,7 +1434,7 @@
               "to": "npcs/major/Captain Redrick Hale.md#captain-redrick-hale/secrets-gm-notes",
               "score": 0.422,
               "strategy": "graph-native",
-              "reason": "terms: note, gm, secret"
+              "reason": "terms: gm, note, secret"
             },
             {
               "to": "locations/Sunken Library of Vaeloria.md#sunken-library-of-vaeloria/gm-notes",
@@ -1582,13 +1498,13 @@
               "to": "history/Reign of King Aurelius IV.md#reign-of-king-aurelius-iv",
               "score": 1.0,
               "strategy": "graph-native",
-              "reason": "mentions 'Reign of King Aurelius IV'; terms: reign, king, aureliu"
+              "reason": "mentions 'Reign of King Aurelius IV'; terms: reign, aureliu, king"
             },
             {
               "to": "npcs/major/Archon Malakor.md#archon-malakor",
               "score": 0.589,
               "strategy": "graph-native",
-              "reason": "mentions 'Archon Malakor'; terms: malakor, archon, archon malakor"
+              "reason": "mentions 'Archon Malakor'; terms: archon, malakor, archon malakor"
             },
             {
               "to": "sessions/Session 06 - Ruins of Old Vaeloria.md#session-06-ruins-of-old-vaeloria/overview",
@@ -1620,21 +1536,15 @@
           "links": [
             {
               "to": "npcs/major/Archon Malakor.md",
-              "score": 0.805,
+              "score": 0.806,
               "strategy": "graph-aa",
               "reason": "2-hop graph (via: Treaty of the Saltmarsh.md, Ashbrand.md)"
-            },
-            {
-              "to": "npcs/major/Mira Voss.md",
-              "score": 0.468,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: Treaty of the Saltmarsh.md, Alchemical Blight Vial.md)"
             },
             {
               "to": "players/Sera Vane.md#sera-vane/overview",
               "score": 0.359,
               "strategy": "graph-native",
-              "reason": "terms: tidecaller, grimoir, tidecaller grimoir"
+              "reason": "terms: grimoir, tidecaller, tidecaller grimoir"
             },
             {
               "to": "npcs/major/The Pale Ferryman.md#the-pale-ferryman/secrets-gm-notes",
@@ -1646,7 +1556,13 @@
               "to": "players/Downtime Log.md#downtime-log/research-lore-investigation",
               "score": 0.308,
               "strategy": "graph-native",
-              "reason": "terms: tidecaller, grimoir, tidecaller grimoir"
+              "reason": "terms: grimoir, tidecaller, tidecaller grimoir"
+            },
+            {
+              "to": "history/Treaty of the Saltmarsh.md#treaty-of-the-saltmarsh/legacy-in-412-ae",
+              "score": 0.3,
+              "strategy": "graph-native",
+              "reason": "terms: grimoir, tidecaller, tidecaller grimoir"
             }
           ]
         },
@@ -1698,13 +1614,13 @@
               "to": "items/Cartographer's Astrolabe.md#cartographers-astrolabe/gm-secrets-notes",
               "score": 0.301,
               "strategy": "graph-native",
-              "reason": "terms: note, gm, secret"
+              "reason": "terms: gm, note, secret"
             },
             {
               "to": "items/Ward-Bell of Saint Caelia.md#ward-bell-of-saint-caelia/gm-secrets-notes",
               "score": 0.301,
               "strategy": "graph-native",
-              "reason": "terms: note, gm, secret"
+              "reason": "terms: gm, note, secret"
             },
             {
               "to": "history/The Dwarven Schism of Khaz-Durel.md#the-dwarven-schism-of-khaz-durel/scholarly-disputes-gm-notes",
@@ -1813,7 +1729,7 @@
               "to": "missions/Relics of Saint Caelia.md#relics-of-saint-caelia/overview",
               "score": 0.778,
               "strategy": "graph-native",
-              "reason": "terms: saint, caeli, bell"
+              "reason": "terms: caeli, saint, bell"
             },
             {
               "to": "sessions/Session 04 - The Abbey of Saint Caelia.md#session-04-the-abbey-of-saint-caelia/overview",
@@ -1825,13 +1741,13 @@
               "to": "locations/Abbey of Saint Caelia.md#abbey-of-saint-caelia",
               "score": 0.76,
               "strategy": "graph-native",
-              "reason": "terms: saint, caeli, of saint"
+              "reason": "terms: caeli, saint, of saint"
             },
             {
               "to": "missions/Relics of Saint Caelia.md#relics-of-saint-caelia",
               "score": 0.72,
               "strategy": "graph-native",
-              "reason": "terms: saint, caeli, of saint"
+              "reason": "terms: caeli, saint, of saint"
             },
             {
               "to": "factions/The Silver Lanterns.md#the-silver-lanterns/secrets-gm-notes",
@@ -1883,7 +1799,7 @@
               "to": "items/Cartographer's Astrolabe.md#cartographers-astrolabe/gm-secrets-notes",
               "score": 0.35,
               "strategy": "graph-native",
-              "reason": "terms: note, gm, contain"
+              "reason": "terms: gm, note, contain"
             },
             {
               "to": "items/Ashbrand.md#ashbrand/gm-secrets-notes",
@@ -1901,7 +1817,7 @@
               "to": "items/Staff of the Weeping Willow.md#staff-of-the-weeping-willow/gm-secrets-notes",
               "score": 0.311,
               "strategy": "graph-native",
-              "reason": "terms: note, gm, secret"
+              "reason": "terms: gm, note, secret"
             },
             {
               "to": "items/Obsidian Signet.md#obsidian-signet/gm-secrets-notes",

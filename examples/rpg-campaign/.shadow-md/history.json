@@ -15,7 +15,7 @@
             },
             {
               "to": "npcs/major/High Forgemaster Torin.md",
-              "score": 0.76,
+              "score": 0.764,
               "strategy": "graph-aa",
               "reason": "2-hop graph (via: Rise of the Obsidian Synod.md, The Dwarven Schism of Khaz-Durel.md)"
             },
@@ -34,7 +34,7 @@
               "to": "history/The Dwarven Schism of Khaz-Durel.md#the-dwarven-schism-of-khaz-durel",
               "score": 0.799,
               "strategy": "graph-native",
-              "reason": "mentions 'The Dwarven Schism of Khaz-Durel'; terms: schism, khaz, durel"
+              "reason": "mentions 'The Dwarven Schism of Khaz-Durel'; terms: schism, durel, khaz"
             },
             {
               "to": "Timeline.md#timeline-of-vaeloria/before-the-eclipse-be",
@@ -58,7 +58,7 @@
               "to": "locations/Khaz-Durel.md#khaz-durel",
               "score": 0.598,
               "strategy": "graph-native",
-              "reason": "mentions 'Khaz-Durel'; terms: khaz, durel, khaz durel"
+              "reason": "mentions 'Khaz-Durel'; terms: durel, khaz, khaz durel"
             }
           ]
         },
@@ -69,7 +69,7 @@
               "to": "npcs/major/Lady Evelina Ashford.md#lady-evelina-ashford",
               "score": 0.686,
               "strategy": "graph-native",
-              "reason": "mentions 'Lady Evelina Ashford'; terms: evelin, ashford, lady"
+              "reason": "mentions 'Lady Evelina Ashford'; terms: ashford, evelin, lady"
             },
             {
               "to": "npcs/major/The Pale Ferryman.md#the-pale-ferryman",
@@ -105,7 +105,7 @@
           "links": [
             {
               "to": "Timeline.md#timeline-of-vaeloria",
-              "score": 0.762,
+              "score": 0.752,
               "strategy": "graph-native",
               "reason": "terms: eclips, align, trigger"
             },
@@ -145,7 +145,7 @@
           "links": [
             {
               "to": "sessions/Session 01 - Rain Over Duskport.md",
-              "score": 0.77,
+              "score": 0.772,
               "strategy": "graph-aa",
               "reason": "2-hop graph (via: Rise of the Obsidian Synod.md, The Dwarven Schism of Khaz-Durel.md)"
             },
@@ -188,7 +188,7 @@
               "to": "npcs/major/Captain Redrick Hale.md#captain-redrick-hale",
               "score": 0.701,
               "strategy": "graph-native",
-              "reason": "mentions 'Captain Redrick Hale'; terms: redrick, hale, captain"
+              "reason": "mentions 'Captain Redrick Hale'; terms: hale, redrick, captain"
             },
             {
               "to": "history/The Shattering of Vaeloria.md#the-shattering-of-vaeloria/historical-figures",
@@ -354,7 +354,7 @@
             },
             {
               "to": "sessions/Session 06 - Ruins of Old Vaeloria.md",
-              "score": 0.57,
+              "score": 0.574,
               "strategy": "graph-aa",
               "reason": "2-hop graph (via: Founding of Duskport.md, Reign of King Aurelius IV.md)"
             },
@@ -366,7 +366,7 @@
             },
             {
               "to": "Timeline.md#timeline-of-vaeloria",
-              "score": 0.369,
+              "score": 0.363,
               "strategy": "graph-native",
               "reason": "terms: moon, thre, thre moon"
             }
@@ -412,7 +412,7 @@
           "links": [
             {
               "to": "Timeline.md#timeline-of-vaeloria",
-              "score": 0.323,
+              "score": 0.319,
               "strategy": "graph-native",
               "reason": "terms: eclips, moon, shatter"
             },
@@ -489,7 +489,7 @@
               "to": "history/Calendar and Ages.md#calendar-and-ages/festivals-and-omens",
               "score": 0.368,
               "strategy": "graph-native",
-              "reason": "terms: moon, activit, vigil"
+              "reason": "terms: moon, activit, ember"
             },
             {
               "to": "items/Cartographer's Astrolabe.md#cartographers-astrolabe/mechanical-properties",
@@ -520,18 +520,6 @@
           "hash": "d29db96849ec",
           "links": [
             {
-              "to": "sessions/Session 01 - Rain Over Duskport.md",
-              "score": 0.85,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: Timeline.md, Rise of the Obsidian Synod.md)"
-            },
-            {
-              "to": "sessions/Session 08 - The Porcelain Mask.md",
-              "score": 0.787,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: Founding of Duskport.md, Rise of the Obsidian Synod.md)"
-            },
-            {
               "to": "items/Cartographer's Astrolabe.md#cartographers-astrolabe/gm-secrets-notes",
               "score": 0.708,
               "strategy": "graph-native",
@@ -541,11 +529,23 @@
               "to": "items/The Sunken Crown.md#the-sunken-crown/overview",
               "score": 0.676,
               "strategy": "graph-native",
-              "reason": "terms: reign, king, aureliu"
+              "reason": "terms: reign, aureliu, king"
             },
             {
               "to": "Timeline.md#timeline-of-vaeloria/before-the-eclipse-be",
               "score": 0.48,
+              "strategy": "graph-native",
+              "reason": "terms: aureliu, king, iv"
+            },
+            {
+              "to": "sessions/Session 13 - Echoes of the Shattering.md#session-13-echoes-of-the-shattering/secrets-gm-notes",
+              "score": 0.475,
+              "strategy": "graph-native",
+              "reason": "terms: aureliu, king, iv"
+            },
+            {
+              "to": "history/The Shattering of Vaeloria.md#the-shattering-of-vaeloria/overview",
+              "score": 0.404,
               "strategy": "graph-native",
               "reason": "terms: aureliu, king, iv"
             }
@@ -564,7 +564,7 @@
               "to": "npcs/major/Lady Evelina Ashford.md#lady-evelina-ashford",
               "score": 0.706,
               "strategy": "graph-native",
-              "reason": "mentions 'Lady Evelina Ashford'; terms: evelin, ashford, lady"
+              "reason": "mentions 'Lady Evelina Ashford'; terms: ashford, evelin, lady"
             },
             {
               "to": "history/Rise of the Obsidian Synod.md#rise-of-the-obsidian-synod/historical-figures",
@@ -681,13 +681,13 @@
               "to": "items/The Sunken Crown.md#the-sunken-crown/overview",
               "score": 0.385,
               "strategy": "graph-native",
-              "reason": "terms: reign, overview, king"
+              "reason": "terms: reign, overview, aureliu"
             },
             {
               "to": "history/The Shattering of Vaeloria.md#the-shattering-of-vaeloria/overview",
               "score": 0.377,
               "strategy": "graph-native",
-              "reason": "terms: catastrophic, empir, desperat"
+              "reason": "terms: catastrophic, desperat, empir"
             }
           ]
         },
@@ -757,12 +757,6 @@
               "score": 0.444,
               "strategy": "graph-native",
               "reason": "terms: rise, rise of, synod"
-            },
-            {
-              "to": "Campaign Bible.md#campaign-bible/central-conflict",
-              "score": 0.246,
-              "strategy": "graph-native",
-              "reason": "terms: synod, obsidian, of obsidian"
             }
           ]
         },
@@ -773,7 +767,7 @@
               "to": "history/The Shattering of Vaeloria.md#the-shattering-of-vaeloria/historical-figures",
               "score": 0.87,
               "strategy": "graph-native",
-              "reason": "mentions 'Historical Figures'; terms: figur, historical, dwarf"
+              "reason": "mentions 'Historical Figures'; terms: figur, historical, artisan"
             },
             {
               "to": "history/The Dwarven Schism of Khaz-Durel.md#the-dwarven-schism-of-khaz-durel/historical-figures",
@@ -953,19 +947,7 @@
               "to": "locations/Khaz-Durel.md#khaz-durel",
               "score": 1.0,
               "strategy": "graph-native",
-              "reason": "mentions 'Khaz-Durel'; terms: khaz, durel, khaz durel"
-            },
-            {
-              "to": "sessions/Session 04 - The Abbey of Saint Caelia.md",
-              "score": 0.85,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: Reign of King Aurelius IV.md, The First Ashen Blight.md)"
-            },
-            {
-              "to": "sessions/Session 06 - Ruins of Old Vaeloria.md",
-              "score": 0.85,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: Founding of Duskport.md, Reign of King Aurelius IV.md)"
+              "reason": "mentions 'Khaz-Durel'; terms: durel, khaz, khaz durel"
             },
             {
               "to": "missions/Secrets of Khaz-Durel.md#secrets-of-khaz-durel",
@@ -977,7 +959,19 @@
               "to": "sessions/Session 09 - Descent to Khaz-Durel.md#session-09-descent-to-khaz-durel/overview",
               "score": 0.672,
               "strategy": "graph-native",
-              "reason": "terms: schism, khaz, durel"
+              "reason": "terms: schism, durel, khaz"
+            },
+            {
+              "to": "missions/Secrets of Khaz-Durel.md#secrets-of-khaz-durel/quest-overview",
+              "score": 0.669,
+              "strategy": "graph-native",
+              "reason": "terms: durel, khaz, dwarven"
+            },
+            {
+              "to": "Timeline.md#timeline-of-vaeloria/the-shattering-and-early-ages-0250-ae",
+              "score": 0.504,
+              "strategy": "graph-native",
+              "reason": "terms: schism, dwarven, durel"
             }
           ]
         },
@@ -1093,7 +1087,7 @@
               "to": "locations/Khaz-Durel.md#khaz-durel",
               "score": 0.557,
               "strategy": "graph-native",
-              "reason": "mentions 'Khaz-Durel'; terms: khaz, durel, khaz durel"
+              "reason": "mentions 'Khaz-Durel'; terms: durel, khaz, khaz durel"
             },
             {
               "to": "sessions/Session 09 - Descent to Khaz-Durel.md#session-09-descent-to-khaz-durel/summary",
@@ -1181,18 +1175,6 @@
               "score": 0.85,
               "strategy": "graph-aa",
               "reason": "2-hop graph (via: The Dwarven Schism of Khaz-Durel.md, The Shattering of Vaeloria.md)"
-            },
-            {
-              "to": "npcs/minor/Old Mags.md#old-mags/secrets-gm-notes",
-              "score": 0.382,
-              "strategy": "graph-native",
-              "reason": "terms: first, blight, ashen"
-            },
-            {
-              "to": "Rumors and Hooks.md#rumors-and-hooks/the-weeping-fen-and-abbey",
-              "score": 0.363,
-              "strategy": "graph-native",
-              "reason": "terms: first, ashen, blight"
             }
           ]
         },
@@ -1321,18 +1303,6 @@
               "score": 0.348,
               "strategy": "graph-native",
               "reason": "terms: 218, ae, first"
-            },
-            {
-              "to": "Rumors and Hooks.md#rumors-and-hooks/the-weeping-fen-and-abbey",
-              "score": 0.24,
-              "strategy": "graph-native",
-              "reason": "terms: turn, first, first ashen"
-            },
-            {
-              "to": "npcs/minor/Old Mags.md#old-mags/secrets-gm-notes",
-              "score": 0.239,
-              "strategy": "graph-native",
-              "reason": "terms: blight, first, first ashen"
             }
           ]
         },
@@ -1380,20 +1350,8 @@
           "hash": "54027c996cfd",
           "links": [
             {
-              "to": "sessions/Session 04 - The Abbey of Saint Caelia.md",
-              "score": 0.85,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: Reign of King Aurelius IV.md, The First Ashen Blight.md)"
-            },
-            {
-              "to": "sessions/Session 08 - The Porcelain Mask.md",
-              "score": 0.85,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: Founding of Duskport.md, Rise of the Obsidian Synod.md)"
-            },
-            {
               "to": "Timeline.md#timeline-of-vaeloria",
-              "score": 0.528,
+              "score": 0.52,
               "strategy": "graph-native",
               "reason": "terms: vaelori, shatter, shatter of"
             },
@@ -1406,6 +1364,18 @@
             {
               "to": "items/The Sunken Crown.md#the-sunken-crown/overview",
               "score": 0.466,
+              "strategy": "graph-native",
+              "reason": "terms: shatter, vaelori, shatter of"
+            },
+            {
+              "to": "locations/Sunken Library of Vaeloria.md#sunken-library-of-vaeloria",
+              "score": 0.442,
+              "strategy": "graph-native",
+              "reason": "terms: vaelori, of vaelori, of"
+            },
+            {
+              "to": "sessions/Session 06 - Ruins of Old Vaeloria.md#session-06-ruins-of-old-vaeloria/summary",
+              "score": 0.408,
               "strategy": "graph-native",
               "reason": "terms: shatter, vaelori, shatter of"
             }
@@ -1453,7 +1423,7 @@
               "to": "history/Reign of King Aurelius IV.md#reign-of-king-aurelius-iv/key-events",
               "score": 0.72,
               "strategy": "graph-native",
-              "reason": "mentions 'Key Events'; terms: event, key, palac"
+              "reason": "mentions 'Key Events'; terms: event, key, commission"
             },
             {
               "to": "history/The Dwarven Schism of Khaz-Durel.md#the-dwarven-schism-of-khaz-durel/key-events",
@@ -1526,12 +1496,6 @@
               "reason": "terms: eclips, catastrophic, trigger"
             },
             {
-              "to": "Timeline.md#timeline-of-vaeloria",
-              "score": 0.495,
-              "strategy": "graph-native",
-              "reason": "terms: vaelori, eclips, trigger"
-            },
-            {
               "to": "items/The Sunken Crown.md#the-sunken-crown/overview",
               "score": 0.493,
               "strategy": "graph-native",
@@ -1542,6 +1506,12 @@
               "score": 0.492,
               "strategy": "graph-native",
               "reason": "terms: eclips, coron, vaelori"
+            },
+            {
+              "to": "Timeline.md#timeline-of-vaeloria",
+              "score": 0.491,
+              "strategy": "graph-native",
+              "reason": "terms: vaelori, eclips, trigger"
             },
             {
               "to": "sessions/Session 13 - Echoes of the Shattering.md#session-13-echoes-of-the-shattering/overview",
@@ -1595,18 +1565,6 @@
           "hash": "c04352a4aa0d",
           "links": [
             {
-              "to": "sessions/Session 06 - Ruins of Old Vaeloria.md",
-              "score": 0.85,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: Founding of Duskport.md, Reign of King Aurelius IV.md)"
-            },
-            {
-              "to": "sessions/Session 09 - Descent to Khaz-Durel.md",
-              "score": 0.85,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: Rise of the Obsidian Synod.md, The Dwarven Schism of Khaz-Durel.md)"
-            },
-            {
               "to": "npcs/major/Captain Redrick Hale.md#captain-redrick-hale/overview",
               "score": 0.357,
               "strategy": "graph-native",
@@ -1623,6 +1581,18 @@
               "score": 0.252,
               "strategy": "graph-native",
               "reason": "terms: smuggler, wars, smuggler wars"
+            },
+            {
+              "to": "Timeline.md#timeline-of-vaeloria/recent-history-251412-ae",
+              "score": 0.251,
+              "strategy": "graph-native",
+              "reason": "terms: wars, smuggler, smuggler wars"
+            },
+            {
+              "to": "npcs/major/Vespera Noctis.md#vespera-noctis/relationships",
+              "score": 0.245,
+              "strategy": "graph-native",
+              "reason": "terms: wars, smuggler, smuggler wars"
             }
           ]
         },
@@ -1639,7 +1609,7 @@
               "to": "npcs/major/Captain Redrick Hale.md#captain-redrick-hale",
               "score": 0.743,
               "strategy": "graph-native",
-              "reason": "mentions 'Captain Redrick Hale'; terms: captain, redrick, hale"
+              "reason": "mentions 'Captain Redrick Hale'; terms: captain, hale, redrick"
             },
             {
               "to": "history/The First Ashen Blight.md#the-first-ashen-blight/historical-figures",
@@ -1810,18 +1780,6 @@
           "hash": "7cfb6a91e071",
           "links": [
             {
-              "to": "history/Calendar and Ages.md",
-              "score": 0.85,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: Timeline.md, Myth of the Three Moons.md)"
-            },
-            {
-              "to": "players/Sera Vane.md",
-              "score": 0.85,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: Drowned Leviathan.md, Tidecaller Grimoire.md)"
-            },
-            {
               "to": "npcs/major/The Pale Ferryman.md#the-pale-ferryman/overview",
               "score": 0.42,
               "strategy": "graph-native",
@@ -1838,6 +1796,18 @@
               "score": 0.378,
               "strategy": "graph-native",
               "reason": "terms: treat, saltmarsh, treat of"
+            },
+            {
+              "to": "sessions/Session 05 - Bells of the Saltmarsh.md#session-05-bells-of-the-saltmarsh",
+              "score": 0.311,
+              "strategy": "graph-native",
+              "reason": "terms: saltmarsh, of saltmarsh, of"
+            },
+            {
+              "to": "items/Tidecaller Grimoire.md#tidecaller-grimoire/history-provenance",
+              "score": 0.296,
+              "strategy": "graph-native",
+              "reason": "terms: treat, saltmarsh, of saltmarsh"
             }
           ]
         },
@@ -1854,7 +1824,7 @@
               "to": "npcs/major/Archon Malakor.md#archon-malakor",
               "score": 0.539,
               "strategy": "graph-native",
-              "reason": "mentions 'Archon Malakor'; terms: malakor, archon, archon malakor"
+              "reason": "mentions 'Archon Malakor'; terms: archon, malakor, archon malakor"
             },
             {
               "to": "Timeline.md#timeline-of-vaeloria/before-the-eclipse-be",
@@ -1867,12 +1837,6 @@
               "score": 0.312,
               "strategy": "graph-native",
               "reason": "terms: wave, wraith, wraith obsidian"
-            },
-            {
-              "to": "Rumors and Hooks.md#rumors-and-hooks/high-society-and-synod-whispers",
-              "score": 0.255,
-              "strategy": "graph-native",
-              "reason": "terms: athenaeum, claim, ironspir athenaeum"
             }
           ]
         },

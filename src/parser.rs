@@ -295,14 +295,13 @@ pub fn parse_markdown_str(
             }
             Event::Start(Tag::Link { dest_url, .. }) => {
                 let target = dest_url.to_string();
-                if !target.is_empty() && !is_external_url(&target) {
-                    if let Some(sec) = sections.last_mut() {
+                if !target.is_empty() && !is_external_url(&target)
+                    && let Some(sec) = sections.last_mut() {
                         sec.explicit_links.push(ExplicitLink {
                             raw_target: target,
                             kind: ExplicitLinkKind::Markdown,
                         });
                     }
-                }
             }
             Event::Text(text) => {
                 if in_heading {
@@ -340,13 +339,12 @@ pub fn parse_markdown_str(
         .unwrap_or(fallback_title);
 
     let mut aliases = fm.aliases;
-    if let Some(ref fm_title) = fm.title {
-        if !fm_title.eq_ignore_ascii_case(&file_title)
+    if let Some(ref fm_title) = fm.title
+        && !fm_title.eq_ignore_ascii_case(&file_title)
             && !aliases.iter().any(|a| a.eq_ignore_ascii_case(fm_title))
         {
             aliases.push(fm_title.clone());
         }
-    }
     let frontmatter_tags = fm.tags;
 
     // Extract wikilinks & tags over assembled non-code section text
@@ -403,8 +401,8 @@ pub fn parse_markdown_str(
         .collect();
 
     // Attach frontmatter tags to the primary section so they participate in linking
-    if !frontmatter_tags.is_empty() {
-        if let Some(primary) = parsed_sections.first_mut() {
+    if !frontmatter_tags.is_empty()
+        && let Some(primary) = parsed_sections.first_mut() {
             let mut tag_set: HashSet<String> = primary.tags.iter().cloned().collect();
             for t in &frontmatter_tags {
                 tag_set.insert(t.clone());
@@ -413,7 +411,6 @@ pub fn parse_markdown_str(
             merged.sort();
             primary.tags = merged;
         }
-    }
 
     ParsedFile {
         rel_path: rel_path.to_string(),

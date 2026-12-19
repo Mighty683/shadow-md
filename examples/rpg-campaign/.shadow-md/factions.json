@@ -8,12 +8,6 @@
           "hash": "3c375ccf8d67",
           "links": [
             {
-              "to": "Rumors and Hooks.md",
-              "score": 0.564,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: The Silver Lanterns.md, The Smuggler's Run.md)"
-            },
-            {
               "to": "missions/The Ashen Blight.md#the-ashen-blight/details",
               "score": 0.482,
               "strategy": "graph-native",
@@ -26,14 +20,20 @@
               "reason": "terms: fen, circl, circl of"
             },
             {
-              "to": "missions/The Missing Inquisitor.md",
-              "score": 0.457,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: Ironspire Garrison.md, The Glass Syndicate.md)"
-            },
-            {
               "to": "locations/Weeping Fen.md#weeping-fen/key-residents-factions",
               "score": 0.399,
+              "strategy": "graph-native",
+              "reason": "terms: circl, fen, circl of"
+            },
+            {
+              "to": "npcs/minor/Old Mags.md#old-mags/connections-hooks",
+              "score": 0.396,
+              "strategy": "graph-native",
+              "reason": "terms: circl, fen, circl of"
+            },
+            {
+              "to": "players/Party Roster.md#party-roster/members",
+              "score": 0.364,
               "strategy": "graph-native",
               "reason": "terms: circl, fen, circl of"
             }
@@ -199,12 +199,6 @@
               "score": 0.707,
               "strategy": "graph-native",
               "reason": "mentions 'Rivals & Enemies'; terms: enem, rival, rival enem"
-            },
-            {
-              "to": "bestiary/Ashen Stalker.md#ashen-stalker/overview",
-              "score": 0.334,
-              "strategy": "graph-native",
-              "reason": "terms: predator, creatur, stalk"
             }
           ]
         },
@@ -227,13 +221,13 @@
               "to": "sessions/Session 14 - Rust Wastes Crossing.md#session-14-rust-wastes-crossing/secrets-gm-notes",
               "score": 0.383,
               "strategy": "graph-native",
-              "reason": "terms: beneath, secret, note"
+              "reason": "terms: beneath, secret, gm"
             },
             {
               "to": "npcs/minor/Warden Petra.md#warden-petra/secrets-gm-notes",
               "score": 0.352,
               "strategy": "graph-native",
-              "reason": "terms: secret, note, gm"
+              "reason": "terms: secret, gm, note"
             },
             {
               "to": "sessions/Session 03 - Into the Weeping Fen.md#session-03-into-the-weeping-fen/summary",
@@ -252,18 +246,6 @@
           "hash": "87bc6596e0b0",
           "links": [
             {
-              "to": "missions/Main Quest - The Sunken Crown.md",
-              "score": 0.567,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: The Obsidian Synod.md, Debt to the Glass Syndicate.md)"
-            },
-            {
-              "to": "locations/Whispering Pines.md",
-              "score": 0.567,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: The Silver Lanterns.md, Ironspire.md)"
-            },
-            {
               "to": "items/Obsidian Signet.md#obsidian-signet/overview",
               "score": 0.321,
               "strategy": "graph-native",
@@ -278,6 +260,18 @@
             {
               "to": "sessions/Session 07 - Ambush at Whispering Pines.md#session-07-ambush-at-whispering-pines/overview",
               "score": 0.264,
+              "strategy": "graph-native",
+              "reason": "terms: garrison, ironspir, ironspir garrison"
+            },
+            {
+              "to": "missions/The Smuggler's Run.md#the-smugglers-run/secrets-gm-notes",
+              "score": 0.256,
+              "strategy": "graph-native",
+              "reason": "terms: garrison, ironspir, ironspir garrison"
+            },
+            {
+              "to": "locations/Ironspire.md#ironspire/key-residents-factions",
+              "score": 0.239,
               "strategy": "graph-native",
               "reason": "terms: garrison, ironspir, ironspir garrison"
             }
@@ -384,7 +378,7 @@
               "to": "npcs/major/General Corvus Blackthorn.md#general-corvus-blackthorn",
               "score": 0.687,
               "strategy": "graph-native",
-              "reason": "mentions 'General Corvus Blackthorn'; terms: corvu, general, blackthorn"
+              "reason": "mentions 'General Corvus Blackthorn'; terms: corvu, blackthorn, general"
             }
           ]
         },
@@ -465,13 +459,13 @@
               "to": "npcs/major/Archon Malakor.md#archon-malakor",
               "score": 0.549,
               "strategy": "graph-native",
-              "reason": "mentions 'Archon Malakor'; terms: malakor, archon, archon malakor"
+              "reason": "mentions 'Archon Malakor'; terms: archon, malakor, archon malakor"
             },
             {
               "to": "missions/The Missing Inquisitor.md#the-missing-inquisitor/secrets-gm-notes",
               "score": 0.342,
               "strategy": "graph-native",
-              "reason": "terms: note, gm, secret"
+              "reason": "terms: gm, note, secret"
             },
             {
               "to": "missions/Relics of Saint Caelia.md#relics-of-saint-caelia/secrets-gm-notes",
@@ -483,13 +477,13 @@
               "to": "sessions/Session 17 - Betrayal of the Lantern.md#session-17-betrayal-of-the-lantern/secrets-gm-notes",
               "score": 0.296,
               "strategy": "graph-native",
-              "reason": "terms: note, gm, secret"
+              "reason": "terms: gm, note, secret"
             },
             {
               "to": "missions/Main Quest - The Sunken Crown.md#main-quest-the-sunken-crown/secrets-gm-notes",
               "score": 0.295,
               "strategy": "graph-native",
-              "reason": "terms: note, gm, secret"
+              "reason": "terms: gm, note, secret"
             }
           ]
         }
@@ -524,12 +518,6 @@
               "score": 0.42,
               "strategy": "graph-native",
               "reason": "terms: syndicat, glas, glas syndicat"
-            },
-            {
-              "to": "locations/Duskport.md#duskport/key-residents-factions",
-              "score": 0.292,
-              "strategy": "graph-native",
-              "reason": "terms: glas, syndicat, glas syndicat"
             }
           ]
         },
@@ -727,7 +715,7 @@
               "to": "npcs/major/Archon Malakor.md#archon-malakor",
               "score": 0.558,
               "strategy": "graph-native",
-              "reason": "mentions 'Archon Malakor'; terms: malakor, archon, archon malakor"
+              "reason": "mentions 'Archon Malakor'; terms: archon, malakor, archon malakor"
             },
             {
               "to": "npcs/major/Vespera Noctis.md#vespera-noctis/secrets-and-gm-notes",
@@ -739,7 +727,7 @@
               "to": "missions/Debt to the Glass Syndicate.md#debt-to-the-glass-syndicate/secrets-gm-notes",
               "score": 0.48,
               "strategy": "graph-native",
-              "reason": "terms: note, gm, secret"
+              "reason": "terms: gm, note, secret"
             }
           ]
         }
@@ -753,7 +741,7 @@
           "links": [
             {
               "to": "missions/The Smuggler's Run.md",
-              "score": 0.67,
+              "score": 0.672,
               "strategy": "graph-aa",
               "reason": "2-hop graph (via: Circle of the Fen.md, Ironspire Garrison.md)"
             },
@@ -774,12 +762,6 @@
               "score": 0.318,
               "strategy": "graph-native",
               "reason": "terms: obsidian, synod, obsidian synod"
-            },
-            {
-              "to": "history/Rise of the Obsidian Synod.md#rise-of-the-obsidian-synod/legacy-in-412-ae",
-              "score": 0.274,
-              "strategy": "graph-native",
-              "reason": "terms: synod, obsidian, obsidian synod"
             }
           ]
         },
@@ -901,7 +883,7 @@
               "to": "npcs/major/Archon Malakor.md#archon-malakor",
               "score": 0.564,
               "strategy": "graph-native",
-              "reason": "mentions 'Archon Malakor'; terms: malakor, archon, archon malakor"
+              "reason": "mentions 'Archon Malakor'; terms: archon, malakor, archon malakor"
             },
             {
               "to": "history/Rise of the Obsidian Synod.md#rise-of-the-obsidian-synod/overview",
@@ -965,25 +947,25 @@
               "to": "npcs/major/Archon Malakor.md#archon-malakor",
               "score": 0.564,
               "strategy": "graph-native",
-              "reason": "mentions 'Archon Malakor'; terms: malakor, archon, archon malakor"
+              "reason": "mentions 'Archon Malakor'; terms: archon, malakor, archon malakor"
             },
             {
               "to": "missions/Main Quest - The Sunken Crown.md#main-quest-the-sunken-crown/secrets-gm-notes",
               "score": 0.512,
               "strategy": "graph-native",
-              "reason": "terms: note, gm, secret"
+              "reason": "terms: gm, note, secret"
             },
             {
               "to": "sessions/Session 14 - Rust Wastes Crossing.md#session-14-rust-wastes-crossing/secrets-gm-notes",
               "score": 0.395,
               "strategy": "graph-native",
-              "reason": "terms: regular, requir, note"
+              "reason": "terms: regular, requir, gm"
             },
             {
               "to": "missions/The Missing Inquisitor.md#the-missing-inquisitor/secrets-gm-notes",
               "score": 0.386,
               "strategy": "graph-native",
-              "reason": "terms: captur, note, gm"
+              "reason": "terms: captur, gm, note"
             },
             {
               "to": "items/Sunstone Shard.md#sunstone-shard/gm-secrets-notes",
@@ -1009,13 +991,7 @@
             },
             {
               "to": "missions/The Missing Inquisitor.md",
-              "score": 0.718,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: Ironspire Garrison.md, The Glass Syndicate.md)"
-            },
-            {
-              "to": "npcs/major/Archon Malakor.md",
-              "score": 0.686,
+              "score": 0.722,
               "strategy": "graph-aa",
               "reason": "2-hop graph (via: Ironspire Garrison.md, The Glass Syndicate.md)"
             },
@@ -1028,6 +1004,12 @@
             {
               "to": "missions/The Silver Lantern Cipher.md#the-silver-lantern-cipher/overview",
               "score": 0.364,
+              "strategy": "graph-native",
+              "reason": "terms: lantern, silver, silver lantern"
+            },
+            {
+              "to": "sessions/Session 17 - Betrayal of the Lantern.md#session-17-betrayal-of-the-lantern/overview",
+              "score": 0.363,
               "strategy": "graph-native",
               "reason": "terms: lantern, silver, silver lantern"
             }
@@ -1110,7 +1092,7 @@
               "to": "npcs/major/Lady Evelina Ashford.md#lady-evelina-ashford",
               "score": 0.73,
               "strategy": "graph-native",
-              "reason": "mentions 'Lady Evelina Ashford'; terms: evelin, ashford, lady"
+              "reason": "mentions 'Lady Evelina Ashford'; terms: ashford, evelin, lady"
             },
             {
               "to": "factions/The Glass Syndicate.md#the-glass-syndicate/leadership-hierarchy",
@@ -1204,7 +1186,7 @@
               "to": "npcs/major/General Corvus Blackthorn.md#general-corvus-blackthorn",
               "score": 0.733,
               "strategy": "graph-native",
-              "reason": "mentions 'General Corvus Blackthorn'; terms: corvu, general, blackthorn"
+              "reason": "mentions 'General Corvus Blackthorn'; terms: corvu, blackthorn, general"
             }
           ]
         },
@@ -1215,7 +1197,7 @@
               "to": "items/Ward-Bell of Saint Caelia.md#ward-bell-of-saint-caelia",
               "score": 0.618,
               "strategy": "graph-native",
-              "reason": "terms: ward, bell, saint"
+              "reason": "terms: ward, bell, caeli"
             },
             {
               "to": "sessions/Session 04 - The Abbey of Saint Caelia.md#session-04-the-abbey-of-saint-caelia/overview",
@@ -1227,7 +1209,7 @@
               "to": "missions/Relics of Saint Caelia.md#relics-of-saint-caelia/overview",
               "score": 0.437,
               "strategy": "graph-native",
-              "reason": "terms: saint, caeli, ward"
+              "reason": "terms: caeli, saint, ward"
             },
             {
               "to": "players/Lyra Thorne.md#lyra-thorne/secrets-gm-notes",

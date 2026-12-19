@@ -11,19 +11,19 @@
               "to": "sessions/Session 04 - The Abbey of Saint Caelia.md#session-04-the-abbey-of-saint-caelia",
               "score": 0.987,
               "strategy": "graph-native",
-              "reason": "terms: abbe, saint, caeli"
+              "reason": "terms: abbe, caeli, saint"
             },
             {
               "to": "missions/Relics of Saint Caelia.md#relics-of-saint-caelia",
               "score": 0.787,
               "strategy": "graph-native",
-              "reason": "terms: saint, caeli, of saint"
+              "reason": "terms: caeli, saint, of saint"
             },
             {
               "to": "items/Ward-Bell of Saint Caelia.md#ward-bell-of-saint-caelia",
               "score": 0.76,
               "strategy": "graph-native",
-              "reason": "terms: saint, caeli, of saint"
+              "reason": "terms: caeli, saint, of saint"
             },
             {
               "to": "sessions/Session 04 - The Abbey of Saint Caelia.md#session-04-the-abbey-of-saint-caelia/overview",
@@ -35,7 +35,7 @@
               "to": "missions/Relics of Saint Caelia.md#relics-of-saint-caelia/overview",
               "score": 0.678,
               "strategy": "graph-native",
-              "reason": "terms: saint, caeli, abbe"
+              "reason": "terms: caeli, saint, abbe"
             }
           ]
         },
@@ -87,7 +87,7 @@
               "to": "npcs/minor/Sister Olenna.md#sister-olenna/secrets-gm-notes",
               "score": 0.214,
               "strategy": "graph-native",
-              "reason": "terms: heal, note, gm"
+              "reason": "terms: heal, gm, note"
             }
           ]
         },
@@ -139,13 +139,13 @@
               "to": "locations/Highcrown.md#highcrown/notable-landmarks",
               "score": 0.662,
               "strategy": "graph-native",
-              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, terrac"
+              "reason": "mentions 'Notable Landmarks'; terms: landmark, notabl, terrac"
             },
             {
               "to": "locations/The Saltmarsh.md#the-saltmarsh/notable-landmarks",
               "score": 0.644,
               "strategy": "graph-native",
-              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, spect"
+              "reason": "mentions 'Notable Landmarks'; terms: landmark, notabl, spect"
             },
             {
               "to": "locations/Sunken Library of Vaeloria.md#sunken-library-of-vaeloria/notable-landmarks",
@@ -157,7 +157,7 @@
               "to": "locations/Ironspire.md#ironspire/notable-landmarks",
               "score": 0.633,
               "strategy": "graph-native",
-              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, hous"
+              "reason": "mentions 'Notable Landmarks'; terms: landmark, notabl, hous"
             }
           ]
         },
@@ -174,7 +174,7 @@
               "to": "missions/Relics of Saint Caelia.md#relics-of-saint-caelia/overview",
               "score": 0.468,
               "strategy": "graph-native",
-              "reason": "terms: overview, saint, caeli"
+              "reason": "terms: overview, caeli, saint"
             },
             {
               "to": "sessions/Session 04 - The Abbey of Saint Caelia.md#session-04-the-abbey-of-saint-caelia/overview",
@@ -186,7 +186,7 @@
               "to": "missions/Relics of Saint Caelia.md#relics-of-saint-caelia/details",
               "score": 0.402,
               "strategy": "graph-native",
-              "reason": "terms: saint, caeli, abbe"
+              "reason": "terms: caeli, saint, abbe"
             },
             {
               "to": "missions/The Ashen Blight.md#the-ashen-blight/details",
@@ -330,13 +330,13 @@
               "to": "locations/The Saltmarsh.md#the-saltmarsh/notable-landmarks",
               "score": 0.608,
               "strategy": "graph-native",
-              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, maritim"
+              "reason": "mentions 'Notable Landmarks'; terms: landmark, notabl, maritim"
             },
             {
               "to": "locations/Whispering Pines.md#whispering-pines/notable-landmarks",
               "score": 0.605,
               "strategy": "graph-native",
-              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, notoriou"
+              "reason": "mentions 'Notable Landmarks'; terms: landmark, notabl, notoriou"
             }
           ]
         },
@@ -367,7 +367,7 @@
           "links": [
             {
               "to": "locations/The Rust Wastes.md",
-              "score": 0.833,
+              "score": 0.835,
               "strategy": "graph-aa",
               "reason": "2-hop graph (via: Abbey of Saint Caelia.md, Duskport.md)"
             },
@@ -427,7 +427,7 @@
               "to": "missions/Main Quest - The Sunken Crown.md#main-quest-the-sunken-crown/secrets-gm-notes",
               "score": 0.225,
               "strategy": "graph-native",
-              "reason": "terms: negoti, note, gm"
+              "reason": "terms: negoti, gm, note"
             }
           ]
         },
@@ -473,13 +473,13 @@
               "to": "locations/Abbey of Saint Caelia.md#abbey-of-saint-caelia/notable-landmarks",
               "score": 0.659,
               "strategy": "graph-native",
-              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, terrac"
+              "reason": "mentions 'Notable Landmarks'; terms: landmark, notabl, terrac"
             },
             {
               "to": "locations/Ironspire.md#ironspire/notable-landmarks",
               "score": 0.658,
               "strategy": "graph-native",
-              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, elit"
+              "reason": "mentions 'Notable Landmarks'; terms: landmark, notabl, elit"
             },
             {
               "to": "locations/Sunken Library of Vaeloria.md#sunken-library-of-vaeloria/notable-landmarks",
@@ -491,13 +491,13 @@
               "to": "locations/The Saltmarsh.md#the-saltmarsh/notable-landmarks",
               "score": 0.642,
               "strategy": "graph-native",
-              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, land"
+              "reason": "mentions 'Notable Landmarks'; terms: landmark, notabl, land"
             },
             {
               "to": "locations/Khaz-Durel.md#khaz-durel/notable-landmarks",
               "score": 0.621,
               "strategy": "graph-native",
-              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, gate"
+              "reason": "mentions 'Notable Landmarks'; terms: landmark, notabl, gate"
             }
           ]
         },
@@ -634,7 +634,7 @@
               "to": "locations/Highcrown.md#highcrown/notable-landmarks",
               "score": 0.658,
               "strategy": "graph-native",
-              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, elit"
+              "reason": "mentions 'Notable Landmarks'; terms: landmark, notabl, elit"
             },
             {
               "to": "locations/Sunken Library of Vaeloria.md#sunken-library-of-vaeloria/notable-landmarks",
@@ -646,19 +646,19 @@
               "to": "locations/Abbey of Saint Caelia.md#abbey-of-saint-caelia/notable-landmarks",
               "score": 0.631,
               "strategy": "graph-native",
-              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, hous"
+              "reason": "mentions 'Notable Landmarks'; terms: landmark, notabl, hous"
             },
             {
               "to": "locations/Khaz-Durel.md#khaz-durel/notable-landmarks",
               "score": 0.622,
               "strategy": "graph-native",
-              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, massiv"
+              "reason": "mentions 'Notable Landmarks'; terms: landmark, notabl, massiv"
             },
             {
               "to": "locations/Whispering Pines.md#whispering-pines/notable-landmarks",
               "score": 0.613,
               "strategy": "graph-native",
-              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, notabl landmark"
+              "reason": "mentions 'Notable Landmarks'; terms: landmark, notabl, notabl landmark"
             }
           ]
         },
@@ -713,25 +713,25 @@
             },
             {
               "to": "sessions/Session 01 - Rain Over Duskport.md",
-              "score": 0.794,
+              "score": 0.797,
               "strategy": "graph-aa",
               "reason": "2-hop graph (via: README.md, Timeline.md)"
-            },
-            {
-              "to": "history/The Shattering of Vaeloria.md",
-              "score": 0.789,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: Timeline.md, Calendar and Ages.md)"
             },
             {
               "to": "history/The Dwarven Schism of Khaz-Durel.md#the-dwarven-schism-of-khaz-durel",
               "score": 0.726,
               "strategy": "graph-native",
-              "reason": "terms: khaz, durel, khaz durel"
+              "reason": "terms: durel, khaz, khaz durel"
             },
             {
               "to": "sessions/Session 09 - Descent to Khaz-Durel.md#session-09-descent-to-khaz-durel",
               "score": 0.613,
+              "strategy": "graph-native",
+              "reason": "terms: durel, khaz, khaz durel"
+            },
+            {
+              "to": "sessions/Session 09 - Descent to Khaz-Durel.md#session-09-descent-to-khaz-durel/overview",
+              "score": 0.513,
               "strategy": "graph-native",
               "reason": "terms: durel, khaz, khaz durel"
             }
@@ -791,7 +791,7 @@
               "to": "history/The Dwarven Schism of Khaz-Durel.md#the-dwarven-schism-of-khaz-durel",
               "score": 0.289,
               "strategy": "graph-native",
-              "reason": "terms: dwarven, khaz, durel"
+              "reason": "terms: dwarven, durel, khaz"
             },
             {
               "to": "missions/Secrets of Khaz-Durel.md#secrets-of-khaz-durel",
@@ -855,19 +855,19 @@
               "to": "locations/Whispering Pines.md#whispering-pines/notable-landmarks",
               "score": 0.623,
               "strategy": "graph-native",
-              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, against"
+              "reason": "mentions 'Notable Landmarks'; terms: landmark, notabl, against"
             },
             {
               "to": "locations/Ironspire.md#ironspire/notable-landmarks",
               "score": 0.622,
               "strategy": "graph-native",
-              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, massiv"
+              "reason": "mentions 'Notable Landmarks'; terms: landmark, notabl, massiv"
             },
             {
               "to": "locations/Highcrown.md#highcrown/notable-landmarks",
               "score": 0.621,
               "strategy": "graph-native",
-              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, gate"
+              "reason": "mentions 'Notable Landmarks'; terms: landmark, notabl, gate"
             },
             {
               "to": "locations/Weeping Fen.md#weeping-fen/notable-landmarks",
@@ -890,7 +890,7 @@
               "to": "sessions/Session 09 - Descent to Khaz-Durel.md#session-09-descent-to-khaz-durel/overview",
               "score": 0.454,
               "strategy": "graph-native",
-              "reason": "terms: subterranean, overview, khaz"
+              "reason": "terms: subterranean, overview, durel"
             },
             {
               "to": "README.md#the-sunken-crown-of-vaeloria/campaign-overview",
@@ -908,7 +908,7 @@
               "to": "history/The Dwarven Schism of Khaz-Durel.md#the-dwarven-schism-of-khaz-durel",
               "score": 0.27,
               "strategy": "graph-native",
-              "reason": "terms: dwarven, khaz, durel"
+              "reason": "terms: dwarven, durel, khaz"
             }
           ]
         }
@@ -945,10 +945,10 @@
               "reason": "terms: librar, vaelori, sunken"
             },
             {
-              "to": "npcs/major/General Corvus Blackthorn.md",
-              "score": 0.552,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: Ironspire.md, Khaz-Durel.md)"
+              "to": "missions/The Missing Inquisitor.md#the-missing-inquisitor/details",
+              "score": 0.49,
+              "strategy": "graph-native",
+              "reason": "terms: librar, vaelori, sunken"
             }
           ]
         },
@@ -1000,19 +1000,19 @@
               "to": "npcs/minor/Old Mags.md#old-mags/secrets-gm-notes",
               "score": 0.284,
               "strategy": "graph-native",
-              "reason": "terms: note, gm, serv"
+              "reason": "terms: gm, note, serv"
             },
             {
               "to": "sessions/Session 17 - Betrayal of the Lantern.md#session-17-betrayal-of-the-lantern/secrets-gm-notes",
               "score": 0.255,
               "strategy": "graph-native",
-              "reason": "terms: crucial, note, gm"
+              "reason": "terms: crucial, gm, note"
             },
             {
               "to": "locations/Abbey of Saint Caelia.md#abbey-of-saint-caelia/gm-notes",
               "score": 0.249,
               "strategy": "graph-native",
-              "reason": "terms: uncover, note, gm"
+              "reason": "terms: uncover, gm, note"
             },
             {
               "to": "sessions/Session 18 - The Drowned Sovereign's Bargain.md#session-18-the-drowned-sovereigns-bargain/secrets-gm-notes",
@@ -1064,25 +1064,25 @@
               "to": "locations/Khaz-Durel.md#khaz-durel/notable-landmarks",
               "score": 0.686,
               "strategy": "graph-native",
-              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, chamber"
+              "reason": "mentions 'Notable Landmarks'; terms: landmark, notabl, chamber"
             },
             {
               "to": "locations/Highcrown.md#highcrown/notable-landmarks",
               "score": 0.652,
               "strategy": "graph-native",
-              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, contain"
+              "reason": "mentions 'Notable Landmarks'; terms: landmark, notabl, contain"
             },
             {
               "to": "locations/Ironspire.md#ironspire/notable-landmarks",
               "score": 0.644,
               "strategy": "graph-native",
-              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, massiv"
+              "reason": "mentions 'Notable Landmarks'; terms: landmark, notabl, massiv"
             },
             {
               "to": "locations/Abbey of Saint Caelia.md#abbey-of-saint-caelia/notable-landmarks",
               "score": 0.639,
               "strategy": "graph-native",
-              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, hous"
+              "reason": "mentions 'Notable Landmarks'; terms: landmark, notabl, hous"
             },
             {
               "to": "locations/The Rust Wastes.md#the-rust-wastes/notable-landmarks",
@@ -1136,22 +1136,10 @@
           "hash": "c086541116f7",
           "links": [
             {
-              "to": "locations/Highcrown.md",
-              "score": 0.833,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: Abbey of Saint Caelia.md, Duskport.md)"
-            },
-            {
               "to": "sessions/Session 14 - Rust Wastes Crossing.md#session-14-rust-wastes-crossing",
               "score": 0.667,
               "strategy": "graph-native",
               "reason": "terms: wast, rust, rust wast"
-            },
-            {
-              "to": "players/Bramwell Ironfoot.md",
-              "score": 0.572,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: Khaz-Durel.md, Bounty on the Rust Hound.md)"
             },
             {
               "to": "sessions/Session 14 - Rust Wastes Crossing.md#session-14-rust-wastes-crossing/timeline",
@@ -1164,6 +1152,18 @@
               "score": 0.429,
               "strategy": "graph-native",
               "reason": "terms: wast, rust, rust wast"
+            },
+            {
+              "to": "bestiary/Rust Hound.md#rust-hound/overview",
+              "score": 0.389,
+              "strategy": "graph-native",
+              "reason": "terms: rust, wast, rust wast"
+            },
+            {
+              "to": "missions/Bounty on the Rust Hound.md#bounty-on-the-rust-hound/overview",
+              "score": 0.378,
+              "strategy": "graph-native",
+              "reason": "terms: rust, wast, rust wast"
             }
           ]
         },
@@ -1215,7 +1215,7 @@
               "to": "locations/Whispering Pines.md#whispering-pines/gm-notes",
               "score": 0.25,
               "strategy": "graph-native",
-              "reason": "terms: encount, note, gm"
+              "reason": "terms: encount, gm, note"
             },
             {
               "to": "players/Lyra Thorne.md#lyra-thorne/overview",
@@ -1227,7 +1227,7 @@
               "to": "missions/Main Quest - The Sunken Crown.md#main-quest-the-sunken-crown/secrets-gm-notes",
               "score": 0.21,
               "strategy": "graph-native",
-              "reason": "terms: note, gm, combat"
+              "reason": "terms: gm, note, combat"
             }
           ]
         },
@@ -1273,13 +1273,13 @@
               "to": "locations/The Saltmarsh.md#the-saltmarsh/notable-landmarks",
               "score": 0.743,
               "strategy": "graph-native",
-              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, hull"
+              "reason": "mentions 'Notable Landmarks'; terms: landmark, notabl, hull"
             },
             {
               "to": "locations/Abbey of Saint Caelia.md#abbey-of-saint-caelia/notable-landmarks",
               "score": 0.732,
               "strategy": "graph-native",
-              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, remain"
+              "reason": "mentions 'Notable Landmarks'; terms: landmark, notabl, remain"
             },
             {
               "to": "locations/Sunken Library of Vaeloria.md#sunken-library-of-vaeloria/notable-landmarks",
@@ -1291,7 +1291,7 @@
               "to": "locations/Whispering Pines.md#whispering-pines/notable-landmarks",
               "score": 0.608,
               "strategy": "graph-native",
-              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, notabl landmark"
+              "reason": "mentions 'Notable Landmarks'; terms: landmark, notabl, notabl landmark"
             },
             {
               "to": "locations/Weeping Fen.md#weeping-fen/notable-landmarks",
@@ -1308,7 +1308,7 @@
               "to": "bestiary/Rust Hound.md#rust-hound/overview",
               "score": 0.514,
               "strategy": "graph-native",
-              "reason": "terms: relentles, pre, rust"
+              "reason": "terms: pre, relentles, rust"
             },
             {
               "to": "npcs/minor/Rattles.md#rattles/secrets-gm-notes",
@@ -1327,12 +1327,6 @@
               "score": 0.253,
               "strategy": "graph-native",
               "reason": "terms: wast is, wast, rust"
-            },
-            {
-              "to": "items/Cartographer's Astrolabe.md#cartographers-astrolabe/overview",
-              "score": 0.225,
-              "strategy": "graph-native",
-              "reason": "terms: pre, overview, pre shatter"
             }
           ]
         }
@@ -1346,13 +1340,13 @@
           "links": [
             {
               "to": "npcs/major/General Corvus Blackthorn.md",
-              "score": 0.449,
+              "score": 0.45,
               "strategy": "graph-aa",
               "reason": "2-hop graph (via: Ironspire.md, Khaz-Durel.md)"
             },
             {
               "to": "bestiary/Obsidian Golem.md",
-              "score": 0.383,
+              "score": 0.386,
               "strategy": "graph-aa",
               "reason": "2-hop graph (via: Drowned Leviathan.md, Saltmarsh Wraith.md)"
             }
@@ -1464,13 +1458,13 @@
               "to": "locations/Abbey of Saint Caelia.md#abbey-of-saint-caelia/notable-landmarks",
               "score": 0.642,
               "strategy": "graph-native",
-              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, spect"
+              "reason": "mentions 'Notable Landmarks'; terms: landmark, notabl, spect"
             },
             {
               "to": "locations/Highcrown.md#highcrown/notable-landmarks",
               "score": 0.642,
               "strategy": "graph-native",
-              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, land"
+              "reason": "mentions 'Notable Landmarks'; terms: landmark, notabl, land"
             },
             {
               "to": "locations/Sunken Library of Vaeloria.md#sunken-library-of-vaeloria/notable-landmarks",
@@ -1536,12 +1530,6 @@
               "reason": "terms: weep, fen, weep fen"
             },
             {
-              "to": "npcs/major/General Corvus Blackthorn.md",
-              "score": 0.677,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: The Obsidian Synod.md, Ironspire.md)"
-            },
-            {
               "to": "sessions/Session 03 - Into the Weeping Fen.md#session-03-into-the-weeping-fen/overview",
               "score": 0.494,
               "strategy": "graph-native",
@@ -1550,6 +1538,12 @@
             {
               "to": "missions/The Ashen Blight.md#the-ashen-blight/details",
               "score": 0.343,
+              "strategy": "graph-native",
+              "reason": "terms: fen, weep, weep fen"
+            },
+            {
+              "to": "factions/Circle of the Fen.md#circle-of-the-fen/overview",
+              "score": 0.32,
               "strategy": "graph-native",
               "reason": "terms: fen, weep, weep fen"
             }
@@ -1597,13 +1591,13 @@
               "to": "locations/Whispering Pines.md#whispering-pines/gm-notes",
               "score": 0.285,
               "strategy": "graph-native",
-              "reason": "terms: wilder, note, gm"
+              "reason": "terms: wilder, gm, note"
             },
             {
               "to": "missions/Main Quest - The Sunken Crown.md#main-quest-the-sunken-crown/secrets-gm-notes",
               "score": 0.227,
               "strategy": "graph-native",
-              "reason": "terms: note, gm, wear"
+              "reason": "terms: gm, note, wear"
             },
             {
               "to": "sessions/Session 16 - The Obsidian Banquet.md#session-16-the-obsidian-banquet/secrets-gm-notes",
@@ -1655,7 +1649,7 @@
               "to": "locations/Whispering Pines.md#whispering-pines/notable-landmarks",
               "score": 0.735,
               "strategy": "graph-native",
-              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, ring"
+              "reason": "mentions 'Notable Landmarks'; terms: landmark, notabl, ring"
             },
             {
               "to": "locations/Sunken Library of Vaeloria.md#sunken-library-of-vaeloria/notable-landmarks",
@@ -1667,13 +1661,13 @@
               "to": "locations/The Saltmarsh.md#the-saltmarsh/notable-landmarks",
               "score": 0.621,
               "strategy": "graph-native",
-              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, notabl landmark"
+              "reason": "mentions 'Notable Landmarks'; terms: landmark, notabl, notabl landmark"
             },
             {
               "to": "locations/Khaz-Durel.md#khaz-durel/notable-landmarks",
               "score": 0.618,
               "strategy": "graph-native",
-              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, notabl landmark"
+              "reason": "mentions 'Notable Landmarks'; terms: landmark, notabl, notabl landmark"
             },
             {
               "to": "npcs/minor/Old Mags.md#old-mags",
@@ -1739,20 +1733,20 @@
               "reason": "terms: pine, whisper, whisper pine"
             },
             {
-              "to": "factions/Ironspire Garrison.md",
-              "score": 0.567,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: The Silver Lanterns.md, Ironspire.md)"
-            },
-            {
-              "to": "npcs/major/General Corvus Blackthorn.md",
-              "score": 0.444,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: The Silver Lanterns.md, Ironspire.md)"
-            },
-            {
               "to": "sessions/Session 07 - Ambush at Whispering Pines.md#session-07-ambush-at-whispering-pines/summary",
               "score": 0.365,
+              "strategy": "graph-native",
+              "reason": "terms: pine, whisper, whisper pine"
+            },
+            {
+              "to": "sessions/Session 06 - Ruins of Old Vaeloria.md#session-06-ruins-of-old-vaeloria/next-session-hooks",
+              "score": 0.342,
+              "strategy": "graph-native",
+              "reason": "terms: pine, whisper, whisper pine"
+            },
+            {
+              "to": "missions/The Missing Inquisitor.md#the-missing-inquisitor/details",
+              "score": 0.331,
               "strategy": "graph-native",
               "reason": "terms: pine, whisper, whisper pine"
             }
@@ -1806,7 +1800,7 @@
               "to": "npcs/major/Whisper the Crow.md#whisper-the-crow/secrets-gm-notes",
               "score": 0.282,
               "strategy": "graph-native",
-              "reason": "terms: note, gm, whisper"
+              "reason": "terms: gm, note, whisper"
             },
             {
               "to": "locations/The Rust Wastes.md#the-rust-wastes/gm-notes",
@@ -1876,7 +1870,7 @@
               "to": "locations/Khaz-Durel.md#khaz-durel/notable-landmarks",
               "score": 0.623,
               "strategy": "graph-native",
-              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, against"
+              "reason": "mentions 'Notable Landmarks'; terms: landmark, notabl, against"
             },
             {
               "to": "locations/Sunken Library of Vaeloria.md#sunken-library-of-vaeloria/notable-landmarks",
@@ -1888,13 +1882,13 @@
               "to": "locations/Ironspire.md#ironspire/notable-landmarks",
               "score": 0.615,
               "strategy": "graph-native",
-              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, notabl landmark"
+              "reason": "mentions 'Notable Landmarks'; terms: landmark, notabl, notabl landmark"
             },
             {
               "to": "locations/Abbey of Saint Caelia.md#abbey-of-saint-caelia/notable-landmarks",
               "score": 0.614,
               "strategy": "graph-native",
-              "reason": "mentions 'Notable Landmarks'; terms: notabl, landmark, notabl landmark"
+              "reason": "mentions 'Notable Landmarks'; terms: landmark, notabl, notabl landmark"
             }
           ]
         },

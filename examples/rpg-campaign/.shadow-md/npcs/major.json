@@ -8,18 +8,6 @@
           "hash": "d6fdbbe28fc6",
           "links": [
             {
-              "to": "items/Porcelain Mask of Vespera.md",
-              "score": 0.829,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: The Obsidian Synod.md, Ashbrand.md)"
-            },
-            {
-              "to": "items/Tidecaller Grimoire.md",
-              "score": 0.805,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: Treaty of the Saltmarsh.md, Ashbrand.md)"
-            },
-            {
               "to": "sessions/Session 13 - Echoes of the Shattering.md#session-13-echoes-of-the-shattering/connections",
               "score": 0.273,
               "strategy": "graph-native",
@@ -34,6 +22,18 @@
             {
               "to": "items/Sunstone Shard.md#sunstone-shard/gm-secrets-notes",
               "score": 0.258,
+              "strategy": "graph-native",
+              "reason": "terms: archon, malakor, archon malakor"
+            },
+            {
+              "to": "missions/The Missing Inquisitor.md#the-missing-inquisitor/details",
+              "score": 0.251,
+              "strategy": "graph-native",
+              "reason": "terms: archon, malakor, archon malakor"
+            },
+            {
+              "to": "items/Obsidian Signet.md#obsidian-signet/history-provenance",
+              "score": 0.244,
               "strategy": "graph-native",
               "reason": "terms: archon, malakor, archon malakor"
             }
@@ -88,24 +88,6 @@
               "score": 0.577,
               "strategy": "graph-native",
               "reason": "terms: absolut, suprem, city"
-            },
-            {
-              "to": "history/Calendar and Ages.md#calendar-and-ages/eras-of-vaeloria",
-              "score": 0.301,
-              "strategy": "graph-native",
-              "reason": "terms: mark, vaelori, malakor"
-            },
-            {
-              "to": "Campaign Bible.md#campaign-bible/central-conflict",
-              "score": 0.3,
-              "strategy": "graph-native",
-              "reason": "terms: command, obsidian, malakor"
-            },
-            {
-              "to": "locations/Ironspire.md#ironspire/key-residents-factions",
-              "score": 0.298,
-              "strategy": "graph-native",
-              "reason": "terms: suprem, obsidian, malakor"
             }
           ]
         },
@@ -151,7 +133,7 @@
               "to": "npcs/major/General Corvus Blackthorn.md#general-corvus-blackthorn",
               "score": 0.628,
               "strategy": "graph-native",
-              "reason": "mentions 'General Corvus Blackthorn'; terms: corvu, general, blackthorn"
+              "reason": "mentions 'General Corvus Blackthorn'; terms: corvu, blackthorn, general"
             },
             {
               "to": "npcs/major/Mira Voss.md#mira-voss",
@@ -186,7 +168,7 @@
               "to": "npcs/major/General Corvus Blackthorn.md#general-corvus-blackthorn",
               "score": 0.601,
               "strategy": "graph-native",
-              "reason": "mentions 'General Corvus Blackthorn'; terms: corvu, general, blackthorn"
+              "reason": "mentions 'General Corvus Blackthorn'; terms: corvu, blackthorn, general"
             },
             {
               "to": "players/Kaelen Voss.md#kaelen-voss",
@@ -204,7 +186,7 @@
               "to": "locations/Khaz-Durel.md#khaz-durel",
               "score": 0.546,
               "strategy": "graph-native",
-              "reason": "mentions 'Khaz-Durel'; terms: khaz, durel, khaz durel"
+              "reason": "mentions 'Khaz-Durel'; terms: durel, khaz, khaz durel"
             },
             {
               "to": "npcs/major/General Corvus Blackthorn.md#general-corvus-blackthorn/secrets-gm-notes",
@@ -223,22 +205,10 @@
           "hash": "29517faefb07",
           "links": [
             {
-              "to": "Campaign Bible.md",
-              "score": 0.542,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: Alchemical Blight Vial.md, High Forgemaster Torin.md)"
-            },
-            {
               "to": "missions/Relics of Saint Caelia.md#relics-of-saint-caelia/details",
               "score": 0.531,
               "strategy": "graph-native",
               "reason": "terms: aldou, brother, brother aldou"
-            },
-            {
-              "to": "players/Bramwell Ironfoot.md",
-              "score": 0.46,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: High Forgemaster Torin.md, Lady Evelina Ashford.md)"
             },
             {
               "to": "missions/Relics of Saint Caelia.md#relics-of-saint-caelia/overview",
@@ -249,6 +219,18 @@
             {
               "to": "sessions/Session 04 - The Abbey of Saint Caelia.md#session-04-the-abbey-of-saint-caelia/overview",
               "score": 0.349,
+              "strategy": "graph-native",
+              "reason": "terms: aldou, brother, brother aldou"
+            },
+            {
+              "to": "items/Alchemical Blight Vial.md#alchemical-blight-vial/current-owner-location",
+              "score": 0.32,
+              "strategy": "graph-native",
+              "reason": "terms: aldou, brother, brother aldou"
+            },
+            {
+              "to": "items/Alchemical Blight Vial.md#alchemical-blight-vial/history-provenance",
+              "score": 0.316,
               "strategy": "graph-native",
               "reason": "terms: aldou, brother, brother aldou"
             }
@@ -308,13 +290,13 @@
               "to": "missions/Relics of Saint Caelia.md#relics-of-saint-caelia/overview",
               "score": 0.46,
               "strategy": "graph-native",
-              "reason": "terms: overview, saint, caeli"
+              "reason": "terms: overview, caeli, saint"
             },
             {
               "to": "missions/Relics of Saint Caelia.md#relics-of-saint-caelia/details",
               "score": 0.438,
               "strategy": "graph-native",
-              "reason": "terms: aldou, brother, saint"
+              "reason": "terms: aldou, brother, caeli"
             },
             {
               "to": "sessions/Session 04 - The Abbey of Saint Caelia.md#session-04-the-abbey-of-saint-caelia/loot-clues",
@@ -378,7 +360,7 @@
               "to": "missions/Relics of Saint Caelia.md#relics-of-saint-caelia/details",
               "score": 0.415,
               "strategy": "graph-native",
-              "reason": "terms: blackthorn, saint, caeli"
+              "reason": "terms: blackthorn, caeli, saint"
             },
             {
               "to": "npcs/major/The Pale Ferryman.md#the-pale-ferryman/relationships",
@@ -390,7 +372,7 @@
               "to": "locations/Abbey of Saint Caelia.md#abbey-of-saint-caelia",
               "score": 0.383,
               "strategy": "graph-native",
-              "reason": "terms: abbe, saint, caeli"
+              "reason": "terms: abbe, caeli, saint"
             }
           ]
         },
@@ -438,32 +420,32 @@
           "hash": "e0dc88519ef8",
           "links": [
             {
-              "to": "players/Party Roster.md",
-              "score": 0.767,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: The Glass Syndicate.md, Lady Evelina Ashford.md)"
-            },
-            {
-              "to": "missions/Main Quest - The Sunken Crown.md",
-              "score": 0.677,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: The Sunken Crown.md, Debt to the Glass Syndicate.md)"
-            },
-            {
               "to": "missions/The Smuggler's Run.md#the-smugglers-run/details",
               "score": 0.665,
               "strategy": "graph-native",
-              "reason": "terms: redrick, hale, captain"
+              "reason": "terms: hale, redrick, captain"
             },
             {
               "to": "sessions/Session 02 - The Smuggler's Ledger.md#session-02-the-smugglers-ledger/overview",
               "score": 0.435,
               "strategy": "graph-native",
-              "reason": "terms: redrick, hale, captain"
+              "reason": "terms: hale, redrick, captain"
             },
             {
               "to": "missions/The Smuggler's Run.md#the-smugglers-run/overview",
               "score": 0.434,
+              "strategy": "graph-native",
+              "reason": "terms: hale, redrick, captain"
+            },
+            {
+              "to": "players/Bramwell Ironfoot.md#bramwell-ironfoot/connections",
+              "score": 0.425,
+              "strategy": "graph-native",
+              "reason": "terms: hale, redrick, captain"
+            },
+            {
+              "to": "missions/Debt to the Glass Syndicate.md#debt-to-the-glass-syndicate/details",
+              "score": 0.424,
               "strategy": "graph-native",
               "reason": "terms: hale, redrick, captain"
             }
@@ -494,7 +476,7 @@
               "to": "npcs/major/Mira Voss.md#mira-voss/appearance-demeanor",
               "score": 0.833,
               "strategy": "graph-native",
-              "reason": "mentions 'Appearance & Demeanor'; terms: demeanor, appearanc, physicalit"
+              "reason": "mentions 'Appearance & Demeanor'; terms: demeanor, appearanc, attir"
             },
             {
               "to": "npcs/major/Whisper the Crow.md#whisper-the-crow/appearance-demeanor",
@@ -628,7 +610,7 @@
               "to": "npcs/major/Whisper the Crow.md#whisper-the-crow/secrets-gm-notes",
               "score": 0.463,
               "strategy": "graph-native",
-              "reason": "terms: uncann, note, gm"
+              "reason": "terms: uncann, gm, note"
             },
             {
               "to": "npcs/major/Mira Voss.md#mira-voss/secrets-gm-notes",
@@ -653,34 +635,34 @@
           "hash": "c351762db499",
           "links": [
             {
-              "to": "Rumors and Hooks.md",
-              "score": 0.85,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: The Silver Lanterns.md, The Rust Wastes.md)"
-            },
-            {
-              "to": "items/Sunstone Shard.md",
-              "score": 0.797,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: Obsidian Golem.md, The Obsidian Synod.md)"
-            },
-            {
               "to": "missions/Relics of Saint Caelia.md#relics-of-saint-caelia/details",
               "score": 0.412,
               "strategy": "graph-native",
-              "reason": "terms: corvu, general, blackthorn"
+              "reason": "terms: corvu, blackthorn, general"
             },
             {
               "to": "missions/Relics of Saint Caelia.md#relics-of-saint-caelia/secrets-gm-notes",
               "score": 0.398,
               "strategy": "graph-native",
-              "reason": "terms: corvu, general, blackthorn"
+              "reason": "terms: corvu, blackthorn, general"
             },
             {
               "to": "items/Obsidian Signet.md#obsidian-signet/current-owner-location",
               "score": 0.387,
               "strategy": "graph-native",
-              "reason": "terms: corvu, general, blackthorn"
+              "reason": "terms: corvu, blackthorn, general"
+            },
+            {
+              "to": "sessions/Session 19 - March on Ironspire.md#session-19-march-on-ironspire/timeline",
+              "score": 0.381,
+              "strategy": "graph-native",
+              "reason": "terms: corvu, blackthorn, general"
+            },
+            {
+              "to": "sessions/Session 19 - March on Ironspire.md#session-19-march-on-ironspire/secrets-gm-notes",
+              "score": 0.37,
+              "strategy": "graph-native",
+              "reason": "terms: corvu, blackthorn, general"
             }
           ]
         },
@@ -703,13 +685,13 @@
               "to": "npcs/major/Mira Voss.md#mira-voss/appearance-demeanor",
               "score": 0.735,
               "strategy": "graph-native",
-              "reason": "mentions 'Appearance & Demeanor'; terms: demeanor, appearanc, physicalit"
+              "reason": "mentions 'Appearance & Demeanor'; terms: demeanor, appearanc, attir"
             },
             {
               "to": "npcs/major/Brother Aldous.md#brother-aldous/appearance-demeanor",
               "score": 0.726,
               "strategy": "graph-native",
-              "reason": "mentions 'Appearance & Demeanor'; terms: demeanor, appearanc, physicalit"
+              "reason": "mentions 'Appearance & Demeanor'; terms: demeanor, appearanc, attir"
             },
             {
               "to": "npcs/major/Whisper the Crow.md#whisper-the-crow/appearance-demeanor",
@@ -750,7 +732,7 @@
               "to": "npcs/major/Archon Malakor.md#archon-malakor",
               "score": 0.518,
               "strategy": "graph-native",
-              "reason": "mentions 'Archon Malakor'; terms: malakor, archon, archon malakor"
+              "reason": "mentions 'Archon Malakor'; terms: archon, malakor, archon malakor"
             }
           ]
         },
@@ -802,19 +784,19 @@
               "to": "npcs/major/Captain Redrick Hale.md#captain-redrick-hale",
               "score": 0.664,
               "strategy": "graph-native",
-              "reason": "mentions 'Captain Redrick Hale'; terms: redrick, hale, captain"
+              "reason": "mentions 'Captain Redrick Hale'; terms: hale, redrick, captain"
             },
             {
               "to": "locations/Khaz-Durel.md#khaz-durel",
               "score": 0.578,
               "strategy": "graph-native",
-              "reason": "mentions 'Khaz-Durel'; terms: khaz, durel, khaz durel"
+              "reason": "mentions 'Khaz-Durel'; terms: durel, khaz, khaz durel"
             },
             {
               "to": "npcs/major/Archon Malakor.md#archon-malakor",
               "score": 0.503,
               "strategy": "graph-native",
-              "reason": "mentions 'Archon Malakor'; terms: malakor, archon, archon malakor"
+              "reason": "mentions 'Archon Malakor'; terms: archon, malakor, archon malakor"
             },
             {
               "to": "missions/Secrets of Khaz-Durel.md#secrets-of-khaz-durel/quest-overview",
@@ -843,7 +825,7 @@
               "to": "npcs/major/Archon Malakor.md#archon-malakor/secrets-gm-notes",
               "score": 0.52,
               "strategy": "graph-native",
-              "reason": "terms: personall, command, note"
+              "reason": "terms: personall, command, gm"
             },
             {
               "to": "npcs/major/The Pale Ferryman.md#the-pale-ferryman/secrets-gm-notes",
@@ -855,7 +837,7 @@
               "to": "npcs/major/High Forgemaster Torin.md#high-forgemaster-torin/secrets-gm-notes",
               "score": 0.481,
               "strategy": "graph-native",
-              "reason": "terms: devastat, note, gm"
+              "reason": "terms: devastat, gm, note"
             }
           ]
         }
@@ -867,18 +849,6 @@
         "high-forgemaster-torin": {
           "hash": "d770213fbeb1",
           "links": [
-            {
-              "to": "sessions/Session 01 - Rain Over Duskport.md",
-              "score": 0.773,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: Rise of the Obsidian Synod.md, The Dwarven Schism of Khaz-Durel.md)"
-            },
-            {
-              "to": "history/Calendar and Ages.md",
-              "score": 0.76,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: Rise of the Obsidian Synod.md, The Dwarven Schism of Khaz-Durel.md)"
-            },
             {
               "to": "missions/Secrets of Khaz-Durel.md#secrets-of-khaz-durel/quest-overview",
               "score": 0.465,
@@ -894,6 +864,18 @@
             {
               "to": "players/Bramwell Ironfoot.md#bramwell-ironfoot/secrets-gm-notes",
               "score": 0.427,
+              "strategy": "graph-native",
+              "reason": "terms: forgemaster, torin, high"
+            },
+            {
+              "to": "locations/Khaz-Durel.md#khaz-durel/key-residents-factions",
+              "score": 0.396,
+              "strategy": "graph-native",
+              "reason": "terms: forgemaster, torin, high"
+            },
+            {
+              "to": "players/Bramwell Ironfoot.md#bramwell-ironfoot/overview",
+              "score": 0.383,
               "strategy": "graph-native",
               "reason": "terms: forgemaster, torin, high"
             }
@@ -930,7 +912,7 @@
               "to": "npcs/major/Mira Voss.md#mira-voss/appearance-demeanor",
               "score": 0.744,
               "strategy": "graph-native",
-              "reason": "mentions 'Appearance & Demeanor'; terms: demeanor, appearanc, physicalit"
+              "reason": "mentions 'Appearance & Demeanor'; terms: demeanor, appearanc, attir"
             }
           ]
         },
@@ -953,13 +935,13 @@
               "to": "locations/Khaz-Durel.md#khaz-durel",
               "score": 0.592,
               "strategy": "graph-native",
-              "reason": "mentions 'Khaz-Durel'; terms: khaz, durel, khaz durel"
+              "reason": "mentions 'Khaz-Durel'; terms: durel, khaz, khaz durel"
             },
             {
               "to": "sessions/Session 09 - Descent to Khaz-Durel.md#session-09-descent-to-khaz-durel/overview",
               "score": 0.554,
               "strategy": "graph-native",
-              "reason": "terms: torin, overview, khaz"
+              "reason": "terms: torin, overview, durel"
             },
             {
               "to": "missions/Secrets of Khaz-Durel.md#secrets-of-khaz-durel/quest-overview",
@@ -1011,7 +993,7 @@
               "to": "npcs/major/General Corvus Blackthorn.md#general-corvus-blackthorn",
               "score": 0.619,
               "strategy": "graph-native",
-              "reason": "mentions 'General Corvus Blackthorn'; terms: corvu, general, blackthorn"
+              "reason": "mentions 'General Corvus Blackthorn'; terms: corvu, blackthorn, general"
             },
             {
               "to": "players/Bramwell Ironfoot.md#bramwell-ironfoot",
@@ -1023,7 +1005,7 @@
               "to": "locations/Khaz-Durel.md#khaz-durel",
               "score": 0.561,
               "strategy": "graph-native",
-              "reason": "mentions 'Khaz-Durel'; terms: khaz, durel, khaz durel"
+              "reason": "mentions 'Khaz-Durel'; terms: durel, khaz, khaz durel"
             },
             {
               "to": "missions/Secrets of Khaz-Durel.md#secrets-of-khaz-durel/quest-overview",
@@ -1046,7 +1028,7 @@
               "to": "npcs/major/General Corvus Blackthorn.md#general-corvus-blackthorn",
               "score": 0.603,
               "strategy": "graph-native",
-              "reason": "mentions 'General Corvus Blackthorn'; terms: corvu, general, blackthorn"
+              "reason": "mentions 'General Corvus Blackthorn'; terms: corvu, blackthorn, general"
             },
             {
               "to": "items/Sunstone Shard.md#sunstone-shard",
@@ -1064,7 +1046,7 @@
               "to": "npcs/major/Archon Malakor.md#archon-malakor/secrets-gm-notes",
               "score": 0.474,
               "strategy": "graph-native",
-              "reason": "terms: immun, wield, note"
+              "reason": "terms: immun, wield, gm"
             },
             {
               "to": "npcs/major/Mira Voss.md#mira-voss/secrets-gm-notes",
@@ -1083,22 +1065,10 @@
           "hash": "4dab3f952fad",
           "links": [
             {
-              "to": "Campaign Bible.md",
-              "score": 0.75,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: The Silver Lanterns.md, Alchemical Blight Vial.md)"
-            },
-            {
-              "to": "sessions/Session 04 - The Abbey of Saint Caelia.md",
-              "score": 0.656,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: The Silver Lanterns.md, Reign of King Aurelius IV.md)"
-            },
-            {
               "to": "missions/The Silver Lantern Cipher.md#the-silver-lantern-cipher/details",
               "score": 0.628,
               "strategy": "graph-native",
-              "reason": "terms: evelin, ashford, lady"
+              "reason": "terms: ashford, evelin, lady"
             },
             {
               "to": "missions/The Silver Lantern Cipher.md#the-silver-lantern-cipher/overview",
@@ -1109,6 +1079,18 @@
             {
               "to": "sessions/Session 01 - Rain Over Duskport.md#session-01-rain-over-duskport/overview",
               "score": 0.434,
+              "strategy": "graph-native",
+              "reason": "terms: ashford, evelin, lady"
+            },
+            {
+              "to": "sessions/Session 17 - Betrayal of the Lantern.md#session-17-betrayal-of-the-lantern/details",
+              "score": 0.407,
+              "strategy": "graph-native",
+              "reason": "terms: evelin, lady, ashford"
+            },
+            {
+              "to": "sessions/Session 17 - Betrayal of the Lantern.md#session-17-betrayal-of-the-lantern/overview",
+              "score": 0.397,
               "strategy": "graph-native",
               "reason": "terms: ashford, evelin, lady"
             }
@@ -1174,7 +1156,7 @@
               "to": "players/Party Roster.md#party-roster/key-assets-connections",
               "score": 0.336,
               "strategy": "graph-native",
-              "reason": "terms: manag, lantern, evelin"
+              "reason": "terms: manag, lantern, ashford"
             },
             {
               "to": "locations/Duskport.md#duskport/key-residents-factions",
@@ -1226,7 +1208,7 @@
               "to": "npcs/major/Captain Redrick Hale.md#captain-redrick-hale",
               "score": 0.656,
               "strategy": "graph-native",
-              "reason": "mentions 'Captain Redrick Hale'; terms: redrick, hale, captain"
+              "reason": "mentions 'Captain Redrick Hale'; terms: hale, redrick, captain"
             },
             {
               "to": "factions/The Silver Lanterns.md#the-silver-lanterns",
@@ -1279,7 +1261,7 @@
               "to": "npcs/major/Whisper the Crow.md#whisper-the-crow/secrets-gm-notes",
               "score": 0.484,
               "strategy": "graph-native",
-              "reason": "terms: exceptional, estat, note"
+              "reason": "terms: exceptional, estat, gm"
             },
             {
               "to": "npcs/major/Mira Voss.md#mira-voss/secrets-gm-notes",
@@ -1298,18 +1280,6 @@
           "hash": "69b177a0add3",
           "links": [
             {
-              "to": "players/Lyra Thorne.md",
-              "score": 0.697,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: Whisper the Crow.md, Scribe Fenwick.md)"
-            },
-            {
-              "to": "sessions/Session 01 - Rain Over Duskport.md",
-              "score": 0.564,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: Timeline.md, The Missing Inquisitor.md)"
-            },
-            {
               "to": "missions/The Missing Inquisitor.md#the-missing-inquisitor/details",
               "score": 0.348,
               "strategy": "graph-native",
@@ -1324,6 +1294,18 @@
             {
               "to": "missions/The Missing Inquisitor.md#the-missing-inquisitor/rewards-consequences",
               "score": 0.336,
+              "strategy": "graph-native",
+              "reason": "terms: mira, voss, mira voss"
+            },
+            {
+              "to": "missions/Main Quest - The Sunken Crown.md#main-quest-the-sunken-crown/secrets-gm-notes",
+              "score": 0.324,
+              "strategy": "graph-native",
+              "reason": "terms: voss, mira, mira voss"
+            },
+            {
+              "to": "sessions/Session 12 - The Sunken Library.md#session-12-the-sunken-library/details",
+              "score": 0.311,
               "strategy": "graph-native",
               "reason": "terms: mira, voss, mira voss"
             }
@@ -1383,7 +1365,7 @@
               "to": "npcs/major/Archon Malakor.md#archon-malakor",
               "score": 0.51,
               "strategy": "graph-native",
-              "reason": "mentions 'Archon Malakor'; terms: malakor, archon, archon malakor"
+              "reason": "mentions 'Archon Malakor'; terms: archon, malakor, archon malakor"
             },
             {
               "to": "locations/Sunken Library of Vaeloria.md#sunken-library-of-vaeloria",
@@ -1453,7 +1435,7 @@
               "to": "npcs/major/Archon Malakor.md#archon-malakor",
               "score": 0.486,
               "strategy": "graph-native",
-              "reason": "mentions 'Archon Malakor'; terms: malakor, archon, archon malakor"
+              "reason": "mentions 'Archon Malakor'; terms: archon, malakor, archon malakor"
             },
             {
               "to": "players/Party Roster.md#party-roster/members",
@@ -1494,13 +1476,13 @@
               "to": "npcs/major/Lady Evelina Ashford.md#lady-evelina-ashford/secrets-gm-notes",
               "score": 0.469,
               "strategy": "graph-native",
-              "reason": "terms: note, gm, cr"
+              "reason": "terms: gm, note, cr"
             },
             {
               "to": "npcs/major/High Forgemaster Torin.md#high-forgemaster-torin/secrets-gm-notes",
               "score": 0.466,
               "strategy": "graph-native",
-              "reason": "terms: secretl, note, gm"
+              "reason": "terms: secretl, gm, note"
             }
           ]
         }
@@ -1519,18 +1501,6 @@
               "reason": "terms: ferryman, pale, pale ferryman"
             },
             {
-              "to": "history/The Shattering of Vaeloria.md",
-              "score": 0.563,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: Drowned Leviathan.md, Calendar and Ages.md)"
-            },
-            {
-              "to": "players/Party Roster.md",
-              "score": 0.554,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: Calendar and Ages.md, Lady Evelina Ashford.md)"
-            },
-            {
               "to": "sessions/Session 05 - Bells of the Saltmarsh.md#session-05-bells-of-the-saltmarsh/overview",
               "score": 0.387,
               "strategy": "graph-native",
@@ -1539,6 +1509,18 @@
             {
               "to": "missions/Tides of the Drowned Sovereign.md#tides-of-the-drowned-sovereign/secrets-gm-notes",
               "score": 0.34,
+              "strategy": "graph-native",
+              "reason": "terms: ferryman, pale, pale ferryman"
+            },
+            {
+              "to": "locations/The Saltmarsh.md#the-saltmarsh/key-residents-factions",
+              "score": 0.309,
+              "strategy": "graph-native",
+              "reason": "terms: ferryman, pale, pale ferryman"
+            },
+            {
+              "to": "missions/Tides of the Drowned Sovereign.md#tides-of-the-drowned-sovereign/objectives",
+              "score": 0.283,
               "strategy": "graph-native",
               "reason": "terms: ferryman, pale, pale ferryman"
             }
@@ -1563,13 +1545,13 @@
               "to": "npcs/major/Mira Voss.md#mira-voss/appearance-demeanor",
               "score": 0.716,
               "strategy": "graph-native",
-              "reason": "mentions 'Appearance & Demeanor'; terms: demeanor, appearanc, physicalit"
+              "reason": "mentions 'Appearance & Demeanor'; terms: demeanor, appearanc, attir"
             },
             {
               "to": "npcs/major/Brother Aldous.md#brother-aldous/appearance-demeanor",
               "score": 0.711,
               "strategy": "graph-native",
-              "reason": "mentions 'Appearance & Demeanor'; terms: demeanor, appearanc, physicalit"
+              "reason": "mentions 'Appearance & Demeanor'; terms: demeanor, appearanc, attir"
             },
             {
               "to": "npcs/major/Captain Redrick Hale.md#captain-redrick-hale/appearance-demeanor",
@@ -1675,12 +1657,6 @@
               "score": 0.325,
               "strategy": "graph-native",
               "reason": "terms: relationship, whos, his"
-            },
-            {
-              "to": "npcs/minor/Barkeep Borin.md#barkeep-borin/details-background",
-              "score": 0.321,
-              "strategy": "graph-native",
-              "reason": "terms: hale, captain, his"
             }
           ]
         },
@@ -1709,13 +1685,13 @@
               "to": "players/Sera Vane.md#sera-vane/overview",
               "score": 0.483,
               "strategy": "graph-native",
-              "reason": "terms: warlock, signatur, tidecaller"
+              "reason": "terms: signatur, warlock, grimoir"
             },
             {
               "to": "npcs/major/Archon Malakor.md#archon-malakor/secrets-gm-notes",
               "score": 0.48,
               "strategy": "graph-native",
-              "reason": "terms: recogniz, touch, note"
+              "reason": "terms: recogniz, touch, gm"
             }
           ]
         }
@@ -1727,18 +1703,6 @@
         "vespera-noctis": {
           "hash": "a6b1520aa3d9",
           "links": [
-            {
-              "to": "Rumors and Hooks.md",
-              "score": 0.85,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: The Silver Lanterns.md, Cartographer's Astrolabe.md)"
-            },
-            {
-              "to": "npcs/major/Archon Malakor.md",
-              "score": 0.796,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: The Glass Syndicate.md, Brother Aldous.md)"
-            },
             {
               "to": "missions/Debt to the Glass Syndicate.md#debt-to-the-glass-syndicate/details",
               "score": 0.452,
@@ -1756,6 +1720,18 @@
               "score": 0.381,
               "strategy": "graph-native",
               "reason": "terms: vesper, nocti, vesper nocti"
+            },
+            {
+              "to": "sessions/Session 08 - The Porcelain Mask.md#session-08-the-porcelain-mask/overview",
+              "score": 0.368,
+              "strategy": "graph-native",
+              "reason": "terms: vesper, nocti, vesper nocti"
+            },
+            {
+              "to": "sessions/Session 07 - Ambush at Whispering Pines.md#session-07-ambush-at-whispering-pines/next-session-hooks",
+              "score": 0.329,
+              "strategy": "graph-native",
+              "reason": "terms: nocti, vesper, vesper nocti"
             }
           ]
         },
@@ -1807,7 +1783,7 @@
               "to": "npcs/major/Lady Evelina Ashford.md#lady-evelina-ashford",
               "score": 0.621,
               "strategy": "graph-native",
-              "reason": "mentions 'Lady Evelina Ashford'; terms: evelin, ashford, lady"
+              "reason": "mentions 'Lady Evelina Ashford'; terms: ashford, evelin, lady"
             },
             {
               "to": "npcs/minor/Dockmaster Hrolf.md#dockmaster-hrolf",
@@ -1819,7 +1795,7 @@
               "to": "npcs/major/Captain Redrick Hale.md#captain-redrick-hale",
               "score": 0.603,
               "strategy": "graph-native",
-              "reason": "mentions 'Captain Redrick Hale'; terms: redrick, hale, captain"
+              "reason": "mentions 'Captain Redrick Hale'; terms: hale, redrick, captain"
             },
             {
               "to": "factions/The Silver Lanterns.md#the-silver-lanterns",
@@ -1855,12 +1831,6 @@
               "score": 0.508,
               "strategy": "graph-native",
               "reason": "terms: mask, elusiv, vesper"
-            },
-            {
-              "to": "items/Porcelain Mask of Vespera.md#porcelain-mask-of-vespera/overview",
-              "score": 0.422,
-              "strategy": "graph-native",
-              "reason": "terms: mask, porcelain, crack"
             }
           ]
         },
@@ -1908,18 +1878,6 @@
           "hash": "a21062eeaf4e",
           "links": [
             {
-              "to": "missions/The Missing Inquisitor.md",
-              "score": 0.578,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: The Glass Syndicate.md, The Silver Lantern Cipher.md)"
-            },
-            {
-              "to": "npcs/minor/Scribe Fenwick.md",
-              "score": 0.569,
-              "strategy": "graph-aa",
-              "reason": "2-hop graph (via: The Silver Lantern Cipher.md, Brother Aldous.md)"
-            },
-            {
               "to": "missions/Tides of the Drowned Sovereign.md#tides-of-the-drowned-sovereign/details",
               "score": 0.354,
               "strategy": "graph-native",
@@ -1934,6 +1892,18 @@
             {
               "to": "sessions/Session 02 - The Smuggler's Ledger.md#session-02-the-smugglers-ledger/overview",
               "score": 0.323,
+              "strategy": "graph-native",
+              "reason": "terms: crow, whisper, whisper crow"
+            },
+            {
+              "to": "sessions/Session 17 - Betrayal of the Lantern.md#session-17-betrayal-of-the-lantern/timeline",
+              "score": 0.312,
+              "strategy": "graph-native",
+              "reason": "terms: crow, whisper, whisper crow"
+            },
+            {
+              "to": "missions/Tides of the Drowned Sovereign.md#tides-of-the-drowned-sovereign/secrets-gm-notes",
+              "score": 0.304,
               "strategy": "graph-native",
               "reason": "terms: crow, whisper, whisper crow"
             }
@@ -1958,13 +1928,13 @@
               "to": "npcs/major/Brother Aldous.md#brother-aldous/appearance-demeanor",
               "score": 0.733,
               "strategy": "graph-native",
-              "reason": "mentions 'Appearance & Demeanor'; terms: demeanor, appearanc, physicalit"
+              "reason": "mentions 'Appearance & Demeanor'; terms: demeanor, appearanc, attir"
             },
             {
               "to": "npcs/major/Mira Voss.md#mira-voss/appearance-demeanor",
               "score": 0.728,
               "strategy": "graph-native",
-              "reason": "mentions 'Appearance & Demeanor'; terms: demeanor, appearanc, physicalit"
+              "reason": "mentions 'Appearance & Demeanor'; terms: demeanor, appearanc, attir"
             },
             {
               "to": "npcs/major/General Corvus Blackthorn.md#general-corvus-blackthorn/appearance-demeanor",
@@ -2086,7 +2056,7 @@
               "to": "npcs/major/Lady Evelina Ashford.md#lady-evelina-ashford",
               "score": 0.651,
               "strategy": "graph-native",
-              "reason": "mentions 'Lady Evelina Ashford'; terms: evelin, ashford, lady"
+              "reason": "mentions 'Lady Evelina Ashford'; terms: ashford, evelin, lady"
             },
             {
               "to": "players/Lyra Thorne.md#lyra-thorne",
@@ -2110,7 +2080,7 @@
               "to": "npcs/major/Lady Evelina Ashford.md#lady-evelina-ashford/secrets-gm-notes",
               "score": 0.508,
               "strategy": "graph-native",
-              "reason": "terms: exceptional, estat, note"
+              "reason": "terms: exceptional, estat, gm"
             }
           ]
         }
