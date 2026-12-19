@@ -1,7 +1,9 @@
 use crate::graph::{EdgeKind, KnowledgeGraph};
 
 pub fn render_dot(graph: &KnowledgeGraph, include_structural: bool) -> String {
-    let mut out = String::from("digraph shadow_md {\n  rankdir=LR;\n  node [shape=box, fontname=\"sans-serif\"];\n");
+    let mut out = String::from(
+        "digraph shadow_md {\n  rankdir=LR;\n  node [shape=box, fontname=\"sans-serif\"];\n",
+    );
     for edge in &graph.edges {
         if !include_structural && edge.kind == EdgeKind::Structural {
             continue;
@@ -19,4 +21,3 @@ pub fn render_dot(graph: &KnowledgeGraph, include_structural: bool) -> String {
     out.push_str("}\n");
     out
 }
-

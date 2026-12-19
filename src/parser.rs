@@ -59,8 +59,10 @@ pub struct ParsedFile {
     pub frontmatter_tags: Vec<String>,
     /// 12-char BLAKE3 hash of the entire file content
     pub hash: String,
-    /// File modification timestamp (unix seconds) and byte length for fast stat skip
+    /// File modification timestamp (unix seconds + subsec nanos) and byte length for fast stat skip
     pub mtime_secs: u64,
+    #[serde(default)]
+    pub mtime_nanos: u32,
     pub size_bytes: u64,
     /// Parsed sections in document order (index 0 may be preamble "" if non-empty, followed by headings)
     pub sections: Vec<ParsedSection>,
@@ -90,7 +92,10 @@ pub fn slugify(heading: &str) -> String {
                 out.push(lc);
             }
             prev_dash = false;
-        } else if (ch.is_whitespace() || ch == '-' || ch == '_' || ch == '/') && !prev_dash && !out.is_empty() {
+        } else if (ch.is_whitespace() || ch == '-' || ch == '_' || ch == '/')
+            && !prev_dash
+            && !out.is_empty()
+        {
             out.push('-');
             prev_dash = true;
         }
@@ -104,12 +109,25 @@ pub fn slugify(heading: &str) -> String {
 }
 
 pub fn normalize_rel_path(vault_root: &Path, full_path: &Path) -> Result<String> {
-    let rel = full_path
-        .strip_prefix(vault_root)
-        .with_context(|| format!("{} is not inside {}", full_path.display(), vault_root.display()))?;
+    let rel = full_path.strip_prefix(vault_root).with_context(|| {
+        format!(
+            "{} is not inside {}",
+            full_path.display(),
+            vault_root.display()
+        )
+    })?;
     let mut parts = Vec::new();
     for comp in rel.components() {
-        parts.push(comp.as_os_str().to_string_lossy().to_string());
+        match comp {
+            std::path::Component::CurDir => {}
+            std::path::Component::ParentDir => {
+                parts.pop();
+            }
+            std::path::Component::Normal(s) => {
+                parts.push(s.to_string_lossy().to_string());
+            }
+            _ => {}
+        }
     }
     Ok(parts.join("/"))
 }
@@ -147,18 +165,20 @@ pub fn parse_markdown_file(vault_root: &Path, full_path: &Path) -> Result<Parsed
     let rel_path = normalize_rel_path(vault_root, full_path)?;
     let meta = fs::metadata(full_path)
         .with_context(|| format!("failed to stat {}", full_path.display()))?;
-    let mtime_secs = meta
+    let (mtime_secs, mtime_nanos) = meta
         .modified()
         .ok()
         .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
-        .map(|d| d.as_secs())
-        .unwrap_or(0);
+        .map(|d| (d.as_secs(), d.subsec_nanos()))
+        .unwrap_or((0, 0));
     let size_bytes = meta.len();
 
     let content = fs::read_to_string(full_path)
         .with_context(|| format!("failed to read {}", full_path.display()))?;
 
-    Ok(parse_markdown_str(&rel_path, &content, mtime_secs, size_bytes))
+    let mut parsed = parse_markdown_str(&rel_path, &content, mtime_secs, size_bytes);
+    parsed.mtime_nanos = mtime_nanos;
+    Ok(parsed)
 }
 
 pub fn parse_markdown_str(
@@ -229,7 +249,8 @@ pub fn parse_markdown_str(
             Event::Start(Tag::Heading { level, .. }) => {
                 in_heading = true;
                 current_heading_level = heading_level_num(level);
-                current_heading_start_line = byte_offset_to_line(&line_starts, body_offset + range.start);
+                current_heading_start_line =
+                    byte_offset_to_line(&line_starts, body_offset + range.start);
                 current_heading_text.clear();
             }
             Event::End(TagEnd::Heading(_)) => {
@@ -295,13 +316,15 @@ pub fn parse_markdown_str(
             }
             Event::Start(Tag::Link { dest_url, .. }) => {
                 let target = dest_url.to_string();
-                if !target.is_empty() && !is_external_url(&target)
-                    && let Some(sec) = sections.last_mut() {
-                        sec.explicit_links.push(ExplicitLink {
-                            raw_target: target,
-                            kind: ExplicitLinkKind::Markdown,
-                        });
-                    }
+                if !target.is_empty()
+                    && !is_external_url(&target)
+                    && let Some(sec) = sections.last_mut()
+                {
+                    sec.explicit_links.push(ExplicitLink {
+                        raw_target: target,
+                        kind: ExplicitLinkKind::Markdown,
+                    });
+                }
             }
             Event::Text(text) => {
                 if in_heading {
@@ -320,7 +343,10 @@ pub fn parse_markdown_str(
                     sec.text.push_str(&code);
                 }
             }
-            Event::SoftBreak | Event::HardBreak | Event::End(TagEnd::Paragraph) | Event::End(TagEnd::Item) => {
+            Event::SoftBreak
+            | Event::HardBreak
+            | Event::End(TagEnd::Paragraph)
+            | Event::End(TagEnd::Item) => {
                 if in_heading {
                     current_heading_text.push(' ');
                 } else if let Some(sec) = sections.last_mut() {
@@ -341,10 +367,10 @@ pub fn parse_markdown_str(
     let mut aliases = fm.aliases;
     if let Some(ref fm_title) = fm.title
         && !fm_title.eq_ignore_ascii_case(&file_title)
-            && !aliases.iter().any(|a| a.eq_ignore_ascii_case(fm_title))
-        {
-            aliases.push(fm_title.clone());
-        }
+        && !aliases.iter().any(|a| a.eq_ignore_ascii_case(fm_title))
+    {
+        aliases.push(fm_title.clone());
+    }
     let frontmatter_tags = fm.tags;
 
     // Extract wikilinks & tags over assembled non-code section text
@@ -402,15 +428,16 @@ pub fn parse_markdown_str(
 
     // Attach frontmatter tags to the primary section so they participate in linking
     if !frontmatter_tags.is_empty()
-        && let Some(primary) = parsed_sections.first_mut() {
-            let mut tag_set: HashSet<String> = primary.tags.iter().cloned().collect();
-            for t in &frontmatter_tags {
-                tag_set.insert(t.clone());
-            }
-            let mut merged: Vec<String> = tag_set.into_iter().collect();
-            merged.sort();
-            primary.tags = merged;
+        && let Some(primary) = parsed_sections.first_mut()
+    {
+        let mut tag_set: HashSet<String> = primary.tags.iter().cloned().collect();
+        for t in &frontmatter_tags {
+            tag_set.insert(t.clone());
         }
+        let mut merged: Vec<String> = tag_set.into_iter().collect();
+        merged.sort();
+        primary.tags = merged;
+    }
 
     ParsedFile {
         rel_path: rel_path.to_string(),
@@ -419,6 +446,7 @@ pub fn parse_markdown_str(
         frontmatter_tags,
         hash: file_hash,
         mtime_secs,
+        mtime_nanos: 0,
         size_bytes,
         sections: parsed_sections,
     }
@@ -439,17 +467,9 @@ fn parse_frontmatter(content: &str) -> (Frontmatter, &str, usize) {
     else {
         return (fm, content, 0);
     };
-    let Some(end_idx) = rest.find("\n---") else {
+    let Some((yaml_block, body)) = find_frontmatter_end(rest) else {
         return (fm, content, 0);
     };
-
-    let yaml_block = &rest[..end_idx];
-    let after_delim = &rest[end_idx + 4..];
-    let body = after_delim
-        .strip_prefix('\r')
-        .unwrap_or(after_delim)
-        .strip_prefix('\n')
-        .unwrap_or(after_delim);
     let body_offset = content.len() - body.len();
 
     enum ListField {
@@ -524,13 +544,38 @@ fn parse_frontmatter(content: &str) -> (Frontmatter, &str, usize) {
 
     // Deduplicate while preserving deterministic order
     let mut seen_aliases = HashSet::new();
-    fm.aliases
-        .retain(|a| seen_aliases.insert(a.to_lowercase()));
+    fm.aliases.retain(|a| seen_aliases.insert(a.to_lowercase()));
     fm.tags.retain(|t| !t.is_empty());
     fm.tags.sort();
     fm.tags.dedup();
 
     (fm, body, body_offset)
+}
+
+/// Locate a closing `---` delimiter that occupies its own line (allowing trailing spaces/tabs).
+fn find_frontmatter_end(rest: &str) -> Option<(&str, &str)> {
+    let mut offset = 0;
+    while offset <= rest.len() {
+        let line_end = rest[offset..]
+            .find('\n')
+            .map(|i| offset + i)
+            .unwrap_or(rest.len());
+        let line = rest[offset..line_end].trim_end_matches('\r');
+        if line.trim_end_matches([' ', '\t']) == "---" {
+            let yaml_block = &rest[..offset];
+            let body = if line_end < rest.len() {
+                &rest[line_end + 1..]
+            } else {
+                ""
+            };
+            return Some((yaml_block, body));
+        }
+        if line_end == rest.len() {
+            break;
+        }
+        offset = line_end + 1;
+    }
+    None
 }
 
 fn clean_yaml_scalar(s: &str) -> String {
@@ -550,11 +595,37 @@ fn parse_yaml_inline_list(val: &str) -> Vec<String> {
         .strip_prefix('[')
         .and_then(|s| s.strip_suffix(']'))
         .unwrap_or(val);
-    inner
-        .split(',')
-        .map(clean_yaml_scalar)
-        .filter(|s| !s.is_empty())
-        .collect()
+
+    let mut items = Vec::new();
+    let mut current = String::new();
+    let mut quote: Option<char> = None;
+
+    for ch in inner.chars() {
+        match quote {
+            Some(q) if ch == q => {
+                quote = None;
+                current.push(ch);
+            }
+            Some(_) => current.push(ch),
+            None if ch == '"' || ch == '\'' => {
+                quote = Some(ch);
+                current.push(ch);
+            }
+            None if ch == ',' => {
+                let cleaned = clean_yaml_scalar(&current);
+                if !cleaned.is_empty() {
+                    items.push(cleaned);
+                }
+                current.clear();
+            }
+            None => current.push(ch),
+        }
+    }
+    let cleaned = clean_yaml_scalar(&current);
+    if !cleaned.is_empty() {
+        items.push(cleaned);
+    }
+    items
 }
 
 fn normalize_tag(raw: &str) -> String {
@@ -668,8 +739,30 @@ Second section body.
         );
         assert_eq!(parsed.frontmatter_tags, vec!["history", "royalty"]);
         assert_eq!(parsed.sections[0].tags, vec!["history", "royalty"]);
-        let slice = extract_line_slice(md, parsed.sections[1].start_line, parsed.sections[1].end_line);
+        let slice = extract_line_slice(
+            md,
+            parsed.sections[1].start_line,
+            parsed.sections[1].end_line,
+        );
         assert!(slice.starts_with("## Legacy"));
         assert!(slice.contains("Second section body."));
+    }
+
+    #[test]
+    fn frontmatter_requires_standalone_closing_delimiter_and_handles_quoted_commas() {
+        let md = "---\ntitle: \"Alpha, Beta\"\naliases: [\"Smith, John\", 'Doe, Jane']\nnote: ---not-a-delimiter\n---\n# Heading\n\nBody text.\n";
+        let parsed = parse_markdown_str("notes/test.md", md, 0, md.len() as u64);
+        assert_eq!(parsed.title, "Heading");
+        assert_eq!(
+            parsed.aliases,
+            vec!["Smith, John", "Doe, Jane", "Alpha, Beta"]
+        );
+    }
+
+    #[test]
+    fn normalize_rel_path_strips_curdir_components() {
+        let root = Path::new("/tmp/vault");
+        let rel = normalize_rel_path(root, &root.join("./notes/./a.md")).unwrap();
+        assert_eq!(rel, "notes/a.md");
     }
 }

@@ -12,7 +12,8 @@ impl KnowledgeGraph {
         let mut edges: Vec<GraphEdge> = Vec::new();
 
         // Lookup indices for resolving wikilinks / markdown links
-        let mut stem_to_path: HashMap<String, String> = HashMap::new();
+        let mut path_lower_to_path: HashMap<String, String> = HashMap::new();
+        let mut stem_to_paths: HashMap<String, Vec<String>> = HashMap::new();
         let mut title_to_path: HashMap<String, String> = HashMap::new();
         let mut alias_to_path: HashMap<String, String> = HashMap::new();
         let mut folder_files: HashMap<String, Vec<String>> = HashMap::new();
@@ -24,7 +25,13 @@ impl KnowledgeGraph {
                 .file_stem()
                 .map(|s| s.to_string_lossy().to_lowercase())
                 .unwrap_or_default();
-            stem_to_path.entry(stem).or_insert_with(|| rel_path.clone());
+            path_lower_to_path
+                .entry(rel_path.to_lowercase())
+                .or_insert_with(|| rel_path.clone());
+            stem_to_paths
+                .entry(stem)
+                .or_default()
+                .push(rel_path.clone());
             title_to_path
                 .entry(file.title.to_lowercase())
                 .or_insert_with(|| rel_path.clone());
@@ -130,6 +137,13 @@ impl KnowledgeGraph {
         }
 
         // 2. Explicit user links parsed from .md files (also record unresolved links for `doctor`)
+        let link_idx = LinkResolutionIndex {
+            nodes: &nodes,
+            path_lower_to_path: &path_lower_to_path,
+            stem_to_paths: &stem_to_paths,
+            title_to_path: &title_to_path,
+            alias_to_path: &alias_to_path,
+        };
         let mut unresolved_links: Vec<UnresolvedLink> = Vec::new();
         for (rel_path, file) in &all_files {
             let (src_folder, _) = split_folder_and_name(rel_path);
@@ -141,10 +155,7 @@ impl KnowledgeGraph {
                         rel_path,
                         &link.raw_target,
                         &link.kind,
-                        &nodes,
-                        &stem_to_path,
-                        &title_to_path,
-                        &alias_to_path,
+                        &link_idx,
                     ) {
                         if resolved != from_id {
                             edges.push(GraphEdge {
@@ -157,12 +168,7 @@ impl KnowledgeGraph {
                             });
                         }
                     } else {
-                        let suggestion = suggest_broken_link_target(
-                            &link.raw_target,
-                            &stem_to_path,
-                            &title_to_path,
-                            &alias_to_path,
-                        );
+                        let suggestion = suggest_broken_link_target(&link.raw_target, &link_idx);
                         unresolved_links.push(UnresolvedLink {
                             from: from_id.clone(),
                             raw_target: link.raw_target.clone(),
@@ -223,23 +229,38 @@ impl KnowledgeGraph {
     }
 }
 
-fn suggest_broken_link_target(
-    raw_target: &str,
-    stem_to_path: &HashMap<String, String>,
-    title_to_path: &HashMap<String, String>,
-    alias_to_path: &HashMap<String, String>,
-) -> Option<String> {
+struct LinkResolutionIndex<'a> {
+    nodes: &'a BTreeMap<String, GraphNode>,
+    path_lower_to_path: &'a HashMap<String, String>,
+    stem_to_paths: &'a HashMap<String, Vec<String>>,
+    title_to_path: &'a HashMap<String, String>,
+    alias_to_path: &'a HashMap<String, String>,
+}
+
+fn suggest_broken_link_target(raw_target: &str, idx: &LinkResolutionIndex<'_>) -> Option<String> {
     let base = raw_target.split('#').next().unwrap_or(raw_target).trim();
     let q_tokens: HashSet<String> = tokenize_stemmed(base).into_iter().collect();
     if q_tokens.is_empty() {
         return None;
     }
     let mut best: Option<(f64, &str)> = None;
-    let candidates = stem_to_path
+    let stem_candidates = idx
+        .stem_to_paths
         .iter()
-        .chain(title_to_path.iter())
-        .chain(alias_to_path.iter());
-    for (label, path) in candidates {
+        .flat_map(|(stem, paths)| paths.iter().map(move |p| (stem.as_str(), p.as_str())));
+    let title_candidates = idx
+        .title_to_path
+        .iter()
+        .map(|(k, v)| (k.as_str(), v.as_str()));
+    let alias_candidates = idx
+        .alias_to_path
+        .iter()
+        .map(|(k, v)| (k.as_str(), v.as_str()));
+
+    for (label, path) in stem_candidates
+        .chain(title_candidates)
+        .chain(alias_candidates)
+    {
         let c_tokens: HashSet<String> = tokenize_stemmed(label).into_iter().collect();
         if c_tokens.is_empty() {
             continue;
@@ -252,26 +273,20 @@ fn suggest_broken_link_target(
         if jaccard >= 0.5 {
             match best {
                 Some((best_s, best_p))
-                    if best_s > jaccard || (best_s == jaccard && best_p <= path.as_str()) => {}
-                _ => best = Some((jaccard, path.as_str())),
+                    if best_s > jaccard || (best_s == jaccard && best_p <= path) => {}
+                _ => best = Some((jaccard, path)),
             }
         }
     }
     best.map(|(_, p)| p.to_string())
 }
 
-// The lookup maps are built once in `build` and shared across all link resolutions;
-// grouping them into a struct would only add indirection at the single call site.
-#[allow(clippy::too_many_arguments)]
 fn resolve_explicit_link(
     src_folder: &str,
     src_rel_path: &str,
     raw_target: &str,
     kind: &ExplicitLinkKind,
-    nodes: &BTreeMap<String, GraphNode>,
-    stem_to_path: &HashMap<String, String>,
-    title_to_path: &HashMap<String, String>,
-    alias_to_path: &HashMap<String, String>,
+    idx: &LinkResolutionIndex<'_>,
 ) -> Option<String> {
     let (raw_file, raw_anchor) = match raw_target.split_once('#') {
         Some((f, a)) => (f.trim(), Some(a.trim())),
@@ -289,7 +304,14 @@ fn resolve_explicit_link(
                 } else {
                     format!("{src_folder}/{decoded}")
                 };
-                normalize_joined_path(&combined)
+                let normalized = normalize_joined_path(&combined);
+                if idx.nodes.contains_key(&normalized) {
+                    normalized
+                } else if let Some(p) = idx.path_lower_to_path.get(&normalized.to_lowercase()) {
+                    p.clone()
+                } else {
+                    normalized
+                }
             }
             ExplicitLinkKind::Wikilink => {
                 let lower = decoded.to_lowercase();
@@ -298,38 +320,52 @@ fn resolve_explicit_link(
                 } else {
                     format!("{decoded}.md")
                 };
-                if nodes.contains_key(&with_md) {
+                let with_md_lower = with_md.to_lowercase();
+                if idx.nodes.contains_key(&with_md) {
                     with_md
-                } else if let Some(p) = stem_to_path.get(&lower) {
+                } else if let Some(p) = idx.path_lower_to_path.get(&with_md_lower) {
                     p.clone()
-                } else if let Some(p) = title_to_path.get(&lower) {
+                } else if let Some(paths) = idx.stem_to_paths.get(&lower) {
+                    // Prefer a sibling in the same folder when multiple files share a stem
+                    paths
+                        .iter()
+                        .find(|p| split_folder_and_name(p).0 == src_folder)
+                        .unwrap_or(&paths[0])
+                        .clone()
+                } else if let Some(p) = idx.title_to_path.get(&lower) {
                     p.clone()
                 } else {
-                    let p = alias_to_path.get(&lower)?;
-                    p.clone()
+                    idx.alias_to_path.get(&lower)?.clone()
                 }
             }
         }
     };
 
-    if !nodes.contains_key(&target_file) {
+    if !idx.nodes.contains_key(&target_file) {
         return None;
     }
 
-    if let Some(anchor_raw) = raw_anchor {
+    if let Some(anchor_raw) = raw_anchor
+        && !anchor_raw.is_empty()
+    {
         let slug = slugify(anchor_raw);
         let exact = format!("{target_file}#{slug}");
-        if nodes.contains_key(&exact) {
+        if idx.nodes.contains_key(&exact) {
             return Some(exact);
         }
-        // Fallback: match any nested breadcrumb ending in "/<slug>"
+        // Fallback: match any nested breadcrumb in this file ending in "/<slug>"
         let suffix = format!("/{slug}");
         let prefix = format!("{target_file}#");
-        for id in nodes.keys() {
-            if id.starts_with(&prefix) && id.ends_with(&suffix) {
+        for (id, _) in idx
+            .nodes
+            .range(prefix.clone()..)
+            .take_while(|(k, _)| k.starts_with(&prefix))
+        {
+            if id.ends_with(&suffix) {
                 return Some(id.clone());
             }
         }
+        return None;
     }
 
     Some(target_file)
@@ -354,13 +390,15 @@ fn percent_decode(input: &str) -> String {
     let mut out = Vec::with_capacity(bytes.len());
     let mut i = 0;
     while i < bytes.len() {
-        if bytes[i] == b'%' && i + 2 < bytes.len()
+        if bytes[i] == b'%'
+            && i + 2 < bytes.len()
             && let Ok(hex) = std::str::from_utf8(&bytes[i + 1..i + 3])
-                && let Ok(val) = u8::from_str_radix(hex, 16) {
-                    out.push(val);
-                    i += 3;
-                    continue;
-                }
+            && let Ok(val) = u8::from_str_radix(hex, 16)
+        {
+            out.push(val);
+            i += 3;
+            continue;
+        }
         out.push(bytes[i]);
         i += 1;
     }

@@ -1,6 +1,6 @@
 use crate::config::Config;
 use crate::parser::ParsedFile;
-use anyhow::{bail, Result};
+use anyhow::{Result, bail};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, HashMap};
 use std::fs;
@@ -94,7 +94,7 @@ impl EmbeddingCache {
         fs::create_dir_all(&dir)?;
         let path = Self::cache_path(vault_root, &self.model);
         let json = serde_json::to_string(self)?;
-        fs::write(path, json)?;
+        crate::storage::atomic_write(&path, json.as_bytes())?;
         Ok(())
     }
 }

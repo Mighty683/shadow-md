@@ -76,9 +76,20 @@ impl Config {
         }
         let raw = fs::read_to_string(&path)
             .with_context(|| format!("failed to read config at {}", path.display()))?;
-        let cfg: Self = toml::from_str(&raw)
+        let mut cfg: Self = toml::from_str(&raw)
             .with_context(|| format!("failed to parse TOML config at {}", path.display()))?;
+        cfg.reconcile_strategy();
         Ok(cfg)
+    }
+
+    /// Keep `strategy` and `embeddings` consistent if a user edited only one of them in `config.toml`.
+    pub fn reconcile_strategy(&mut self) {
+        if self.strategy.eq_ignore_ascii_case("hybrid") {
+            self.embeddings = true;
+            self.strategy = "hybrid".to_string();
+        } else if self.embeddings {
+            self.strategy = "hybrid".to_string();
+        }
     }
 
     pub fn save(&self, vault_root: &Path) -> Result<()> {
@@ -89,11 +100,11 @@ impl Config {
         // Ensure .shadow-md/.gitignore ignores .cache/
         let gitignore_path = shadow_root.join(".gitignore");
         if !gitignore_path.exists() {
-            fs::write(&gitignore_path, ".cache/\n")?;
+            crate::storage::atomic_write(&gitignore_path, b".cache/\n")?;
         }
 
         let toml_str = toml::to_string_pretty(self)?;
-        fs::write(Self::config_path(vault_root), toml_str)?;
+        crate::storage::atomic_write(&Self::config_path(vault_root), toml_str.as_bytes())?;
         Ok(())
     }
 
@@ -156,5 +167,44 @@ impl Config {
             cross_project_links: false,
             cross_project_groups: Vec::new(),
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn projects_can_cross_link_normalizes_root_and_slashes() {
+        let cfg = Config {
+            cross_project_groups: vec![vec![".".to_string(), "/Praca/".to_string()]],
+            ..Default::default()
+        };
+        assert!(cfg.has_any_cross_project_linking());
+        assert!(cfg.projects_can_cross_link("", "Praca"));
+        assert!(cfg.projects_can_cross_link("Praca/", "."));
+        assert!(cfg.projects_can_cross_link("Private", "Private"));
+        assert!(!cfg.projects_can_cross_link("Praca", "Private"));
+    }
+
+    #[test]
+    fn reconcile_strategy_keeps_strategy_and_embeddings_in_sync() {
+        let mut cfg = Config {
+            strategy: "hybrid".to_string(),
+            embeddings: false,
+            ..Default::default()
+        };
+        cfg.reconcile_strategy();
+        assert!(cfg.embeddings);
+        assert_eq!(cfg.strategy, "hybrid");
+
+        let mut cfg2 = Config {
+            strategy: "lexical".to_string(),
+            embeddings: true,
+            ..Default::default()
+        };
+        cfg2.reconcile_strategy();
+        assert!(cfg2.embeddings);
+        assert_eq!(cfg2.strategy, "hybrid");
     }
 }

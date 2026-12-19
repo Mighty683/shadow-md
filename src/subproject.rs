@@ -2,7 +2,7 @@ use crate::config::{Config, SHADOW_DIR};
 use crate::linker::run_update;
 use crate::parser::normalize_rel_path;
 use crate::storage::is_subproject_dir;
-use anyhow::{bail, Context, Result};
+use anyhow::{Context, Result, bail};
 use std::collections::BTreeSet;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -20,6 +20,31 @@ pub struct SubprojectRemoveReport {
     pub parent_updated: bool,
 }
 
+fn resolve_subproject_dir(vault_canon: &Path, path: &Path, action: &str) -> Result<PathBuf> {
+    let abs = if path.is_absolute() {
+        path.to_path_buf()
+    } else {
+        vault_canon.join(path)
+    };
+    if !abs.exists() {
+        bail!("folder does not exist: {}", abs.display());
+    }
+    if !abs.is_dir() {
+        bail!("sub-project target must be a directory: {}", abs.display());
+    }
+    let canon = abs.canonicalize().unwrap_or(abs);
+    if canon == vault_canon {
+        bail!("cannot {action} the vault root itself as a sub-project");
+    }
+    if !canon.starts_with(vault_canon) {
+        bail!(
+            "sub-project path {} is outside vault root {}",
+            canon.display(),
+            vault_canon.display()
+        );
+    }
+    Ok(canon)
+}
 /// Create sub-projects out of existing folders inside `vault_root` (also used to split an existing
 /// project into isolated sub-divisions). Each sub-project gets its own `<folder>/.shadow-md/`,
 /// and if the parent vault is already initialized, its shadow graph is adjusted automatically.
@@ -62,28 +87,7 @@ pub fn create_subprojects(
     }
 
     for p in paths {
-        let abs = if p.is_absolute() {
-            p.clone()
-        } else {
-            vault_canon.join(p)
-        };
-        if !abs.exists() {
-            bail!("folder does not exist: {}", abs.display());
-        }
-        if !abs.is_dir() {
-            bail!("sub-project target must be a directory: {}", abs.display());
-        }
-        let canon = abs.canonicalize().unwrap_or(abs);
-        if canon == vault_canon {
-            bail!("cannot create a sub-project from the vault root itself");
-        }
-        if !canon.starts_with(&vault_canon) {
-            bail!(
-                "sub-project path {} is outside vault root {}",
-                canon.display(),
-                vault_canon.display()
-            );
-        }
+        let canon = resolve_subproject_dir(&vault_canon, p, "create")?;
         if seen.insert(canon.clone()) {
             targets.push(canon);
         }
@@ -140,32 +144,17 @@ pub fn remove_subprojects(
     let mut removed = Vec::new();
 
     for p in paths {
-        let abs = if p.is_absolute() {
-            p.clone()
-        } else {
-            vault_canon.join(p)
-        };
-        if !abs.exists() || !abs.is_dir() {
-            bail!("folder does not exist: {}", abs.display());
-        }
-        let canon = abs.canonicalize().unwrap_or(abs);
-        if canon == vault_canon {
-            bail!("cannot remove the vault root itself as a sub-project");
-        }
-        if !canon.starts_with(&vault_canon) {
-            bail!(
-                "sub-project path {} is outside vault root {}",
-                canon.display(),
-                vault_canon.display()
-            );
-        }
+        let canon = resolve_subproject_dir(&vault_canon, p, "remove")?;
         let rel = normalize_rel_path(&vault_canon, &canon)?;
         let shadow_dir = canon.join(SHADOW_DIR);
         if !shadow_dir.is_dir() {
             bail!("'{rel}' is not a sub-project (no {SHADOW_DIR}/ directory found)");
         }
         fs::remove_dir_all(&shadow_dir).with_context(|| {
-            format!("failed to remove sub-project shadow directory {}", shadow_dir.display())
+            format!(
+                "failed to remove sub-project shadow directory {}",
+                shadow_dir.display()
+            )
         })?;
         removed.push(rel);
     }

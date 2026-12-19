@@ -86,7 +86,9 @@ impl KnowledgeGraph {
         let mut seeds = HashMap::new();
         if let Some(sc) = scope {
             for id in self.nodes.keys() {
-                if id == sc || id.starts_with(&format!("{sc}/")) || id.starts_with(&format!("{sc}#"))
+                if id == sc
+                    || id.starts_with(&format!("{sc}/"))
+                    || id.starts_with(&format!("{sc}#"))
                 {
                     seeds.insert(id.clone(), 1.0);
                 }
@@ -168,7 +170,7 @@ impl KnowledgeGraph {
             }
             block.push('\n');
 
-            if out.len() + block.len() > budget_chars {
+            if out.chars().count() + block.chars().count() > budget_chars {
                 out.push_str("... [truncated to --budget]\n");
                 break;
             }
@@ -179,15 +181,14 @@ impl KnowledgeGraph {
     }
 
     /// Return incoming and outgoing edges within `depth` hops of `target`.
+    /// Accepts exact node IDs, paths, filename stems, titles, or frontmatter aliases.
     pub fn neighbors(&self, target: &str, depth: usize) -> Result<NeighborView> {
-        if !self.nodes.contains_key(target) {
-            bail!("node not found in graph: {target}");
-        }
+        let resolved = self.resolve_node_ref(target)?;
 
         let mut visited: HashSet<String> = HashSet::new();
         let mut queue: VecDeque<(String, usize)> = VecDeque::new();
-        visited.insert(target.to_string());
-        queue.push_back((target.to_string(), 0));
+        visited.insert(resolved.clone());
+        queue.push_back((resolved.clone(), 0));
 
         let mut out_edges = Vec::new();
         let mut in_edges = Vec::new();
@@ -223,7 +224,7 @@ impl KnowledgeGraph {
         }
 
         Ok(NeighborView {
-            target: target.to_string(),
+            target: resolved,
             outgoing: out_edges,
             incoming: in_edges,
         })
@@ -246,11 +247,9 @@ impl KnowledgeGraph {
 
         for hit in hits {
             let raw_slice = {
-                let raw_file = file_cache
-                    .entry(hit.rel_path.clone())
-                    .or_insert_with(|| {
-                        fs::read_to_string(vault_root.join(&hit.rel_path)).unwrap_or_default()
-                    });
+                let raw_file = file_cache.entry(hit.rel_path.clone()).or_insert_with(|| {
+                    fs::read_to_string(vault_root.join(&hit.rel_path)).unwrap_or_default()
+                });
                 if !raw_file.is_empty() && hit.start_line > 0 {
                     extract_line_slice(raw_file, hit.start_line, hit.end_line)
                 } else {
@@ -259,7 +258,9 @@ impl KnowledgeGraph {
                         .and_then(|pf| {
                             pf.sections
                                 .iter()
-                                .find(|s| ParsedFile::node_id(&hit.rel_path, &s.anchor) == hit.node_id)
+                                .find(|s| {
+                                    ParsedFile::node_id(&hit.rel_path, &s.anchor) == hit.node_id
+                                })
                                 .map(|s| s.text.clone())
                         })
                         .unwrap_or_default()
@@ -312,20 +313,22 @@ impl KnowledgeGraph {
                 related.truncate(max_neighbors);
             }
 
-            let header_overhead = hit.node_id.len() + 64 + related.len() * 48;
+            let header_overhead = hit.node_id.chars().count() + 64 + related.len() * 48;
             let remaining = budget_chars.saturating_sub(used_chars + header_overhead);
             if !items.is_empty() && remaining < 120 {
                 break;
             }
 
-            let (content, truncated) = if raw_slice.len() <= remaining || budget_chars == 0 {
+            let raw_char_len = raw_slice.chars().count();
+            let (content, truncated) = if raw_char_len <= remaining || budget_chars == 0 {
                 (raw_slice, false)
             } else {
-                let cut = floor_char_boundary(&raw_slice, remaining.max(80));
+                let limit = remaining.max(80.min(budget_chars));
+                let cut = byte_index_after_chars(&raw_slice, limit);
                 (format!("{}\n... [truncated]", &raw_slice[..cut]), true)
             };
 
-            used_chars += header_overhead + content.len();
+            used_chars += header_overhead + content.chars().count();
             items.push(ContextItem {
                 node_id: hit.node_id,
                 rel_path: hit.rel_path,
@@ -355,7 +358,10 @@ impl KnowledgeGraph {
     /// Render a `ContextBundle` as compact, agent- and human-friendly Markdown.
     pub fn render_context_bundle(bundle: &ContextBundle) -> String {
         if bundle.items.is_empty() {
-            return format!("No matching context found for query: \"{}\"\n", bundle.query);
+            return format!(
+                "No matching context found for query: \"{}\"\n",
+                bundle.query
+            );
         }
         let mut out = format!(
             "# shadow-md context: \"{}\" (sections: {}, budget: {}/{} chars)\n\n",
@@ -379,14 +385,13 @@ impl KnowledgeGraph {
             if !item.related.is_empty() {
                 out.push_str("Related:\n");
                 for rel in &item.related {
-                    let kind = match rel.kind {
-                        EdgeKind::Explicit => "explicit",
-                        EdgeKind::Shadow => "shadow",
-                        EdgeKind::Structural => "structural",
-                    };
                     out.push_str(&format!(
                         "- {} {} [{}, w={:.2}] ({})\n",
-                        rel.direction, rel.node_id, kind, rel.weight, rel.reason
+                        rel.direction,
+                        rel.node_id,
+                        rel.kind.as_str(),
+                        rel.weight,
+                        rel.reason
                     ));
                 }
                 out.push('\n');
@@ -396,13 +401,9 @@ impl KnowledgeGraph {
     }
 }
 
-fn floor_char_boundary(s: &str, max_bytes: usize) -> usize {
-    if max_bytes >= s.len() {
-        return s.len();
-    }
-    let mut idx = max_bytes;
-    while idx > 0 && !s.is_char_boundary(idx) {
-        idx -= 1;
-    }
-    idx
+fn byte_index_after_chars(s: &str, max_chars: usize) -> usize {
+    s.char_indices()
+        .nth(max_chars)
+        .map(|(idx, _)| idx)
+        .unwrap_or(s.len())
 }

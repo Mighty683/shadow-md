@@ -1,11 +1,11 @@
 use crate::config::Config;
-use crate::linker::{load_or_build_cache, tokenize_stemmed, CorpusIndex};
-use crate::parser::{extract_line_slice, slugify, ExplicitLinkKind, ParsedFile};
+use crate::linker::{CorpusIndex, load_or_build_cache, tokenize_stemmed};
+use crate::parser::{ExplicitLinkKind, ParsedFile, extract_line_slice, slugify};
 use crate::storage::{
-    discover_subprojects, load_all_folder_shadows, load_cross_shadow, path_is_in_subproject,
-    split_folder_and_name, FileShadow,
+    FileShadow, discover_subprojects, load_all_folder_shadows, load_cross_shadow,
+    path_is_in_subproject, split_folder_and_name,
 };
-use anyhow::{bail, Result};
+use anyhow::{Result, bail};
 use serde::Serialize;
 use std::cmp::Ordering;
 use std::collections::{BTreeMap, BinaryHeap, HashMap, HashSet, VecDeque};
@@ -25,6 +25,22 @@ pub enum EdgeKind {
     Structural,
     Explicit,
     Shadow,
+}
+
+impl EdgeKind {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            EdgeKind::Explicit => "explicit",
+            EdgeKind::Shadow => "shadow",
+            EdgeKind::Structural => "structural",
+        }
+    }
+}
+
+impl std::fmt::Display for EdgeKind {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
 }
 
 #[derive(Debug, Clone, Serialize)]

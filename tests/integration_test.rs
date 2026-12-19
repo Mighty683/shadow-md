@@ -80,7 +80,10 @@ A bug in refresh rotation caused expired JWT tokens to loop indefinitely during 
     // 4. Build unified graph and verify explicit + shadow + structural edges coexist
     let graph = KnowledgeGraph::build(root, &cfg).unwrap();
     let has_explicit = graph.edges.iter().any(|e| e.kind == EdgeKind::Explicit);
-    let has_shadow = graph.edges.iter().any(|e| e.kind == EdgeKind::Shadow && !e.stale);
+    let has_shadow = graph
+        .edges
+        .iter()
+        .any(|e| e.kind == EdgeKind::Shadow && !e.stale);
     let has_structural = graph.edges.iter().any(|e| e.kind == EdgeKind::Structural);
     assert!(has_explicit, "expected explicit wikilink edge");
     assert!(has_shadow, "expected tool-generated shadow edge");
@@ -105,9 +108,11 @@ A bug in refresh rotation caused expired JWT tokens to loop indefinitely during 
 A bug in refresh rotation caused expired JWT tokens to loop indefinitely. Fixed by revoking token family on replay.
 "#;
     write_note(root, "incidents/outage-2026.md", updated_incident);
-    let inc_report =
-        run_update(root, &cfg, Some(Path::new("incidents/outage-2026.md"))).unwrap();
-    assert_eq!(inc_report.updated_shadow_files, vec![".shadow-md/incidents.json"]);
+    let inc_report = run_update(root, &cfg, Some(Path::new("incidents/outage-2026.md"))).unwrap();
+    assert_eq!(
+        inc_report.updated_shadow_files,
+        vec![".shadow-md/incidents.json"]
+    );
 
     // 7. Visualizations produce non-empty Mermaid, DOT, and standalone HTML
     assert!(render_mermaid(&graph, false).starts_with("flowchart LR"));
@@ -236,9 +241,18 @@ fn parent_discovers_child_subprojects_and_isolates_shadow_links_by_default() {
             }
         }
     }
-    assert!(intra_praca > 0, "expected intra-project shadow links inside Praca");
-    assert!(intra_private > 0, "expected intra-project shadow links inside Private");
-    assert_eq!(cross_edges, 0, "expected zero cross-project shadow links by default");
+    assert!(
+        intra_praca > 0,
+        "expected intra-project shadow links inside Praca"
+    );
+    assert!(
+        intra_private > 0,
+        "expected intra-project shadow links inside Private"
+    );
+    assert_eq!(
+        cross_edges, 0,
+        "expected zero cross-project shadow links by default"
+    );
 
     // Parent locate still searches across all sub-projects
     let hits = graph.locate("raspberry pi homelab", 5);
@@ -253,10 +267,23 @@ fn cross_project_linking_respects_groups_and_global_flag() {
     let tmp = TempDir::new().unwrap();
     let root = tmp.path();
 
-    let shared_text = "Quantum cryptography lattice signatures and post-quantum key exchange protocols.";
-    write_note(root, "Praca/crypto.md", &format!("# Work Crypto\n\n## Protocol\n\n{shared_text}\n"));
-    write_note(root, "Shared/spec.md", &format!("# Shared Spec\n\n## Protocol\n\n{shared_text}\n"));
-    write_note(root, "Private/diary.md", &format!("# Personal Crypto\n\n## Protocol\n\n{shared_text}\n"));
+    let shared_text =
+        "Quantum cryptography lattice signatures and post-quantum key exchange protocols.";
+    write_note(
+        root,
+        "Praca/crypto.md",
+        &format!("# Work Crypto\n\n## Protocol\n\n{shared_text}\n"),
+    );
+    write_note(
+        root,
+        "Shared/spec.md",
+        &format!("# Shared Spec\n\n## Protocol\n\n{shared_text}\n"),
+    );
+    write_note(
+        root,
+        "Private/diary.md",
+        &format!("# Personal Crypto\n\n## Protocol\n\n{shared_text}\n"),
+    );
 
     // Initialize all three as sub-projects
     let child_cfg = Config::default();
@@ -289,8 +316,14 @@ fn cross_project_linking_respects_groups_and_global_flag() {
             && ((e.from.starts_with("Private/") && !e.to.starts_with("Private/"))
                 || (!e.from.starts_with("Private/") && e.to.starts_with("Private/")))
     });
-    assert!(has_praca_shared, "expected cross-project link between Praca and Shared");
-    assert!(!has_private_cross, "Private must remain isolated when not in cross_project_groups");
+    assert!(
+        has_praca_shared,
+        "expected cross-project link between Praca and Shared"
+    );
+    assert!(
+        !has_private_cross,
+        "Private must remain isolated when not in cross_project_groups"
+    );
 
     // Standalone sub-project graph inside Praca must remain clean with zero stale links
     let praca_graph = KnowledgeGraph::build(&root.join("Praca"), &child_cfg).unwrap();
@@ -312,7 +345,10 @@ fn cross_project_linking_respects_groups_and_global_flag() {
             && ((e.from.starts_with("Private/") && !e.to.starts_with("Private/"))
                 || (!e.from.starts_with("Private/") && e.to.starts_with("Private/")))
     });
-    assert!(has_private_cross_now, "expected Private to cross-link when cross_project_links = true");
+    assert!(
+        has_private_cross_now,
+        "expected Private to cross-link when cross_project_links = true"
+    );
 
     // 3. Disabling cross-project linking removes _cross.json
     parent_cfg.cross_project_links = false;
@@ -327,8 +363,16 @@ fn split_existing_project_via_subproject_create_and_merge_via_remove() {
     let root = tmp.path();
 
     let shared_text = "Distributed consensus raft replication logs and leader election timeouts.";
-    write_note(root, "Praca/raft.md", &format!("# Work Raft\n\n## Consensus\n\n{shared_text}\n"));
-    write_note(root, "Private/study.md", &format!("# Study Raft\n\n## Consensus\n\n{shared_text}\n"));
+    write_note(
+        root,
+        "Praca/raft.md",
+        &format!("# Work Raft\n\n## Consensus\n\n{shared_text}\n"),
+    );
+    write_note(
+        root,
+        "Private/study.md",
+        &format!("# Study Raft\n\n## Consensus\n\n{shared_text}\n"),
+    );
 
     // 1. Start as a single unified project
     let cfg = Config::default();
@@ -423,8 +467,14 @@ fn scoped_updates_preserve_two_hop_predictions() {
     }
 
     for limited in [
-        Config { max_links_per_section: 2, ..cfg.clone() },
-        Config { min_link_score: 0.70, ..cfg.clone() },
+        Config {
+            max_links_per_section: 2,
+            ..cfg.clone()
+        },
+        Config {
+            min_link_score: 0.70,
+            ..cfg.clone()
+        },
     ] {
         run_update(root, &limited, None).unwrap();
         let result = fs::read_to_string(&shadow).unwrap();
@@ -532,4 +582,52 @@ Milk, bread, and apples.
     assert!(path_res.hops >= 1);
     assert_eq!(path_res.from, "history/reign-of-aurelius.md");
     assert_eq!(path_res.to, "locations/duskport.md");
+
+    // 5. Neighbors also resolves aliases/stems consistently with `path`
+    let nbrs = graph.neighbors("King Aurelius IV", 1).unwrap();
+    assert_eq!(nbrs.target, "history/reign-of-aurelius.md");
+    assert!(!nbrs.incoming.is_empty() || !nbrs.outgoing.is_empty());
+}
+
+#[test]
+fn handles_curdir_update_path_case_insensitive_wikilinks_and_broken_anchors() {
+    let tmp = TempDir::new().unwrap();
+    let root = tmp.path();
+
+    write_note(
+        root,
+        "projects/auth/oauth.md",
+        "# OAuth\n\n## Token Flow\n\nTokens.\n",
+    );
+    write_note(
+        root,
+        "notes/guide.md",
+        "# Guide\n\nValid: [[Projects/Auth/OAuth#Token Flow]]\nBroken: [[Projects/Auth/OAuth#Missing Section]]\n",
+    );
+
+    let cfg = Config::default();
+    cfg.save(root).unwrap();
+    run_update(root, &cfg, None).unwrap();
+
+    // Scoped update with leading `./` must resolve cleanly
+    let report = run_update(root, &cfg, Some(Path::new("./notes/guide.md"))).unwrap();
+    assert_eq!(report.updated_shadow_files, vec![".shadow-md/notes.json"]);
+
+    let graph = KnowledgeGraph::build(root, &cfg).unwrap();
+    assert!(graph.edges.iter().any(|e| {
+        e.kind == EdgeKind::Explicit && e.to == "projects/auth/oauth.md#oauth/token-flow"
+    }));
+
+    let doctor = graph.doctor(0.7);
+    assert_eq!(doctor.broken_links.len(), 1);
+    assert_eq!(
+        doctor.broken_links[0].raw_target,
+        "Projects/Auth/OAuth#Missing Section"
+    );
+
+    // HTML export escapes </script> safely and reflects include_structural
+    let html_false = render_html(&graph, false);
+    assert!(html_false.contains("const includeStructural = false;"));
+    let html_true = render_html(&graph, true);
+    assert!(html_true.contains("const includeStructural = true;"));
 }

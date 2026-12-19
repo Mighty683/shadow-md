@@ -2,6 +2,7 @@ use super::*;
 
 impl KnowledgeGraph {
     /// Run Personalized PageRank over the unified graph (bidirectional weighted transitions).
+    /// Uses dense `0..n` indexing and O(N) dangling-mass distribution per iteration.
     pub fn personalized_pagerank(
         &self,
         seeds: &HashMap<String, f64>,
@@ -14,76 +15,95 @@ impl KnowledgeGraph {
             return HashMap::new();
         }
 
-        // Normalize teleport vector
-        let mut teleport: HashMap<&str, f64> = HashMap::new();
-        let seed_sum: f64 = seeds.values().copied().sum();
+        let id_to_idx: HashMap<&str, usize> = node_ids
+            .iter()
+            .enumerate()
+            .map(|(i, id)| (id.as_str(), i))
+            .collect();
+
+        // Normalize teleport vector over dense indices
+        let mut teleport = vec![0.0f64; n];
+        let seed_sum: f64 = seeds
+            .iter()
+            .filter(|(k, _)| id_to_idx.contains_key(k.as_str()))
+            .map(|(_, &v)| v)
+            .sum();
         if seed_sum > 0.0 {
             for (k, &v) in seeds {
-                if self.nodes.contains_key(k) {
-                    teleport.insert(k.as_str(), v / seed_sum);
+                if let Some(&idx) = id_to_idx.get(k.as_str()) {
+                    teleport[idx] = v / seed_sum;
                 }
             }
         } else {
             let uniform = 1.0 / n as f64;
-            for id in &node_ids {
-                teleport.insert(id.as_str(), uniform);
-            }
+            teleport.fill(uniform);
         }
 
-        // Build bidirectional weighted adjacency list (skip stale edges for ranking)
-        let mut adj: HashMap<&str, Vec<(&str, f64)>> = HashMap::new();
+        // Build bidirectional weighted adjacency list (skip stale edges) and pre-normalize row weights
+        let mut adj: Vec<Vec<(usize, f64)>> = vec![Vec::new(); n];
         for edge in &self.edges {
             if edge.stale {
                 continue;
             }
-            if !self.nodes.contains_key(&edge.from) || !self.nodes.contains_key(&edge.to) {
+            let (Some(&u), Some(&v)) = (
+                id_to_idx.get(edge.from.as_str()),
+                id_to_idx.get(edge.to.as_str()),
+            ) else {
                 continue;
-            }
-            adj.entry(edge.from.as_str())
-                .or_default()
-                .push((edge.to.as_str(), edge.weight));
+            };
+            adj[u].push((v, edge.weight));
             // Reverse edge (backlink propagation) at slightly lower weight
-            adj.entry(edge.to.as_str())
-                .or_default()
-                .push((edge.from.as_str(), edge.weight * 0.85));
+            adj[v].push((u, edge.weight * 0.85));
         }
 
-        let mut rank: HashMap<&str, f64> = node_ids
-            .iter()
-            .map(|id| (id.as_str(), teleport.get(id.as_str()).copied().unwrap_or(0.0)))
-            .collect();
+        for nbrs in &mut adj {
+            let w_sum: f64 = nbrs.iter().map(|(_, w)| *w).sum();
+            if w_sum > 0.0 {
+                for (_, w) in nbrs.iter_mut() {
+                    *w /= w_sum;
+                }
+            } else {
+                nbrs.clear();
+            }
+        }
+
+        let mut rank = teleport.clone();
+        let mut next = vec![0.0f64; n];
 
         for _ in 0..iterations {
-            let mut next: HashMap<&str, f64> = node_ids
-                .iter()
-                .map(|id| {
-                    let tp = teleport.get(id.as_str()).copied().unwrap_or(0.0);
-                    (id.as_str(), (1.0 - damping) * tp)
-                })
-                .collect();
+            for (dst, &tp) in next.iter_mut().zip(teleport.iter()) {
+                *dst = (1.0 - damping) * tp;
+            }
 
-            for &u in &node_ids {
-                let r_u = rank.get(u.as_str()).copied().unwrap_or(0.0);
+            let mut dangling_mass = 0.0f64;
+            for (u, &r_u) in rank.iter().enumerate() {
                 if r_u <= 0.0 {
                     continue;
                 }
-                if let Some(nbrs) = adj.get(u.as_str()) {
-                    let w_sum: f64 = nbrs.iter().map(|(_, w)| *w).sum();
-                    if w_sum > 0.0 {
-                        for &(v, w) in nbrs {
-                            *next.entry(v).or_insert(0.0) += damping * r_u * (w / w_sum);
-                        }
-                    }
+                if adj[u].is_empty() {
+                    dangling_mass += r_u;
                 } else {
-                    // Dangling node: distribute to teleport
-                    for (&t_node, &tp) in &teleport {
-                        *next.entry(t_node).or_insert(0.0) += damping * r_u * tp;
+                    let scaled = damping * r_u;
+                    for &(v, prob) in &adj[u] {
+                        next[v] += scaled * prob;
                     }
                 }
             }
-            rank = next;
+
+            if dangling_mass > 0.0 {
+                let scaled_dangling = damping * dangling_mass;
+                for (dst, &tp) in next.iter_mut().zip(teleport.iter()) {
+                    *dst += scaled_dangling * tp;
+                }
+            }
+
+            std::mem::swap(&mut rank, &mut next);
         }
 
-        rank.into_iter().map(|(k, v)| (k.to_string(), v)).collect()
+        node_ids
+            .into_iter()
+            .zip(rank)
+            .map(|(id, r)| (id.clone(), r))
+            .collect()
     }
 }

@@ -1,12 +1,12 @@
 use crate::config::Config;
-use crate::embeddings::{cosine_sim, ensure_section_embeddings, EmbeddingCache, ModelSpec};
+use crate::embeddings::{EmbeddingCache, ModelSpec, cosine_sim, ensure_section_embeddings};
 use crate::parser::{ParsedFile, ParsedSection};
 use crate::storage::{
-    discover_subprojects, load_folder_shadow, path_is_in_subproject, prune_subproject_shadow_files,
-    save_cross_shadow, save_folder_shadow, split_folder_and_name, sync_vault_cache,
-    CrossProjectShadow, FileShadow, SectionShadow, ShadowLink, VaultCache,
+    CrossProjectShadow, FileShadow, SectionShadow, ShadowLink, VaultCache, discover_subprojects,
+    load_folder_shadow, path_is_in_subproject, prune_subproject_shadow_files, save_cross_shadow,
+    save_folder_shadow, split_folder_and_name, sync_vault_cache,
 };
-use anyhow::{bail, Result};
+use anyhow::{Result, bail};
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::path::{Path, PathBuf};
 use std::sync::OnceLock;
@@ -27,6 +27,7 @@ pub struct CorpusIndex {
     pub docs: Vec<IndexedSection>,
     pub idf: HashMap<String, f64>,
     pub avg_doc_len: f64,
+    doc_index_by_id: HashMap<String, usize>,
     target_index: OnceLock<TargetIndex>,
 }
 
@@ -174,10 +175,16 @@ impl CorpusIndex {
         }
 
         let avg_doc_len = (total_len as f64 / n).max(1.0);
+        let doc_index_by_id: HashMap<String, usize> = docs
+            .iter()
+            .enumerate()
+            .map(|(i, d)| (d.node_id.clone(), i))
+            .collect();
         Self {
             docs,
             idf,
             avg_doc_len,
+            doc_index_by_id,
             target_index: OnceLock::new(),
         }
     }
@@ -261,7 +268,7 @@ impl CorpusIndex {
         matches
     }
 
-    /// Score a free-text query against every indexed section using BM25F + word-boundary title matching.
+    /// Score a free-text query against indexed sections using the inverted index + BM25F + word-boundary title matching.
     pub fn score_query(&self, query: &str) -> Vec<(String, f64, Vec<String>)> {
         let q_tokens = tokenize_stemmed(query);
         if q_tokens.is_empty() {
@@ -272,25 +279,26 @@ impl CorpusIndex {
             q_terms.insert(format!("{}_{}", pair[0], pair[1]));
         }
 
+        // Collect only candidate documents that match at least one query term in postings
+        // (title, file title, stem, and alias tokens are all indexed into `doc.tf` / `postings`).
+        let index = self.target_index();
+        let mut candidate_ids: HashSet<usize> = HashSet::new();
+        for term in &q_terms {
+            if let Some(list) = index.postings.get(term) {
+                for &(id, _) in list {
+                    candidate_ids.insert(id);
+                }
+            }
+        }
+
         let k1 = 1.5;
         let b = 0.75;
 
-        let mut results = Vec::new();
-        for doc in &self.docs {
+        let mut results = Vec::with_capacity(candidate_ids.len());
+        for id in candidate_ids {
+            let doc = &self.docs[id];
             let mut score = 0.0;
             let mut matched = Vec::new();
-            let title_set: HashSet<&str> = doc.title_tokens.iter().map(|s| s.as_str()).collect();
-            let file_title_set: HashSet<&str> = doc
-                .file_title_tokens
-                .iter()
-                .chain(doc.file_stem_tokens.iter())
-                .map(|s| s.as_str())
-                .collect();
-            let alias_set: HashSet<&str> = doc
-                .alias_tokens
-                .iter()
-                .flat_map(|(_, toks)| toks.iter().map(|s| s.as_str()))
-                .collect();
 
             for term in &q_terms {
                 let idf = self.idf.get(term).copied().unwrap_or(0.5);
@@ -302,11 +310,21 @@ impl CorpusIndex {
                     }
                 }
                 // Strict word-boundary token match (never matches "ast" inside "elastyczność"!)
-                if title_set.contains(term.as_str()) {
+                let term_str = term.as_str();
+                if doc.title_tokens.iter().any(|t| t == term_str) {
                     score += idf * 1.4;
-                } else if alias_set.contains(term.as_str()) {
+                } else if doc
+                    .alias_tokens
+                    .iter()
+                    .any(|(_, toks)| toks.iter().any(|t| t == term_str))
+                {
                     score += idf * 1.1;
-                } else if file_title_set.contains(term.as_str()) {
+                } else if doc
+                    .file_title_tokens
+                    .iter()
+                    .chain(doc.file_stem_tokens.iter())
+                    .any(|t| t == term_str)
+                {
                     score += idf * 0.7;
                 }
             }
@@ -318,7 +336,11 @@ impl CorpusIndex {
             }
         }
 
-        results.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap_or(std::cmp::Ordering::Equal));
+        results.sort_by(|a, b| {
+            b.1.partial_cmp(&a.1)
+                .unwrap_or(std::cmp::Ordering::Equal)
+                .then_with(|| a.0.cmp(&b.0))
+        });
         results
     }
 }
@@ -424,20 +446,28 @@ fn score_section_impl(
     strategy_name: &str,
     target_filter: Option<&dyn Fn(&IndexedSection) -> bool>,
 ) -> Vec<ShadowLink> {
-    let src_body_tokens = tokenize_stemmed(&sec.text);
-    let src_title_tokens = tokenize_stemmed(&sec.title);
+    let src_node_id = ParsedFile::node_id(&source.rel_path, &sec.anchor);
+    let owned_tokens;
+    let (src_body_tokens, src_title_tokens): (&[String], &[String]) =
+        if let Some(&idx) = corpus.doc_index_by_id.get(&src_node_id) {
+            let indexed = &corpus.docs[idx];
+            (&indexed.body_tokens, &indexed.title_tokens)
+        } else {
+            owned_tokens = (tokenize_stemmed(&sec.text), tokenize_stemmed(&sec.title));
+            (&owned_tokens.0, &owned_tokens.1)
+        };
     let src_emb = emb_ctx.and_then(|(c, _)| c.vectors.get(&sec.hash));
     if src_body_tokens.is_empty() && sec.tags.is_empty() && src_emb.is_none() {
         return Vec::new();
     }
 
-    let mut src_tf: HashMap<String, f64> = HashMap::new();
+    let mut src_tf: HashMap<&str, f64> = HashMap::new();
     let mut src_bigrams: HashSet<String> = HashSet::new();
-    for tok in &src_body_tokens {
-        *src_tf.entry(tok.clone()).or_insert(0.0) += 1.0;
+    for tok in src_body_tokens {
+        *src_tf.entry(tok.as_str()).or_insert(0.0) += 1.0;
     }
-    for tok in &src_title_tokens {
-        *src_tf.entry(tok.clone()).or_insert(0.0) += 2.0;
+    for tok in src_title_tokens {
+        *src_tf.entry(tok.as_str()).or_insert(0.0) += 2.0;
     }
     for pair in src_body_tokens.windows(2) {
         src_bigrams.insert(format!("{}_{}", pair[0], pair[1]));
@@ -452,13 +482,13 @@ fn score_section_impl(
     // Compute BM25F unigram TF-IDF norm for source (bigrams scored separately so they never dilute cosine)
     let mut src_vec: HashMap<&str, f64> = HashMap::new();
     let mut src_norm_sq = 0.0;
-    for (term, &freq) in &src_tf {
+    for (&term, &freq) in &src_tf {
         let idf = corpus.idf.get(term).copied().unwrap_or(0.0);
         if idf <= 0.0 {
             continue;
         }
         let w = (1.0 + freq.ln()) * idf;
-        src_vec.insert(term.as_str(), w);
+        src_vec.insert(term, w);
         src_norm_sq += w * w;
     }
     let src_norm = src_norm_sq.sqrt();
@@ -474,9 +504,10 @@ fn score_section_impl(
             continue;
         }
         if let Some(filter) = target_filter
-            && !filter(target) {
-                continue;
-            }
+            && !filter(target)
+        {
+            continue;
+        }
 
         let mut shared_terms = overlap.terms;
         let max_shared_rel_idf = overlap.max_idf / max_idf;
@@ -489,7 +520,7 @@ fn score_section_impl(
         let mut mention_boost = 0.0;
         let mut mentioned_label: Option<&str> = None;
         let check_phrase = |phrase: &[String]| -> Option<f64> {
-            if phrase.is_empty() || !contains_token_phrase(&src_body_tokens, phrase) {
+            if phrase.is_empty() || !contains_token_phrase(src_body_tokens, phrase) {
                 return None;
             }
             let avg_idf = phrase
@@ -554,10 +585,11 @@ fn score_section_impl(
         let mut emb_cos = 0.0;
         let mut emb_score = 0.0;
         if let (Some(se), Some((c, spec))) = (src_emb, emb_ctx)
-            && let Some(te) = c.vectors.get(&target.hash) {
-                emb_cos = cosine_sim(se, te);
-                emb_score = spec.normalize_cosine(emb_cos);
-            }
+            && let Some(te) = c.vectors.get(&target.hash)
+        {
+            emb_cos = cosine_sim(se, te);
+            emb_score = spec.normalize_cosine(emb_cos);
+        }
 
         let mut raw_score = if emb_ctx.is_some() {
             lex_raw.max(emb_score * 0.85) + 0.25 * lex_raw.min(emb_score)
@@ -622,10 +654,11 @@ fn score_section_impl(
             .then_with(|| a.to.cmp(&b.to))
     });
     if let Some(top_score) = candidates.first().map(|c| c.score)
-        && cfg.min_relative_score > 0.0 {
-            let rel_floor = (top_score * cfg.min_relative_score).max(cfg.min_link_score);
-            candidates.retain(|c| c.score >= rel_floor);
-        }
+        && cfg.min_relative_score > 0.0
+    {
+        let rel_floor = (top_score * cfg.min_relative_score).max(cfg.min_link_score);
+        candidates.retain(|c| c.score >= rel_floor);
+    }
     candidates.truncate(cfg.max_links_per_section);
     candidates
 }
@@ -682,7 +715,9 @@ fn add_adamic_adar_predictions(
                 if cand == src_rel || src_neighbors.contains(cand) {
                     continue;
                 }
-                let entry = aa_scores.entry(cand.clone()).or_insert_with(|| (0.0, Vec::new()));
+                let entry = aa_scores
+                    .entry(cand.clone())
+                    .or_insert_with(|| (0.0, Vec::new()));
                 entry.0 += contribution;
                 entry.1.push(mid.clone());
             }
@@ -702,10 +737,19 @@ fn add_adamic_adar_predictions(
         });
         predicted.truncate(2);
 
-        let Some(section) = all_shadows
-            .get_mut(src_rel)
-            .and_then(|shadow| shadow.sections.values_mut().next())
-        else {
+        let primary_anchor = cache
+            .files
+            .get(src_rel)
+            .and_then(|pf| pf.sections.first())
+            .map(|s| s.anchor.as_str());
+        let Some(shadow) = all_shadows.get_mut(src_rel) else {
+            continue;
+        };
+        let section = match primary_anchor {
+            Some(a) if shadow.sections.contains_key(a) => shadow.sections.get_mut(a),
+            _ => shadow.sections.values_mut().next(),
+        };
+        let Some(section) = section else {
             continue;
         };
         append_predictions(section, predicted, cfg);
@@ -920,11 +964,7 @@ fn load_unscoped_shadows(
 /// Run an incremental or full update on `target_path` (None = whole vault, Some = file or folder).
 /// Automatically discovers child sub-projects (directories with their own `.shadow-md/`),
 /// isolates their shadow links by default, and optionally computes cross-project links per `cfg`.
-pub fn run_update(
-    vault_root: &Path,
-    cfg: &Config,
-    target: Option<&Path>,
-) -> Result<UpdateReport> {
+pub fn run_update(vault_root: &Path, cfg: &Config, target: Option<&Path>) -> Result<UpdateReport> {
     if cfg.embeddings && !cfg!(feature = "embeddings") {
         bail!(
             "embeddings = true is set, but this binary was built without `--features embeddings`. \
@@ -939,15 +979,26 @@ pub fn run_update(
     let mut scope_prefix: Option<String> = None;
 
     if let Some(t) = target {
+        let vault_canon = vault_root
+            .canonicalize()
+            .unwrap_or_else(|_| vault_root.to_path_buf());
         let abs = if t.is_absolute() {
             t.to_path_buf()
         } else {
-            vault_root.join(t)
+            vault_canon.join(t)
         };
         if !abs.exists() {
             bail!("target path does not exist: {}", abs.display());
         }
-        let rel = crate::parser::normalize_rel_path(vault_root, &abs)?;
+        let abs_canon = abs.canonicalize().unwrap_or(abs);
+        if !abs_canon.starts_with(&vault_canon) {
+            bail!(
+                "target path {} is outside vault root {}",
+                abs_canon.display(),
+                vault_canon.display()
+            );
+        }
+        let rel = crate::parser::normalize_rel_path(&vault_canon, &abs_canon)?;
 
         // If target lies inside a discovered sub-project, delegate directly to that sub-project
         for sp in &subprojects {
@@ -987,7 +1038,7 @@ pub fn run_update(
             }
         }
 
-        if abs.is_file() {
+        if abs_canon.is_file() {
             scope_rel_paths.insert(rel);
         } else {
             scope_prefix = Some(rel);
@@ -1033,9 +1084,7 @@ pub fn run_update(
         cache
             .files
             .keys()
-            .filter(|k| {
-                prefix.is_empty() || *k == prefix || k.starts_with(&format!("{prefix}/"))
-            })
+            .filter(|k| prefix.is_empty() || *k == prefix || k.starts_with(&format!("{prefix}/")))
             .cloned()
             .collect()
     } else {
@@ -1110,7 +1159,9 @@ pub fn run_update(
                 for sec in file_shadow.sections.values() {
                     total_links_written += sec.links.len();
                 }
-                folder_shadow.files.insert(file_name.to_string(), file_shadow);
+                folder_shadow
+                    .files
+                    .insert(file_name.to_string(), file_shadow);
             }
         }
 
@@ -1196,9 +1247,10 @@ pub fn stem_token(word: &str) -> String {
 
     for suf in SUFFIXES {
         if let Some(stem) = word.strip_suffix(suf)
-            && stem.chars().count() >= 4 {
-                return stem.to_string();
-            }
+            && stem.chars().count() >= 4
+        {
+            return stem.to_string();
+        }
     }
     word.to_string()
 }
@@ -1241,7 +1293,10 @@ mod tests {
         let bigrams = HashSet::new();
         let tags = HashSet::from(["rare"]);
         let hits = corpus.candidates(&terms, &bigrams, &tags, false);
-        let mut paths: Vec<_> = hits.keys().map(|&i| corpus.docs[i].rel_path.as_str()).collect();
+        let mut paths: Vec<_> = hits
+            .keys()
+            .map(|&i| corpus.docs[i].rel_path.as_str())
+            .collect();
         paths.sort_unstable();
         assert_eq!(paths, ["falcon.md", "quartz.md"]);
         let semantic = corpus.candidates(&terms, &bigrams, &tags, true);
@@ -1253,11 +1308,21 @@ mod tests {
         let mut files = BTreeMap::new();
         files.insert(
             "doktryna.md".to_string(),
-            crate::parser::parse_markdown_str("doktryna.md", "# Elastyczność\n\nSzybka adaptacja.", 0, 30),
+            crate::parser::parse_markdown_str(
+                "doktryna.md",
+                "# Elastyczność\n\nSzybka adaptacja.",
+                0,
+                30,
+            ),
         );
         files.insert(
             "rag.md".to_string(),
-            crate::parser::parse_markdown_str("rag.md", "# AST Aware\n\nCodebase AST parsing.", 0, 35),
+            crate::parser::parse_markdown_str(
+                "rag.md",
+                "# AST Aware\n\nCodebase AST parsing.",
+                0,
+                35,
+            ),
         );
         let corpus = CorpusIndex::build(&files);
         let hits = corpus.score_query("AST codebase");

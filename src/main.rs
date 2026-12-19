@@ -298,12 +298,18 @@ fn main() -> Result<()> {
                 println!("Broken explicit links ({}):", report.broken_links.len());
                 for b in &report.broken_links {
                     if let Some(ref sug) = b.suggestion {
-                        println!("  - {} -> [[{}]] (did you mean: {sug}?)", b.from, b.raw_target);
+                        println!(
+                            "  - {} -> [[{}]] (did you mean: {sug}?)",
+                            b.from, b.raw_target
+                        );
                     } else {
                         println!("  - {} -> [[{}]]", b.from, b.raw_target);
                     }
                 }
-                println!("\nStale shadow links ({}):", report.stale_shadow_links.len());
+                println!(
+                    "\nStale shadow links ({}):",
+                    report.stale_shadow_links.len()
+                );
                 for s in report.stale_shadow_links.iter().take(20) {
                     println!("  - {} -> {} [STALE]", s.from, s.to);
                 }
@@ -350,18 +356,13 @@ fn main() -> Result<()> {
                     res.from, res.to, res.hops, res.total_cost
                 );
                 for (i, step) in res.steps.iter().enumerate() {
-                    let kind_str = match step.kind {
-                        EdgeKind::Explicit => "explicit",
-                        EdgeKind::Shadow => "shadow",
-                        EdgeKind::Structural => "structural",
-                    };
                     println!(
                         "{}. {} {} {}  [{}, w={:.2}] ({})",
                         i + 1,
                         step.from,
                         step.direction,
                         step.to,
-                        kind_str,
+                        step.kind.as_str(),
                         step.weight,
                         step.reason
                     );
@@ -427,7 +428,10 @@ fn main() -> Result<()> {
                 let report = remove_subprojects(&vault_root, &cfg, &paths)?;
                 println!("Removed sub-projects: {}", report.removed.join(", "));
                 if report.parent_updated {
-                    println!("Merged back into parent shadow graph in {}", vault_root.display());
+                    println!(
+                        "Merged back into parent shadow graph in {}",
+                        vault_root.display()
+                    );
                 }
             }
             SubprojectAction::List => {
@@ -458,11 +462,9 @@ fn main() -> Result<()> {
 }
 
 fn print_edge(dir: &str, peer: &str, kind: EdgeKind, weight: f64, stale: bool, reason: &str) {
-    let kind_str = match kind {
-        EdgeKind::Explicit => "explicit",
-        EdgeKind::Shadow => "shadow",
-        EdgeKind::Structural => "structural",
-    };
     let stale_tag = if stale { " [STALE]" } else { "" };
-    println!("  {dir} {peer}  [{kind_str}{stale_tag}, w={weight:.2}] ({reason})");
+    println!(
+        "  {dir} {peer}  [{}{stale_tag}, w={weight:.2}] ({reason})",
+        kind.as_str()
+    );
 }

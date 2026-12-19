@@ -1,11 +1,37 @@
-use crate::config::{Config, CACHE_DIR, CONFIG_FILE, SHADOW_DIR};
-use crate::parser::{normalize_rel_path, parse_markdown_file, ParsedFile};
+use crate::config::{CACHE_DIR, CONFIG_FILE, Config, SHADOW_DIR};
+use crate::parser::{ParsedFile, normalize_rel_path, parse_markdown_file};
 use anyhow::{Context, Result};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicU64, Ordering};
 use walkdir::WalkDir;
+
+static TMP_COUNTER: AtomicU64 = AtomicU64::new(0);
+
+/// Atomically write `bytes` to `path` via a sibling temporary file + rename.
+pub fn atomic_write(path: &Path, bytes: &[u8]) -> Result<()> {
+    if let Some(parent) = path.parent() {
+        fs::create_dir_all(parent)?;
+    }
+    let pid = std::process::id();
+    let seq = TMP_COUNTER.fetch_add(1, Ordering::Relaxed);
+    let file_name = path
+        .file_name()
+        .map(|n| n.to_string_lossy().to_string())
+        .unwrap_or_else(|| "file".to_string());
+    let tmp_path = path.with_file_name(format!(".{file_name}.tmp-{pid}-{seq}"));
+    if let Err(err) = fs::write(&tmp_path, bytes) {
+        let _ = fs::remove_file(&tmp_path);
+        return Err(err.into());
+    }
+    if let Err(err) = fs::rename(&tmp_path, path) {
+        let _ = fs::remove_file(&tmp_path);
+        return Err(err.into());
+    }
+    Ok(())
+}
 
 pub const SHADOW_SCHEMA_VERSION: u32 = 1;
 pub const CROSS_SHADOW_FILE: &str = "_cross.json";
@@ -110,9 +136,10 @@ pub fn shadow_path_to_rel_folder(vault_root: &Path, shadow_file: &Path) -> Resul
         .map(|c| c.as_os_str().to_string_lossy().to_string())
         .collect();
     if let Some(last) = parts.last_mut()
-        && let Some(stripped) = last.strip_suffix(".json") {
-            *last = stripped.to_string();
-        }
+        && let Some(stripped) = last.strip_suffix(".json")
+    {
+        *last = stripped.to_string();
+    }
     let joined = parts.join("/");
     if joined == "_root" {
         Ok(String::new())
@@ -149,16 +176,16 @@ pub fn save_folder_shadow(
         fs::create_dir_all(parent)?;
     }
     let json = serde_json::to_string_pretty(shadow)?;
-    fs::write(&path, format!("{json}\n"))?;
+    atomic_write(&path, format!("{json}\n").as_bytes())?;
     Ok(())
 }
 
-/// Load all mirrored per-folder shadow files from `.shadow-md/`.
-pub fn load_all_folder_shadows(vault_root: &Path) -> Result<BTreeMap<String, FolderShadow>> {
+/// Collect `(path, rel_folder)` for every mirrored per-folder shadow `.json` under `.shadow-md/`.
+fn walk_folder_shadow_files(vault_root: &Path) -> Result<Vec<(PathBuf, String)>> {
     let shadow_root = Config::shadow_root(vault_root);
-    let mut map = BTreeMap::new();
+    let mut results = Vec::new();
     if !shadow_root.exists() {
-        return Ok(map);
+        return Ok(results);
     }
     for entry in WalkDir::new(&shadow_root).into_iter().filter_entry(|e| {
         let name = e.file_name().to_string_lossy();
@@ -172,14 +199,24 @@ pub fn load_all_folder_shadows(vault_root: &Path) -> Result<BTreeMap<String, Fol
         if name == CONFIG_FILE
             || name == ".gitignore"
             || name == CROSS_SHADOW_FILE
+            || name.starts_with('.')
             || !name.ends_with(".json")
         {
             continue;
         }
         let rel_folder = shadow_path_to_rel_folder(vault_root, entry.path())?;
-        let raw = fs::read_to_string(entry.path())?;
+        results.push((entry.into_path(), rel_folder));
+    }
+    Ok(results)
+}
+
+/// Load all mirrored per-folder shadow files from `.shadow-md/`.
+pub fn load_all_folder_shadows(vault_root: &Path) -> Result<BTreeMap<String, FolderShadow>> {
+    let mut map = BTreeMap::new();
+    for (path, rel_folder) in walk_folder_shadow_files(vault_root)? {
+        let raw = fs::read_to_string(&path)?;
         let shadow: FolderShadow = serde_json::from_str(&raw)
-            .with_context(|| format!("failed to parse {}", entry.path().display()))?;
+            .with_context(|| format!("failed to parse {}", path.display()))?;
         map.insert(rel_folder, shadow);
     }
     Ok(map)
@@ -213,7 +250,7 @@ pub fn save_cross_shadow(vault_root: &Path, shadow: &CrossProjectShadow) -> Resu
         fs::create_dir_all(parent)?;
     }
     let json = serde_json::to_string_pretty(shadow)?;
-    fs::write(&path, format!("{json}\n"))?;
+    atomic_write(&path, format!("{json}\n").as_bytes())?;
     Ok(())
 }
 
@@ -270,32 +307,14 @@ pub fn prune_subproject_shadow_files(
         return Ok(Vec::new());
     }
     let mut pruned = Vec::new();
-    let mut to_remove = Vec::new();
-
-    for entry in WalkDir::new(&shadow_root).into_iter().filter_entry(|e| {
-        let name = e.file_name().to_string_lossy();
-        name != CACHE_DIR
-    }) {
-        let entry = entry?;
-        if !entry.file_type().is_file() {
-            continue;
-        }
-        let name = entry.file_name().to_string_lossy();
-        if name == CONFIG_FILE
-            || name == ".gitignore"
-            || name == CROSS_SHADOW_FILE
-            || !name.ends_with(".json")
-        {
-            continue;
-        }
-        let rel_folder = shadow_path_to_rel_folder(vault_root, entry.path())?;
-        if subprojects
-            .iter()
-            .any(|sp| path_is_in_subproject(&rel_folder, sp))
-        {
-            to_remove.push((entry.into_path(), rel_folder));
-        }
-    }
+    let to_remove: Vec<(PathBuf, String)> = walk_folder_shadow_files(vault_root)?
+        .into_iter()
+        .filter(|(_, rel_folder)| {
+            subprojects
+                .iter()
+                .any(|sp| path_is_in_subproject(rel_folder, sp))
+        })
+        .collect();
 
     for (path, rel_folder) in to_remove {
         if fs::remove_file(&path).is_ok() {
@@ -333,7 +352,7 @@ pub fn save_cache(vault_root: &Path, cache: &VaultCache) -> Result<()> {
     fs::create_dir_all(&dir)?;
     let path = dir.join("index.json");
     let json = serde_json::to_string(cache)?;
-    fs::write(&path, json)?;
+    atomic_write(&path, json.as_bytes())?;
     Ok(())
 }
 
@@ -356,9 +375,10 @@ pub fn discover_markdown_files(vault_root: &Path, cfg: &Config) -> Result<Vec<Pa
         let entry = entry?;
         if entry.file_type().is_file()
             && let Some(ext) = entry.path().extension()
-                && ext.eq_ignore_ascii_case("md") {
-                    files.push(entry.into_path());
-                }
+            && ext.eq_ignore_ascii_case("md")
+        {
+            files.push(entry.into_path());
+        }
     }
     files.sort();
     Ok(files)
@@ -382,18 +402,19 @@ pub fn sync_vault_cache(
         present_rel_paths.insert(rel_path.clone());
 
         let meta = fs::metadata(&full_path)?;
-        let mtime = meta
+        let (mtime_secs, mtime_nanos) = meta
             .modified()
             .ok()
             .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
-            .map(|d| d.as_secs())
-            .unwrap_or(0);
+            .map(|d| (d.as_secs(), d.subsec_nanos()))
+            .unwrap_or((0, 0));
         let size = meta.len();
 
         let needs_reparse = force_paths.contains(&rel_path)
             || match cache.files.get(&rel_path) {
                 Some(cached) => {
-                    cached.mtime_secs != mtime
+                    cached.mtime_secs != mtime_secs
+                        || cached.mtime_nanos != mtime_nanos
                         || cached.size_bytes != size
                         || cached.sections.iter().any(|s| s.start_line == 0)
                 }
@@ -418,6 +439,45 @@ pub fn sync_vault_cache(
         cache.files.remove(rem);
     }
 
-    save_cache(vault_root, &cache)?;
+    let cache_path = Config::cache_dir(vault_root).join("index.json");
+    if !reparsed.is_empty() || !removed.is_empty() || !cache_path.exists() {
+        save_cache(vault_root, &cache)?;
+    }
     Ok((cache, reparsed, removed))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use tempfile::TempDir;
+
+    #[test]
+    fn shadow_path_roundtrips_root_and_nested_folders() {
+        let root = Path::new("/tmp/vault");
+        let root_shadow = folder_shadow_path(root, "");
+        assert_eq!(shadow_path_to_rel_folder(root, &root_shadow).unwrap(), "");
+
+        let nested_shadow = folder_shadow_path(root, "projects/auth");
+        assert_eq!(
+            shadow_path_to_rel_folder(root, &nested_shadow).unwrap(),
+            "projects/auth"
+        );
+    }
+
+    #[test]
+    fn atomic_write_replaces_content_without_leaving_temp_files() {
+        let tmp = TempDir::new().unwrap();
+        let target = tmp.path().join("nested/data.json");
+        atomic_write(&target, b"{\"v\":1}\n").unwrap();
+        assert_eq!(fs::read_to_string(&target).unwrap(), "{\"v\":1}\n");
+
+        atomic_write(&target, b"{\"v\":2}\n").unwrap();
+        assert_eq!(fs::read_to_string(&target).unwrap(), "{\"v\":2}\n");
+
+        let entries: Vec<_> = fs::read_dir(target.parent().unwrap())
+            .unwrap()
+            .filter_map(|e| e.ok())
+            .collect();
+        assert_eq!(entries.len(), 1);
+    }
 }

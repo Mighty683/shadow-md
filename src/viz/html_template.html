@@ -396,6 +396,7 @@
 const rawNodes = %%NODES_JSON%%;
 const rawEdges = %%EDGES_JSON%%;
 const subprojects = %%SUBPROJECTS_JSON%%;
+const includeStructural = %%INCLUDE_STRUCTURAL%%;
 const subprojectSet = new Set(subprojects);
 
 const canvas = document.getElementById('c');
@@ -704,8 +705,9 @@ function rebuildView(animateCamera = true) {
 
   const edgeMap = new Map();
   for (const e of rawEdges) {
-    const isHeadingTree = e.kind === 'structural' && e.reason === 'heading hierarchy';
-    if (e.kind === 'structural' && !(level === 'header' && isHeadingTree)) continue;
+    const isStructural = e.kind === 'structural';
+    const isHeadingTree = isStructural && e.reason === 'heading hierarchy';
+    if (isStructural && !includeStructural && !(level === 'header' && isHeadingTree)) continue;
     const a = rollUpNodeId(e.from, level, maxDepth);
     const b = rollUpNodeId(e.to, level, maxDepth);
     if (!a || !b || a === b) continue;
@@ -716,9 +718,9 @@ function rebuildView(animateCamera = true) {
     if (existing) {
       existing.count += 1;
       existing.weight = Math.max(existing.weight, e.weight);
-      if (!isHeadingTree) existing.structural = false;
+      if (!isStructural) existing.structural = false;
     } else {
-      edgeMap.set(key, { from: a, to: b, weight: e.weight, count: 1, structural: isHeadingTree });
+      edgeMap.set(key, { from: a, to: b, weight: e.weight, count: 1, structural: isStructural });
     }
   }
 
